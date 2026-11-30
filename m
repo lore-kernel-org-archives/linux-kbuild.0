@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049922;
-	b=z8dpUfItME25DPZ4XH9fDpe3m9YBpJUIR8146N+CszqG7msMDis42zhT5+lPiXLTtA6A
-	 iYrkLff+h1oIHWCTPKqnVTsrxyJJEjsn/IRd78IzBcqdaF9vFqml0RgYHaRfz/2OK3ZgX
-	 5logrMAYilscAXosYLYx+/Y0VHfaR2etDpggzjgtteULuHwyDvWoP9+dg446BJpXcWOJR
-	 nrQN2T6xkGEssj0AyflCX2rXRhUA+daToGSp913XT3DBCrHRTH38qBPzM56NXgEGj2z1A
-	 uGTv2FlG7teqjtEkhcyEZrK/PTjvpERvzJGIcnzajjy6A+pEVJ6sxP/YOO1OTDZZqcA==
+	t=1796051453;
+	b=uBIwTDq78GstZQ9CF5+QBKSfdulqvxIZf3RlpJMI97D3z41RUjHkwQ9F2Yj9SZRJw+w6
+	 dxXU1qDWXlOw0KHjTOKGnMo9lWtgoEcN5ngfQ+M6aK57HCiC+liSRFsX7eIXPytYycvbJ
+	 fJU3TSLDscu6SlXJ/Vl78vHQ2/UrOm/yAjwe30qUoUw0WE0wvi7Ol/pdziCNKXdce4cBv
+	 nIjvJEOvvwSysdA+/L/lAIz84wmI20wioSv1f5MViqg8ceKvvhC1tNAxyWjAtHc8n7YHk
+	 lcDgBWxS/Al7lf4HPsKLt5O5jfNvzfWHijGP9mnPZ3/7c2Jvjv/yhE/RSJju8i8BvBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049922;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-JNJ;
-	bh=e3nY44ofMj4c8W9mVDLMh96iLTw/u2a8U9bzuYyEZwg=;
-	b=XEKDvpswdYkFYarTzHVZlRvLKd+VOvgXzySRcR8P2XToQgBdhh2Y0Ce6BBUFez5TlYG9
-	 dppBaW+BeE/KbQHxkQvynRko3dAjl3qp43fmskcTAxgCtsDhvkznGGqUF1hVsVuN+2fV4
-	 7g4ewmI+XDQf1xwwnrPlD3blGV7koJ9eST6Dihhlpw/Ka1bVRlA1OnUu7tK/Z8oMg24u+
-	 zLFZ/zA1B/fl3logZ/x7HKwkEp8db65bqZKckHM9951euRHCNpBeLbX517xfi/UjgZ4F/
-	 mFbbz95oi9ZIj+kvASDqiZidIr2UNJex79i7yXrLESi9LbdQIU2H8P8h8okEFzhyf4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051453;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CZWthIRyrZuvbZbPcYiMFTceZfJ2RXWudU4F1ju8/Hk=;
+	b=g3yvCOKZqww3/P9wvFvW+VJmAisLTIIjToAFtcCblFrIpUgtflK/NY6Ase7ayPE+kKlu
+	 t2haABQbF6AGpOGJh2mzhwiTuYcB0P/3PJ4t2yoe6BFC/DrMVciZtW5jK92Xia0DKA2vB
+	 Pt4EwSO2l9ACfUef31khyDfArKST6FkjYsgX5PyXoSXebQSBpLx0IKZbw5PeRQxvg8bDx
+	 y6MW6fhnuOf48BAx4BwBPsrQHfNbaOsCSTBHd1l8sHXzd2WfgZMlsxXaH2aLTb5oMVWgP
+	 00fVJiRRjdP3jltvmmMVd1UIqh6aMw6Q//Cb/08uuMrzooU6R+LmkFIXNWF71WFHqJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gibsonbell.com;
-	spf=pass smtp.mailfrom=gibsonbell.com;
-	dkim=pass header.d=gibsonbell.com header.i=@gibsonbell.com header.a=rsa-sha256 header.s=sig1 header.b=rOZX0Syb;
-	arc=none smtp.remote-ip=57.103.78.232
-Received: from outbound.st.icloud.com (st-2004g-snip4-1.eps.apple.com [57.103.78.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbJeiSJf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF856606A32A
-	for <linux-kbuild@vger.kernel.org>; Mon, 30 Nov 2026 14:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF856606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibsonbell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gibsonbell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB3D606A31C;
+	Mon, 30 Nov 2026 15:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gibsonbell.com header.i=@gibsonbell.com header.a=rsa-sha256 header.s=sig1 header.b=rOZX0Syb
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-10 (Postfix) with ESMTPS id 74DF818005D7;
-	Mon, 30 Nov 2026 14:45:18 +0000 (UTC)
-X-ICL-RepId: 01a22cea-d9b5-7683-8472-de767bdfd9d3
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gibsonbell.com; s=sig1; t=1796049920; x=1827585920; bh=e3nY44ofMj4c8W9mVDLMh96iLTw/u2a8U9bzuYyEZwg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=rOZX0SybPCGxrKwQmdo7RxjXJZcxTrjl6RFons46kva3OlZ19OywURXyKElNmnL8Lzh5Rlujy0zbI7/OOqeyYKgQOt52bU6ZGcipdmdW+ZRzLruSL0VWEHa2eYiELVFNGXW/wIJ8QRfTPqmWAd10EtieibI7pUlXuThPI4K0HDgVvJ5HiB8qIRwu7aIINSdC8f6vRDNxlCkdXea+PCWtoTKDE6jzpNAXNYEb6AAZlrzASbrffi6lnUIhd4rCpRanRtlYF2WaYq3i761k97QGzdrrwPZzi+sxDwFUFKSIkvwwSIO/Qy9ikzlXQUYwvKFbNT1W+qMSvIVn5eyaXiVw+Q==
-mail-alias-created-date: 1796007999388
-Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-10 (Postfix) with ESMTPSA id 4C58B180016F;
-	Mon, 30 Nov 2026 14:45:17 +0000 (UTC)
-From: Gibson Bell <gibson@gibsonbell.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
-Cc: Gibson Bell <gibson@gibsonbell.com>,
-	linux-kbuild@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	Mikko Rapeli <mikko.rapeli@linaro.org>,
-	Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH] scripts: kconfig: merge_config.sh: treat =n and "is not set" as equal
-Date: Mon, 30 Nov 2026 09:45:07 -0500
-Message-ID: <20261130144507.76327-1-gibson@gibsonbell.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbJeiSJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79E0E1F00897;
+	Mon, 30 Nov 2026 15:10:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051452;
+	bh=CZWthIRyrZuvbZbPcYiMFTceZfJ2RXWudU4F1ju8/Hk=;
+	h=From:To:Cc:Subject:Date;
+	b=QbJeiSJf3F/ILkfx/G5i8oRtsXkF1fwaU9OOusCTefcf1GL/9hn4lSZm1cKCOn2WD
+	 Vgs3UB4sBelN/6T7ctkhLn5Ffzg3GGGw2NFa0VFMuvJqOaSaiJPinLTvwUwolGKGW1
+	 mUFMvfL1XJWw4Q4jARkM6f1/z3688Mv2gr0dNTF6eklSnFCZ7d7zN9EsQyYKuOYTJ0
+	 kGGwWpJsymipaKB/E+rBaRt5DcEWIVGPBaDRwVDMST45Smp9CHGJ7UFefodCSWOcp/
+	 lwUUi9yoN9sb6jVtOxKkSicOztKGKm/Zj03Q/ubgkJdIli/YbNmKc+d/KH1aNQ6Wyv
+	 ccj32C0l/JbZA==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Nicolas Schier <n.schier@fritz.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	linux-kbuild@vger.kernel.org
+Subject: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+Date: Mon, 30 Nov 2026 16:10:45 +0100
+Message-ID: <20261130151047.14743-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -66,104 +62,69 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=XZwcX455 c=1 sm=1 tr=0 ts=6b0d8bfe
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=_sc8yBGypS8QVasv:21 a=zJRp6_cAMcgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22 a=ip1r3hEevcMRvXd7E94j:22
- a=qWhOSe6uAAAA:8 a=24JR5hkBc7-cHkMriv0A:9 a=6DiTyLCjRwd0QxlHT90i:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfX0JXsVu6U0VTV
- he1Qw/7l6hXsNe3/zNCSmau13paaF/EH9vAqmgAbhFiHu6UnumphlyFMWg4qDYFTxCZ7URXFoAV
- f//eYquILMrQtprY/XsIelNqpcML19+fyL+za32cKOSD72F/e8+wnpUo+N0ifkWOG8+ZzSHgCF0
- DxpgwpKEL6ZiTT87TBcPqUgT6xSk6BdrrcmdTKzfHG4k/+8wgIIWheUfH61pgihtzA9/FNmWbiE
- UL90zQlcaVfCQ0jtswm+frZbaA7cJiK7fdxZvbmznpybv290zelUof0Qm0dKQj+5axAMZgXEutV
- KxxPJVMVgIJCrd+BL2YWFsIUyaix3bVGR/dcJo7lKoUfY8YyWFX4mWGC+EH7f4=
-X-Proofpoint-GUID: oHG_9YHUQhsWb3S1POQpg6-uZ_2ASH7N
-X-Proofpoint-ORIG-GUID: oHG_9YHUQhsWb3S1POQpg6-uZ_2ASH7N
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfXxD+6Tq3yY9P+
- jjoeXowTuqPey9jDuA8UCJ9jcl4twiA6uG/gSk5TpvXTzA8tjr6ecavc78J2WuuaBcerN6lKZ8Q
- y40pVJa/Ym7u5c7xePMEOL6i4OSDtC0=
-X-JNJ: AAAAAAAB3va3y5QSpSAZu3pBnd9yvtOBgmyC+dbam2JR3Qv5oDHSUusGDrCrdJ/5fQPKMh
- m5+T7nMTGdH4HHoy6l9KpPdQq++13P9G+giVUr/Iz2FZVZbpkwOHdI3gKqfE5cOglaoyXD
- ai9jMNpftcc44aUfP/xuT8g2JjJlVACZGPG+sHxF21fEJ1iT0FRTWomUJ7DyECvKeID0bT
- 9wWfpWjeT+NfoCylnqOiCBYVEoJ6KTewb6z5e7iTt6kWfmB7OhAHqy+SrpQ3yvDQWussgV
- VQInI3+yECy8MpuZclF5Mxyxpt/OuCY3FyIAO/ejzaEx85HFUcT/Gjhjp98NdTZtklsCq7
- lX23tml5DMg7Oc4Os09MpkDU1gRLEkRPZChU8oLHqOBRAIcNBienbqHflAR9VIvBIBRq3J
- jep+Cy5S1yfI+E2Y9SudFi5n5DD9NKhabIzO/ERlaWFAvEg5358PMFAFLtNbeBt7niY61I
- nsePSvuI/rGfDP0MC7ZBKBVGSzlYeN8hgHcw7++2Qabvku0opqhJYTiYknl8lIDIJeJv35
- NKW7qVcqEQ6FXHz4B0btOxnayzYrw6azmS62sIzMAB8GJEAdjBqpDwYzjH1yFlD+p4by3V
- kmkNY1B0eSKLKL83iHG5mqCzIJWTVkwe+c76a2vUkcPN85IDm7EGeUt+ftthSDPMSNV94+
- SYWUyRtmfTHFBLDXF+abc3FuN5tM4/5gpKUUtfzPw2lyH/cW6megCIg7FvRF9LtYWrpycJ
- aRiXYv8lFgDG+20o1zjx7twsJDjEnXKOCZO5JDdxT7JxM/xds2tndJ+FzV+r90ro0OAVsH
- 8T2FsO2NA5MK+ZISVISIGKL7gY7ilaRonLX/gtvo4LEuQy6CTfOgGjMFAk5xboctINC9rt
- 7hed4r09zcTG3adUtVj1WlgxIWbbEPD6Rcri1EchW+rotQk9MTf2pmXDwRbuDQo8v3g+NY
- 17NBuysjnvWemGFFJYlZ/4FfgTHwUZcmJpZVT7Hi3T6vcAdaHWpiNBfiKrQ8jo1YYZmjAC
- 6701cSufCTVR3n86VVK6I64iHRXAly3ZfL85Bus3ljDX43Lgo01kU0ylZd6+mXmdLCE3fz
- IfU7wjuxuBUUyy2b0Ri1SFfkJJTYSpxmAjLCb5iIlKD/AtFPTo0VY2eOlFNezH477SNDmi
- YTIs38DCrx+MBQkfXkNzFPAlIXqqH+BIkFFUUpFvT4STB1MD0hbETwHqywgcavjiXB7133
- 8TqrAffud+ZfECGe4GvQs2vPApEFMOxFMdRb5a/UHsUC/Bs/uBbKh702qxAnMMVO8UCvAu
- 5KxWs=
 
-If the base config has CONFIG_FOO=n and a fragment has
-"# CONFIG_FOO is not set", both lines end up in the merged config and
-Kconfig complains about reassigning the symbol, which is fatal with
-KCONFIG_WERROR=1. Merging them the other way round trips strict mode
-instead.
+Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
+required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
+objects, such as a lock_class_key without LOCKDEP, fail with
+"Inconsistent kallsyms data".
 
-Both forms mean the same thing to Kconfig, so treat them as redundant
-whichever one comes first. Before the switch to awk, strict mode
-rejected both orders; now it accepts both.
+gas puts a local common in .sbss when its size is at most -G, so with
+-G 0 every zero-sized one lands there. ld drops an empty .sbss and its
+symbols, except in the final link that emits relocations.
 
-Fixes: 5fa9b82cbcfc ("scripts: kconfig: merge_config.sh: refactor from shell/sed/grep to awk")
-Signed-off-by: Gibson Bell <gibson@gibsonbell.com>
+Keep .sbss in every link with ". = .", which means open-coding
+BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
+
+Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
-To reproduce from the top of the tree:
+Reproducer: a MIPS build with CONFIG_RELOCATABLE=y and zero-sized
+local objects in .sbss, for example malta_defconfig plus
+CONFIG_RELOCATABLE=y without LOCKDEP, fails at the System.map check
+since v7.4-rc1.
 
-  printf '# CONFIG_PM is not set\n' > base.config
-  printf 'CONFIG_PM=n\n' > fragment.config
-  ./scripts/kconfig/merge_config.sh -m -s base.config fragment.config
+Build-tested with gcc 13.3.0 and binutils 2.44: relocatable malta, and
+64r2el with CONFIG_RELOCATION_TABLE_SIZE=0x200000, link again,
+System.map matches the last kallsyms pass, and the final vmlinux link
+output does not change. Non-relocatable malta builds still link.
 
-This fails in strict mode. Swap the two files and it succeeds, but
-.config has both lines. With the patch, both orders succeed and .config
-has a single line.
+Boot-tested on QEMU Malta: 32-bit and 64-bit relocatable kernels with
+and without KASLR, and non-relocatable before and after the change.
+Not tested with ld.lld.
 
-Tested -m with and without -s, in both orders, under bash and dash.
+ arch/mips/kernel/vmlinux.lds.S | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-Thanks,
-Gibson
-
- scripts/kconfig/merge_config.sh | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/scripts/kconfig/merge_config.sh b/scripts/kconfig/merge_config.sh
-index ec242e0..bc8e607 100755
---- a/scripts/kconfig/merge_config.sh
-+++ b/scripts/kconfig/merge_config.sh
-@@ -228,18 +228,15 @@ for ORIG_MERGE_FILE in $MERGE_LIST ; do
- 			next
- 		}
+diff --git a/arch/mips/kernel/vmlinux.lds.S b/arch/mips/kernel/vmlinux.lds.S
+index 579b2cc1995a..aa855a67847e 100644
+--- a/arch/mips/kernel/vmlinux.lds.S
++++ b/arch/mips/kernel/vmlinux.lds.S
+@@ -198,7 +198,22 @@ SECTIONS
+ 	 * Force .bss to 64K alignment so that .bss..swapper_pg_dir
+ 	 * gets that alignment.	 .sbss should be empty, so there will be
+ 	 * no holes after __init_end. */
+-	BSS_SECTION(0, 0x10000, 8)
++	__bss_start = .;
++	.sbss : AT(ADDR(.sbss) - LOAD_OFFSET) {
++		*(.dynsbss)
++		*(SBSS_MAIN)
++		*(.scommon)
++		/*
++		 * gas puts zero-sized local objects in .sbss even with -G 0.
++		 * ld drops an empty .sbss and the symbols in it, except in
++		 * the --emit-relocs link, so the kallsyms passes would not
++		 * match the final symbol table. Keep it in every link.
++		 */
++		. = .;
++	}
++	BSS(0x10000)
++	. = ALIGN(8);
++	__bss_stop = .;
  
--		# Values equal - redundant
--		if (prev_val == new_val) {
-+		# Values equal - redundant (including both forms of n)
-+		notset_val = "# " cfg " is not set"
-+		if (prev_val == new_val ||
-+		    (prev_val == cfg "=n" && new_val == notset_val) ||
-+		    (prev_val == notset_val && new_val == cfg "=n")) {
- 			warn_redundant(cfg)
- 			next
- 		}
+ 	_end = . ;
  
--		# "=n" is the same as "is not set"
--		if (prev_val ~ /=n$/ && new_val ~ / is not set$/) {
--			print $0 >> outfile
--			next
--		}
--
- 		# Values differ - redefined
- 		warn_redefined(cfg, prev_val, new_val)
- 		if (strict == "true") {
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
 -- 
-2.54.0 (Apple Git-157)
+2.47.3
 
