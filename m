@@ -1,72 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166151;
-	b=VKvxHAPIAWNQ8XsFnKPZhxlEMGhHf4Y1AbJcbJmde9s7EvkAsQNgmo1H/ufigrNGkPT4
-	 5Bf8q94VuEvovGjormEf27mMJY1fuyMZfZN2P2HDQY2eR4CcXe1TnNMhiWbeNv8OlDB/1
-	 pK6hHs3HXy79nhxkP0+O8YyH9MkVXI68wT3SYRS0pSUDVdHAoMsZK14YgBAtmbEBLj3+I
-	 92OivxgJ4dCSuZsG3LkTuotGtrTWLcIUpXUSiJgpWiVcLKdXbr6pIGH8a6bjQJRLSONtS
-	 c+Nq8iZbWyxJED+caoQGqFza816Wd+yTYqm2VVGacsUmwM8ddFK0CIw5MxhHj8VaaYg==
+	t=1796168492;
+	b=N3iaUL/tqKsWQMyWz5wzCdMpTTT/qUDkCl4cfzzYtbjb24C7BCVmU+UxEXw51/nPRzVA
+	 Ns4zTEoyRZulxrnntONLK/W1mYxzVE95OE2FzkZlGJBfWRk/jMH1xyShMr8xVsz96+xWi
+	 0tSDAMcTFAgImcZ22sfTqJ/JRQzkf0gx8DcGLdNn0LxsGLxm5hjY7NgrlDHsIUgDe4DXX
+	 RcrHWOjs3WMwLJ2ORolKCSKpUNSHq8WhSBa4XwM9ZR/31/kJwg1Vwpnl5oGCLMiuxHUxx
+	 pvIrzuqM9sSViSTaG64IBL2j1hKCCjQu5Xp8jhTOJkRsRgPpNIsEpJADeGyWuA4HkRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-	b=dCYksHnHy8TJC9GDc3BZO2+E04sSxkZiU3giLu2SHypXoICI0+1o8q9TtMj4KGWCYfsH
-	 FDS01rO0HQolHkiUC8xtbOIo00iYba3PCh9NkTS62yO0157elEVwp4iSV5HL+cuKbGq+w
-	 iyllsu2VSlUL8SJTxPrbjoY8fdk3SCgNys9aVHJyK43mnaRLn40STVhNTxtM1vydVYNqH
-	 k1SlSs/P01X35Mer0J28S0wvTVmExlsAiOV2V1qrR/I9ge77LtIDTCoyPWqkbBNsNsIAC
-	 B/oQzEcmrfbWQUCLtXVtuuuVMECaUs3J/PB4kBt9aBIYaCqR7/e9UKfBIRK0gZpDCsg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type;
+	bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+	b=BLk7XnkOS3L0zgTBButK2bx3gQp6awkzB635TfMpxt7hW/xZSZtsw0FhFtPUqDMS4t3j
+	 a5MiHbNC1PxeylbPhh+vU2xdGBXLVV/2ogUyURnwZ0B6ZoJd3qJFRHBJYlE5s+YPaWF3/
+	 EX2JeBDCcm7KmezG2JqRaDHgoHynwMNhopEru5oMpJlHfjk+i4XO1L3Znw+6duCh91XN7
+	 s00trvs2Mip4YnXNb0othrptirzUUetzCZe6pV0LhMftVQWZJC28/WGUeezyH1qkLpuFq
+	 UmehkQNGpWUQRToWU+KFXzJp+9FhtHlt32ZtnAXDkoiwgsFWrtiZMRrxXCHx9mAuZFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CsEXZupg;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pam3ljpK;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF039606A322
-	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 23:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF039606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D675B606A327
+	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 23:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D675B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CsEXZupg
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386df943355so4114218eec.1
-        for <linux-kbuild@vger.kernel.org>; Tue, 01 Dec 2026 15:02:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pam3ljpK
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so111338805e9.2
+        for <linux-kbuild@vger.kernel.org>; Tue, 01 Dec 2026 15:41:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796166150; x=1796770950; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-        b=CsEXZupghMPgK/D9rxq7HPsGRdM0KeFA+GCZ7Sq0B/uoSq6PohDNPwKcy5eee0XHcp
-         DvuCswkHIehztzhsVGWWIduy/ZI5ulYH7uTO20E9NkUwFqXZGINDowaEViPxBzxQ9lcI
-         YjJz5HCdVWkweRqne/crWzO/Z77sYAhC1eEjuyRWZkQsg2Gi+R8XVLQ5jylBCYAGO5u4
-         aHkGcbgO3RV0g5mb7KRqvlNZ523wDbSYvCsJxE7zwgDxy+g3ADeVGyMwQj4zUHjcUnr7
-         W3VnZy1fkNMbRRdQPEKYY0gyAbZSZUsDG4zYgxaSn1jm54f23e5N2CBSxhUpSwVUGnOq
-         t6Hg==
+        d=gmail.com; s=20260707; t=1796168490; x=1796773290; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+        b=Pam3ljpKT1kKR4PlFtnfv9UeDtOCkQ9wNkE0MkN15B30cS8MaeXlbDWURXdbF8/w8t
+         zJo9OrbGfCR0RTb4+ZdwN1PI07GUBs3a0W3717q1tb3GKeQUIIXSJcDOivNMEnh9oLhF
+         HVhg7ThrqtoTqAptGoBa2hdizZYONxIpXDEmF+A29sY8+RheTf5xUj4f3KKt/aRnU4jj
+         ZYDP6VragxRPlhQSZNAhCG+DcoYC5Pz5RQ03eVnE0T18vwOPF2d8kTfmMXFHCSP2OllG
+         JsUbslyLodL0fqWiWSXEGBi647Lpd0leb7QVH0icrhryOWz32tb7poWY7y07GHfN0R+K
+         bCKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796166150; x=1796770950;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796168490; x=1796773290;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-        b=fEiI/GjFwxeyfQZ7UC8ARnNvchuU7whz7rgv2C/R3wLjLEbvcWzOfW6WtgLOaKN9w+
-         iqnRA+cqUBRjtMfyGm8iQoYxLWOBp2pv4PIeHbdocC7Xi47DM9niUbFhi3e3//6b7Dxq
-         PHpisMnsnFb/IpXjj+Y5KF9BhI+wdi3qzUrCMaguRp1WxXzxrAR80HrM4QJ5dpJvP+c+
-         v8377Z6JHIahXZD4ynD712SJSvBgmgldtPfMYtksVsMO19i4NIiq2w6Ee18JR9O1gCuI
-         3dAMh5JbOhl9AOxrm/CNW+GM1H2M8hONXrStLSk13hpSJOYBtZ/Hr8nlu5CcJDXij5kj
-         zADg==
-X-Forwarded-Encrypted: i=1; AL+hErESTW7DDFluJj91VUU0vXp2ohGfZ6GEO3GGNC9sW3yo78fbxaMv60sby9e5DbMIbXb0BdF5vJAx12GjkUA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8UAYFmsDmcouXLNCi03eyd/h6fwXiYQl1aLcpXlgMEckWtZoq9
-	QO1dyTHYjJMXn7EYoTwXHr3gRnKHayP42Nme3I+hxP1SvY4vYgts49Gy51ZGfczAEDAiEI57vc3
-	m96/D
-X-Received: from dyco9.prod.google.com ([2002:a05:7300:51c9:b0:386:c6ca:4211])
- (user=yabinc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d18b:b0:386:b4f1:dab0
- with SMTP id 5a478bee46e88-386b4f1e04fmr29595198eec.1.1796166149336; Tue, 01
- Dec 2026 15:02:29 -0800 (PST)
-Date: Tue,  1 Dec 2026 23:02:28 +0000
+        bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+        b=ITa0YjMPi7SEhi50ImKtZ/A1cpm+Wm33yHI4qtR5TDCNPKOtrfwM6GFgjqEwcHETzE
+         9TTtUZR0W9EBCN5DFLMdfTGuBPTO+EOiOsXZ+nyEs5HJCV7Mtsa0n2y6Gp+APNQjxIvR
+         bqxzHBPv/4XnO6nmC8JfYd93nwMBKK8P+vgFYmzUONY78Dka+Cy5zT7/0RADBzLMgYdq
+         nO0oguRtXuT9dWpSsfUjC6uLpYTwnEGa2T9gakSYZR6h/JzEiNVUN/ujX1RUB7xyEfo4
+         BacrIkrHvOORdoAO3gKlIwqfyV/HdN+U/3gtvGKGJ2W/v7CDh3pVhm1TsXMLW8hf4KpU
+         22gQ==
+X-Gm-Message-State: APuU4Z8L9DEQAhNL+3vMHlr3SQ9xzg0YHvlnpe6XY9tJ2x6C0XyC6p97
+	swp4gNkx39yPBhA5X6G5rqyboWKjTRkD0jHPcVB+C4BZ7qGwvyPcklXo
+X-Gm-Gg: AZFdTZeTJo08R3Bb24QxVGFUeElTDreIpdQRKxNPUTipnyZ4Wq2mREHi1ArNBqS8YL7
+	U9jXpSqtZxHKp/8uG3xTllffQ/eJxWuOlpl1sENSsdbUjLYDHgItaq27iKYpL9YgDZqIUM9FTOM
+	UkVtn272QsdHWrYbq9ZIWPWRyC0YQ9TSse5H6p3XzxhbJQQmtjm0fa8PluVYWy8HIfXOtZql7C4
+	U4v5xutWn/ivZ3+CWv4F6AoUONWpVTtk3gysvCcjtfbwyejp1EOYMFPXhEuGYG04Yr7OBMoOPrF
+	/oD8MUNH7z99iFJeZXTjBAXRJr4Y5wJyRXlqVAT3pwONCBXeyyDTROPLYULEZLHBOGZObj0hHS5
+	6sBhhpnopwGji2C2YyN9abuVTFVNZ1rk0Qq0+vovjaWvun/CGTejJBMUGgLcYJYVRpYMeWDFc/j
+	iTleDRYPuk1mlXOYmrShR/K4Tw/W3qQ6Q8Gh6+QEPxsYyWqkpcjUYIPKT7D6s7rc8FC0MZRfK6G
+	9J8YhrmQv34Y/jPXuwzodqWW32lFT1gGFmG4/mINqlAE3EX9ReTDM33SCyyl8l4tn9+HafmB1OU
+	LkpS2/eeCIYU8W2VCoCh+rSurauqtefBMIoQfbloQA/aoGc+MgUNPi+DaAPi3tjCWftLBn0ABnL
+	1SLxf5sETriVdQIT/8g5C
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bb88820bfamr833083475e9.30.1796168490168;
+        Tue, 01 Dec 2026 15:41:30 -0800 (PST)
+Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1407772055e9.13.2026.12.01.15.41.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 15:41:29 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <8cd28cd5-3bce-4cfe-9c04-026a4ad1810f@gmail.com>
+Date: Tue, 1 Dec 2026 23:41:28 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -75,135 +90,122 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201230228.579036-1-yabinc@google.com>
-Subject: [PATCH] kbuild: modinst: Strip .llvm_bb_addr_map on INSTALL_MOD_STRIP=1
-From: Yabin Cui <yabinc@google.com>
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
-	Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yabin Cui <yabinc@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------u00PdTH40kNNLOj7STA0O6SH"
 
-When CONFIG_PROPELLER_CLANG is enabled without
-CLANG_PROPELLER_PROFILE_PREFIX, Clang and LLD emit non-SHF_ALLOC
-.llvm_bb_addr_map metadata sections (along with .rela.llvm_bb_addr_map
-relocation sections and, on arm64, associated $d mapping symbols in
-.symtab) into loadable .ko modules.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------u00PdTH40kNNLOj7STA0O6SH
+Content-Type: multipart/mixed; boundary="------------E0w8gAGOIz0rib4EwHmB265m";
+ protected-headers="v1"; hp="clear"
+Message-ID: <8cd28cd5-3bce-4cfe-9c04-026a4ad1810f@gmail.com>
+Date: Tue, 1 Dec 2026 23:41:28 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261201220106.12362-1-info@daylightlinux.ch>
 
-These sections must remain in the unstripped build-tree .ko files so
-offline tools such as llvm-propeller can generate profiles from them,
-but they are unused at runtime and inflate installed modules when
-INSTALL_MOD_STRIP=1 is passed to modules_install because --strip-debug
-only removes standard debug sections. For example, across 405 stripped
-arm64 modules in a 6.18 kernel build, leaving .llvm_bb_addr_map, its
-relocations, and associated $d mapping symbols behind adds ~4.2 MB
-(~5.7%) uncompressed.
+--------------E0w8gAGOIz0rib4EwHmB265m
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Append --remove-section=.llvm_bb_addr_map to the default strip options
-in scripts/Makefile.modinst when INSTALL_MOD_STRIP=1 and
-CONFIG_PROPELLER_CLANG is enabled. Stripping inside cmd_strip runs
-before cmd_sign and module compression, preserving appended module
-signatures and compressed outputs while leaving custom
-INSTALL_MOD_STRIP values unchanged.
+Hi Hamdy,
 
-Both llvm-strip and GNU strip support --remove-section=<name>, remove
-all .llvm_bb_addr_map sections along with their .rela.llvm_bb_addr_map
-relocations and associated symbol table entries, and exit cleanly
-without warnings when .llvm_bb_addr_map is absent (for example, when
-building with CLANG_PROPELLER_PROFILE_PREFIX).
+Thanks for this, adding support in this script for 'visible if' is an
+improvement.
 
-Update the INSTALL_MOD_STRIP descriptions in scripts/Makefile.modinst,
-Documentation/kbuild/kbuild.rst, and Documentation/kbuild/makefiles.rst
-accordingly.
+On 12/1/26 22:01, Hamdy Abou El Anein wrote:
+> checkkconfigsymbols.py does not recognize menu visibility conditions,
+> so undefined Kconfig symbols referenced only in a "visible if"
+> statement are silently missed.
+>=20
+> The syntax is documented in the Kconfig language reference and used
+> in the i915, I2C and media Kconfig files, among others.
+>=20
+> Include visible if in the statement matcher so its condition is
+> processed by the existing symbol extraction code.
+>=20
+> Tested with single and compound conditions, whitespace variations,
+> ordinary depends on and select statements, and comments. Running the
+> script on a temporary Git repository also confirmed that an undefined
+> visibility symbol is reported while a defined symbol is not. Checked
+> actual visibility expressions from i915, I2C and media Kconfig files.
+>=20
+> AI assistance: ChatGPT identified the issue, prepared the fix and
+> commit message, and ran local regression tests.
+>=20
+> Fixes: 24fe1f03e4ef ("checkkconfigsymbols.sh: reimplementation in pytho=
+n")
 
-Verified with out-of-tree LLVM=1 builds and modules_install on x86_64
-(both llvm-strip and GNU strip 2.47) and arm64 (non-LTO and ThinLTO)
-with CONFIG_DEBUG_INFO=y and CONFIG_MODULE_SIG_ALL=y:
-- Unstripped build-tree .ko files retain .debug_*, .llvm_bb_addr_map,
-  and .rela.llvm_bb_addr_map.
-- Installed .ko files with INSTALL_MOD_STRIP=1 and
-  CONFIG_PROPELLER_CLANG=y strip all of those sections (and associated
-  arm64 $d symbols) while keeping valid PKCS#7 appended signatures
-  (unsigned prime_numbers.ko shrinks from 8384 to 7608 bytes on x86_64
-  and from 9168 to 8376 bytes on arm64, matching CONFIG_PROPELLER_CLANG=n
-  installed sizes).
-- CONFIG_PROPELLER_CLANG=n passes only --strip-debug, and custom
-  INSTALL_MOD_STRIP=--strip-unneeded overrides the defaults.
+There are two problems with this Fixes tag:
+1. support for 'visible if' was missing even before this commit,
+2. adding support for 'visible if' is not fixing a bug.
 
-The patch, documentation updates, changelog, and build/strip
-verification were prepared with assistance from Gemini based on the
-problem description and proposed fix.
+please remove it in a v2.
 
-Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
-Signed-off-by: Yabin Cui <yabinc@google.com>
----
- Documentation/kbuild/kbuild.rst    | 6 ++++--
- Documentation/kbuild/makefiles.rst | 7 ++++---
- scripts/Makefile.modinst           | 8 ++++++--
- 3 files changed, 14 insertions(+), 7 deletions(-)
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+> ---
+>  scripts/checkkconfigsymbols.py | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/scripts/checkkconfigsymbols.py b/scripts/checkkconfigsymbo=
+ls.py
+> index 9f7aed98d91c..183c4f835bd9 100755
+> --- a/scripts/checkkconfigsymbols.py
+> +++ b/scripts/checkkconfigsymbols.py
+> @@ -24,7 +24,8 @@ SYMBOL =3D r"(?:\w*[A-Z0-9]\w*){2,}"
+>  DEF =3D r"^\s*(?:menu){,1}config\s+(" + SYMBOL + r")\s*"
+>  EXPR =3D r"(?:" + OPERATORS + r"|\s|" + SYMBOL + r")+"
+>  DEFAULT =3D r"default\s+.*?(?:if\s.+){,1}"
+> -STMT =3D r"^\s*(?:if|select|imply|depends\s+on|(?:" + DEFAULT + r"))\s=
++" + EXPR
+> +STMT =3D (r"^\s*(?:if|select|imply|depends\s+on|visible\s+if|(?:"
+> +        + DEFAULT + r"))\s+" + EXPR)
+>  SOURCE_SYMBOL =3D r"(?:\W|\b)+[D]{,1}CONFIG_(" + SYMBOL + r")"
+> =20
+>  # regex objects
+> -- 2.56.1
+>=20
 
-diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
-index e71a692a559a..6fd22b0af069 100644
---- a/Documentation/kbuild/kbuild.rst
-+++ b/Documentation/kbuild/kbuild.rst
-@@ -270,8 +270,10 @@ INSTALL_MOD_STRIP
- -----------------
- INSTALL_MOD_STRIP, if defined, will cause modules to be
- stripped after they are installed.  If INSTALL_MOD_STRIP is '1', then
--the default option --strip-debug will be used.  Otherwise,
--INSTALL_MOD_STRIP value will be used as the options to the strip command.
-+the default option --strip-debug will be used (along with
-+--remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-+enabled).  Otherwise, INSTALL_MOD_STRIP value will be used as the
-+options to the strip command.
- 
- INSTALL_HDR_PATH
- ----------------
-diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
-index 535d30eef59a..69c8a8da6544 100644
---- a/Documentation/kbuild/makefiles.rst
-+++ b/Documentation/kbuild/makefiles.rst
-@@ -1686,9 +1686,10 @@ INSTALL_MOD_PATH, MODLIB
- INSTALL_MOD_STRIP
-   If this variable is specified, it will cause modules to be stripped
-   after they are installed.  If INSTALL_MOD_STRIP is "1", then the
--  default option --strip-debug will be used.  Otherwise, the
--  INSTALL_MOD_STRIP value will be used as the option(s) to the strip
--  command.
-+  default option --strip-debug will be used (along with
-+  --remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-+  enabled).  Otherwise, the INSTALL_MOD_STRIP value will be used as
-+  the option(s) to the strip command.
- 
- INSTALL_DTBS_PATH
-   This variable specifies a prefix for relocations required by build
-diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
-index 9ba45e5b32b1..1cef4b4485cd 100644
---- a/scripts/Makefile.modinst
-+++ b/scripts/Makefile.modinst
-@@ -75,12 +75,16 @@ quiet_cmd_install = INSTALL $@
- #
- # INSTALL_MOD_STRIP, if defined, will cause modules to be stripped after they
- # are installed. If INSTALL_MOD_STRIP is '1', then the default option
--# --strip-debug will be used. Otherwise, INSTALL_MOD_STRIP value will be used
--# as the options to the strip command.
-+# --strip-debug will be used (along with --remove-section=.llvm_bb_addr_map
-+# when CONFIG_PROPELLER_CLANG is enabled). Otherwise, INSTALL_MOD_STRIP value
-+# will be used as the options to the strip command.
- ifdef INSTALL_MOD_STRIP
- 
- ifeq ($(INSTALL_MOD_STRIP),1)
- strip-option := --strip-debug
-+ifdef CONFIG_PROPELLER_CLANG
-+strip-option += --remove-section=.llvm_bb_addr_map
-+endif
- else
- strip-option := $(INSTALL_MOD_STRIP)
- endif
+Just a note: there are actually several other parts of the Kconfig
+language unsupported by these regular expressions (but this patch / a
+revision certainly does not need to add all of them.)
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.56.1.911.g883d8bcb20-goog
+- Julian Braha
 
+--------------E0w8gAGOIz0rib4EwHmB265m--
+
+--------------u00PdTH40kNNLOj7STA0O6SH
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaw9bKAUDAAAAAAAKCRDElYPCBXNxILv/
+APoD0In9Vs33MF2TR4nOrythRdm9MnrHYWhRwb6Kb9lwOAEA0d6kbuw2SKJZrg4fukDyhNqrBIW7
+U8odvbQJyQpoKAY=
+=wY2t
+-----END PGP SIGNATURE-----
+
+--------------u00PdTH40kNNLOj7STA0O6SH--
