@@ -1,69 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092519;
-	b=KTKZiB9vagWDzKrZ8TMWcnQ0xTijD129MrZUjKAirgFHPu//99/80iOeagCaS1h04UaW
-	 dkwDamv4bli1VALW50HK+1uJmgMdVkFCDBlgRE8tVNHiLRNJmoEA/jRi0Iz/eXkEXw6kQ
-	 BAIsij/Ox/LjA2WTjejWQU/cwkN61D81nQYO4BnBCvG20GQ6T3BkRK1f41RLNl15T0h7B
-	 EKjHEuDPL982+OmxTk5nBrJqoTLlhMW+Bx8aoLkehslZ7L4iY7m1S8qcv4eJMkElHKhPS
-	 WhzNw1v6NmTELBgjgxCcsygc1T78o9ifLy1ZaE6vJE4PWW6K5DSaAA4wtUS9Hp5ogTw==
+	t=1796106277;
+	b=38zhBjVKmkJ6aVfSG61rzSQLT3YAruoWQPtVviAMGSC8jrJjrSzbzvGCWm1RiPy+H1jA
+	 1zEalXbgwVqRyKq6YZGSN+IBb44WAgfAYu24NbuYXYQ9s9Q0qBeEfrd+3cSPdCTzA6k6T
+	 Rsvb6hgNvT2CbqAyFrHOcQ6nYroDRcZkorvOZSsEO+kXEbBdM5HJWdlL40mS5EmlbLAg9
+	 JeJEuCQ8PYU8IO1a7rg9Vp/6meiDoMZEHd/P3v710fW1hW0Yl7eVFqG7nNv36j62het6u
+	 Bdrlv53N7VU5MjlnSGTXPmf6+uzH4fclgcGJm3jKLkM/RT6r2XVwZ2/U+jew+DRkPJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092519;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c/l43hyJkSXoSR/HRf2bLQxDk3Ql7brQnuoSy6R5C/A=;
-	b=gGUUqOezark8dVUByrngBGTwGLJsEymyz/xT6776Eejff6iIW2r+KxgGUF0YF4Pjnxik
-	 OPn+3r8I/OGTJwU8CBZECVU+IINI9gqx2M3BIpvR8oH4A1M/Knv9DiESOcM6E545eKEhZ
-	 udoHp0zdk5N5dj10h+vplbS9fXuCVi8CJx7KlEXNGuP7B68KXDuPn7igokgmSg5NgM7Pw
-	 zlSNtXEY2So89AhS+rTAC0J5VmHBOY33XiAqtgJyDEl4Rfbfj44De5RfyncbQY6443fkY
-	 syGsTtaEPpEH48igUz3F4LcF6gZaCtfstFYjdVNwngUdCzGH4SBZTHWBq6egM2REtVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zUi1eKiEqEifH2awJNjjotwySuGzqb+to6ghR22ctqA=;
+	b=3zQXL6/RBxC1ULXJEWkC4aN5ON7nQSll4/5+zJdWbQM0UiKRxTkGfyRaONOqFT5UGnEb
+	 r6VIhwlvbeTVTC+UISzZJEXL3u4Afx3cWvN0Md2AYYUo9oxBOWiYL+FDhzwXqrgaVeniV
+	 JOIcZho10YtU776MGk4AuOpY8xbsOCSHu5SeihG2MjlihOfH6ORKLAWbVJ+8dLRdekBbD
+	 0/pwrt0tPia1Pzc4pE6M8TcWnJb1hKdFIgh0gZ5TAYULREvKoq113PgXQITPrj32Gum1I
+	 ozeGGA/RJlBgyPV2OqG/VYG6fSn3juxJvCSzN85tPWMnvqTI79CE0Lax8f5xM4i3nYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INKhxlgD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm4WCleW;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D487A606A31A;
-	Tue,  1 Dec 2026 02:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3156D606A320
+	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 06:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3156D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INKhxlgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C951F00893;
-	Tue,  1 Dec 2026 02:35:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796092519;
-	bh=c/l43hyJkSXoSR/HRf2bLQxDk3Ql7brQnuoSy6R5C/A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=INKhxlgDBUH/D5XJowZjCiirDMKSk4GULtxhbA87kPVuR6/Hir5dJKQ74eaUmxXh/
-	 rBNHli5YRiZRuVXfv8RQTBpvZjSnbIY0J/KpqWu4ACTIBzlbXk6GQhFFNfGrkJKrQG
-	 QICuaFhlK1Zh/ffnOGLO/IIXoyDkDO9gdTMVzNJ8oKKFh9hfkou+r4XBqIPiK9ftJt
-	 rKkoXmIn+Ep0Ni3lQYcq/2P0jLyqGqvnXUpVj+uo0W6q5FsLqwY4epIyZdnYdNbJzE
-	 O6kcHm5SQVKAppwKkPGG98uLJ0mj1dn3iPuRI5eMAlzHDjuhPpeepYIJ2VUb20BdNj
-	 c9W1eGtHhRkJA==
-Date: Mon, 30 Nov 2026 19:35:12 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/7] kbuild: build the userspace tools in tools/ with
- the kernel
-Message-ID: <20261201023512.GA2264386@ax162>
-References: <20261112195427.3411746-1-sashal@kernel.org>
- <20261116182426.3440056-1-sashal@kernel.org>
- <20261116193513.GA1037705@ax162>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm4WCleW
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a06e79e152so5480403b3a.0
+        for <linux-kbuild@vger.kernel.org>; Mon, 30 Nov 2026 22:24:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796106276; x=1796711076; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zUi1eKiEqEifH2awJNjjotwySuGzqb+to6ghR22ctqA=;
+        b=Hm4WCleWRtDJvDlZAeGb7xI9wCMdEEC96ZdbU20Anylg8m4+DypV5DSchU+K02CNxj
+         /iJFXelJd4UZPPWkKsS+YzPKqOMXozjGgpzgTptiaIoA/z6hITs3bs66VCIxDUMzYAL8
+         NAuD9UOrybpIp98OQ0qsSXIOBCiYNEYQvNtcJ2TwbeD1ibxtoKOY/YNldusfE/S6nhIW
+         Ayee3Qs/fzQXf+rlxdmB80yQnAAjxWWpJeW6GvbP11sPGVNNk4jN1Zu82mEWMTIv65yb
+         9lg+UOEd1lWzlN9DwsoWs6LUKuemPek7TasHkALUYdYRdtB7wvsC+akue7imc099d53V
+         NTcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796106276; x=1796711076;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zUi1eKiEqEifH2awJNjjotwySuGzqb+to6ghR22ctqA=;
+        b=jPOP6DEXMK+zOCQlqS2kdkArU9Ad7k6HYC48H38yDPORYAWb0d72soMh2HppaTQQ5M
+         nfwKgTlOmgYFyc9yp1EVieXRQcDdAR5mK3uCV4l+iX4sVsJLtwweM/EYq+foioiR/OqM
+         RY3zXctzZg78opT9Y7PAt0MsB6bultRCCCIUteG64RTf2GAu1/gyYHkM0oIeNkwrQ+2h
+         G32qadnWQyEkuN+t74uSbJoEWJp6h002henHmnWVpIaN0JrMdwmdly+9aUgo+gKECfeM
+         +PXDLTLXda1Bd8goEcrAsS//wExzB1nzsRMg0LKpgag4wzzuI+DxsJ/5cv0Vj32ZnWoe
+         1raQ==
+X-Forwarded-Encrypted: i=1; AL+hErGH0LpSOI+i3qEPCz4sjMrs2iKBm636K2XuEAWGRTB+43kWSYj5d91OStkdiPVlhQQB3NGIK059M5lXtR4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IZCUUz/wxIiE7KbDgJ+psE4pdG/nW9ktUr+W3+lVpNLNtl3hQ
+	1Fl7lTnlMxKknc5X1k30J0qSwemkXaCgLowBajwiXq1UhVlWmuZt1ntn
+X-Gm-Gg: AZFdTZeLKxp0PSO/i2Vj5Zv/0Uz4cpvs/6JMvYW/QqcEJjY3AFZWwWNCkQIzosfqLg7
+	lc1x3VuRRzBZWvHWb0glQn/Es/Baxz2sJBvuEj4vxsPlVVzyT1HWtjQELuOvwoJqY/rdamFslvh
+	rYXAbUUzvLqjebzvC2SueTzN7AT9ka151Lh44f8QrsjmxeL5Bb7EVaDslbwABd4gyO5whjOKbkR
+	OamsIaie8gYjr4Q/MSL6AM3TOnJ1B+bojhfFXrycV9uVbr3Dx6dP0RrocRiVnipDcG1QOfoRBvG
+	Xn4KSoQLWQYqRK+tcgQfLmkXEoiZlygUzkNYQoUe1V0jN0ftMJobaQywh85F7wbnPt/1zbfDz27
+	fIOIaecNlB7oKNEfhLZl+Rtyj/buXrlpa8PBq0A/yT7+5qqhA/obzA14mJd9ac2Qm94Sgd1+ey/
+	xqX4e1xhlX8m3NLFZv5bfZSd+fsBlRBrzu9OkaecLDTyfE4BHce0jvmsQq2INV2Gjw/VZGB040Q
+	p34pUKOlfpdMXqPH3pZYbXUyiXpSooEqhWVDVhIQafsdwVt1cgDQbt/1eMINdmXJ0TQt03mSbz+
+	qwKrClI7AKwu1EUKzOFMYUaoWEOgbeW3NcANOIrHU62rdY2hU1VnX622LrWdCDeJmoXNB/oEJ7B
+	iazKZQbInSyV0YyOJF8+l0c9zWCJd85KhTu8=
+X-Received: by 2002:a05:6a00:94f4:b0:89f:c441:580a with SMTP id d2e1a72fcca58-8c87ca522a0mr34083080b3a.36.1796106276427;
+        Mon, 30 Nov 2026 22:24:36 -0800 (PST)
+Received: from lenoq.localdomain ([49.43.113.125])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1e2f3sm18719736b3a.54.2026.11.30.22.24.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:24:36 -0800 (PST)
+From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: Julian Braha <julianbraha@gmail.com>,
+	"Yann E . MORIN" <yann.morin.1998@free.fr>,
+	linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Priyanshu Singh <singhpriyanshu9838@gmail.com>
+Subject: [PATCH v2 0/2] kconfig: randconfig: fix 32-bit KCONFIG_SEED replay and add validation
+Date: Tue,  1 Dec 2026 06:22:08 +0000
+Message-ID: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -73,51 +99,42 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116193513.GA1037705@ax162>
+Content-Transfer-Encoding: 8bit
 
-Hi Sasha,
+This v2 series splits the KCONFIG_SEED fixes and validation into two
+patches per review feedback from Julian Braha:
 
-On Mon, Nov 16, 2026 at 12:35:13PM -0700, Nathan Chancellor wrote:
-> On Mon, Nov 16, 2026 at 01:24:26PM -0500, Sasha Levin wrote:
-> > Will you be picking this up through the kbuild tree?
-> > 
-> > 3/7 has acks from Arnaldo and Namhyung, 4/7 from Namhyung, and Shuah and
-> > Thomas reviewed 5/7 and 1/7. What's left without a review is the kbuild
-> > side: 2/7, 6/7 and 7/7.
-> > 
-> > If you'd rather see it go in some other way, or want something done
-> > differently, let me know.
-> 
-> I intend to take a look at this either this week or next. I assume we
-> will want to take this via the Kbuild if/when we are happy with the
-> implementation but I cannot make any guarantee. I totally empathize with
-> the reasons for wanting this listed in the commit message but it is a
-> big commitment on both Kbuild's part and other maintainers to integrate
-> tools/ into the build in this manner.
+1. Patch 1/2 is a minimal bugfix switching strtol() to strtoull() so
+   32-bit hosts stop clamping seeds >= 0x80000000 to LONG_MAX
+   (0x7FFFFFFF).
+2. Patch 2/2 adds malformed-format warnings, KCONFIG_WERROR enforcement,
+   clock-seed fallback for negative, unparseable, and ERANGE inputs,
+   backward-compatible trailing whitespace and non-negative modulo 2^32
+   preservation when KCONFIG_WERROR is unset, and regression tests under
+   scripts/kconfig/tests/randconfig_seed/.
 
-I took this for a spin on next-20261130 on an arm64 test box. Everything
-built successfully, although I did have some warnings with clang-23 (I
-think you have sent patches for some of them but I didn't check too
-closely). Some initial observations from this session:
+Changes in v2:
+- Split into a 2-patch series.
+- Dropped 0b/0B binary prefix rejection and C23 notes.
+- Dropped the (unsigned int) cast in `seed = val;`.
+- Listed negative values in the malformed input bullet list in
+  patch 2/2's commit message.
+- Trimmed scripts/kconfig/tests/randconfig_seed/__init__.py from 222
+  lines down to 112 lines.
 
-1. Some of the tests do not respect '-s', resulting in a decent amount
-   of additional output for allmodconfig (see recording below).
+Both patches pass `make testconfig` (34/34 after patch 1/2, 39/39 after
+patch 2/2).
 
-2. I see some issues with warnings being garbled, maybe from too much
-   parallel building?
+Priyanshu Singh (2):
+  kconfig: randconfig: parse KCONFIG_SEED with strtoull()
+  kconfig: randconfig: validate KCONFIG_SEED and add tests
 
-   https://asciinema.org/a/QZ80lob7lWhvoEvp
-
-3. I worry about warnings coming from the tools build not being as easy
-   to investigate because the warning does not always have the absolute
-   or srctree relative file name, requiring an additional command to
-   search the tree for the file in tools before being able to fix it. It
-   is just unfortunate ergonomics.
-
-I'll try to take a closer look at the implementation soon.
+ scripts/kconfig/conf.c                        |  33 +++++-
+ scripts/kconfig/tests/randconfig_seed/Kconfig |  44 +++++++
+ .../kconfig/tests/randconfig_seed/__init__.py | 112 ++++++++++++++++++
+ 3 files changed, 186 insertions(+), 3 deletions(-)
+ create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
+ create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
 
 -- 
-Cheers,
-Nathan
+2.53.0
