@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162472;
-	b=abFRTIM/pjR3ryIBC2kWa1m78gUzXHs6udZ8fpPsl/j8y98m4x4Nhpqn0c1XjX5KJJiG
-	 phX2vIuD/vwABBs4I8c+JZN+NxRrudj6OzwZhz4fZ5hxnAiyQdtMM1byA+a75SqXYaMwF
-	 XlgMiIK4pvBt619X/C/wSE5HZv6u0wMsjG1Am9+mU7JmsPwS6QKfr17N4505Xye2IMdOQ
-	 /Nsy3xzjU3Yr3lPRPLRuvSWKvZn7yjjaM81k1n2HZJwomtsqUZFaUJCKEv3WBMmALrsZX
-	 MJXBEij6ySdl5sgCeVvVjSugRKQH2liljXx9MuLiMi7+Ruq0IPOrb2m75v5tnlJYmmg==
+	t=1796162473;
+	b=C7uemCWmG5/kpPpET7WY0BvYxg9lkx4Wnx1gSnkFcqX0FIxl/kLYyVpneRuCeMVgnqVK
+	 46GG4Da1WD7FrtTTyJdU1Vdtz6jTsIXddLLo/tz7VXhyPwt98JW1urhIp8u5ILMYpSauz
+	 j7Fz0+o9oLqODylXvodNfwnA7Z07ZYgO/c65Vqj1JP52zgFUxjuY4B5l8Zh/cP/LX6J2a
+	 MZKQUSu2W2cLlzfU/arN9epjPJCX7cTxysozo4pouzl4z4JFN0Hk68Z+nu69Q59wv69Uf
+	 EFm0QhL7sYwUWvcVZLScrWegnyzH65eDH0EwV3RBFpW+EMibFruSq1Pam4Dk8ziQz0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162473;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-Infomaniak-Routing;
-	bh=y0EFAZRoXte6kjXNPRqZdWOsgRZKcmysyAUS6plNcCQ=;
-	b=X3DoxRQn++cId+gi/YrKw51RFYSSBwUQiXxg7r0kJmdT5QHFCfZ4hm7x3Jr6F0PKj7xA
-	 fCGTpPLpJNqXnF1Nu522n51onDNwcAwiHD5uUZItfYyn8VYt6rUAlp3YS5Wuzw+G/iXEe
-	 7caQKP1Ih3F0IuEf8c0jpbPCRpdrcWt3R6H+0lw0grUAF67u7IXbia6CuyGqp4cPqMPAx
-	 kiBwDrXxM415yLjwhzPtBuDRvgiFtGpnDzD6XNYcIiHHqRZHUlsrXqTAFQlAZP7PT5BH1
-	 aZWGoKMfKSA0+mAUkvJ9SfIb2x5c94n4lMAQ0lhdhk1PJ6as16CujfF7Y70N+OxLoKw==
+	bh=5WvJGMANc+3sdHMk4sSU2JMGgS9LpEWb4YLaTAG6J/g=;
+	b=PD8NHKoFumf6ZwfUdetjbda8uSP7vty2JyhpGoR9oyLStZvPgJIs6u1gF9rergY7CDZM
+	 qhtfNH17QT8qNwEXyk6fj9PFUJyxESnR1G7bnUFnH0cY4B61RotSF5BbxQP6GeZg2ffYY
+	 +RI9AWDWO1zzkiwxmMKp04m1x58QQ8nrz9aRXLBwM7AZnvdxLrKQsqN/R+VERAL8imVNH
+	 iKiUyB0WIjEVCrQUukD6Y0b3W5pTTC1nxTJv52XiLDZCn9ker5PglukzW20xys7Je70aC
+	 B6d9yw2hI5v7FVgxJEmOeThGZWbtXh2R7neqYVlpA88tv11/cY1txA20gzuOsuo7c2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=daylightlinux.ch;
 	spf=pass smtp.mailfrom=daylightlinux.ch;
-	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=Wzvoqvla;
+	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=W4An08Sk;
 	arc=none smtp.remote-ip=84.16.66.168
 Received: from smtp-42a8.mail.infomaniak.ch (smtp-42a8.mail.infomaniak.ch [84.16.66.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01141606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01151606A32C
 	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 22:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01141606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01151606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=Wzvoqvla
-Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-3-3000 (Postfix) with ESMTPS id 4jfFFr2Q14zhjJ;
-	Tue,  1 Dec 2026 23:01:04 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=W4An08Sk
+Received: from smtp-4-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:7:10::a6b])
+	by smtp-3-3000 (Postfix) with ESMTPS id 4jfFFy3T8Fz4rm;
+	Tue,  1 Dec 2026 23:01:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=daylightlinux.ch;
-	s=20261016; t=1796162464;
-	bh=y0EFAZRoXte6kjXNPRqZdWOsgRZKcmysyAUS6plNcCQ=;
+	s=20261016; t=1796162470;
+	bh=5WvJGMANc+3sdHMk4sSU2JMGgS9LpEWb4YLaTAG6J/g=;
 	h=From:To:Cc:Subject:Date:From;
-	b=WzvoqvlaZ0m3ck+2dGAX8/30FsfuNqxT1O+J9Vgwmht+JLC6SvDraH/1pFokik0cr
-	 R/9tpU97yp7Ozldp9YDfa6v2imFDBe0PzxdOqnIICWtkCDw/4D6hqByt6oglEZJer+
-	 axgLLRN5l2yEd+fRR9SJwnfXxJtS6ZDsUpnm3GYqKDDgfli7QBWS5Ox0XC427EPXwT
-	 5Z4wKRV1oblZaAEwkWULXHa3gbiD9Vp/Z2h7Gm52bgn/OFnFvKUHTC52RSncSAWMj2
-	 p7Axo6Oz3SRKx2u8SfZKfnGxJRVnnB2H6QTP132KMAt6SnZ4C9dKzat10nM53DWBjT
-	 xHpOkEivl0zHw==
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jfFFq2Sngzj1b;
-	Tue,  1 Dec 2026 23:01:03 +0100 (CET)
+	b=W4An08Skp262eomUx3mW2p90XjjTmsEBVDi/JxoH3QWKzxJFHFw4Aj6zb6kR3my7T
+	 KSvZ/KlolWPn6on44hQCikidRE97dlMDw31Zfwe/AyC4Dw33W5Kbhtllzn1nr8FjnC
+	 +q5miNXLY3RFDnsAFhHhzrk2VlbSTCnjplzGsfETdMXj79Dt33CS/ZJT6ujY/E+kR+
+	 VHCSsiJk5gIgm8b7qcVNFxw4RInvG9C1f7uXqyl7O9qsvcc2rP0TDoUUMkR/ICowGj
+	 4mIG5N5MkTnhi+OJHmHQDP+QL/F0uxDRfHkcS8vkyHNGf0/c67p8w2tdvHfG9zIFNY
+	 mdYR7Smt50fBw==
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jfFFx1zYqzvL8;
+	Tue,  1 Dec 2026 23:01:09 +0100 (CET)
 Received: from unknown by raspberrypi.home with local (Exim 4.96)
 	(envelope-from <info@daylightlinux.ch>)
-	id 1xYVuI-004jz0-34;
-	Tue, 01 Dec 2026 23:01:02 +0100
+	id 1xYVuO-004jzj-2o;
+	Tue, 01 Dec 2026 23:01:08 +0100
 From: Hamdy Abou El Anein <info@daylightlinux.ch>
 To: nathan@kernel.org,
 	nsc@kernel.org
 Cc: linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	irogers@google.com,
-	tglx@kernel.org,
-	peterz@infradead.org
-Subject: [PATCH] kbuild: reject nonzero checker exit status in checker-valid.sh
-Date: Tue,  1 Dec 2026 23:00:57 +0100
-Message-ID: <20261201220057.12323-1-info@daylightlinux.ch>
+	ue081723@gmail.com,
+	valentinrothberg@gmail.com,
+	stefan.hengelein@fau.de
+Subject: [PATCH] scripts: checkkconfigsymbols: detect references in visible if statements
+Date: Tue,  1 Dec 2026 23:01:06 +0100
+Message-ID: <20261201220106.12362-1-info@daylightlinux.ch>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
@@ -76,44 +76,45 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Infomaniak-Routing: alpha
 
-The checker validation script only examines the output for the word
-"error". If the checker fails without printing that word, the pipeline
-still reports 1, and Kbuild treats the checker as functional.
+checkkconfigsymbols.py does not recognize menu visibility conditions,
+so undefined Kconfig symbols referenced only in a "visible if"
+statement are silently missed.
 
-Check the invocation's exit status before scanning its output. Retain
-the existing output check because sparse can return zero on error.
+The syntax is documented in the Kconfig language reference and used
+in the i915, I2C and media Kconfig files, among others.
 
-Tested using a mock checker that succeeds, fails silently, fails with
-a diagnostic, or reports an error while returning zero. Also verified
-that a missing checker is still rejected.
+Include visible if in the statement matcher so its condition is
+processed by the existing symbol extraction code.
 
-AI assistance: ChatGPT identified the bug by inspecting the script and
-prepared the fix, commit message and local regression tests.
+Tested with single and compound conditions, whitespace variations,
+ordinary depends on and select statements, and comments. Running the
+script on a temporary Git repository also confirmed that an undefined
+visibility symbol is reported while a defined symbol is not. Checked
+actual visibility expressions from i915, I2C and media Kconfig files.
 
-Fixes: fd69b2f7d5f4 ("compiler: Use __typeof_unqual__() for __unqual_scalar_typeof()")
+AI assistance: ChatGPT identified the issue, prepared the fix and
+commit message, and ran local regression tests.
+
+Fixes: 24fe1f03e4ef ("checkkconfigsymbols.sh: reimplementation in python")
 Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
 ---
- scripts/checker-valid.sh | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ scripts/checkkconfigsymbols.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/scripts/checker-valid.sh b/scripts/checker-valid.sh
-index 625a789ed1c8..38defc32cbd9 100755
---- a/scripts/checker-valid.sh
-+++ b/scripts/checker-valid.sh
-@@ -14,6 +14,10 @@ static inline int u(const int *q)
- }
- EOF
+diff --git a/scripts/checkkconfigsymbols.py b/scripts/checkkconfigsymbols.py
+index 9f7aed98d91c..183c4f835bd9 100755
+--- a/scripts/checkkconfigsymbols.py
++++ b/scripts/checkkconfigsymbols.py
+@@ -24,7 +24,8 @@ SYMBOL = r"(?:\w*[A-Z0-9]\w*){2,}"
+ DEF = r"^\s*(?:menu){,1}config\s+(" + SYMBOL + r")\s*"
+ EXPR = r"(?:" + OPERATORS + r"|\s|" + SYMBOL + r")+"
+ DEFAULT = r"default\s+.*?(?:if\s.+){,1}"
+-STMT = r"^\s*(?:if|select|imply|depends\s+on|(?:" + DEFAULT + r"))\s+" + EXPR
++STMT = (r"^\s*(?:if|select|imply|depends\s+on|visible\s+if|(?:"
++        + DEFAULT + r"))\s+" + EXPR)
+ SOURCE_SYMBOL = r"(?:\W|\b)+[D]{,1}CONFIG_(" + SYMBOL + r")"
  
--# sparse happily exits with 0 on error so validate
--# there is none on stderr. Use awk as grep is a pain with sh -e
--$@ $tmp_file 2>&1 | awk -v c=1 '/error/{c=0}END{print c}'
-+# Reject a failed checker invocation even if it prints no error.
-+# sparse may also exit with 0 on error, so inspect its output.
-+if output=$("$@" "$tmp_file" 2>&1); then
-+	printf '%s\n' "$output" | awk -v c=1 '/error/{c=0}END{print c}'
-+else
-+	echo 0
-+fi
+ # regex objects
 -- 
 2.56.1
 
