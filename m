@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162546;
-	b=JkKOPRl5sb1tEq62/DGQ2mjEzVzxcL1nxaqnzHHYlQojugICPlhl7TkoiZ8Ipbyl1nar
-	 YI78XGGHZuzKcCPaM1vSoh6Qlwc+imehdTDk2x65jAE0hyxRVd3Jq/eGum7gKfF8vUsYS
-	 TCpiagpxDpNKG5o14Wi4xkns9UnJEC0/fOAP5zApbqDslgMX7ZRhkkpBs/KL+kdcjGZfO
-	 f41oyS5qCFNUQUZM+KaluhVIzz7r3xo0WFBLgmIqIJ/UefQyHFm5JdNPquNDrIXXLfgjd
-	 2l0j/MK0fNfBq7IecnZNl/6ek2bkAJJqsVKAj7xF/CyjnR6Jm3gHvTT9o6Q1VPGb6cQ==
+	t=1796163020;
+	b=HsnQmOvznlxfU1x2tbwC2rlBkblXOPzw1fEsIL/MHfEJkvMDLdVt/dCrZvrZ3tkxeqmF
+	 VwvP9ddjFvpFEZ//ZGFjh2qoMHgDfAv4+ppB0/YUe9tVqtfuGd8AdxJFW8Qy3zbrHXOsO
+	 +8FmEnw+Jg2cGXK7M/XP6x1ZqVvSDGvSas/3SVg6maDY0ZKM4TawxkJmb3fV8kJgleIpt
+	 3hOcwMTc42U850XBZ9gLMcNgA92Iv7mn/22HWcToJyr/Gbik7opjkXb+sVJ/ryOF7JCKn
+	 8H92EtEWE+unNBIZ+en5n46qDQhn7WnSrRiEifNEtuwqzihy0Qxejv1QG5WjP/wb1Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163020;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:MIME-Version:Content-Type:Message-Id:
-	 Date:X-Infomaniak-Routing;
-	bh=HQZ7tv2+FuiJ8pdK1OwgocHb7LiCcV/bIOa5SSrqTPQ=;
-	b=hMpe8sSNYDEM7Y2i6lahUVZgaT31+4f/8/kkHSD7jnKh94qtDUqRrlte2ZByODVMrt1/
-	 EZBA5k0XCsqBA6g9i5mPqo84uIbP874/y0RkPIFwRtJknMWyqZF5BxLagg/pgTPhCl7zk
-	 TN0hJd4vCitacwvmVGCS6PhbOuqE3iFBf+BpeBuKpd3wLxgsY1I4KGFWSQvL6Vxp2Z91P
-	 XxNFnh8sV9jq0H53D0YM1BPjSJYs8r8l6Ctc/4TOBZLoM09Qz4vHCS03GtmTc/xFqXxLh
-	 ULBLKwgrfIaDpwXVdlUgISNNskziXbc2ILjLIz8csnBatJu9FKM0nu0GX4pH5W2vYCg==
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=9oKwYZFGdi4I6ZSmS3t/mbrvSwDbYTHYz45q2FhKizc=;
+	b=mI+NJaWOI/VFcJ3z9Uhbc5NcqhH11FR/8fKdd7Gil5+4cp6kqoVpoh2c54RePW5lYPyy
+	 KJnARmAi/3gZBI+I3Whi2kcyw5X1y7QYyebRso2/rloabX8vsEGrKmOgfayZs94eUsRyA
+	 WbQl5FEYYgx4OQ07qFilTDgNrZcRaj+vSRorSu7muJEk/KMuMgdNOiIn2SREhERSbR6dh
+	 ddnqoevpo9mdEzxImRo5qe6GcvWT3fxqu53vtP0GQstRI+qfKq1KJLROc1kDlgLmMN7xW
+	 LiFDn26yRT8Lgoy+ViocEx5SopmMLrSL4zIw7lCUQLe0Z6fxTjvya2DsVKKS39xh3yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=daylightlinux.ch;
 	spf=pass smtp.mailfrom=daylightlinux.ch;
-	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=flcSx0Me;
-	arc=none smtp.remote-ip=185.125.25.13
-Received: from smtp-190d.mail.infomaniak.ch (smtp-190d.mail.infomaniak.ch [185.125.25.13])
+	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=AsdpuW3M;
+	arc=none smtp.remote-ip=45.157.188.14
+Received: from smtp-bc0e.mail.infomaniak.ch (smtp-bc0e.mail.infomaniak.ch [45.157.188.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C76606A320
-	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 22:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C76606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA56A606A32F
+	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 22:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA56A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=flcSx0Me
-Received: from smtp-4-0001 (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-4-3000 (Postfix) with ESMTPS id 4jfFHG1xlZz17TQ;
-	Tue,  1 Dec 2026 23:02:18 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=AsdpuW3M
+Received: from smtp-4-0001 (unknown [IPv6:2001:1600:7:10::a6c])
+	by smtp-3-3000 (Postfix) with ESMTPS id 4jfFSV0Fhfz43s;
+	Tue,  1 Dec 2026 23:10:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=daylightlinux.ch;
-	s=20261016; t=1796162538;
-	bh=HQZ7tv2+FuiJ8pdK1OwgocHb7LiCcV/bIOa5SSrqTPQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=flcSx0Melp/BeyEVMCqhGcz4m2tIeb9cywxl7mPn1rMtte5IdxIYu/iR8uvW1SlVI
-	 WD8+Z5nkN9pPS+1sqlq1y/bmgvl9Fvyb9hLJoCjSJQ1oO8YRlz7eDj0FpGY8YxNQy0
-	 0twHJm3ugTrjUD70G2SJFr2wWL8CNuryp+3VbL948WNbZAKK/iEBb0eSxlH/vAXSfF
-	 uqQ3xZOkb/IcvwbofYKhnPYpG4Jm2Yral5mNGF8vgMRSCd0TPmCmyMa71ydudGdjCA
-	 aD9uxeZqMFC3qx/PBNpGZIkPjPlnrh3csoV5w3GL82WJ1dnf29mBg7Gm9JizxEyMkf
-	 cPiWARET5x6Ww==
-Received: from unknown by smtp-4-0001 (Postfix) with ESMTPA id 4jfFHF3krJzLSY;
-	Tue,  1 Dec 2026 23:02:17 +0100 (CET)
+	s=20261016; t=1796163017;
+	bh=9oKwYZFGdi4I6ZSmS3t/mbrvSwDbYTHYz45q2FhKizc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=AsdpuW3M5JkwtDMbc9d3fjLRRqH2oUbCai5QOieBQ4TaTCN3MyML+MHeMK5wJXcYL
+	 JEnCbttn9As5FJexaff9bkCkPzg2oWAW4qZVwzj6nW54t3zpZlhzgZkLtJuJxypwwb
+	 1AxatnMRnsQrZuxoAsm14+qnFipwA/T6CvRmDcZPrhcXVCtI6521xFRhzxNiH3F3Px
+	 sXaI+qKklU4BjQwBaPY9iAAHHXLF/nsxTsvxMUEy0loOJ7JEDNYrDhhBazXiS5zj17
+	 I4znq2ISwde6BO1PLJbatFpLP6rfPZGyRiVLkd/twqX5tnTKwefbjF8DB9+ngqa8rl
+	 TzN4KWfbpgm6A==
+Received: from unknown by smtp-4-0001 (Postfix) with ESMTPA id 4jfFST0w7yzNVj;
+	Tue,  1 Dec 2026 23:10:17 +0100 (CET)
 Received: from unknown by raspberrypi.home with local (Exim 4.96)
 	(envelope-from <info@daylightlinux.ch>)
-	id 1xYVvV-004kDq-0N;
-	Tue, 01 Dec 2026 23:02:17 +0100
+	id 1xYW3E-004kgA-2K;
+	Tue, 01 Dec 2026 23:10:16 +0100
 From: Hamdy Abou El Anein <info@daylightlinux.ch>
-To: Omer Zalman <omerzalman42@gmail.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, llvm@lists.linux.dev, linux-kbuild@vger.kernel.org
-Subject: Re: [RFC] scripts: should run-clang-tools propagate analyzer failures?
-In-Reply-To: <CAGLNFZetqY9WOioph=1U4Ek-KaSm_ZzNrUo-r1QjT-8tbhWodA@mail.gmail.com>
-References: <CAGLNFZetqY9WOioph=1U4Ek-KaSm_ZzNrUo-r1QjT-8tbhWodA@mail.gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	corentincj@iksaif.net,
+	mmarek@suse.cz
+Subject: [PATCH] scripts: extract-vmlinux: return failure when extraction fails
+Date: Tue,  1 Dec 2026 23:10:13 +0100
+Message-ID: <20261201221013.16216-1-info@daylightlinux.ch>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -67,32 +72,39 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Message-Id: <E1xYVvV-004kDq-0N@raspberrypi.home>
-Date: Tue, 01 Dec 2026 23:02:17 +0100
+Content-Transfer-Encoding: 8bit
 X-Infomaniak-Routing: alpha
 
-Hi Omer,
+When none of the supported decompression methods yields a kernel
+image, extract-vmlinux prints an error but returns the exit status
+of echo, which is normally zero. Callers checking the exit status
+can therefore mistake an unsuccessful extraction for success.
 
-I independently encountered the same issue in run-clang-tools.py
-while reviewing Linux v7.4-rc5 and subsequently found your RFC.
+Explicitly exit with status 1 after the error message, matching
+extract-ikconfig's failure convention. Preserve status 2 for invalid
+invocations and status 0 for successful extraction.
 
-I have prepared a small fix with AI assistance that propagates a
-nonzero exit status from the clang-tidy workers to the caller,
-while still running all workers and preserving their diagnostics.
+Tested invalid raw and gzip-compressed input, missing and empty
+input, and byte-for-byte extraction of raw, gzip and xz ELF fixtures.
 
-I reproduced the issue and tested the fix with clang-tidy 23.1.5,
-using small compilation databases in both clang-tidy and
-clang-analyzer modes. All ten test scenarios passed. I have not
-tested a full kernel compilation database.
+AI assistance: ChatGPT identified the issue, prepared the fix and
+commit message, and ran local regression tests.
 
-Are you still planning to submit a patch for this issue? If not,
-and if the maintainers agree that propagating failures is the
-intended behavior, I would be happy to submit my implementation
-with a Reported-by tag crediting you, subject to your consent.
+Fixes: 09d481270d44 ("scripts: add extract-vmlinux")
+Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+---
+ scripts/extract-vmlinux | 1 +
+ 1 file changed, 1 insertion(+)
 
-I wanted to coordinate with you first to avoid duplicating your
-work.
+diff --git a/scripts/extract-vmlinux b/scripts/extract-vmlinux
+index 266df9bc7a48..947182fff26d 100755
+--- a/scripts/extract-vmlinux
++++ b/scripts/extract-vmlinux
+@@ -63,3 +63,4 @@ check_vmlinux "$img" cat 0
+ 
+ # Bail out:
+ echo "$me: Cannot find vmlinux." >&2
++exit 1
+-- 
+2.56.1
 
-Best regards,
-Hamdy Abou El Anein
