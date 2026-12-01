@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147456;
-	b=Cyoq8e9ximKnoPU0dt2g8RRocM3IrpbEit/4moxqTWsqHmNEjaNhnOPz4B6ttNV9TLbY
-	 3zhZQ04q4Vtr8Bzsr4lLHQ0unO8+x9ROq4SA/RXEDbNjFLLEX8YPFTAcKkz+OJhphlyp9
-	 UblCPyb14hxwexip+QlPrY6SbJk7NP+5of/WtMdeRFQXn8A/YTcGmHiIJ2GVLSLE9NcxN
-	 1EtS7Dwqj7fIC1jIeO+ZxOAX1c7GFE+dOohdx+MtyLQGQgLjLD58TskYsAatErpZ55VkB
-	 hG5KoSgWfMLtuM+9ztRF4qaOlaIcxoI7EsK2OyCNFvB9BWdFP3mvJkxVmLMNY63bNmg==
+	t=1796148323;
+	b=A3t3wNrYTfDAgIYqBjQ9sUW7vnTjh22HTJ16ke6odYF9YMlLVJbc+eZ9iiusSTs04P4X
+	 AhPs2+VOoDjt2AvWzj1C/zFh38Ra2hHsFLjf0JMMW9g6D5NFdsRsSLxfqfkWdOgeUa9+I
+	 xrnH318cmXU8MpCezY2pIQopbm+gzxk2u0LoOz+j6yRHW3aJzpJul1NtoqpbHndeiv22/
+	 hYqttPqO7iYpy6V++ID9fEf847usdBQVR0sXb1DvCMbTbO5XqSgXu5mbwRC9EkIjDjvXl
+	 0hPZ0KB08okrd+Sz/3bw2A3KBJ/4iVUY59P4HtfhWn0M5YaLRqMlk1MhfKmKS167yUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147456;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8B+fJUzyb7Vo4KiKi68FBCHNJyc68EmslRgVZicdW9o=;
-	b=DuaK1rsbCqe2fk1hebJiyv2XnlbJAYQ6qqG0qFrGM/47Nnr36aORYfDdKGmnOefLlP66
-	 9ATnnkK8CWaQcZTMmCxsgZzOH87y2NyAx/Z9MA9FlY1h1hTd2q8Om77rSjM6kdRh9pkkc
-	 A90kmFdOGq0A/etSTQB2O3zpUB+uR/bJTHHRH7YgYD1cjCmIQBb5qWK6LYlHZi7iL/6SV
-	 bEHLdijxgtHyPV2echQweDKd/KN1LrfRm8EKGgCBsC37iCIz2lYRs5Apn2g+3vh4LXWU5
-	 3aWC5UoOhRLlmB8z/JSwFw/lUHCoF5qML4ozEwQ1YfnaTW2ePJNm1ZT+VhKcllY3G3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type;
+	bh=a3qCCfUUpcSI0NptyqRyPPl/wL1so6qZNGlfeghC14g=;
+	b=K3nuHlCo+y0El2foN5ObE4NiHGRwz/i6SPyRXzcBSAgDdUMHz36wK0Q6No6mljItJaeK
+	 t6Yvf6AOcE2oLMjPSLmBi/0bNkodwQX6McdFX7pnbnMe75Wo6gp4952qlvvs+xFVx4cXa
+	 Ehaxj3AqS5d53rEPaiHT5QhyU1wwsx3203hAlA+ItaBYE9pX/cS3ooprjn+k3ZNYSEl6Q
+	 55mrb/FmUX/0HGn5c1lpQ3+kgz83oERFIiNdjLNh8ILSKv2SWj9kSXgXT1tKs6gaf/o1m
+	 b6QpSJqQTLZAredfs8SQbv6eDVSHjY4ygKICXM+sUn6jyRQJ0+HQmpBWOVavUKn4uCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd5UVYYC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zdoq/OIu";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708FF606A31A;
-	Tue,  1 Dec 2026 17:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B95E606A320
+	for <linux-kbuild@vger.kernel.org>; Tue,  1 Dec 2026 18:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B95E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd5UVYYC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9DF1F00897;
-	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147456;
-	bh=8B+fJUzyb7Vo4KiKi68FBCHNJyc68EmslRgVZicdW9o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jd5UVYYCFpQNgjQFlzS5qHulyOohEQFMB0CjUgmKbWSIqrmJwf+RREYp8cj1lUbFD
-	 tbaddcbJURQP7l88nF8OU3tEgt6Lyj3ATmUjryq01fLxSWpUmiRobuje/5idM0TPIV
-	 hD0eSO8fRuZEznwjx+jqAxO3IYqON9hCjCuGUauK82AAWt8iRSF6iIfnvZsrvQv5Eb
-	 rd2LPUDwHgahdSNenr4qv7OFLf1wgAwqx8thHMwgeoOdVl1Pb2ia4vU9f3tsznXG4z
-	 N+cqmkf/rBMvqMe/sSGrPm2jWKWgK7vVddJwQakSvYWnUUNL8XOs5udUCpu1qSF7kM
-	 LeN+AwnqLt+Jw==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/7] kbuild: build the userspace tools in tools/ with the kernel
-Date: Tue,  1 Dec 2026 12:50:52 -0500
-Message-ID: <20261201175052.733351-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201023512.GA2264386@ax162>
-References: <20261112195427.3411746-1-sashal@kernel.org> <20261116182426.3440056-1-sashal@kernel.org> <20261116193513.GA1037705@ax162> <20261201023512.GA2264386@ax162>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zdoq/OIu
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb606491faso62861885e9.3
+        for <linux-kbuild@vger.kernel.org>; Tue, 01 Dec 2026 10:05:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796148321; x=1796753121; darn=vger.kernel.org;
+        h=content-type:in-reply-to:content-language:references:cc:to:subject
+         :from:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=a3qCCfUUpcSI0NptyqRyPPl/wL1so6qZNGlfeghC14g=;
+        b=Zdoq/OIuwKDppO/4a2FIUoUEPtrr4sKrJ/bsbO+i94QxKFeuss6ywpVce/M9/pPYwP
+         zrlDV7p4KF0flCNPVRoZEK6FR+T1uI6iNpwNIADqHOLbq0XWXdoqUii2oDsrHD7zTYdA
+         CwmiW1vc9D+COmpt5Y8sONRL6kx54R5XUDq97hox8J4eFGBzKo2HY+7RbEcGVDIBeYFa
+         dD3GMUORXt54AbozESJw8JaLfafGMIysvBeI0FYj0ytFFK1UoLAMQcaEmw5bwVBiPKqK
+         8rQWvWMqibkN5AyITZ+a7gkz/9E5UhaXWL5zFyJDcqRIL3NhDjmVNtNo9Zg8OlYP22Go
+         U+ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796148321; x=1796753121;
+        h=content-type:in-reply-to:content-language:references:cc:to:subject
+         :from:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a3qCCfUUpcSI0NptyqRyPPl/wL1so6qZNGlfeghC14g=;
+        b=Wxoeb+7lnbRiMOHwMFj/1HVFY1nd3oQlZcdEW52P1NmTn5rBfRC1UAZs2bVQls00K0
+         x38wZjkmgzMrGUUtcYXOJ665NfOpkkeEzFeX/zj+Skh0cedo72aG4qtSicUjSt94yvH7
+         2U/tPexq5kdqhBPoZtqIal2U6YcCRdEqPev6UtaS5XkZQDoy6hQUCIedAcij0k2XznEG
+         yi4KOvPXNqsLy/GHlBp/woioputHNJ98lXp4BRxVdD1kVbE2Xy5RQiKkBPW0MEcHLv4J
+         yG4WKjSv3Yfy60CsHuHdowZdW6FfJfubgGqVkmAjxlwpwaxmDAgPA0pqh0pV3kCKzbln
+         8cOw==
+X-Gm-Message-State: APuU4Z8cW8uaS6rlFnh/RK6mqt2gS6UR6UpjLtLpj/F+MYN0gFxrhmwz
+	4APAMlDDa4jP4Q7VEMg1q0MRWo3ufdS6WwtxC/XUodONZNWyWyOOL+Jk
+X-Gm-Gg: AZFdTZfUOp4TGDvKdaqOyRFvOCciUwtbfX+iKan7P+UpojCV58otk5vl32LKe0brxrZ
+	H68/dhhXU+YmnA2sDzpXp0LM7ZqZTXHkckJk6fgkDuJ3sZQSq+GOtp9CuueCRLYIdch0RZvg5l4
+	JUNwpi9jU8jGKFMz4WNuhzqVHotHbxLJ7J7s+SmeYhRjeP2yMHDRm7bUXlzvHKJke1Fc0gcYpj5
+	VrWfTKNqFgwE4XwImF5MtrWJlSws2rx+ScanmIduVfTLSFzeug5uG3/hAqaJMJ3Cmd7otpAslhg
+	TeBe71YF52vzPh3L5t9OlMnYvnoOlTjZUNVPB9mefKhRitF0w6VOOW00py4KUpRkaTxlKqL5OvC
+	Tdicpu490hBGy7obep7mqEjtA9esVn7uFVKHFMaW6juJgyKvpyOGI3ggCLUf5Osy9X2NeMUVftN
+	gNaRl4Rw/tCC/yFiYFry4BCUWEkkIg5Vg8tG9+6twyhFS3V07Ji7H4v6pKf8gkovGdx8/tD2yJa
+	HNIkuv8uYTtZL5JWWUPvcVUnPx2Gd4WRrmqPw+o0Fzsgyu3SkPbi/9ZErJX2jMagwjUhjEVR5Il
+	wjQSQicM/6+t7GADQtgGQvUF0+gMs+WWBllw5P8HWz8Mltt1LR4LGExn3OFLxMv4
+X-Received: by 2002:a05:600c:a088:b0:4bb:6473:cde9 with SMTP id 5b1f17b1804b1-4bb8880f2d8mr657476415e9.6.1796148320761;
+        Tue, 01 Dec 2026 10:05:20 -0800 (PST)
+Received: from [172.15.174.73] ([62.28.7.213])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm1153269265e9.10.2026.12.01.10.05.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 10:05:19 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <cb25a2be-5990-43b2-ac2e-f830dc1ff7db@gmail.com>
+Date: Tue, 1 Dec 2026 18:05:18 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -76,173 +90,142 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Julian Braha <julianbraha@gmail.com>
+Subject: Re: [PATCH 1/2] scripts/config: preserve ampersands in string values
+To: Daniel Syauqi <syauqicode@gmail.com>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796024119.git.syauqicode@gmail.com>
+ <a8f4130ea986dcd8e627962632e83e20032e50d8.1796024119.git.syauqicode@gmail.com>
+Content-Language: en-US
+In-Reply-To: <a8f4130ea986dcd8e627962632e83e20032e50d8.1796024119.git.syauqicode@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------heyF40Qa941ZMP0YXSyjlpIW"
 
-On Mon, Nov 30, 2026 at 07:35:12PM -0700, Nathan Chancellor wrote:
->I took this for a spin on next-20261130 on an arm64 test box. Everything
->built successfully, although I did have some warnings with clang-23 (I
->think you have sent patches for some of them but I didn't check too
->closely).
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------heyF40Qa941ZMP0YXSyjlpIW
+Content-Type: multipart/mixed; boundary="------------fmtU77PjpRMJi2UkhgJ6dlZo";
+ protected-headers="v1"; hp="clear"
+Message-ID: <cb25a2be-5990-43b2-ac2e-f830dc1ff7db@gmail.com>
+Date: Tue, 1 Dec 2026 18:05:18 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Julian Braha <julianbraha@gmail.com>
+Subject: Re: [PATCH 1/2] scripts/config: preserve ampersands in string values
+To: Daniel Syauqi <syauqicode@gmail.com>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796024119.git.syauqicode@gmail.com>
+ <a8f4130ea986dcd8e627962632e83e20032e50d8.1796024119.git.syauqicode@gmail.com>
+Content-Language: en-US
+In-Reply-To: <a8f4130ea986dcd8e627962632e83e20032e50d8.1796024119.git.syauqicode@gmail.com>
 
-Thanks for trying it out!
+--------------fmtU77PjpRMJi2UkhgJ6dlZo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The rseq fixes I sent earlier are in -next already. The warnings you got
-are new: clang 23's -Wunused-but-set-global in spidev_fdx.c,
-taskstats_fill_stats_tgid.c and param_test.c, and a function pointer
-comparison in a proc selftest that went in after rc1. I have fixes for
-those and will send them to their maintainers.
+Hi Daniel,
 
-One question while you're here: param_test.c marks loop_cnt_1..6 as
-"used" and only reads them from inline asm on x86, and clang 23 still
-says "set but not used". Is that intended? "used" does silence
--Wunused-variable.
+Thanks for raising this.
 
->1. Some of the tests do not respect '-s', resulting in a decent amount
->   of additional output for allmodconfig (see recording below).
+On 11/30/26 07:52, Daniel Syauqi wrote:
+> Setting CMDLINE to 'a=3D1&b=3D2' with --set-str works when the symbol i=
+s
 
-That's the selftests' lib.mk, it prints its "CC" lines no matter what.
-I have a patch for it, and one for the version perf prints on stderr.
+(This 'a=3D1&b=3D2' example looks more like the end of a URL to me than a=
 
->2. I see some issues with warnings being garbled, maybe from too much
->   parallel building?
+boot argument...)
 
-Yes. rseq builds param_test.c six times at once and each clang writes
-its warnings straight to the terminal. A plain "make -j -C
-tools/testing/selftests/rseq" does the same.
+> absent. When replacing an existing assignment, sed expands the
+> ampersand to the entire matched line. The command succeeds but writes
+> a different kernel command line. Embedded quotes from the old value
+> can also truncate the string on the next olddefconfig.
 
->3. I worry about warnings coming from the tools build not being as easy
->   to investigate because the warning does not always have the absolute
->   or srctree relative file name, requiring an additional command to
->   search the tree for the file in tools before being able to fix it. It
->   is just unfortunate ergonomics.
+Improvements to input validation are good.
 
-Agreed. With the change below, each tool's make runs with -Otarget and
-its stderr goes to a file. Once the tools are built, the files are shown
-one after the other, each under a line that names the tool's directory:
+But, there aren't any cases of ampersands or embedded quotes in the
+string constants in-tree, and I can't imagine any real-world cases where
+users might encounter this.
 
-  tools_build: tools/spi:
-  spidev_fdx.c:16:12: warning: variable 'verbose' set but not used [-Wunused-but-set-global]
-     16 | static int verbose;
-        |            ^
-  1 warning generated.
+>=20
+> Escape backslashes and quotes when forming the Kconfig string and
+> escape backslashes and ampersands when forming the sed replacement.
+> This lets insertion and replacement write the same value, including
+> when a backslash precedes an ampersand. Decode the escaped backslashes
+> when reading the value back with --state.
+>=20
+> Fixes: 1f990cf94559 ("kbuild: add generic --set-str option to scripts/c=
+onfig")
+> Signed-off-by: Daniel Syauqi <syauqicode@gmail.com>
+> ---
+>  scripts/config | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/scripts/config b/scripts/config
+> index 32428ea90..ba66b681d 100755
+> --- a/scripts/config
+> +++ b/scripts/config
+> @@ -86,9 +86,10 @@ txt_append() {
+> =20
+>  txt_subst() {
+>  	local before=3D"$1"
+> -	local after=3D"$2"
+> +	local after=3D"${2//\\/\\\\}"
+>  	local infile=3D"$3"
+> =20
+> +	after=3D"${after//&/\\&}"
+>  	sed -E -i.swp -e "s$SED_DELIM$before$SED_DELIM$after$SED_DELIM" "$inf=
+ile"
+>  	SED_EDITED=3D1
+>  }
+> @@ -186,8 +187,9 @@ while [ "$1" !=3D "" ] ; do
+>  		;;
+> =20
+>  	--set-str)
+> -		# sed swallows one level of escaping, so we need double-escaping
+> -		set_var "${CONFIG_}$ARG" "${CONFIG_}$ARG=3D\"${1//\"/\\\\\"}\""
+> +		# Escape backslashes and double quotes in the Kconfig string.
+> +		value=3D"${1//\\/\\\\}"
+> +		set_var "${CONFIG_}$ARG" "${CONFIG_}$ARG=3D\"${value//\"/\\\"}\""
+>  		shift
+>  		;;
 
--Otarget is only passed with GNU make 4.4 and later. Older versions lock
-stdout for it and can hang when that's /dev/null.
+Sashiko alarmed on this hunk regarding usage with bash 5.2, but it seems
+to be a classic AI hallucination.
 
-With that and the patches above, your build (arm64, clang 23.1.6,
-next-20261130, cross-compiled here) prints nothing with -s.
+> =20
+> @@ -211,6 +213,7 @@ while [ "$1" !=3D "" ] ; do
+>  				V=3D"${V/#\"/}"
+>  				V=3D"${V/%\"/}"
+>  				V=3D"${V//\\\"/\"}"
+> +				V=3D"${V//\\\\/\\}"
+>  				echo "${V}"
+>  			fi
+>  		fi
+>=20
 
-This is what I have on top of v4:
+These substitution changes further complicate some already tricky code
+(and lack a real-world example). But, the changes look technically
+correct to me, so:
 
-diff --git a/Makefile b/Makefile
-index 2a69f4c73a641..abd8ddb2ded50 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1648,7 +1648,8 @@ tools/%: FORCE
- # The userspace programs selected in tools/Kconfig, built for the target
- PHONY += tools_build
- tools_build: headers
--	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild
-+	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild; ret=$$?; \
-+	$(MAKE) -f $(srctree)/tools/Makefile.kbuild __tools_report && exit $$ret
- 
- ifdef CONFIG_TOOLS_BUILD
- all: tools_build
-diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
-index 8fcaef8c147fc..a4988bec2e738 100644
---- a/tools/Makefile.kbuild
-+++ b/tools/Makefile.kbuild
-@@ -44,28 +44,54 @@ endif
- squote := '
- escsq = $(subst $(squote),'\$(squote)',$1)
- 
--# $(call build,<output directory>,<make arguments>,<files to check>,<CONFIG_ symbol>[,<on failure>])
-+# $(call build,<directory in tools/>,<output directory>,<make arguments>,<files to check>,<CONFIG_ symbol>[,<on failure>])
- # Builds in an empty directory when the make arguments, LDFLAGS or the
- # compiler changed, or when one of the files, or a file in one of the
- # directories, is newer than the last build. A failure fails the build,
- # unless commands to run instead are given. "make -n" only shows the build.
--build-key = $(call escsq,$(2) LDFLAGS=$(USERLDFLAGS) $(CONFIG_CC_VERSION_TEXT))
-+#
-+# The tools name files relative to their own directory, and compilers that
-+# run in parallel write into each other's messages. What a tool prints on
-+# stderr goes to a file next to its output directory, below the name of the
-+# tool's directory, and __tools_report shows these files one after the
-+# other when the tools are built. A file is kept and added to until it was
-+# shown, so that an interrupted build does not lose what it holds.
-+build-key = $(call escsq,-C $(toolsdir)/$(1) $(3) LDFLAGS=$(USERLDFLAGS) $(CONFIG_CC_VERSION_TEXT))
- dry-run := $(findstring n,$(firstword -$(MAKEFLAGS)))
-+# GNU make before 4.4 locks stdout to synchronize its output, and can hang
-+# when that is /dev/null.
-+output-sync := $(if $(filter notintermediate,$(.FEATURES)),-Otarget)
- # Headers the kernel build generates. When the kernel is built in the source
- # tree, they are written after the tools were built.
- generated-headers := -path '$(abs_srctree)/include/generated' -o -path '$(abs_srctree)/include/config' \
- 	-o -path '$(abs_srctree)/arch/*/include/generated'
- 
- define build
--	+$(Q)$(if $(dry-run),,if [ "$$(cat $(1)/.tools_build 2>/dev/null)" != '$(build-key)' ] $(if $(3),|| \
--	   [ -n "$$(find $(3) \( $(generated-headers) \) -prune -o -newer $(1)/.tools_build -type f -print -quit 2>/dev/null)" ]); then \
--		rm -rf $(1); \
-+	+$(Q)$(if $(dry-run),,if [ "$$(cat $(2)/.tools_build 2>/dev/null)" != '$(build-key)' ] $(if $(4),|| \
-+	   [ -n "$$(find $(4) \( $(generated-headers) \) -prune -o -newer $(2)/.tools_build -type f -print -quit 2>/dev/null)" ]); then \
-+		rm -rf $(2); \
- 	fi;) \
--	mkdir -p $(1) && $(MAKE) $(2) && \
--	$(if $(dry-run),:,printf '%s' '$(build-key)' > $(1)/.tools_build) || \
--	{ echo >&2 "tools_build: $(patsubst $(outdir)/%,%,$(1)) failed to build; set CONFIG_$(4)=n to skip it"; $(or $(5),false); }
-+	mkdir -p $(2) && \
-+	$(if $(dry-run),,{ [ -s $(2).tools_build.log ] || echo 'tools_build: tools/$(1):' > $(2).tools_build.log; } && \
-+	exec 2>> $(2).tools_build.log &&) \
-+	$(MAKE) $(output-sync) -C $(toolsdir)/$(1) $(3) && \
-+	$(if $(dry-run),:,printf '%s' '$(build-key)' > $(2)/.tools_build) || \
-+	{ echo >&2 "tools_build: tools/$(1) failed to build; set CONFIG_$(5)=n to skip it"; $(or $(6),false); }
- endef
- 
-+# A file with nothing after its first line has nothing to show. A file is
-+# removed once it was read and shown; failing to do that fails the build.
-+PHONY += __tools_report
-+__tools_report:
-+	$(Q)[ -d $(outdir) ] || exit 0; set -f; \
-+	logs=$$(find $(outdir) -name '*.tools_build.log') && \
-+	logs=$$(printf '%s\n' $$logs | sort) || exit 1; ret=0; \
-+	for log in $$logs; do \
-+		size=$$(wc -c < "$$log") && header=$$(head -n 1 "$$log") || { ret=1; continue; }; \
-+		[ $$((size)) -le $$(($${#header} + 1)) ] || cat "$$log" >&2 || { ret=1; continue; }; \
-+		rm -f "$$log" || ret=1; \
-+	done; exit $$ret
-+
- # Programs in tools/<name>, which track their own header dependencies
- tools-$(CONFIG_TOOLS_BUILD_BOOTCONFIG)	+= bootconfig
- tools-$(CONFIG_TOOLS_BUILD_COUNTER)	+= counter
-@@ -82,7 +108,7 @@ __tools_build: $(tool-targets)
- 
- PHONY += $(tool-targets)
- $(tool-targets): tool-%: FORCE
--	$(call build,$(outdir)/$*,-C $(toolsdir)/$* O=$(outdir)/$* CC='$(call escsq,$(tools-cc))',,TOOLS_BUILD_$(shell echo $* | tr a-z A-Z))
-+	$(call build,$*,$(outdir)/$*,O=$(outdir)/$* CC='$(call escsq,$(tools-cc))',,TOOLS_BUILD_$(shell echo $* | tr a-z A-Z))
- 
- # perf, without the feature table in the kernel build log
- perf-flags := CC='$(call escsq,$(tools-cc))' FEATURE_DISPLAY= WERROR=$(if $(CONFIG_WERROR),1,0)
-@@ -92,7 +118,7 @@ __tools_build: $(if $(CONFIG_TOOLS_BUILD_PERF),perf)
- 
- PHONY += perf
- perf: FORCE
--	$(call build,$(outdir)/perf,-C $(toolsdir)/perf -f Makefile.perf O=$(outdir)/perf $(perf-flags) $(perf-flags-y),,TOOLS_BUILD_PERF)
-+	$(call build,perf,$(outdir)/perf,-f Makefile.perf O=$(outdir)/perf $(perf-flags) $(perf-flags-y),,TOOLS_BUILD_PERF)
- 
- # Selftests in tools/testing/selftests/<name>
- selftests-$(CONFIG_TOOLS_BUILD_SELFTESTS_ACCT)	+= acct
-@@ -211,7 +237,7 @@ __tools_build: $(selftest-targets)
- 
- PHONY += $(selftest-targets)
- $(selftest-targets): selftest-%: $(selftest-shared) FORCE
--	$(call build,$(outdir)/selftests/$*,-C $(toolsdir)/testing/selftests/$* OUTPUT=$(outdir)/selftests/$* $(selftest-flags),$(selftest-shared) $(toolsdir)/testing/selftests/$* $(selftest-extra-$*),TOOLS_BUILD_SELFTESTS_$(shell echo $* | tr a-z/- A-Z__),$(call selftest-failed,$*))
-+	$(call build,testing/selftests/$*,$(outdir)/selftests/$*,OUTPUT=$(outdir)/selftests/$* $(selftest-flags),$(selftest-shared) $(toolsdir)/testing/selftests/$* $(selftest-extra-$*),TOOLS_BUILD_SELFTESTS_$(shell echo $* | tr a-z/- A-Z__),$(call selftest-failed,$*))
- 
- PHONY += FORCE
- FORCE:
+Tested-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Julian Braha <julianbraha@gmail.com>
 
--- 
-Thanks,
-Sasha
+--------------fmtU77PjpRMJi2UkhgJ6dlZo--
+
+--------------heyF40Qa941ZMP0YXSyjlpIW
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaw8MXgUDAAAAAAAKCRDElYPCBXNxIPHA
+AQD0Jr3Az/sVoXA+Lck4YPNUKgSTRrBU3/0tEVTpFWo/cAEA4pQYGgrSZyLSgpfjzTIl0ym1Fygd
+zzQ+c1XPTgcgzQw=
+=XpvY
+-----END PGP SIGNATURE-----
+
+--------------heyF40Qa941ZMP0YXSyjlpIW--
