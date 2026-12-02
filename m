@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218822;
-	b=A86HQ+XRk7rPPW66wWoekwp7WFKPj8cbksnkCT2nwmc41LVQ9HFS3UuchB+m0dhZ3j3q
-	 UL8yPEtJpy6IMP6fmS2gm0shoFm+KkvjzXXZLqEoFnbiy0aLHjIxVe7WqoxCIuR6WWNqy
-	 ja5EuwLvPR+jm29O3Rdo3po0h4PPqSX+8Rgxs0BhLNgBsiWiF5l4CCiCMbIlrOhTyPSKf
-	 tsJwDIPblRlpfBaxmWJ+TXtPDWqIdSBBHrXobtOk4876lnMXVOIZ4AZm7xnhaDyUiurT7
-	 L1DHQhMFKLvVQdjY35cwL56Kku3k9zTHh9vrXSF+WQXCdPm/Xgi4HRx/JB1mftDsYoQ==
+	t=1796248754;
+	b=5mc7Onr303EXeR95lmqWxP4tyO86r3gp5kFAkQNtZHMZenQ7M1jawXXXJbMA5Wc6F6Xw
+	 ZLipzI0cvIutwopcSJgJLi7qwkXqeMQHOMzR6MDYEbxTJVkz7b4oqukvueUZGn1MvFKu2
+	 //QPx0a/zpPtWZ6lV3kyIK/s1LkH3k6TQtab65w/AxzGWuEIx5F0juYTrdKZa3uJT2MWt
+	 zg1Pgkbkx+hsvL5/wtCviRUAjzzhZo4g/Ll+wWQTgfKFy9REaf682mvBFVA6uZNa6lU2M
+	 TEmQ7cuhsYAbXxLSvCFCHWeyj4ZRvIno3aCp0wEB3/U+unEhXdQ4rC3D1fJlmplxMRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218822;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hu2uArrcC4e9L+fVGu2irLdMG5RaNwKaQImtbfPZNKE=;
-	b=jmMjzs/yITbZC+WdfCM5pT/+nTPU59v6qDpk3kJBeUJfQmyftEK2OHiU0plRQxS+h4IL
-	 1PHDZpRwEcQp8EzI4H+m3l0WgQ1oAGw6hCFBrOkP5X66awxGTJ2a8FV5ciZv+fqHsL1fo
-	 S5ZKEPcWuRx8Z9YDiPURdiXjLJM+p6j43M6B/owx7OD7muiih3oynnK/v9Y411WIIJFtL
-	 yyCcFKGbEBIehkB48EIp2S6oypsXp57fMCU2WVVZeNqDhGaT7QFWOQThR4ilp6a+dHUSc
-	 7HaiEol+OgfVKDuptN//4FhL90fKmNZifWifTGt37Ih+60fUZkGD6u7i+ZjApdWmmqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YGHJcyyFykswrs3byTaELZBa1RVsWFf3flWhHXtisEw=;
+	b=Kw5k4IqPvHZM0pZsPcFtzmvGJXiyZPHbN9W0sGyW4K1412z+9dfCS/jTfDpqshVTuZJO
+	 zcJ5Il5RzkxpE4MtZ6szFHtL4O/rx/bD9kCENePkIYh5HWeWKpkctuazdc32Y7J2Qaqdr
+	 b36jZc2/4+8caI9fcOcVoQ/Y4X6dCiZPF/lf6LcmhaDsYFoBSbH2hMJSW7V8WetM82PfD
+	 9lT9Pw7MhBxg+bkC/lNacgfr9gGD/8qvs9XvvI/B2JvxAPZ8zUlvK+g/RWwM0Er5z00Gz
+	 gssPJn1yrRxMJZpsXePOVta3hfMrWIzPD9a6brbi6uE26d7RzPt7SJ6nHihSCHe8zTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=uJ8yc+AO;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEh0J4AN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C964606A322;
-	Wed,  2 Dec 2026 13:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C964606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A5B606A32C;
+	Wed,  2 Dec 2026 21:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=uJ8yc+AO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hu2uArrcC4e9L+fVGu2irLdMG5RaNwKaQImtbfPZNKE=; b=uJ8yc+AOkFj2KZyfcTjCKOobSW
-	8I8BZXSe83zDdR/7+xlvhTsCTfBbpviNnpxMg+oYJB5W0qH0VKlDpnvvYT/HmF7NQTPMblzgPh/1H
-	KvV2aWMglV/MwYEZZWve5638rWBo3VRBVnwjDaYzT2ddBmaUJqHuFy4jh1HvpP1Qgk6+t3E3WKXcJ
-	sRVfmf135TxkuakMsfIezXHURbXLG/tSR3KRY7sF+zmag2+kH60H0iOIRoM+Id2YvnvwoL+8C79Dc
-	4MANQN/XZ2ef48ph4RB+iiXPO4SbSFq65pc8xx7dn4YoN9uFI0+Utk9tLULObdx8oU3gW90TirJwx
-	4ml2X/XQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkZB-0000000G6fk-2GrV;
-	Wed, 02 Dec 2026 13:40:13 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8F0AD300428; Wed, 02 Dec 2026 14:40:12 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:40:12 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, jpoimboe@kernel.org,
-	rostedt@goodmis.org, mingo@redhat.com, tglx@kernel.org,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	mhiramat@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org, nathan@kernel.org,
-	llvm@lists.linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
-	ojeda@kernel.org, rust-for-linux@vger.kernel.org, ardb@kernel.org,
-	linux-efi@vger.kernel.org, maz@kernel.org, oupton@kernel.org,
-	kvmarm@lists.linux.dev, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com,
-	jremus@linux.ibm.com, wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v2 11/30] x86: Add DWARF CFI annotations to entry,
- ftrace, frame, and rethook
-Message-ID: <20261202134012.GK2883950@noisy.programming.kicks-ass.net>
-References: <20261125061523.1540234-1-irogers@google.com>
- <20261125061523.1540234-12-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEh0J4AN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715D01F008A0;
+	Wed,  2 Dec 2026 21:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796248754;
+	bh=YGHJcyyFykswrs3byTaELZBa1RVsWFf3flWhHXtisEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aEh0J4AN87TmmzNDvSq2Yc/ljmEQ6CVm7ofRtbiZWq+3A2umomY5ZcD2d/UFyMIZS
+	 uuYWXBierANLgAFkFXJM90eFk19ocgsgX/lrc5aXq4zNPgx+8VnUlfFHIVqY9ij/rW
+	 E45B6bjC1+fYEC+ZoGSyj0G9ihJ/FXSvJuS1B9zxBpV12BlYqYKJuiQl1eKjbgem95
+	 aoAiR7X2RWFnc/7c9rUk5Xlk/0FcSD+oBRTRdw3vud9Qm/4hUET21na4JUgMy/dXFT
+	 mIN++78lOwaYVbt/WOsgB6rGY2EKXLqwjICi7JF35BmLgn1L2S8MEIgCtMHMtXY9nT
+	 cFKt2LqA0HmLg==
+Date: Wed, 2 Dec 2026 14:59:09 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Hamdy Abou El Anein <info@daylightlinux.ch>
+Cc: nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, irogers@google.com, tglx@kernel.org,
+	peterz@infradead.org
+Subject: Re: [PATCH] kbuild: reject nonzero checker exit status in
+ checker-valid.sh
+Message-ID: <20261202215909.GA2468262@ax162>
+References: <20261201220057.12323-1-info@daylightlinux.ch>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -85,20 +60,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125061523.1540234-12-irogers@google.com>
+In-Reply-To: <20261201220057.12323-1-info@daylightlinux.ch>
 
-On Tue, Nov 24, 2026 at 10:15:04PM -0800, Ian Rogers wrote:
-> Prepare x86-64 hand-written and inline assembly paths for runtime
-> Minimal DWARF CFI kernel unwinding when CONFIG_UNWINDER_DWARF_CFI is
-> enabled:
->  - Emit .eh_frame alongside .debug_frame in asm/dwarf2.h and preserve
->    FRAME_BEGIN/FRAME_END frame setup for non-leaf assembly helpers in
->    asm/frame.h.
->  - Annotate THUNK (arch/x86/entry/calling.h), ftrace_caller /
->    ftrace_regs_caller / return_to_handler (arch/x86/kernel/ftrace_64.S),
->    and arch_rethook_trampoline() (arch/x86/kernel/rethook.c) with .cfi_*
->    directives.
+On Tue, Dec 01, 2026 at 11:00:57PM +0100, Hamdy Abou El Anein wrote:
+> The checker validation script only examines the output for the word
+> "error". If the checker fails without printing that word, the pipeline
+> still reports 1, and Kbuild treats the checker as functional.
+
+Is this actually a problem in practice? All that would happen in this
+scenario is that sparse would run and print errors to the console. I
+think the current behavior is better because the user will see the
+failure up front and either report it to us or address it if it is an
+issue with their setup. checker-valid.sh is only looking for one
+specific bug at the moment and I don't think that we should be
+swallowing all problems with sparse in this check.
+
+> Check the invocation's exit status before scanning its output. Retain
+> the existing output check because sparse can return zero on error.
 > 
-> Signed-off-by: Ian Rogers <irogers@google.com>
+> Tested using a mock checker that succeeds, fails silently, fails with
+> a diagnostic, or reports an error while returning zero. Also verified
+> that a missing checker is still rejected.
+> 
+> AI assistance: ChatGPT identified the bug by inspecting the script and
+> prepared the fix, commit message and local regression tests.
+> 
+> Fixes: fd69b2f7d5f4 ("compiler: Use __typeof_unqual__() for __unqual_scalar_typeof()")
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+> ---
+>  scripts/checker-valid.sh | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/scripts/checker-valid.sh b/scripts/checker-valid.sh
+> index 625a789ed1c8..38defc32cbd9 100755
+> --- a/scripts/checker-valid.sh
+> +++ b/scripts/checker-valid.sh
+> @@ -14,6 +14,10 @@ static inline int u(const int *q)
+>  }
+>  EOF
+>  
+> -# sparse happily exits with 0 on error so validate
+> -# there is none on stderr. Use awk as grep is a pain with sh -e
+> -$@ $tmp_file 2>&1 | awk -v c=1 '/error/{c=0}END{print c}'
+> +# Reject a failed checker invocation even if it prints no error.
+> +# sparse may also exit with 0 on error, so inspect its output.
+> +if output=$("$@" "$tmp_file" 2>&1); then
+> +	printf '%s\n' "$output" | awk -v c=1 '/error/{c=0}END{print c}'
+> +else
+> +	echo 0
+> +fi
+> -- 
+> 2.56.1
+> 
 
-Hard NAK on this.
+-- 
+Cheers,
+Nathan
