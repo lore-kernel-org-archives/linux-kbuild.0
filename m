@@ -1,95 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176883;
-	b=mT6uY2cJn8NS/2P218zSGXzJITUZ60u8CFwnX3Fc6IwclFhkBi2KYX+l3NtOTtGQGW90
-	 dDDACYvHHop8FT4gBT2nRIEdYlN4QvGTjMiHrvNQNQmHPvt7sSk8pnEo5FLjr6z+Bhl/e
-	 DYyRVz/kFngkA5ct4BcVQW+040GKu22cOIsmGNNPwN/7ho5pC83zcKla2zQPTYXeza4E2
-	 LsjpEzk3qjRRQNK/Hmfp1KQcWadMNFQs3o1G6ZsoX3na0MCx1pBWWUcfwndwvqEY+0i91
-	 8eUUEwM8hidaMx9ctTajtn8b9U/STyotZ2HHIbfFgEefdh9b35C6frdW79IFZ4btqSA==
+	t=1796217369;
+	b=0jaGDJQhcUnjKWvSbTkwwPSQWr25AxiINUkRIPkc4VYvRCNxfEnN6WvN189R9v3REuEk
+	 gIooWdNStN/i/SY7Zqra0fVFVKttOzydeQgJzUd17lpwbQ6DQhBY+j8gD4YErqFhxZ3+Z
+	 eZGxoqBjN+e+Z8LzezUZWqp8nmofzBHasRlwXtfPIyj1peX98OVN+LxbKkXF5W91yfzqf
+	 IexZxU0iWiqygd/jJvEL1W3VMW5voaD5a+RDfWMBgsGpEEUrT8Kr2I1Gfw0e+wxbXIv/h
+	 yfY2PNlXR2Thww9QV7J8vnxxp5sRTWsdUrTSgJF0BtMeGDQe6EDWPTm2TYM3v7QFolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=trQv+rG5Lwg6BsxBiew6dQvNLR1nPtjxqkxH/gdaeLc=;
-	b=sGFVaXZlQWXpkcUjnSlqcyle7GtccqUOP91pNpEl/s/vhwDmsSHfc2fEB/TlLZ1fwKYl
-	 d97BzBEFdFZBeb0zeksDiAzdIKQRi+Mw3t3e50lkgPj47oZpp8+Y+I8IoxeA09Uy6s6ON
-	 MLtc4KXfqYauqGIhAaiLmhVM6okMHMmfRTrhGUspAyCGM6SdVtClDwtoF4Gi+il8yF3Mg
-	 mHZIX12flHBr605Z7e5jS2Xv0+xLAx172hAuKgIFycwamFaEoQAtHZyAhPTxiULH5QXjE
-	 0bVaY9HFDOR68i0SmOOfPXfQvJF4Sfg1zG/I6+MlZ/SZIY9saHG8WiR8HMtvYAXXyhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217369;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=1BghEiwA10PD90F0giSVeJSU0fBDX70YaYdUc7Ffbkg=;
+	b=PUSQZh0UFwse3x/jP3X9DiuySnXc5pTtkkNisEy4AzVlgrEShOrEHrjoh5XxJO+7/EYW
+	 aEzb1L838oCHG0Qj89oR5OUSeng94idaF3jNmR5VdkqsrZ4vu9d1AO4MyrBGs1D3paloy
+	 UatGNEOA2svnqWMYFzgcM1C+5ST+avYR099mVIHm7jLssUaiYA0NRpTcY8VS+msEjDxTs
+	 7sIqbSlU+291HdgaCCNuZNDc7cd7I6UqAwEtiELcuBQPp3BdK/GgaK8gej58TeSq2bzMQ
+	 JDlFBfcmSHzzQ+5NyB/DT5fZOfQBW9x9v9LdBR2BlloJHwHidZXPVDurQQKaUWTn+4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VorvzccH;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=daylightlinux.ch;
+	spf=pass smtp.mailfrom=daylightlinux.ch;
+	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=UIMSRQNA;
+	arc=none smtp.remote-ip=84.16.66.169
+Received: from smtp-42a9.mail.infomaniak.ch (smtp-42a9.mail.infomaniak.ch [84.16.66.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CC8606A334
-	for <linux-kbuild@vger.kernel.org>; Wed,  2 Dec 2026 02:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CC8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6D6606A31A
+	for <linux-kbuild@vger.kernel.org>; Wed,  2 Dec 2026 13:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daylightlinux.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VorvzccH
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so7478311b3a.1
-        for <linux-kbuild@vger.kernel.org>; Tue, 01 Dec 2026 18:01:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796176882; x=1796781682; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=trQv+rG5Lwg6BsxBiew6dQvNLR1nPtjxqkxH/gdaeLc=;
-        b=VorvzccH2EOoxpCQn/FT04YO5vd9/JhIjMrtfDG8dtwUqoM/O9TB7N3927z9WQuCLE
-         uk21VfREHm7BpurrWXiRm8Bipo4T/vlo2NU/HObOdgOieBpqR8HeJqC9ouIRUVX7/vqr
-         I0bTKu7ofndHmoIZ4mbg1gfUPzuZhx+U+emGooFoXP73ef+3K5PcsboeIgtlWcFSclYJ
-         pKzOzMxWSTG2fcUBWY2QPpQC1mch4ZBOHED8qAQvvpLN9tbnnV8gcrHpwX/9p0IB3VCl
-         80ObvmOBdzxfBifzKsZVGCVhYdHccrqFGdhpaN67pd6/fb9UyxUfKI3BqsN2KE+ub/Te
-         C6ZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796176882; x=1796781682;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=trQv+rG5Lwg6BsxBiew6dQvNLR1nPtjxqkxH/gdaeLc=;
-        b=FfJZL6QyCjpklox3IldNVBy4/sHPJ6h2kgFumGXduiZiqfeHxJJCEOXMSbVOszPdFw
-         8BZtc7Rxl1iYBDN18Tq3+/DNmDRkrrH/vlMtmFb6M2j4K3v++HmiFRlrtVbdw3jFe0qK
-         9HkbM9RMeVOo5Rt9VbzKzh5UqzF1t8XnNic6k4Rwei1h1fPLIlHP87wKLgsNC7+UrRQu
-         NR2/I1tSZ1ABzvWKdoaLeRwGNVJ40y5MsU9KTFbM+hUIWAdyvaI1SPyovuGUWNEt62RO
-         EXasarn8Vfh2X0orO+F/ZzHAd5/qOKCGL/2hRE2DscBNyzZegYlzad9DJJWKTJKqlsER
-         335Q==
-X-Forwarded-Encrypted: i=1; AL+hErGvrokXs531EPFL2hNkj2FAxs5ta6OZgGNcJqZ7Fdc+ird8m7hgPLeYaI7Eg2h0PVVL//XxcYQ95E9ksCg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z826EU/aO+evKJd3E6pUp66Zjkgz/ct8PitV/b2hxLOjGmfm5RR
-	i5orZHXn/SFxZoD7DBp/2oho07Vm6EGdM4Gh2w3depc0zMbmqQiypmhi
-X-Gm-Gg: AZFdTZfVCY+MgjJX8MDPIW86aeD/Hj70cGWI3D8PCnD1TCkw8UmLpVC7SUpitrMdCng
-	CzopitE3PCOOf90jCSLj/sCUsbfmCaLcur9gilfMVlJXtsK5Wwq55f1S2nlFYQlpp3syAzIMcQx
-	V9Vvf7B+6Q7uwzCBLlNRpj38/hEcvT0kLVsrEAP19/FpZ9ZltGETylLlvutVVmPC3TnLAHJggku
-	ZOzHWsXC+zR6o02+M6//BGRUMoX/8FLqRljbuhFF7yqtDedEKd8bq7KUOK60VP65lfbuwLs6arT
-	WUd+3+ISjx0+QPlDxDxDWY/8EbuS4QLcbnisxZnTDs0FlKgr3M2UpFDa4oDVnHxbaUQBk4sClD1
-	astfXwL3sig4dDQdJC2f5i1widfXIMcgbqLj5sKvsm6pesuxjTdHr5gGUz6WH6Ozl2McM4NrfcJ
-	DHCliMNJD8Puu0SsgBQ2wYWebzwwznHUtUecg7TTs/n1XsEhd2nzi6EW+Npjl7i5GBwiQXfGS9a
-	LOyFvCiq2SF7TJnIYTu0R1qjdJjmfEvnOsfsPYRnsUH+UeG1GLAOOaCBVMZuI2m2trYsNO08Vsa
-	sxcrHohVXJfu/cJr11XDmKULyJgSmdavDSmBZnxvrTb3dy5i9t5++m4qHg==
-X-Received: by 2002:a05:6a00:21d6:b0:89f:2b65:2a1 with SMTP id d2e1a72fcca58-8c87bcb7b35mr26831669b3a.8.1796176882119;
-        Tue, 01 Dec 2026 18:01:22 -0800 (PST)
-Received: from localhost.localdomain ([161.142.150.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b278f0sm20818055b3a.51.2026.12.01.18.01.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 18:01:21 -0800 (PST)
-From: Daniel Syauqi <syauqicode@gmail.com>
-To: julianbraha@gmail.com
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
+	dkim=pass (2048-bit key) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=UIMSRQNA
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jfdYY2mzYzmYM;
+	Wed,  2 Dec 2026 14:16:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=daylightlinux.ch;
+	s=20261016; t=1796217361;
+	bh=1BghEiwA10PD90F0giSVeJSU0fBDX70YaYdUc7Ffbkg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UIMSRQNAHkVihBXQ5QxbPo1FySFDbvWyQAZMrAeNEAvSaSqgGDLts6XCxpyTtx0A3
+	 Of3KBm0cB+APkCW5XqTdWZx7OSxcQyUxjYbWH/KkwbtU3Bj6atJqiVSh849vI6wTPt
+	 +oIxfaTo/OrEp4d9niEIkVZPcwtc8EXuYW+4k4OHodTd9K/UPJZA70MjGTLANxE/Gs
+	 O3Y0eLRwS/7dOQUxTwZqAgmnlmP25cMATn8Pq3/Vbm7ydaAT8v0Lfitv++VliAyGBx
+	 HvnSASDVvAnwvE03mg8Qx7spaLpFeE09mdmJ0rGFQHknZuJodUnBHXyWBRnlFT16UO
+	 +EJaJkpjw3ocA==
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jfdYX2KRJz155d;
+	Wed,  2 Dec 2026 14:16:00 +0100 (CET)
+Received: from unknown by raspberrypi.home with local (Exim 4.96)
+	(envelope-from <info@daylightlinux.ch>)
+	id 1xYkBj-001Z1t-2w;
+	Wed, 02 Dec 2026 14:15:59 +0100
+From: Hamdy Abou El Anein <info@daylightlinux.ch>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: julianbraha@gmail.com,
 	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] scripts/config: print string values literally with --state
-Date: Wed,  2 Dec 2026 10:01:12 +0800
-Message-ID: <20261202020112.43567-2-syauqicode@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <204d6653-fdbe-448b-8c47-747cc82a52a5@gmail.com>
-References: <cover.1796024119.git.syauqicode@gmail.com> <acf1744a2e482ab80edb9c7dd1d92ba00830ca1e.1796024119.git.syauqicode@gmail.com> <204d6653-fdbe-448b-8c47-747cc82a52a5@gmail.com>
+	linux-kernel@vger.kernel.org,
+	ue081723@gmail.com,
+	valentinrothberg@gmail.com,
+	stefan.hengelein@fau.de
+Subject: [PATCH v2] scripts: checkkconfigsymbols: detect references in visible if statements
+Date: Wed,  2 Dec 2026 14:15:58 +0100
+Message-ID: <20261202131558.6820-1-info@daylightlinux.ch>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -100,17 +75,52 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-Hi Julian,
+checkkconfigsymbols.py does not recognize menu visibility conditions,
+so undefined Kconfig symbols referenced only in a "visible if"
+statement are silently missed.
 
-> I don't think improvements in input validation warrants a Fixes tag.
+The syntax is documented in the Kconfig language reference and used
+in the i915, I2C and media Kconfig files, among others.
 
-Thanks for testing this one too. I included Fixes because
-CONFIG_LOCALVERSION="-n" is a valid string. With that value already in
-.config, --state LOCALVERSION exits successfully and writes zero bytes.
-That drops a whole line when several queries are chained. I traced the
-zero-byte output to d6686da814c8 ("scripts/config: properly report and
-set string options").
+Include visible if in the statement matcher so its condition is
+processed by the existing symbol extraction code.
 
-Thanks,
-Daniel
+Tested with single and compound conditions, whitespace variations,
+ordinary depends on and select statements, and comments. Running the
+script on a temporary Git repository also confirmed that an undefined
+visibility symbol is reported while a defined symbol is not. Checked
+actual visibility expressions from i915, I2C and media Kconfig files.
+
+AI assistance: ChatGPT identified the issue, prepared the fix and
+commit message, and ran local regression tests.
+
+Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+---
+Changes in v2:
+- Remove the Fixes tag as suggested by Julian Braha.
+- No code changes.
+
+v1: https://lore.kernel.org/linux-kbuild/20261201220106.12362-1-info@daylightlinux.ch/
+
+ scripts/checkkconfigsymbols.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/checkkconfigsymbols.py b/scripts/checkkconfigsymbols.py
+index 9f7aed98d91c..183c4f835bd9 100755
+--- a/scripts/checkkconfigsymbols.py
++++ b/scripts/checkkconfigsymbols.py
+@@ -24,7 +24,8 @@ SYMBOL = r"(?:\w*[A-Z0-9]\w*){2,}"
+ DEF = r"^\s*(?:menu){,1}config\s+(" + SYMBOL + r")\s*"
+ EXPR = r"(?:" + OPERATORS + r"|\s|" + SYMBOL + r")+"
+ DEFAULT = r"default\s+.*?(?:if\s.+){,1}"
+-STMT = r"^\s*(?:if|select|imply|depends\s+on|(?:" + DEFAULT + r"))\s+" + EXPR
++STMT = (r"^\s*(?:if|select|imply|depends\s+on|visible\s+if|(?:"
++        + DEFAULT + r"))\s+" + EXPR)
+ SOURCE_SYMBOL = r"(?:\W|\b)+[D]{,1}CONFIG_(" + SYMBOL + r")"
+ 
+ # regex objects
+-- 
+2.56.1
+
