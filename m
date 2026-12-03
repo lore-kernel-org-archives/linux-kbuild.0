@@ -1,72 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325505;
-	b=Ox/mZ6nQW7VQrJnEotXkgqG3+jJD7Cm+ePa7ZEoPWts4JO9ZEZFuFnMnGsbXXh1iR2Cg
-	 dmYjPIcVIypt4sFhFSdNUW9p/EoDTCUfU8OL0oij5OpyGEVwxeFT8n3Uj3aPiQ6dfvjVX
-	 /HAsIUrrML1b/IE+E4g2UjF5B0dEi1TphQQUNBWsH6jq2Rlu+qi8PgW33QWhZcDSkkMer
-	 ewkmdSz1+PgmL7ClQaqcCpXU7AhJ9feDzot6a2PmGEW/5p/ImcIr29UTGq7HkpCCjQpOr
-	 tFofOrxn4sg/XRyFyYUlIrX/1pIsAAo9TRytCaNB98nm/ZHhsdF23FKYp6nHv0oQ+9Q==
+	t=1796338167;
+	b=xroqDSd4l7sAAwp1TJNo5GBHNs5/RUc0pClrjPDPRkEguRe4PxpV+K9GzQnSjWCKye4s
+	 YmJkAUyBKZkMfcahobSQMG2ioPZIOW1XDuMXVd2djBcG7j2SWimZ5d8B1grzJ9hmqJBIs
+	 Ffo+YPXqLZ1RFCxgh5dEA/UegWDmtNpJ6d2HLW4gwQ3MVwT14eM83DK9RK0BSvCyuAZV0
+	 KN1Queu+PVJOydv2JiohR/4dz+iSqLaWWKHSCz2pHfwq+JyseKlF+mTU1MUfhKnZctN4A
+	 BGpSpVhb6CUkv0zCr7bKbOJhSYTukCsESsP2WIfG8v0/PK2opJYVC2zQWVM5yLWUl1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
-	b=havjoL+455FVjfMx5xkbyEgTtb05BPbANlg3AGG//qJ+U3vk8H2r2yUtvMRStIw4ZoFO
-	 njoI87GapEsVDL4id/OwwHK+anEMtWrUlNZCtsvase0EoagDdPKNAl5VnOCwtafrxek5Y
-	 CVMfod37f6LNsADlfpBDZqPqxo9S9laAFIXJ0FcDevM64S7GSS7SqBeWkbIcRsXjqnLnc
-	 ad6wCB+j0sHBidrOaGuiY+KtjibwxQRVsKnkss+eeQ01pD+eqrrF7arYQug6REXUgOftV
-	 BBaJMgmP4saNAs17bJJ+8EYdax1FO+PqdTrd0r9X8RlnAF0zO16SiIj/rF0Gv1Rkv+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338167;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=NQZoKi7bVf1MKVr631GoFjCCbTcfJ+Lo0XeGB217rM7q6MIY+L6iFAwABuUlWQPXGDxi
+	 e0r1J6/Cq1R9stV3PCl+xnTA/fYKGjRWPFjZ/yATpLEHjicaUxmu3b2nc4BQPYjv/5WJ0
+	 Km74kU8kkrTYV1y2dg/33JMOzqj3yKii/479GpQa3kmn1CPMCgmfTJeZJ8s0VINB/ITGQ
+	 Ydy9nDDaWQF+JiKbHdu16qXDvzIXCmv3jQZa96TqhbOajXAtLGINYY24nMME9ejMOkFe2
+	 b1J6KbFk1QIUFK2ReuZN3ikxKsVtCkmL/sMdWEAXdfGkXA1UPVydze2CjYB8jXuLVag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elsk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HomOZPPd;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E247606A6A1
-	for <linux-kbuild@vger.kernel.org>; Thu,  3 Dec 2026 19:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E247606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elsk.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330A5606A336;
+	Thu,  3 Dec 2026 22:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330A5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HomOZPPd
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4dc57e2a3f2so284742b6e.0
-        for <linux-kbuild@vger.kernel.org>; Thu, 03 Dec 2026 11:18:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796325504; x=1796930304; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
-        b=HomOZPPdsc53TItAyBRgs6gUbeyplOjj+V794Unt6KWyldeLag2onE4uT1JjMkU1zN
-         KOab1dchEjJfXZc1EV4ZxFhjQk7Z1oygQZNnof+crJMPEhoIBbZtWBcmYCr4RzbZfWaR
-         A1J8+kJHURMEB3aEMlo6hwH0F5vRliGQGLLvrQU6jCkbq8IB2pa/HP/5dZ49/K7l3ers
-         TargKO9mAcQHqw8uO0xxvdXNdVdP2sMeOWeifK9WDsEvYKvIr5P7Y0km90ckPeOIOR/6
-         0GVqoQHbzPGPOC8QMSVpIX36C4BMo7lQjewtrp4QPFDpxwJjNCEMgUx/CzpIeOvisZ6s
-         a+FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325504; x=1796930304;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
-        b=qJDqHyRWeXfOEm7EOOhMeNO9WxI6g5Hy8khOenH2+jNnchgJn38xVzJRwe6puhco+0
-         /vw/jxb8lwZiUDZuOlqVC++1E62DubZBA/g5nQ3/EEsK7TLEo+cOhs/xW0czSc1TjXYl
-         RPTA80s90HV4btcflSP59sVAjQB5miANoVbwHhUpv9lxbx9ljt10UTUetSk6a/g1hZ2C
-         ThTi+nSWNAaep0ynSW9fFJ+22XpIBzmNshopoWkzHbLPXW/RVQm4M6Omw88lKjfWXdr3
-         4455IEmlDavU2NvNuaPHhpVKWpikpzMZ6ztauMKAgXHYIvt+Pn1UMyEX+mtNFUJykFFP
-         Mn3g==
-X-Forwarded-Encrypted: i=1; AL+hErGHCtlVeKYtKL6yOXs11nz87QyFg1OmPjqSY6nwA+yf/nqU8gjss6a4axJFeslzOwuXew1Ra0+AxxuSXMc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TTrjih7/YwaIW6UzQeyJEISQWUFU2p8rRyL5BcAkJm6EQyUP7
-	cKkek5C6KPpB2hrqRSqAA503u9GWVHqLekh2F4LhkppSJI5lcCkDY/rZuOqxs4UEmRHhsbfWqw=
-	=
-X-Received: from jap26.prod.google.com ([2002:a05:6638:a5a:b0:619:60f2:6a27])
- (user=elsk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c2d3:20b0:70d:dc1f:8886
- with SMTP id 006d021491bc7-71b39528bc8mr29401451eaf.19.1796325503912; Thu, 03
- Dec 2026 11:18:23 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:18:20 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=1eGCt+d1Sbv1BOts/bPEtbgeOSOVIN1rY3qbf//qKSBNU4Hi0FHB6RJmlWjb4bMk1W3YZX
+	O+MJzFhDAktfdoibhP9xAZcEknpVN6bbAMQLlrv1BalR8L2nxYcaCeha4wWG78E67+F1aC
+	lgLH7ChY5O/UmjA1frHD6dtR27hpkRTAUqpHTt0KTxJ+rT0O+7MfpeNRTmkNgJdUe71Xvf
+	xuiLzhLImGRq4sDKNj61Rn14Y575RJfPRtDc0aKYZgyKSLR+PZ/5vYS+4baxxmhVYiCfvB
+	DDTfw6G2h5z+32VXuerUHWbnSzstYHXrOCrHOO5Xu5K/NzOcD9l+YzMidFgrFg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=sCBkxRGt+vNHFEd6SJRGcQK0X06+wfm23vN2QKz3eb/7AnLqvH07X0jGKrUMKM8eYeAntB
+	kIsm1mGmfMdBahAw==
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	=?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev,
+	debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Ahmed S. Darwish" <darwi@linutronix.de>
+Subject: [PATCH v2 00/11] tools: Introduce a kernel configuration checker
+Date: Thu,  3 Dec 2026 23:49:01 +0100
+Message-ID: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -75,63 +85,249 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203191820.2576904-1-elsk@google.com>
-Subject: [PATCH] kbuild: serialize scripts after scripts_unifdef
-From: HONG Yifan <elsk@google.com>
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kernel-team@android.com, 
-	HONG Yifan <elsk@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-When CONFIG_HEADERS_INSTALL is enabled, the prepare target depends on
-both prepare0 -> archprepare -> scripts and headers -> scripts_unifdef
-with no ordering between scripts and scripts_unifdef. Both targets
-invoke $(MAKE) $(build)=scripts concurrently:
+Hi,
 
-  scripts:         $(MAKE) $(build)=scripts
-  scripts_unifdef: $(MAKE) $(build)=scripts scripts/unifdef
+Last September in Prague I proposed a kernel configuration checker:
 
-Because scripts/Makefile lists unifdef in hostprogs,
-scripts/Makefile.host adds scripts/unifdef to targets, causing
-scripts/Makefile.build to include scripts/.unifdef.cmd as soon as
-scripts/unifdef exists. If scripts reads scripts/.unifdef.cmd while
-scripts_unifdef is still writing it via fixdep, make aborts with:
+    https://youtu.be/hqnOmdpGBdQ
 
-  scripts/.unifdef.cmd:1: *** missing separator.  Stop.
-  make[2]: *** [Makefile:1400: scripts] Error 2
+This series adds kconfig-audit, a Python tool that checks a kernel .config
+against a YAML configuration policy and reports found issues by severity.
 
-Make scripts depend on scripts_unifdef under CONFIG_HEADERS_INSTALL so
-scripts_unifdef finishes before scripts enters scripts/. Keeping the
-dependency under CONFIG_HEADERS_INSTALL avoids building scripts/unifdef
-when it is not needed and preserves "make headers" without a .config.
+It also adds a PREEMPT_RT configuration policy, support for policy
+overlays, documentation, and a make auditconfig target.
 
-Bug triage, instrumented reproduction, and patch drafting were assisted
-by Gemini.
+Beside mainline policies, the tool is designed to let downstream projects,
+such as Debian and systemd, check their kernel configuration requirements.
 
-Fixes: e949f4c2d6a3 ("kbuild: add CONFIG_HEADERS_INSTALL and loosen the dependency of samples")
-Cc: stable@vger.kernel.org
-Signed-off-by: HONG Yifan <elsk@google.com>
----
- Makefile | 1 +
- 1 file changed, 1 insertion(+)
+Special thanks to Julian Braha, Nathan Chancellor, Nicolas Schier, and
+Emanuele Rocca for all the v1 reviews.
 
-diff --git a/Makefile b/Makefile
-index 5aac6f1b011e..787e041b5d7e 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1518,6 +1518,7 @@ endif
- 
- ifdef CONFIG_HEADERS_INSTALL
- prepare: headers
-+scripts: scripts_unifdef
- endif
- 
- PHONY += scripts_gen_init_cpio
+v1: https://msgid.link/20261106091922.7560-1-darwi@linutronix.de
 
-base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
+Changelog v2
+============
+
+(I) Standardize terminology
+---------------------------
+
+Rename the tool to 'kconfig-audit'.
+Use 'policy' for kernel configuration policies, instead of 'rules'.
+Use 'enabled', 'disabled', and 'neutral' for rule expectations.
+
+Adapt all code and documentation accordingly.
+
+(II) Introduce strict schema versioning
+---------------------------------------
+
+This allows repositories outside of the kernel tree (e.g. systemd) to
+include their own kernel configuration policies while being sure that such
+policies will continue to work for future kconfig-audit releases.
+
+Implement a light schema versioning scheme that is similar in spirit to
+Kubernetes object specs; i.e., with an `api_version` and `kind` fields.
+
+Policy files are now required to have on top:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: Policy
+
+Overlay files are now required to have:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: PolicyOverlay
+
+And the tool's schemas are now structured as:
+
+    $ tree ~/linux/tools/kconfig-audit/schema/
+
+      tools/kconfig-audit/schema/
+      ├── policy-overlay-v1.yml
+      ├── policy-v1.yml
+      └── rule.yml
+
+The Python code loads the appropriate schema according to `api_version`.
+
+After merge, forward compatibility is intended to be strictly enforced.
+
+Also introduce a new sub-command for listing supported APIs:
+
+    $ ./tools/kconfig-audit/audit.py list-api-versions
+
+      kconfig-audit.kernel.org/v1
+
+(III) Introduce a pattern priority mechanism
+--------------------------------------------
+
+Introduce pattern rules priorities, so that a .config symbol matching more
+than one pattern rule can be gracefully handled.
+
+For example, for the policy file below:
+
+    rules:
+      - name_pattern: CONFIG_DEBUG
+        expected: disabled
+        severity: medium
+
+      - name_pattern: CONFIG_DEBUG_INFO
+        pattern_prio: 1
+        expected: enabled
+        severity: low
+
+If the checked .config has CONFIG_DEBUG_INFO_DWARF4, then that symbol is
+expected to be enabled.  That's the case because the CONFIG_DEBUG_INFO
+pattern has a higher priority of 1, while the broader CONFIG_DEBUG pattern
+has a (lower) default priority of zero.
+
+Priorities are enforced by the schema from 1 to 100.
+
+(IV) Handle all kconfig symbol types
+------------------------------------
+
+Model kconfig symbols in a proper python objects data model.  For below
+policy:
+
+    rules:
+      - name: CONFIG_PREEMPT_RT
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CPU_FREQ
+        expected: enabled
+        severity: high
+
+      - name: CONFIG_DRM
+        expected: disabled
+        severity: info
+
+The checked .config:
+
+    CONFIG_PREEMPT_RT=1
+    CONFIG_CPU_FREQ="string"
+    CONFIG_DRM=0x1234
+
+will trigger error reports of a type mismatch for each symbol, since a
+kconfig tristate was expected instead.
+
+Due to the better kconfig symbols modelling, the tool also now complains
+about any invalid syntax in config files.
+
+(V) Add a configuration policies guide
+--------------------------------------
+
+Transform v1 documentation into a full configuration policies guide.
+
+Document kconfig-audit report format, exit codes, policy file format,
+overlay files format, rule matching semantics, rule precedence semantics,
+and a reference for the policy files grammar.
+
+(VI) Maintain stricter separation between YAML parsing and data model
+---------------------------------------------------------------------
+
+Remove all YAML dictionary access from the data model init code.
+
+The tool was already very careful about separating the data model from the
+parsed YAML dictionaries, but some minimal YAML parsing leaked into objects
+initialization logic. This is now fully removed.
+
+The tool's python code has below design:
+
+    KernelConfig      # internal model, typed .config symbols repository
+    KernelConfigFile  # parser
+
+    Policy            # internal model, typed policy rules repository
+    PolicyFile        # parser
+
+    PolicyOverlay     # internal model, typed overrides repository
+    PolicyOverlayFile # parser
+
+    Schema            # internal model, dictionary-like
+    SchemaFile        # parser
+
+(VII) Tighten policy checking
+-----------------------------
+
+Allow pattern rules with `expected: enabled`.
+
+Make explicit rules poke a hole in name_pattern rules, or modify it.  For
+example, below policy:
+
+    rules:
+      - name_pattern: CONFIG_CC_HAS_COUNTED_BY
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CC_HAS_COUNTED_BY_PTR
+        expected: enabled
+        severity: low
+
+If the .config has CONFIG_CC_HAS_COUNTED_BY_PTR disabled, then the conflict
+will be reported with a low (instead of fatal) severity.
+
+Moreover:
+
+* Report conflicting expectations when a symbol matches multiple pattern
+  rules.
+
+* Report an issue if an `expected: enabled` pattern matches no .config
+  enabled symbols.
+
+* Reject invalid .config syntax, repeated CONFIG_* definitions, and policy
+  overlays containing duplicate rules.
+
+* Let pattern rules matching non-tristate symbols report type mismatches.
+
+* Update the PREEMPT_RT policy for CONFIG_DEBUG_FS_ALLOW_{ALL,NONE} and
+  CONFIG_DEBUG_INFO.  Correct the CONFIG_DEBUG_KERNEL rationale.  Add entry
+  for CONFIG_RCU_NOCB_CPU.  Incorporate further review feedback.
+
+(VIII) Move the auditconfig Makefile target to PQ end
+-----------------------------------------------------
+
+Place the `auditconfig` Makefile target after the Python tool and its
+documentation, so it does not block review and merging of the tool itself.
+
+Thanks!
+
+8<-----
+
+Ahmed S. Darwish (11):
+  kconfig-audit: Add schema for policy files
+  kconfig-audit: Introduce a PREEMPT_RT configuration policy
+  kconfig-audit: Add the configuration checker code
+  Documentation: Describe kconfig-audit usage and design
+  kconfig-audit: Split policy schema for component reuse
+  kconfig-audit: Introduce policy overlays schema
+  kconfig-audit: Add support for policy overlays
+  Documentation: kconfig-audit: Describe policy overlays
+  MAINTAINERS: Add entry for kernel configuration audit
+  kconfig: Introduce auditconfig target
+  Documentation: Describe auditconfig build target
+
+ Documentation/admin-guide/README.rst          |   29 +
+ .../real-time/kernel-configuration.rst        |    3 +
+ Documentation/tools/index.rst                 |    1 +
+ Documentation/tools/kconfig-audit.rst         |  628 +++++++++
+ MAINTAINERS                                   |   10 +
+ scripts/kconfig/Makefile                      |   25 +
+ tools/kconfig-audit/audit.py                  | 1151 +++++++++++++++++
+ tools/kconfig-audit/policy/preempt_rt.yml     |  179 +++
+ .../schema/policy-overlay-v1.yml              |   49 +
+ tools/kconfig-audit/schema/policy-v1.yml      |   40 +
+ tools/kconfig-audit/schema/rule.yml           |  117 ++
+ 11 files changed, 2232 insertions(+)
+ create mode 100644 Documentation/tools/kconfig-audit.rst
+ create mode 100755 tools/kconfig-audit/audit.py
+ create mode 100644 tools/kconfig-audit/policy/preempt_rt.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-overlay-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/rule.yml
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.56.0
 
