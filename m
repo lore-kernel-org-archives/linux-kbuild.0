@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297261;
-	b=LINREjHu2R4q51q6JVA2oEL20wzPT49/2LoUMiehOtMpuKogJ+ETknsoA57tXFyGgnJ2
-	 gssuw0bvnD3aey04nSnxwXXzRjJ5gONG+TAMyznoCKx7+2rE2h6vC9qQC3olt3HO43QAx
-	 bfquUc5/4udQCEbEGUZYwYRdU7NAuXEpOpLtO1CxO0ro0d631PEqVd8HwbWL9M5x5Og3s
-	 u6IgI6cqadOVHK4tcNBlsGTxA3uqsNZjgaT8KMgBD99qpl+QCpVGxtbwm7TludN8ib121
-	 4v6zY8gbq1RsRIbJlOkHQJdivRy280KF0xOo6e/fpA1d5v+hAAmb9hjcaS7BEMcQPlA==
+	t=1796297263;
+	b=0MZPAQmPUx6il/QbfEIAa1SyRSel91Vye/TWfvLQcuIGVJNKRatWGQudmEiQhEBWL+gw
+	 3HVw2sBtHY1S0LbG7Hik9c88ZdaT4b2ChZBlyYyeJc2c0SdCdH+CRIW0abFznyx02NHZ8
+	 EDuuO5zb84jWy7bgvmztpAWOJe0oITuXPGbhrY8ePsz74nsfzwklSs9Yaxx+C6jqIOJbt
+	 yDqPathqF8+RnXPcG/KZxyfLZoo19vskxRhOJ3/Q3JUA0bDi4EBozrTFdcoSX3sRvk+Z2
+	 uf2uowXKJ1b6xf2p3pFGnwM6JjSYjQUV7qNJFHRAOjaZ+l7ISIFggNbL6TSPzomDRvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297261;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Q+G/Kk84xbGKDvqx7RuGX+J6IA4a1daK908+jhRztpo=;
-	b=0mZAlr6Y5kjsznufNST+LNLIS2srs1300dayEiSZRaDDXcTZmN2Cpt0VupoaHk/do2/z
-	 6pjfS9gEYEX5+7F81ZKgQDfiTORSEAAaOR500B/GGKT5a/v/hKtiX16/wRf9ZJ7buTxDn
-	 UTeXmoaxusGR6ZdvFNRgbgjrNAcLp4iH//fJE+oF7Vt0s9YI5NZFRNhR4tXZGXsxylAFw
-	 +MbLcWS5Sjic/N4WVsxYDS8/rAM0bQ4L2+11CX83SMlr8apKHLEbBm38D5FMRVKfe9v2s
-	 8P1ANNefWMbe7mB3Gkd7+niFAgM+Pcgtr4qvD4w+ncdqsMMZI2X2XUrQvWjJKQCX4ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297263;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/s8NCWj6yrGba6EREWd5lqwOQgNI+d6hVUK3vV03LbY=;
+	b=tjoXUSTLiz6acMA/JmDxekC37nPaZ2wHMv0lElgtbpUrr7Anjupvde7KqOO9IQfNyrKX
+	 TZZElGCL5mKdxKS4dyqlw36KX56vPvLzeNvz/93zfA5TOGmnpn1G87hulwtm/c6YhaWf2
+	 +Cm9P9jtU5advSYlThxTNs6ZPtnrGwhrCLJGYZxz7WZiktaMf2D77OWH+10qiqmoZhPBa
+	 AulaEktvU5xuoXC6uTLI8YztfCmNYAfHfOH2/b+qiVSpoy2UBx4m12NE9ayKuQQRpuiTF
+	 DqwKEs3VGd3yCqCR7oZ2C7NsoJcMo+4yg+WyX3U6h73VBh0dZEH6r57SUQQJarH1+ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4zc9ran;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwvklr6Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8245F606A322;
-	Thu,  3 Dec 2026 11:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8AA5B606A32F;
+	Thu,  3 Dec 2026 11:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4zc9ran
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A49431F000C1;
-	Thu,  3 Dec 2026 11:27:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwvklr6Q
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E9B541F000C1;
+	Thu,  3 Dec 2026 11:27:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297261;
-	bh=Q+G/Kk84xbGKDvqx7RuGX+J6IA4a1daK908+jhRztpo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P4zc9ranue4kgO33LLgEKKDNft795WIrH/zENK7i5duXUIymlVa9La/bkqbSmlHTT
-	 gVVefBqLb+BR8M/z7E6Z3Bpu4Td8gT2INFA22aLrVa5ltCUCYC6ZMLXT5phHBQ2J3E
-	 emLbgK7pg4pJIxQPnvrdz2wrUU7JEZRkY0Su+qBHm8Luhw4QUfg2SJin1cqYT8JkwA
-	 ZTQoDdjec1YuLLYihdMcNdTXUhEjmDL094IO/q6xA2QFRdaut4bMPwYNdsJHjLs4EX
-	 INYyjgAY9mAiLh8QQX7n37e/Ad9zPIlhNr1Y/ZYmXJrvNybAuICNd61KE5V/hH9yqo
-	 QB2E0jLxmK1Zg==
+	s=k20260515; t=1796297263;
+	bh=/s8NCWj6yrGba6EREWd5lqwOQgNI+d6hVUK3vV03LbY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fwvklr6QbEk+KwqFQKURI0ktbFdvskefO3NKPQG26JaFZHukYszc590o9xUBMhITs
+	 e8e+13Q/NtTbMvK8b7O2OKbkv9o7ugv8kqF52SZZbYYa5NJQtYcn70LKxeJnluBIsO
+	 WsQNB7odRmoZblE/vzLyXHaFPQLqoOX91d31Ns7283sc0QsR6TlKL45jjIdeVHC3cj
+	 +aDVOJI6I/aLw4eewd8vfnSCXFN5aVLW1H3UT5nJq4Z1OJmTw1wwysVyuN9YLE8rvz
+	 8SJ/K4FVIpKu1a/8/4Zm3g0QZV3WbApsLDzvkx7ZAQNku/w/zeXwCqi9wNXn4G9yuA
+	 v9vwnUs3YYMxA==
 From: Nicolas Schier <nsc@kernel.org>
-To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Masahiro Yamada <masahiroy@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261016-topic-dtbs_install_fix-v1-1-8cf50b642cba@oss.qualcomm.com>
-References: <20261016-topic-dtbs_install_fix-v1-1-8cf50b642cba@oss.qualcomm.com>
-Subject: Re: [PATCH] kbuild: dtbinst: Create destination directories before
- installing
-Message-Id: <179629719317.515545.4553738373435504192.b4-ty@b4>
-Date: Thu, 03 Dec 2026 12:26:33 +0100
+To: Nathan Chancellor <nathan@kernel.org>,
+	=?UTF-8?q?Guido=20G=C3=BCnther?= <agx@sigxcpu.org>
+Cc: Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] kbuild: deb-pkg: allow to set package name version
+Date: Thu,  3 Dec 2026 12:27:01 +0100
+Message-ID: <179629721003.516212.6646449481179836981.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261025-deb-pkg-v2-0-8c33a4ac18ad@sigxcpu.org>
+References: <20261025-deb-pkg-v2-0-8c33a4ac18ad@sigxcpu.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -64,33 +62,24 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=749; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=8pKYH7eJtRyCS5pMMxHmepg3XNuJuVK0TWqy//hFXg0=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrEVHsRZMhIYL9HKP2dEPa/XGVwUa3xDz0aY1aP
- 8ovzxzfgLyJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxFR7AAKCRAHUgpwFiYS
- aRsbD/9r6ovoO5J6751iCpVl5OvNzsM4Dyc5KVXyN+YaBwYh2doF92OZvrZfZbYNK1ygGH0JM61
- SBDzOje7lhwuolGDs2xXUXhp6KwPtn60OdAXryNxpzaogLVj9MQR/fqsYppmigqOHtqKV8vv/NI
- rcBj0KqkEUscXTE1gEPIFzi+kvWffqlpSlbnKOpU3zKG0gdwRDq2agTJXOdDLRiIFjOg+flq8CW
- 5F8HMWHaYTQD219sMjHWOfnP2IDVn+3ebMU8NEeIcTiFGnaGr4M1VVerhQ0AiYjU9AuK+mixTKC
- kTW4ho2Wa/jsadGOmBu0GldDGT2LmX/Hf9UHHqZ+c8NWc4C/SsSrAeHweVbp0Iy16Nwbpa2VOTJ
- xF03EIWevDTzcHH9Zg7GGWyExYrd28NrhXU+5PnLikh8oWxDJrEPrIdAL8oO9Qk5zSzcsJHEoV+
- UOy/X54rZEQQRc7Ycrak71HRRvRnIQX6GbaH8LYAGjTJtuKn5pu1ymraP+IEGDcIveu9Qa98gIG
- A+aGi5TTFmcCh2U5nfwFGj3aYMR5uyNe7woNA//s2aC59bghw7+JRgPdXO/1zRXdixF3BTgt5Tv
- 6oMHT6E3AZTuj8a9Xhj8uohTz+xsEqkGdc7Fy4wl+ZBYI5WQrWBYwJDpFC9lS2fFSOEkSx2D3Xv
- jONsuKFsNvIaHbA==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+Content-Transfer-Encoding: 8bit
 
-On Fri, 16 Oct 2026 16:40:01 +0200, Konrad Dybcio wrote:
-> kbuild: dtbinst: Create destination directories before installing
+On Sun, 25 Oct 2026 17:46:34 +0100, Guido Günther wrote:
+> Instead of hardcoding ${KERNELRELEASE} in the package name allow
+> the user to override this.
+> 
+> This can be useful if one doesn't want to accumulate different packages
+> for every commit or micro version bump by setting
+> KDEB_PKGNAMEVERSION=7.3 or even KDEB_PKGNAMEVERSION=stable.
+> 
+> [...]
 
 Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-[1/1] kbuild: dtbinst: Create destination directories before installing
-      https://git.kernel.org/kbuild/c/63469804
+[1/2] kbuild: builddeb: Use ${KERNELRELEASE} consistently
+      https://git.kernel.org/kbuild/c/cf22725d
+[2/2] kbuild: deb-pkg: allow to set package name version
+      https://git.kernel.org/kbuild/c/37acb129
 
 Please look out for regression or issue reports or other follow up
 comments, as they may result in the patch/series getting dropped,
@@ -104,5 +93,4 @@ issues are found.
 Best regards,
 -- 
 Nicolas
-
 
