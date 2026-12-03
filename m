@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323720;
-	b=gj28h1i7Tb+tqENJDY550y1qjiB/DKhDZwS1inpS8VfMS1dUTuj1IUBoyw0oDxUP3sqk
-	 GdvkxWEztFrk4w4unutmrFEC3Gi/WCVHM0w/JvGBxSloqMLSlGM7G6JbKfo4S1h4T4QUy
-	 wvhmQhx3qL3igJRv9/Eea1lp+TPGnOemTuskCdi0b7b4EUaxwJ9jXpi7UKmZzdIyIvNXh
-	 hKcKNr7DQIqgvk57aOil8mhsz9cDJ8MXdiLcACzuhvE8QTbmUNOwpY/X1oltIu7xSShKu
-	 QyjaoTLzubA+HCqiYVeEr1mtg85lHrgzh4sfhn4vDBfU8nkHYn/h5q1OiV7QX2Xt1+w==
+	t=1796325505;
+	b=Ox/mZ6nQW7VQrJnEotXkgqG3+jJD7Cm+ePa7ZEoPWts4JO9ZEZFuFnMnGsbXXh1iR2Cg
+	 dmYjPIcVIypt4sFhFSdNUW9p/EoDTCUfU8OL0oij5OpyGEVwxeFT8n3Uj3aPiQ6dfvjVX
+	 /HAsIUrrML1b/IE+E4g2UjF5B0dEi1TphQQUNBWsH6jq2Rlu+qi8PgW33QWhZcDSkkMer
+	 ewkmdSz1+PgmL7ClQaqcCpXU7AhJ9feDzot6a2PmGEW/5p/ImcIr29UTGq7HkpCCjQpOr
+	 tFofOrxn4sg/XRyFyYUlIrX/1pIsAAo9TRytCaNB98nm/ZHhsdF23FKYp6nHv0oQ+9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323720;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	b=iBFXkwb0V4MKo4jiN8c1xupBWLxXQh2hCpPglJlvlHkaRoMsRxPtZYOsGDly4b0xAULl
-	 m4s54vv32rwRy0VnB21XWoyL9jlpMNHfN3/iTGWakkrc+5SFNIg3hlqW1k0qX45BEnwHp
-	 GYI20CxOMZlM15pgTaIPGjJEQTl054hmbEo4VJa9gBMQ5GySXv9NH6uiV1RfFkedTDpYo
-	 ViXyvHuZ6Ks/EboEp6OUoIhP6f1hWz+xv56IxoqkfhdvHEMsFHxD5WOa4Q6gVBPX7KGFa
-	 9av+JUaokrQhb/S5ZzvIwznmHoTT4iaQ21iq7xaI8nb0NSEuO3zL6uL4iiNW7Si/WhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
+	b=havjoL+455FVjfMx5xkbyEgTtb05BPbANlg3AGG//qJ+U3vk8H2r2yUtvMRStIw4ZoFO
+	 njoI87GapEsVDL4id/OwwHK+anEMtWrUlNZCtsvase0EoagDdPKNAl5VnOCwtafrxek5Y
+	 CVMfod37f6LNsADlfpBDZqPqxo9S9laAFIXJ0FcDevM64S7GSS7SqBeWkbIcRsXjqnLnc
+	 ad6wCB+j0sHBidrOaGuiY+KtjibwxQRVsKnkss+eeQ01pD+eqrrF7arYQug6REXUgOftV
+	 BBaJMgmP4saNAs17bJJ+8EYdax1FO+PqdTrd0r9X8RlnAF0zO16SiIj/rF0Gv1Rkv+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elsk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HomOZPPd;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93259606A322;
-	Thu,  3 Dec 2026 18:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E247606A6A1
+	for <linux-kbuild@vger.kernel.org>; Thu,  3 Dec 2026 19:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E247606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elsk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2891F00923;
-	Thu,  3 Dec 2026 18:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323720;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	h=From:To:Cc:Subject:Date;
-	b=bzJQS2qGKoQkjRS9i87icDq2jHRhtEyYVwrZJQv9EkTen/1viQK0Na0LwOrTsmNs6
-	 XSDWPCYgpshI1y1/FPGNO1bKC+91trxZD4yKlzU9MO4KGEt5op+xSZJeps35LYv10q
-	 Ss36yMVM7u1JjComhR/R1VtHQscJpFlOLQuZdpNpM8+WTHDRkwn7OeS9mMHYQ+kDvA
-	 JTxWmXJdS0qibqJBdDLQNVGb9w9i56vgJIDP4zgDvo7aXdDIk7oTvc4WlU0bTRBZFY
-	 ogJT6U8QXyf4V8gEdJb3hO7/OuQ8DwHj6kH1D8bs8y2Of4u8/zg+0W4RvvsJxWp0A1
-	 FoB2V5tyIM4lg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	Dan Rue <dan.rue@linaro.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kbuild: sort the config fragments in kselftest-merge
-Date: Thu,  3 Dec 2026 13:48:37 -0500
-Message-ID: <20261203184837.390792-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HomOZPPd
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4dc57e2a3f2so284742b6e.0
+        for <linux-kbuild@vger.kernel.org>; Thu, 03 Dec 2026 11:18:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325504; x=1796930304; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
+        b=HomOZPPdsc53TItAyBRgs6gUbeyplOjj+V794Unt6KWyldeLag2onE4uT1JjMkU1zN
+         KOab1dchEjJfXZc1EV4ZxFhjQk7Z1oygQZNnof+crJMPEhoIBbZtWBcmYCr4RzbZfWaR
+         A1J8+kJHURMEB3aEMlo6hwH0F5vRliGQGLLvrQU6jCkbq8IB2pa/HP/5dZ49/K7l3ers
+         TargKO9mAcQHqw8uO0xxvdXNdVdP2sMeOWeifK9WDsEvYKvIr5P7Y0km90ckPeOIOR/6
+         0GVqoQHbzPGPOC8QMSVpIX36C4BMo7lQjewtrp4QPFDpxwJjNCEMgUx/CzpIeOvisZ6s
+         a+FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325504; x=1796930304;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wF6fEfU7/FAzBEIv/hGC9dKQaC9subpPbeCBbCmKngA=;
+        b=qJDqHyRWeXfOEm7EOOhMeNO9WxI6g5Hy8khOenH2+jNnchgJn38xVzJRwe6puhco+0
+         /vw/jxb8lwZiUDZuOlqVC++1E62DubZBA/g5nQ3/EEsK7TLEo+cOhs/xW0czSc1TjXYl
+         RPTA80s90HV4btcflSP59sVAjQB5miANoVbwHhUpv9lxbx9ljt10UTUetSk6a/g1hZ2C
+         ThTi+nSWNAaep0ynSW9fFJ+22XpIBzmNshopoWkzHbLPXW/RVQm4M6Omw88lKjfWXdr3
+         4455IEmlDavU2NvNuaPHhpVKWpikpzMZ6ztauMKAgXHYIvt+Pn1UMyEX+mtNFUJykFFP
+         Mn3g==
+X-Forwarded-Encrypted: i=1; AL+hErGHCtlVeKYtKL6yOXs11nz87QyFg1OmPjqSY6nwA+yf/nqU8gjss6a4axJFeslzOwuXew1Ra0+AxxuSXMc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TTrjih7/YwaIW6UzQeyJEISQWUFU2p8rRyL5BcAkJm6EQyUP7
+	cKkek5C6KPpB2hrqRSqAA503u9GWVHqLekh2F4LhkppSJI5lcCkDY/rZuOqxs4UEmRHhsbfWqw=
+	=
+X-Received: from jap26.prod.google.com ([2002:a05:6638:a5a:b0:619:60f2:6a27])
+ (user=elsk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c2d3:20b0:70d:dc1f:8886
+ with SMTP id 006d021491bc7-71b39528bc8mr29401451eaf.19.1796325503912; Thu, 03
+ Dec 2026 11:18:23 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:18:20 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -61,66 +75,63 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203191820.2576904-1-elsk@google.com>
+Subject: [PATCH] kbuild: serialize scripts after scripts_unifdef
+From: HONG Yifan <elsk@google.com>
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel-team@android.com, 
+	HONG Yifan <elsk@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-kselftest-merge passes the selftest config fragments to merge_config.sh
-in the order find(1) returns them, which is the directory order of the
-filesystem. Where two fragments select different members of a choice,
-the result depends on which of them is merged last, so the same tree can
-give different configurations on different machines.
+When CONFIG_HEADERS_INSTALL is enabled, the prepare target depends on
+both prepare0 -> archprepare -> scripts and headers -> scripts_unifdef
+with no ordering between scripts and scripts_unifdef. Both targets
+invoke $(MAKE) $(build)=scripts concurrently:
 
-Two choices are affected today:
+  scripts:         $(MAKE) $(build)=scripts
+  scripts_unifdef: $(MAKE) $(build)=scripts scripts/unifdef
 
- - bpf/config.aarch64 and bpf/config.s390x select HZ_100, while
-   net/packetdrill/config selects HZ_1000;
- - bpf/config, exec/config and ftrace/config select DEBUG_INFO_DWARF4,
-   while vsock/config selects DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
+Because scripts/Makefile lists unifdef in hostprogs,
+scripts/Makefile.host adds scripts/unifdef to targets, causing
+scripts/Makefile.build to include scripts/.unifdef.cmd as soon as
+scripts/unifdef exists. If scripts reads scripts/.unifdef.cmd while
+scripts_unifdef is still writing it via fixdep, make aborts with:
 
-KernelCI builds its selftest kernels with this target. Its arm64 builds
-of v7.4-rc5-100-g0810bd27d7bb and v7.4-rc5-103-gd06ce6f1eb5e merged the
-fragments in different orders, and the two configurations differ only in
-the timer frequency: HZ is 100 in the first and 1000 in the second.
+  scripts/.unifdef.cmd:1: *** missing separator.  Stop.
+  make[2]: *** [Makefile:1400: scripts] Error 2
 
-Sort the list. The Makefile sets LC_COLLATE=C, so the order is the same
-everywhere. The shell glob that find replaced was sorted as well.
+Make scripts depend on scripts_unifdef under CONFIG_HEADERS_INSTALL so
+scripts_unifdef finishes before scripts enters scripts/. Keeping the
+dependency under CONFIG_HEADERS_INSTALL avoids building scripts/unifdef
+when it is not needed and preserves "make headers" without a .config.
 
-Fixes: 6d3db46c8e33 ("kbuild: teach kselftest-merge to find nested config files")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Bug triage, instrumented reproduction, and patch drafting were assisted
+by Gemini.
+
+Fixes: e949f4c2d6a3 ("kbuild: add CONFIG_HEADERS_INSTALL and loosen the dependency of samples")
+Cc: stable@vger.kernel.org
+Signed-off-by: HONG Yifan <elsk@google.com>
 ---
-Based on mainline (d06ce6f1eb5e). It also applies to next-20261202.
-
-Tested with arm64 and x86_64 defconfig and LLVM=1. Merging the fragments
-by hand in sorted and in reverse order gives configs that differ in the
-HZ and DWARF choices on arm64, and in the DWARF choice on x86_64. With
-this patch kselftest-merge gives the sorted one, also with
-LC_ALL=en_US.UTF-8 in the environment.
-
-The conflicting fragments are not changed. With the sorted order both
-architectures get HZ_1000 and DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
-
-The two KernelCI builds, with the .config next to each log:
-
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b1087cd37f1074a9a2871b8/build.log.gz
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b10cf3037f1074a9a2b95c6/build.log.gz
-
  Makefile | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/Makefile b/Makefile
-index 3bd24ea8ff893..2327a97a061c0 100644
+index 5aac6f1b011e..787e041b5d7e 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -1657,6 +1657,7 @@ PHONY += kselftest-merge
- kselftest-merge:
- 	$(if $(wildcard $(objtree)/.config),, $(error No .config exists, config your kernel first!))
- 	$(Q)find $(srctree)/tools/testing/selftests -name config -o -name config.$(UTS_MACHINE) | \
-+		sort | \
- 		xargs $(srctree)/scripts/kconfig/merge_config.sh -y -m $(objtree)/.config
- 	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig
+@@ -1518,6 +1518,7 @@ endif
  
+ ifdef CONFIG_HEADERS_INSTALL
+ prepare: headers
++scripts: scripts_unifdef
+ endif
+ 
+ PHONY += scripts_gen_init_cpio
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
 -- 
-2.53.0
+2.56.1.915.g69d5ec7298-goog
 
