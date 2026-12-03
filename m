@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338202;
-	b=2Yx4i/dIcZ3xVMnDRCUVQf0P9xq2Ih5/i2BkKvo9kAa/vRhu0NurwDkR0h6kxooxswj0
-	 k0uFDvC4mhma0bDyZrmwXiNSwCYQgLYQeEzKE6KKNU7cuYVmbz4R3fP+aDsvoeNfkAKdT
-	 DzhWS4a0sQdEbR5fSSa9OhVIsyAHxqlWqOfcTcJoNybImF5vgL3Xsm3/X7iWBU/R5NMzK
-	 73MxEEM4Ahj6MncZXAAMEmn6oy75NyjB0TSxxia4OjMdfQeC3CMfNYukgcVONm5wCLgBc
-	 he6W/HdO42LS81xel+0rFPQkJRlBb9nCDFlWlSzkYbeZyIFPWwPEIe95ETx0qEI9cqQ==
+	t=1796338205;
+	b=A08OO9XfxaYnQMaCNi9izeSp2A01YZ0RMfDSTpn41E4jlMgJzpzoJWIe85bN2PpLlOp7
+	 yH92pJSc68LYBd1LdMg74gheC0pbSjFcdtrji9zOxkrZLtjaIj557uMe322yjsqwrTAXz
+	 KFO36QixuN9MVV02RCJOe8jTlt+PYTThM8OP/b92aE/30SRaJhohXu5h2U74U/I+/fLDJ
+	 nuEp4B48lekIzCzaHPH00+ilRFdbgovNeWQ+8OY3c+PjckC0yZZC/8460AL6qxJsNijYP
+	 1Z1RizVWu89ksRC5mz9TkXf7xKzPevEnVfeE8l6YqGkcX51M01kcK3BrvbEFfdL9nXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338205;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Mg9qvLyrDbepw1d1qc4IVw65fBLMB8EWC3TB5cv5+hY=;
-	b=1Ci9vbrmEXBV8lpR9o+4RS2YPv72etsrqAsPM7qk2YxlOH/1UPmgnrc6lcdPsXhF+WAo
-	 83Db1XGdmtFI2oJZGAd3XGucULJ785NyGn+yjzDei7zzvConTuvwea648ePx68saygL98
-	 4jhCKTSAZBQZAtoz0o5DyfKxlnclD2fjAtOcgc0hTC4Etxn/Q/tyY9JpDjhhr3MN2eeY7
-	 ePknxc3nRUtDfqy/Px5UN1nl+W8qWA+bDqu7sKrWkOTbEDvBAI98hAGKXEFPuhStV93u7
-	 dqfSU50Kv4OUXMSXdRuA55aN998s28jzS5PAC8JXQa/A41ECsv4Jansrm0phKppJuMA==
+	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
+	b=mv63MZuWzn9t+tqfWlI4CyObff/TyLjQD34ls1TjYHEt0TyYV9RrACuAPV8zlQCp876o
+	 RylChEQ+F/sanBa1apRjAD8yMkGDLTnFa5508nvCRlfWSzcj24Gm/YPqiohCXMtRehgwJ
+	 x3hhrGgdEsEo/IMIN9ILyo99+kDoQVrFyg0bSQMee2I0IOP87V/HU59M+VZ2sA8ss0hU8
+	 2RZ1TfURnoJ/gLvOCnIKuTPukW0UpHmOv4NcRJq5yBPzD02U6ljM3DeQwv1hSvxqnknO6
+	 +BJg2deuNS2mR1kLmZ/5fH3vOCXKSatfajXYc9fFEVDDPCX+QNvx6KyNG7GgQvK8TJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XwrlV9cw;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="bX/fnwr/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bjreO58F;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="/F6J+071";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A67606A32C;
-	Thu,  3 Dec 2026 22:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A67606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D333606A689;
+	Thu,  3 Dec 2026 22:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D333606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XwrlV9cw;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bX/fnwr/
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bjreO58F;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=/F6J+071
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796338199;
+	s=2020; t=1796338203;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Mg9qvLyrDbepw1d1qc4IVw65fBLMB8EWC3TB5cv5+hY=;
-	b=XwrlV9cwxJsTfVx1GHDaB4AVAwQ/BnzhgLimC6rokW0bwB9RGWl2FiB7e6Tdch7iYRiBPT
-	7cZj5ctScjZdNqxuojXAPI1Ty5FyLGvSrsUv9qsFHC8nvGffzqPA8hnAPGiD6daLlu/P3D
-	C85AAqPzWGBQh6x2Hecz195pMQnWnvgwpAGTGScs7GqDvsAM0y41C3sc+hd/NU0CedIWRV
-	JFmX8KQcGPooVifDnt+YRUDTzC04fT4FoDTiaHwEBgwFEk8HMDi/IxwV7sOFmxCWBBjSdm
-	1Lz049HaCX/P4MkIEVf9iPe/87sRXua/cyEllZfcmOzpsIOxJMNOWrP2EcCPVQ==
+	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
+	b=bjreO58F1vd9rgxm1vQdUHwLyxiimltc6TRmPfvK+ZshrwwGu4EL7xYJL9TeeH2t+P6+NB
+	GrEEv/yea/+VioYoYSS3aVQbmdGIw28T+2gNFGqHLkOfLYYVMgDlmW1ZM8S+diYw1T5mmm
+	zG1Sx3EwfYs798TiOcgzoGATzlU17bCswHcbGuRpLzjTbQzXZAYpEj66uOtnUMdLMvhWi6
+	qNsswfdJA1HwDZNxCzXTxDkyd2mvWXBLA4aQmWx29UoRmXOhbyCrhw14cxGDpHfW+GmLq3
+	jPZggXq5f7VWN4u+XG65IeuNxG9WNluMGExjDjh58YYLg9A0FNyPrbWFfmP/Cw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796338199;
+	s=2020e; t=1796338203;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Mg9qvLyrDbepw1d1qc4IVw65fBLMB8EWC3TB5cv5+hY=;
-	b=bX/fnwr/8Qtp1OrTe8NFrrVfpftrZLjxrLMsOAeJDF8aPzUzGVyTwZ7zDnVvxbpTVtJEdV
-	3L8Ut5LcNPmh1aCg==
+	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
+	b=/F6J+071OF8HsQNyME4r9abaEmdXM8nrD7zRqFlz82NQlOkVWNdE8Zy/XXwlgOF2shvHtU
+	vQQihbhim+lKILBw==
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
 	Julian Braha <julianbraha@gmail.com>,
@@ -77,9 +77,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v2 10/11] kconfig: Introduce auditconfig target
-Date: Thu,  3 Dec 2026 23:49:11 +0100
-Message-ID: <20261203224916.118064-11-darwi@linutronix.de>
+Subject: [PATCH v2 11/11] Documentation: Describe auditconfig build target
+Date: Thu,  3 Dec 2026 23:49:12 +0100
+Message-ID: <20261203224916.118064-12-darwi@linutronix.de>
 In-Reply-To: <20261203224916.118064-1-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-kbuild@vger.kernel.org
@@ -93,65 +93,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an auditconfig target to check the current .config against a selected
-kconfig-audit policy.  Accept an optional overlay through OVERLAY=.
-
-Use kconfig-audit to perform all sanity checks.
-
-List the target and its usage in make help.
-
-Example usage:
-
-   make POLICY=preempt_rt auditconfig
+Document the auditconfig target, its POLICY and OVERLAY arguments, and the
+diagnostics it reports.
 
 Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
 ---
- scripts/kconfig/Makefile | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ Documentation/admin-guide/README.rst  | 29 +++++++++++++++++++++++++++
+ Documentation/tools/kconfig-audit.rst |  3 +++
+ 2 files changed, 32 insertions(+)
 
-diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
-index 5baf1c44ffa2..b216761c534f 100644
---- a/scripts/kconfig/Makefile
-+++ b/scripts/kconfig/Makefile
-@@ -125,6 +125,28 @@ testconfig: $(obj)/conf
- 	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
- clean-files += tests/.cache
+diff --git a/Documentation/admin-guide/README.rst b/Documentation/admin-guide/README.rst
+index 77fec1de6dc8..6f78988d4005 100644
+--- a/Documentation/admin-guide/README.rst
++++ b/Documentation/admin-guide/README.rst
+@@ -256,6 +256,35 @@ Configuring the kernel
+       should probably answer 'n' to the questions for "development",
+       "experimental", or "debugging" features.
  
-+auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
-+auditconfig_overlay = $(if $(OVERLAY),-o "$(OVERLAY)")
++Checking the kernel configuration
++---------------------------------
 +
-+list_auditconfig_rules =						\
-+	echo -n >&2 "Available POLICY: ";				\
-+	$(auditconfig) list-policies >&2;				\
-+	echo >&2
++The kconfig build system can validate the generated kernel ``.config``
++against a selected rules profile. Running ``make auditconfig`` prints
++usage information and the available profiles::
 +
-+PHONY += auditconfig
-+auditconfig:
-+	$(Q)if [ -z "$(POLICY)" ]; then					\
-+		echo >&2 "Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig"; \
-+		$(list_auditconfig_rules);				\
-+		exit 2;							\
-+	fi
-+	$(Q)if ! $(auditconfig) list-policies | grep -qw "$(POLICY)"; then	\
-+		echo >&2 "Unknown POLICY profile = $(POLICY)";		\
-+		$(list_auditconfig_rules);				\
-+		exit 2;							\
-+	fi
-+	$(Q)$(auditconfig) check -c "$(KCONFIG_CONFIG)" -p "$(POLICY)" $(auditconfig_overlay)
++  Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig
++  Available POLICY: preempt_rt
 +
- # Help text used by make help
- help:
- 	@echo  'Configuration targets:'
-@@ -154,6 +176,9 @@ help:
- 	@echo  '                    default value without prompting'
- 	@echo  '  tinyconfig	  - Configure the tiniest possible kernel'
- 	@echo  '  testconfig	  - Run Kconfig unit tests (requires python3 and pytest)'
-+	@echo  '  auditconfig	  - Check current config against sanity rules specified by POLICY'
-+	@echo  '                    Example usage: "make POLICY=preempt_rt auditconfig"'
-+	@echo  '                    (requires python3, PyYAML, and jsonschema)'
- 	@echo  ''
- 	@echo  'Configuration topic targets:'
- 	@$(foreach f, $(all-config-fragments), \
++For example, to validate the current configuration against the PREEMPT_RT
++profile, run::
++
++  make POLICY=preempt_rt auditconfig
++
++``auditconfig`` reports kconfig options whose values do not match the
++selected rules profile. Each diagnostic includes a severity, such as
++``FATAL`` or ``INFO``, plus the suggested configuration change.
++
++Apply the reported changes as needed and run ``make auditconfig`` again,
++against the same rules, until no relevant diagnostics remain.
++
++The ``OVERLAY=`` parameter specifies an overlay file whose rules overrides
++the built-in mainline profile selected by ``POLICY=``. It is intended for
++distributions kernel packaging scripts, CI systems, and board support
++packages.
++
++For more information, see Documentation/tools/kconfig-audit.rst
++
+ Compiling the kernel
+ --------------------
+ 
+diff --git a/Documentation/tools/kconfig-audit.rst b/Documentation/tools/kconfig-audit.rst
+index e83eb56e43ed..7c1280e7e352 100644
+--- a/Documentation/tools/kconfig-audit.rst
++++ b/Documentation/tools/kconfig-audit.rst
+@@ -37,6 +37,9 @@ Example invocation from within the kernel tree:
+    ~/linux$ make defconfig
+    ~/linux$ tools/kconfig-audit/audit.py check -c .config -p preempt_rt
+ 
++As described in Documentation/admin-guide/README.rst, the checker is also
++used by ``make auditconfig``.
++
+ External dependencies
+ =====================
+ 
 -- 
 2.56.0
 
