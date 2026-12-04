@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424610;
-	b=44Un/Po/Htsjcy6K0KNTiLAGOU+SjLhVzHau6v4OIfnzTUUBO5w9HDKBimvhQbEM7C9M
-	 mlts8ZW/tbyG5gU2BP6Ey5RjHe8jVYP0HVJzV2lgxooqnz3v3lbc65BhKQvDfY3qzTbpw
-	 Zts35LBi543T45dnVgNhb/+1Ourq+vH/4gL1pD1KxEzl/SHQYzxcNi/7LF0Mb3zQuTrqN
-	 y3UnDTkT8C97XrfRxyIpFuQIUp9CejyqETB8901MbvaMPgN4u7uPtW0KwzXCvQvSITTMf
-	 h7Igjxo2d8XY3XvnRnnq4S/Hujel7Sz5dS9pX+ixm+Duc3IBIrB8SXrkn/aGR1ma3Ew==
+	t=1796424611;
+	b=NlpUDRxZJHbzHQEjlguYM90EIIKOn27XGVATZN1Ym36DIbjEkZq4CaY0ATTO1uWXl1aM
+	 Z4/kczw1mIM/DqZ8oXkXJnLJprESY7A68qjJLpFIFSGsA3cYw5eIbWt0HGljzAVKGgMKJ
+	 kd5AeQd5LOC3XQIyWeLOooXVXN3+qrop+ej+XYVtOv6g3Np2MiU9KuQ5WkwHZsFnxupHs
+	 oPRdSQV+zgvNsMB97peIGen7rfgxgwuxqSUx0ui7T8DQAa6FXgg9i5WECJ6yMJPxC8bV6
+	 wVBXR+iun4n6OvqpARa9tM3JWDwQp494Zv/NoTRXvy4RXY4flBXo0qSPCwxMYilIPMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424611;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IdISLaEap3kUAyuLTo5FHLi+1sMRqGZKIrEiFqstnAA=;
-	b=W27q2k/JVisp9HUS5sKtURenN3khcY0EqRkygrqdlZZiKLyrV9XX6QfL7cnsPbghKS5f
-	 oS8ZTyVIu7kwlfLwvHdKigWMcp5GX1bD868owGWLQncUsS5wHc+wH95EFexeZzg6Svegw
-	 V9nwOOhVfwjHVCD6COn8sXr7uWte06teVwYioSgf1FcAlEx9XoQhpc2rTgAwHgaveL6vH
-	 Yo/l/aPHsqftDgEt1eW0mCoI026T8yxc793cViu7KFJJohEXQmXPbYhPPgPhkjgoz2qOR
-	 1dEG8qJ5t9/D64Jqwaqj0daNRtly4SvI7+4Fhh2KIr1ofIy7+4RbZMYOH9rwjL7K6/Q==
+	bh=yWCpaMneHFRgEi1ni+2xMm6SMmG+ObVCZ8g7OKdgJds=;
+	b=hWYgY7lSFVtEY4dgLnYa8EC8nkyJfnMNDXt4t614VuiRBVFVaJXBQfxqeptScO+k0ME2
+	 UufSk0vY0f6PpY4M3/tBCBzl2EqKWYSA5zsZlPh3y3PTyK9fU0ACNnvvM3WUnRLz733l2
+	 tT5ln2st1K+QGJeX4VS458U8knnmYiPgELRKnhqTQODzY6ARy9461BuEwvXmwSX6MTluR
+	 8xUqdFT+h+fWbLFGaPitg/4UgqbCevk2wiwAFOU/o4okeeApI2RrW2qLYcMLobUcZNFGm
+	 duJYIyNcX2o+YKlBENyRE6F279VLGuSsp0Xk5vZKnK6EDbA+oGeRW1kNvzaWz9ijAmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oA7TNwkb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0GO2r5G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2EA606A339;
-	Fri,  4 Dec 2026 22:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E2E606A684;
+	Fri,  4 Dec 2026 22:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oA7TNwkb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F1B1F00936;
-	Fri,  4 Dec 2026 22:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0GO2r5G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EF91F00A06;
+	Fri,  4 Dec 2026 22:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424610;
-	bh=IdISLaEap3kUAyuLTo5FHLi+1sMRqGZKIrEiFqstnAA=;
+	s=k20260515; t=1796424611;
+	bh=yWCpaMneHFRgEi1ni+2xMm6SMmG+ObVCZ8g7OKdgJds=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oA7TNwkb8Odr3b3mdOEDKkmlIh1SVM+YGe2rw/YqC/UcBwz9t5pt+Q+eu499ue+jL
-	 OLqHU23/gmaEOXRcgDAHadKkAtCSyFi7awWaZRb/KFVR04/DHr3mYfhjug+EQVcrJu
-	 qZN5lLyg/JJj6szmus99aNEHl41VfmFQ/A3TFbCzqq7KXObAfiq9IgjqnRzGpMPZqo
-	 VIHDyuKnwmWTSg1TC7NbvD+WJrijFLnDtzYmjvfV3ZOjaeIWTITpPr8fUdjjTqXwLj
-	 Xa2JtzW1qc8IesKiNO3ce9hLLgIRNSyPW5jw6XqlD6aRleIqYBCIiTMeOmAXu49khq
-	 0rS2wpgvGJIiw==
-Message-ID: <sashiko-outbox-250774@kernel.org>
+	b=l0GO2r5Go/mJdfxSXWxoURLpOlLArBa+0GQbFuwki6Wp0GlxTB5p7MHZpTkDiOXp/
+	 6VVMYDHvHKBJ5CbAkySD5NGbY+rDx3XbSpTWZto/xJSDBfe9cYG8TjlG+RK3eZtD1I
+	 goSRXlXj77smxJSvDB8W9XUT6qp5EsUVNZF+YLQSWjBd0a+CcGFuPQjGzKWoPCwXY6
+	 bJR1cmMtxAuVqbm4k5IHDX/eZ8ymyqrxYtVa370vF2cHxt0cKhKcSwgLQPvEh8lQsM
+	 yqqOqMvq6kUIvgaIYX0NZHwWEvrOQHJO6Dmnn6CBZKc3nhZiCWtcY/f0TbGl00X7EP
+	 q4JMsK9jCJ6gg==
+Message-ID: <sashiko-outbox-250775@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/11] kconfig-audit: Introduce a PREEMPT_RT
- configuration policy
+Subject: Re: [PATCH v2 03/11] kconfig-audit: Add the configuration checker
+ code
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
@@ -53,12 +53,12 @@ Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
  Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
  =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
  Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203224916.118064-3-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-4-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-3-darwi@linutronix.de>
+ <20261203224916.118064-4-darwi@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:50:09 +0000
+Date: Fri, 04 Dec 2026 22:50:10 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -68,136 +68,170 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] kconfig-audit: dead docs_hint anchor for CONFIG_RCU_NOCB_CPU
-- [Low] kconfig-audit: SPDX-License-Identifier placed on line 3 instead
-  of line 1
-- [Low] kconfig-audit: unanchored CONFIG_NO_HZ regex in preempt_rt.yml
-  over-matches
-- [Low] kconfig-audit: preempt_rt policy flags CONFIG_SLUB_DEBUG at high
-  severity
-- [Low] kconfig-audit: preempt_rt requires CONFIG_EFI_DISABLE_RUNTIME
-  without EFI
-- [Low] kconfig-audit: preempt_rt flags DEBUG_ALIGN_RODATA and
-  DEBUG_MEMORY_INIT
+- [Medium] kconfig-audit: KernelConfigFile.parse() rejects unprefixed
+  hex values
+- [Medium] kconfig-audit: _find_pattern_rule_issues() suppresses
+  missing-match errors
+- [Medium] kconfig-audit: _map_pattern_rules() aborts on overridden
+  pattern conflicts
+- [Low] kconfig-audit: main() resolve() breaks /dev/stdin and pipe
+  .config inputs
 --
 
-commit 7aa69801eececedf40a26be60e739042d6c45696
+commit 0d8e21444fcb5c1a080849e8db605e829f900e3e
 Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-kconfig-audit: Introduce a PREEMPT_RT configuration policy
+kconfig-audit: Add the configuration checker code
 
-This commit adds a kconfig-audit policy file defining expected kernel
-configuration options for PREEMPT_RT kernels, intended to stay aligned
-with Documentation/core-api/real-time/kernel-configuration.rst.
+This commit introduces tools/kconfig-audit/audit.py to parse kernel .config
+files and YAML policies into an internal data model and report policy
+violations by severity.
 
-> diff --git a/tools/kconfig-audit/policy/preempt_rt.yml b/tools/kconfig-au=
-dit/policy/preempt_rt.yml
-> new file mode 100644
-> index 0000000000000..a9972e3c34534
+> diff --git a/tools/kconfig-audit/audit.py b/tools/kconfig-audit/audit.py
+> new file mode 100755
+> index 0000000000000..6ff4a56281ad2
 > --- /dev/null
-> +++ b/tools/kconfig-audit/policy/preempt_rt.yml
-> @@ -0,0 +1,179 @@
-> +# PREEMPT_RT .config sanitization
-> +#
-> +# SPDX-License-Identifier: GPL-2.0-only
-
-[Severity: Low]
-Should SPDX-License-Identifier be on the first line of the file?
-
-Documentation/process/license-rules.rst requires the SPDX tag on the first
-comment line for non-shebang files, which checkpatch.pl and license checks
-expect.
+> +++ b/tools/kconfig-audit/audit.py
 
 [ ... ]
 
-> +  - name: CONFIG_EFI_DISABLE_RUNTIME
-> +    expected: enabled
-> +    severity: medium
-> +    docs_hint: config
+> +            if val in ('y', 'm'):
+> +                config.add_bool_symbol(name, True)
+> +            elif re.fullmatch(r'0[xX][0-9a-fA-F]+', val):
+> +                config.add_hex_symbol(name, int(val, 16))
+> +            elif re.fullmatch(r'-?[0-9]+', val):
+> +                config.add_int_symbol(name, int(val))
+> +            elif len(val) >=3D 2 and val[0] =3D=3D '"' and val[-1] =3D=
+=3D '"':
+> +                config.add_str_symbol(name, val[1:-1])
+> +            else:
+> +                error(f'Invalid .config assignment: {line}', os.EX_DATAE=
+RR)
 
-[Severity: Low]
-Will requiring CONFIG_EFI_DISABLE_RUNTIME to be enabled cause false
-positives on non-EFI builds?
+[Severity: Medium]
+Does KernelConfigFile.parse() reject valid Kconfig hex values that omit the
+0x prefix?
 
-CONFIG_EFI_DISABLE_RUNTIME depends on CONFIG_EFI in
-drivers/firmware/efi/Kconfig, so it is absent from .config on non-EFI
-targets.  Because audit.py flags missing symbols when expected is enabled,
-non-EFI builds fail the audit even though EFI runtime services are gone.
+Kconfig's sym_string_valid() treats the 0x/0X prefix as optional for S_HEX
+symbols, and print_symbol_for_dotconfig() writes them verbatim to .config.
+An in-tree option like CONFIG_RADIO_GEMTEK_PORT=3D34c (from
+drivers/media/radio/Kconfig) will fail to parse and abort with
+os.EX_DATAERR.
 
+Explicit disabled boolean assignments (CONFIG_FOO=3Dn) are also rejected wi=
+th
+os.EX_DATAERR instead of being parsed as BooleanSymbol(name, False).
+
+[ ... ]
+
+> +    def _map_pattern_rules(self) -> PatternRuleMap:
+> +        """Map each .config symbol to highest-priority matching pattern =
+rule, if any"""
+> +        pattern_map: dict[Symbol, PatternRule] =3D {}
 > +
-> +  - name_pattern: CONFIG_NO_HZ(_FULL|_IDLE)?
-> +    expected: disabled
-> +    severity: medium
-> +    docs_hint: config-no-hz-config-no-hz-full
+> +        for symbol in self.kconfig.symbols.values():
+> +
+> +            # No matching pattern rules for symbol
+> +            rules =3D self.policy.get_pattern_rules_for(symbol.name)
+> +            if not rules:
+> +                continue
+> +
+> +            highest_prio =3D max(rule.pattern_prio for rule in rules)
+> +            highest_prio_rules =3D [
+> +                rule for rule in rules if rule.pattern_prio =3D=3D highe=
+st_prio
+> +            ]
+> +
+> +            if len(highest_prio_rules) > 1:
+> +                patterns =3D '\n\t'.join(
+> +                    rule.regex.pattern for rule in highest_prio_rules
+> +                )
+> +                error(
+> +                    f'{symbol.name} is covered by multiple pattern rules=
+ with '
+> +                    f'priority {highest_prio}:\n\t{patterns}',
+> +                    os.EX_DATAERR,
+> +                )
 
-[Severity: Low]
-Should this pattern be anchored as ^CONFIG_NO_HZ(_FULL|_IDLE)?$?
+[Severity: Medium]
+Should _map_pattern_rules() skip symbols that already have an exact
+SymbolRule?
 
-KernelConfig.get_matching_symbols() uses unanchored re.search(), so the
-optional (_FULL|_IDLE)? suffix matches the empty string and the rule also
-matches the hidden CONFIG_NO_HZ_COMMON symbol.  If a PolicyOverlay exempts
-CONFIG_NO_HZ_FULL, CONFIG_NO_HZ_COMMON=3Dy still fails the audit.
-
-Similarly, the unanchored CONFIG_DEBUG pattern below has no trailing
-underscore and also matches the hidden PowerPC CONFIG_DEBUGGER symbol.
-
-[ ... ]
-
-> +  - name: CONFIG_RCU_NOCB_CPU
-> +    expected: enabled
-> +    severity: low
-> +    docs_hint: config
-
-[Severity: Low]
-Does docs_hint: config resolve to a dead link for CONFIG_RCU_NOCB_CPU?
-
-With docs_url pointing to kernel-configuration.html, this generates
-#config-rcu-nocb-cpu, but
-Documentation/core-api/real-time/kernel-configuration.rst has no section
-for CONFIG_RCU_NOCB_CPU.
-
-Because CONFIG_RCU_NOCB_CPU defaults to n and depends on CONFIG_RCU_EXPERT
-when CONFIG_NO_HZ_FULL is disabled, most configs will trigger this rule
-with no working documentation link or inline rationale.
-
-[ ... ]
-
-> +  - name_pattern: CONFIG_DEBUG
-> +    expected: disabled
-> +    severity: medium
-> +    docs_hint: kernel-debug-options
-
-[Severity: Low]
-Should CONFIG_DEBUG_ALIGN_RODATA and CONFIG_DEBUG_MEMORY_INIT have neutral
-exemptions under this catch-all rule?
-
-CONFIG_DEBUG_ALIGN_RODATA defaults to y on ARMv7 with STRICT_KERNEL_RWX
-and only aligns .rodata in arch/arm/kernel/vmlinux.lds.S for NX hardening,
-with zero runtime overhead.  Flagging it advises disabling a link-time
-security feature on default ARMv7 PREEMPT_RT configs.
-
-CONFIG_DEBUG_MEMORY_INIT is also preserved when enabling EXPERT and
-PREEMPT_RT on top of standard defconfigs, and only compiles __init and
-__meminit checks with no normal runtime RT latency impact.
+_find_pattern_rule_issues() gives exact symbol rules precedence over all
+pattern rules and never consults pattern_rules_map for them.  Without
+skipping those symbols here, a policy that resolves an overlap between two
+equal-priority pattern rules via an exact SymbolRule still aborts with
+os.EX_DATAERR.
 
 [ ... ]
 
-> +  - name_pattern: CONFIG_SLUB_DEBUG.*
-> +    expected: disabled
-> +    severity: high
-> +    docs_hint: kernel-debug-options
+> +    def _find_pattern_rule_issues(self, rule: PatternRule) -> list[Issue=
+]:
+> +        """Check .config against a pattern rule and return any issues"""
+> +        wrong_type_symbols: list[str] =3D []
+> +        wrong_value_symbols: list[str] =3D []
+> +
+> +        matched_symbols =3D False
+> +
+> +        for symbol in self.kconfig.get_matching_symbols(rule.regex):
+> +            # Record the regex symbol match before applying overrides
+> +            matched_symbols =3D True
+> +
+> +            # An exact rule for symbol overrides all pattern rules
+> +            if self.policy.get_symbol_rule(symbol.name):
+> +                continue
+> +
+> +            # Higher-priority patterns overrides us
+> +            if self.pattern_rules_map.get(symbol) is not rule:
+> +                continue
+> +
+> +            if not isinstance(symbol, BooleanSymbol):
+> +                wrong_type_symbols.append(symbol.name)
+> +                continue
+> +
+> +            if Checker._expected_enabled(rule) !=3D symbol.value:
+> +                wrong_value_symbols.append(symbol.name)
+> +                continue
+> +
+> +        issues: list[Issue] =3D []
+> +
+> +        if Checker._expected_enabled(rule) and not matched_symbols:
+> +            if not self.policy.get_symbol_rule_matching(rule.regex):
+> +                msg =3D 'does not match any enabled kconfig symbol'
+> +                issues.append(self._make_regex_issue(rule, msg))
+
+[Severity: Medium]
+Can _find_pattern_rule_issues() silently pass an expected: enabled
+PatternRule when zero matching symbols are enabled in .config?
+
+matched_symbols is set to True before skipping symbols overridden by an
+exact SymbolRule or a higher-priority PatternRule.  If .config only has
+disabled entries that are overridden by a neutral or disabled rule, every
+symbol is skipped and neither a PatternIssue nor a RegexIssue is reported.
+
+Likewise, when no symbols in .config match rule.regex,
+get_symbol_rule_matching() suppresses the RegexIssue if any matching
+SymbolRule exists, even when that rule is expected: neutral or disabled.
+
+[ ... ]
+
+> +    kconfig_f =3D args.config.resolve()
+> +    kconfig =3D KernelConfigFile(kconfig_f).parse()
 
 [Severity: Low]
-Should this high-severity rule target CONFIG_SLUB_DEBUG_ON rather than
-matching CONFIG_SLUB_DEBUG as well?
+Will args.config.resolve() break piped inputs such as /dev/stdin or shell
+process substitution like <(zcat /proc/config.gz)?
 
-CONFIG_SLUB_DEBUG defaults to y and is needed for /proc/slabinfo, while
-runtime SLUB debug checks remain patched out behind slub_debug_enabled
-unless CONFIG_SLUB_DEBUG_ON is set.  Flagging CONFIG_SLUB_DEBUG.* at high
-severity fails standard PREEMPT_RT configs that keep SLUB debugging off.
+On Linux, /dev/fd/N for a pipe is a magic symlink whose readlink() target is
+a pseudo-name like pipe:[123456], which Path.resolve() turns into a
+nonexistent /proc/<pid>/fd/pipe:[...] path and makes
+KernelConfigFile.__init__() fail with ENOENT.
+
+Calling resolve() outside KernelConfigFile.__init__()'s OSError handler also
+leaves symlink-loop errors uncaught instead of exiting with os.EX_NOINPUT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
-64-1-darwi@linutronix.de?part=3D2
+64-1-darwi@linutronix.de?part=3D3
