@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394597;
-	b=PxbvzRas3+7T0J3cTK5ky6cbLndDH3lhTD5HOVKiDg7zrW1S54eJtvHi1RSd3gWyrNVe
-	 kmZa/xMkWYlak3F7n4tKx0eF51M654dbRZ1HsmjWLNN7pY+vGR/h2NYh+/UQiF+2+8AH1
-	 VVVErw/eyJJ7K42zmpE2okV1JxwjJgQR/vMud84sG7jq+v+c5kZnEwBou0e3iiJdMqBxH
-	 OBkV7wZwW8w1TCOkr8nO2+PAwzJv1ZHnwjkv/3ydHEvCL+KS5rhz5Vn/j5VAVo1IIHWyt
-	 rLRG1cWXPI+Y2+twYkXt0Hl05x76n2gri4SsPY4hInrJlA+Xjlh2IgWSjczvi8b4pAg==
+	t=1796396174;
+	b=XH/lro+hJYCFC3bHjuSxXcTQU9k0KrrOOKqXhZVX2JstcJL+WcL5YXjO4OHRomTkCBwf
+	 YyU/xso/yYNPAvLjWDXhG4XjiYrHRbfl86zj1NnsYniHBULeK4RCI3DC3wrl7E4bFYq0R
+	 eoTRx3WmRo9k9Ip59fK3+X4cY/G9y3SHnxXhe7xxqToyNhkJjv6Q5RIYfVU1bhr3rOe3Q
+	 K/txS8zXnSd0ViJ9iauc+O8a5pXn7bc1uzcJoPGLX6+Zfha7WG7vyppU7vpalW4JnwZbm
+	 SUIBxRjT8iDK0lY5uD0rmeLhdaqicKlnzML/hoEdAdC5lbbfN2hLtD90a3vaV/afH+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396174;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type;
-	bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
-	b=kPtAr8DoIpFLpM8waXYWJwa8KBnpGVIVOyJ9jj5nfXzAa/lew850Nzr6SCaqa5Y2MM2b
-	 QdpFpjF4lN8O43RnWF96PZPLJf1Pmf0SJ+AUgk25h+7hlSG3janqB1tWSgsdbs4rQ1JeA
-	 G1FeTQRhCbPnfgoTSy5OVHoIoYh+oILVudc2HMgVPjBik0Y0q9ua4/donm403WRIJEBOS
-	 NT91O02CIoEIL0VJFKGQJqINq5NPXNCk6br/+tezxT3z7ydXfXT7V3zZujgXyhTpwgYIi
-	 3M5dPUCz66OX5Hlnz1zYDjnVj4VuAlYJM8GsnbAyezi3ccJlvg0NAOq/dGCSqLmnfbw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
+	b=3/D/hyEOXaA2oQzAg8AxQsPC4hO5J2YrP+1mWeMWMd50v5dzbPsTnmzSjLOGRCTQO4YQ
+	 +Dj56y2bBeiLzMcNAGJOaf2KQmDAClc7BJwFqmfCVBlWQDiFGFxjqaqbJWgHgchH9kv/O
+	 GCb1LfObzrKVW47MzHgcuxJSuCb/qel7+b5jTrTnAUydFLyWhk9zYxoSQSzeG3tjHEulj
+	 OxzSHm2pe0LaOzTp/d+tAg3R0AhxIQ3PsWvdqy+s9zbHat/1fhlfqgDW0zCBUMwKdCSoT
+	 kdK8W02zDnSOMZlT+F+8XtKvSrCCpTd+TXu6kJnHLJSIBoLVLSgo0AvcSdGugJ5vcIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l828DDpx;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="G/BnayBp";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A83606A32C
-	for <linux-kbuild@vger.kernel.org>; Fri,  4 Dec 2026 14:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A83606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC54606A69C
+	for <linux-kbuild@vger.kernel.org>; Fri,  4 Dec 2026 14:56:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC54606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l828DDpx
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so9728785e9.1
-        for <linux-kbuild@vger.kernel.org>; Fri, 04 Dec 2026 06:29:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=G/BnayBp
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso6018525e9.0
+        for <linux-kbuild@vger.kernel.org>; Fri, 04 Dec 2026 06:56:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394595; x=1796999395; darn=vger.kernel.org;
-        h=content-type:in-reply-to:from:content-language:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
-        b=l828DDpxuSE/AR/Nb5BYO+4d5HRBredJ2we7xaHrA83ev37SgSpQZGaqe1Xc9Oy8th
-         LCU2bXo58JdCTwYn/ZFJpkTMHKdlmlnTLqxkHireKm9lqJ4d94OXXhdGPHAQhhP+HTpX
-         iCZQg1rGlFBzIL6wObGij/DDf0rR7+KMVVWqQdbFFo423chCHviBJq2uJ9zpTIY72t8M
-         I9+aDbIt1meXLbH2doJU4rpQUHXax62SwgNLuw1SaszL6VRZ425806zLetXBWRIQRegz
-         egFuuV2DZwG5eH57TwN8xPlWpA/xr+W+FIlP/VfyGqcWuBOj+g8Z1W6uczsnglvPCMI5
-         PLew==
+        d=baylibre.com; s=google; t=1796396171; x=1797000971; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
+        b=G/BnayBpYKsP7vIFiDwex9lcVP6dt8PEslQn+M0Ii/EnSZ+8gsACVciIv0cLkTTGzn
+         5tAtGvUYrGoOKh2sP3XyaGXnwpcNeyERjI3G5el8Oy8KzFtqu6jzOtnEHjqJ/fXvoofk
+         Ve+EqL+JLgGUPxQTvtj0/pW7XgHBjvdRV87T9oCjuZ/37Qv5Nd0ousl+LzJ0ixzALfRF
+         CXvG6ZUTDvrwQxn8mpqUKS6eD1WF/JCWqFqRsEus1ejcx9KuANxhuGarbWQh6CCfGxy+
+         U/K9q/zLpTmQWag6AQKJpdYfRHqNxwFrvqQNQArT7VprXXTGLT1oW7jN80myzVU3bJCM
+         Xu7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394595; x=1796999395;
-        h=content-type:in-reply-to:from:content-language:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+        d=1e100.net; s=20260707; t=1796396171; x=1797000971;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a6uli0YivvWkv4wTj0Z9KYHPTOiaigwYHdxEsATEX9U=;
-        b=db6UJX19HsFX+XIg3gr01eJdpdW+deXH3LKRcMn+Usb42eBofkQpUshDBJlVYhOhaU
-         piv8ZoX8laCDcJA6prjJM4vsNXTGxcFbu+G7nJKILjGJOpH56DoTZpXd9MQdHi0qiOV1
-         D9wi9XLE4NrrrQUnnKOwZ/zxnhllei4GB/mUKcqp08On/dfiWwJk8sbiar84FbPKm8mW
-         NVkmSX/L5clzbaBJKVKPW7x5tBYlPF+HlR3XoHOumV/GkpzmhIQ7FtbaHlXaruIEqa3I
-         l5I8Azm1B2ujspkauW6LIuy+hxjya2979ukoOpBw/qMatn0yheqpgMAPzrlgpomBHW/x
-         AOgw==
-X-Gm-Message-State: APuU4Z+zFDHvVlFxE49R5S5RIRNXEQybRtCMKxxj7pfbv1G3MIGdXZ2C
-	qOBJbleSLp5YUeRff4GJYEW2htVzeq9qIhhlQajBEl1eIs5G7OMgMPv1
-X-Gm-Gg: AZFdTZei6uesW71t4zhwaIN1kCXHJW1SlDtmKPaCytaELxvsEl8x6L+RXXzshpvl0dr
-	FVWLiWdDWWWewzAMsSl9UGcXU+RZvZrAus7C1NEwkAagQh/j2N1vaRa1ISxmg7JJ1NktWiZaAud
-	iLIgMz3muhGvhsDVs/ZT+5mOr+jt16yyJDQNh3v7oXmIlPXwQBNEg5D6DZ7h0wKn8tmktwa+Aer
-	fSM6WYiRTMGkD92BEresTkysoq29xfBSTGnfMWhbf2WcpouWw8Hl+1rB39fPTrqBkja8aw7//PF
-	h3mZU38JC6Ey4NcwyZCPnzkpYyKCED5Y/WV6df64h/78EcrbSCawY1mnFf9kkNZu6vNMSCRQJ8w
-	RT8wSftO9Js1727au5A31aWDZFlk8Lt4lVopIC6R2X/g5Y4o96g70+5RNAggNTKGqnpx6k66OkP
-	ABwp3udtRX+iSpr2Htr08R5K9qFzQwzEsFdFhB4FVW5snLFyY1q2ppuConNNBPhb33ws9jLWBNy
-	PF7l/t3UKFO5z8EWg56nc4jZopYeEGqKLkN8zZjZivmSxXtMn43lb304U3sC/eNwo0ErbqS989L
-	ZHbT2dZPAEdG4XIWK8G4dOXOAqwx8cctmcSxkyCHjyiwrUk4tviPGOuJvIb7yc6IppvIIeosAuy
-	B0cG9luxW4F374PwxSCLM
-X-Received: by 2002:a05:600c:46d1:b0:4bb:69f2:87f7 with SMTP id 5b1f17b1804b1-4bbeb8b07ddmr39516755e9.18.1796394595258;
-        Fri, 04 Dec 2026 06:29:55 -0800 (PST)
-Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm159475325e9.5.2026.12.04.06.29.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 06:29:54 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-Message-ID: <22852354-3a65-427a-a438-477a1b34d217@gmail.com>
-Date: Fri, 4 Dec 2026 14:16:46 +0000
+        bh=RCFTvxnDKdsN7IqSsgzL02AVCE2ZQ8Ab/17APIxCINY=;
+        b=NAE966l9vILydW9kZdeMSd8aD88uBNx1FqugJLehymSE0wkrSQWZ7kS4EaLRwnbdNm
+         Np45ib6/Q9G+m12xb6MQnYHXnBoBFj+pFnPrcVYMZjTXWx8USpHV39kWz/Oz2yiVqTC8
+         7nrv6b9R4hpImBStBg/nd2W0LR6Cska0nHPoVDUclMcIQiKgv7BN90wPCiC4ECNGrm1a
+         rjhypMzb8mdbi7F6gebXKcjCxEKq7fxiPwO2jihx6NEKDnvai0r04CXfdzZwAhpTFzpU
+         laS0UyP78TqRfqEjAW9yI2Qmg8N4gIXHwriCR0XRQzGQ7lZcIoY4mHsBIQdl5SkbnC+w
+         pOzg==
+X-Forwarded-Encrypted: i=1; AL+hErEB+zteBxi5q7mVjJ/u84SGP52X8mDp+J0LV506IHakdlqiT4vUoHnYpZOMf1pIt/mz7KyhN1e6HRemgYg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DHA25IJgNDgmEh2VtLtyXVXYy2LjOyF3e+sbBd6rwPdr26BpN
+	91+V66Pvjo1z+ftRUUjj2VL6T5Dc+BY000qwlm0gqiLQUWzLF286rtTTxngRjpO8M7s=
+X-Gm-Gg: AZFdTZcGVyQ+S79yDuyyCFbMprs48AYUKXI2XbmLU77UDtZA7xFzmjv1gNVOtBsCqJ6
+	FpmtytAAjcyyFCLCL6CDUz8IzIZR1rfGuOjm78wfYYF1xaCiAYsW5SMIyCRrP+7pXMvOGvpzLvw
+	BKTOVOCh8TyTOdHt059bVWbZC1uk/IfubFuusWJI0lDWDvnyfXU7uShpZm4vTPc7BzzUmUgkHPd
+	sgTGUbP6xvE5IxZo38vMB6EZLSJAXkLhw1frdgTs3ZPZLBTWuLzlPQqPcRQOMkEq9aclYqhau8v
+	8tbsHmZKktRLE319XujGAhoJnVkP/muPaoF4lTPFiFrh8XOAd4fKO6TtWe4Ejayto2tJm2IDqdq
+	J5o78mdiYlwm8KjsKjQpsk6V5c9cd5MoDLquPvSi5DD9cdIEz1lJ8PfdxJAf/qLmTxjVBmjNaIY
+	Vv6NKJ6rxKMDZp3M8OhBmUYCbARSrSrtSfKcZ3R0hp5WoIX9xqHzuhQk2SweWe+E+Flhv5qipZ2
+	HK6r22cLUqN5tzlQor4KZOB+oTPSfiUMxb3SdEDLym1Vdy0fHn4MiF6emiCiwBHrSp4HyRvy1QO
+	fs2h1nrMVmKmYoFiyvu7Mrc6t8UKCYC/tA9JCCQ6g84tNXphYmNYURDrKildPe49d3dxssIaIA/
+	BLCZZy2kgfNJcRdBIWsBGIUPU8MhKW/nZ5mqo
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr46150975e9.27.1796396171586;
+        Fri, 04 Dec 2026 06:56:11 -0800 (PST)
+Received: from localhost (p200300f65f125a0859527fc260e5ded0.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:5952:7fc2:60e5:ded0])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbeeef5176sm26952705e9.0.2026.12.04.06.56.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:56:10 -0800 (PST)
+Date: Fri, 4 Dec 2026 15:56:08 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+Message-ID: <axLT1tUkIwtwx4W7@monoceros>
+References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -91,93 +111,64 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
-To: pavee.zheng@gmail.com, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------Ua3ZWw13JMmcXFf2PPVuDoNz"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ix4uzfxd66drmf5n"
+Content-Disposition: inline
+In-Reply-To: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------Ua3ZWw13JMmcXFf2PPVuDoNz
-Content-Type: multipart/mixed; boundary="------------vO7wU61wZV54Pvx1zKo5B09v";
- protected-headers="v1"; hp="clear"
-Message-ID: <22852354-3a65-427a-a438-477a1b34d217@gmail.com>
-Date: Fri, 4 Dec 2026 14:16:46 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
-To: pavee.zheng@gmail.com, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-X-Mozilla-Draft-Info: internal/draft; vcard=0; receipt=0; DSN=0; uuencode=0;
- attachmentreminder=0; deliveryformat=0
-X-Identity-Key: id1
-Fcc: imap://julianbraha%40gmail.com@imap.gmail.com/INBOX
-In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
 
---------------vO7wU61wZV54Pvx1zKo5B09v
-Content-Type: text/plain; charset=UTF-8
+--ix4uzfxd66drmf5n
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+MIME-Version: 1.0
 
-On 12/4/26 10:26, Pavee Zheng via B4 Relay wrote:
-> From: Pavee Zheng <pavee.zheng@gmail.com>
+On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
+> A typical kernel build consists of a frustratingly large amount of time
+> spent stuck in single-threaded bottlenecks.
 >=20
-> Ruff's B006 (mutable-argument-default) lint flags using mutable data
-> structures such as {} as default argument values because Python
-> evaluates default arguments once at function definition time and shares=
+> It turns out that there's a lot we can do about this and doing so
+> significantly impacts kernel build times.
+>=20
+> This series makes allmodconfig builds up to 36% faster, incremental builds
+> up to ~70% faster, and noop builds up to ~90% faster.
 
-> the same object across all calls, so in-place mutations persist across
-> subsequent calls.
->=20
-> Conf._run_conf() and Conf._allconfig() both declare extra_env=3D{} and
-> mutate extra_env in place:
->=20
-> - Conf._allconfig() assigns extra_env['KCONFIG_ALLCONFIG'] when
->   all_config is set. No existing test currently passes a non-None
->   all_config to allyesconfig(), allmodconfig(), allnoconfig(), or
->   alldefconfig(), so this does not trigger a failure today, but a
->   future caller doing so would leave a stale KCONFIG_ALLCONFIG entry
->   in the shared default dictionary for subsequent calls in the same
->   pytest session.
-> - Conf._run_conf() assigns extra_env['srctree'], mutating both its
->   default dictionary and caller-owned dictionaries passed via
->   extra_env (such as warn_changed_input in
->   scripts/kconfig/tests/warn_changed_input/__init__.py).
->=20
-> As a defensive cleanup and readability improvement, default extra_env
-> to None in both methods. In _run_conf(), merge extra_env into the local=
+On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
 
-> env dictionary and set env['srctree'] there instead of mutating
-> extra_env. In _allconfig(), build a fresh local dictionary copy before
-> inserting KCONFIG_ALLCONFIG.
->=20
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-Tested-by: Julian Braha <julianbraha@gmail.com>
-Reviewed-by: Julian Braha <julianbraha@gmail.com>
+	cp vmlinux vmlinux.tmp
+	m68k-linux-gnu-strip vmlinux.tmp
+	gzip -9c vmlinux.tmp >vmlinux.gz
+	cp vmlinux vmlinux.tmp
+	gzip: vmlinux.tmp: file size changed while zipping
+	rm vmlinux.tmp
+	m68k-linux-gnu-strip vmlinux.tmp
+	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
+	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
+	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Err=
+or 1
 
---------------vO7wU61wZV54Pvx1zKo5B09v--
+It built fine on retrying (which I guess isn't a big surprise).
 
---------------Ua3ZWw13JMmcXFf2PPVuDoNz
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+I didn't try to bisect, but it seems to fit the other errors reported
+here, so I just throw in my error, too.
+
+Best regards
+Uwe
+
+--ix4uzfxd66drmf5n
+Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxLLTgUDAAAAAAAKCRDElYPCBXNxIFK+
-AP43PrkspYnG2aweoDrJsCpLzVd1J0KgvIXnYUBIjkvssgD/f3Q359GweFYZvzuulSRkLQozS2li
-/+kp3qS4Rc1xCAk=
-=yfiW
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsS1IQACgkQj4D7WH0S
+/k4pVQf9GaknatzHtEUZLl4OcA0dZad5ZhSE0DcQGKQjU1atSYzwbnkhKNNTWYnV
+QDDyHPl5FOSQO1BFWWkoscGCVJ87EvIoNisfqOXlXaZpAtl1gVNFIupPnq9NqH+I
+WCosWrGBwRvZ6PN2pNppvrC1B94T8IibjcPZ0/bkFJUIybx9C/1/1Q6P16yYjxZp
+yUGzTCQjauKkwdxPVfuwj/gRsTPrOF+rDS4PeVgiCDTwEaX/JVH7Zk9zA1NEVunm
+DPC+J+kT8nmTSTHuizukjq4sLi+/I6MS7fYTdvJb8rQVGkjw3NZiEg5Yp8RZ1NBK
+0Gs+BJa4HyMF4sdfz95cMgv314gLqw==
+=BbP1
 -----END PGP SIGNATURE-----
 
---------------Ua3ZWw13JMmcXFf2PPVuDoNz--
+--ix4uzfxd66drmf5n--
