@@ -1,78 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380036;
-	b=x2amDT5Lg+bTwL4ff4kGebC9eIdMLtVRBEcr5lHgNbKTwJkqW9nNkoy/1Lc1jU4v67ph
-	 kwbGtAlQRNTOG6vxujkZKdU7xU7E12PvZp31kMUYsc/SEx4bgmau2FKV0hHmdC2aOEOcy
-	 tt+L4qlmAcpjA8VKw//98UUQZ892axi6X6I70PWc2uv4Tv1lUFvEnKcUMDk6D1hHmma8q
-	 5zHEqJ6QjLOAoVaxEWVf6jTeOAXZuV9AJBwrQIF+uCFJkBvLKxNDYlxbMq4jjYwMmo7tz
-	 c5RSRIvrOwopzNlW0WuIJQwIvS175UVxgtL3iW7P+RrMp/Gh2CCtpIUTbNcczGbONXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380036;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
-	b=dVwDf1I7U01D/HSNy/4E0QwHC7Vv5O7DLoD6vMl37EPWJhh8xsQhdoxmKEb1NLi4qCqN
-	 Qy9CmzfPJW63N6ylSkBllVsEPgDtT4nosSqJqcO9i0ogBN5iqbHF94EfFKMr6rPT0ZO0x
-	 wDSCu30H2isaa6txPuR8pOwZ+k7+Q9wyctcaRFYwt2TNDqQQtLqjDAKI7XyQIfecVeJud
-	 gIdtbuykWK7wL2Xt1fM5aCtaARNCoIr09TuoNNPm2m1zYPDepi6AAqFOAB+mQxeGJqwhy
-	 EnMPkFYGNNET0f1c1EgFyfnFA2meilvtCoedeVqkJXxNB49zIWaYcwQiApo4lnIOwtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kChDO7DB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F46606A322;
-	Fri,  4 Dec 2026 10:27:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kChDO7DB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796380036;
-	b=RxwL+Qihu9+gowczNwFmUbEGtE09r2bd21yvQRU6DEG1nciePPpR9XlEKK7N/qHevmMa
-	 YWvZWFvo+LCb3CyOACKKbCwUJTRTwRUdD+Q8EuA24UDW3Nn1QpjhfMH2ycOINJCxFYZIN
-	 oUah68eAGL1PGFzZjKYsDS3xkBAhuvRLA6+58T1MmsF34FJELQye6n7pabLIedBnCHokv
-	 c5AYA3u/jd5LlGIYzN8e4p0xEEdfG5U1s+h11rVX/Wdi0fjTEIL7910ieYokDRXZbtC3O
-	 ursbnmNBiRQ3uNsbRQ9vDSofEO0VvG38sUtbeamuWxQZkUuOYSyqzGZpT7vgY8m7XeA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796380036;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
-	b=cUB80wYWXxDEMe91Ut1IbkRND1BhdyOI2f3i0B/HQYoOTisyhl41e5HmBBVHrvgGX/rs
-	 hRRV+oVohRjkynHydUFIKJixeWoCFZ0pwjJDIMKcEoN3zoOU9Omd1lLy5GDeEh8jw60Ze
-	 vMaCA6WPXUzLUZMOHIooGVfMG0+7DhrSXMulBPQbQHKsPHY6MnYjmt/np/f8ig4pmNMBs
-	 A6wY58T+DwsyKRiCpIkdaAVDftNdoCwZdyQTlVe3JmSWNP5u1np95UAfJevlyF7+Wpo+E
-	 2xgUeg1pUb4A3ebvUze8JWiEnF95EgBwpq/+ovRlXwnC4corgHSpz/aF/Zzq45NvZAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393286;
+	b=IsyN0K6vBrNQNA3MIFckZvs9puv3Qw5fbz06Im/4HhH9AUNkHzc94/BNsVxSSYZd+AFo
+	 UjHahnxltoMQvoTrhb+7lLlh32G66B68+fF/o6Dy8VGx0foxrOWaun5PwivmR/eZ8S3Lf
+	 Mv8kvm2netHGr+Jobf2nck2a01FT/6VuOEp3Y56CFrLRc5ITk43mvooSknoYpnyDZ5PbW
+	 Q6Bl/XR7Ie5PFlT13geAw9Vh5fpL7JJKFXSVF+JoZnEzctxpil9aGXckLs8aIY5FMVWAH
+	 6vnsZaMbVzNy74eOka97hqUNhMlhf0ghwuPzMdjfKb29lDmwfqe2XRw00XR3T+sCwyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type;
+	bh=cTVSbuAzwcSBvbq/S9kDVRthvtWSYW/th7oHcslCTPo=;
+	b=tXR19mijrPlKUIrDdzyKR0qYYaUWDp+j3qm9P5rl2slqJd8Cdmb4JqsSsxZM4Bhx7QyA
+	 tc3yOQW9yo2++mFciaaqcQyCzY5XNFh91ksRdpus9PabgPlsDpKu18Mg6Ts4gVRUtHmhH
+	 6rHKCdsfh+/Ass+pbK8129bT1BV2DPci/aNLofNOJ8fpWxom54AtGp9FcjPSwHsURVPae
+	 rxqx4Q7A6sbYKRKdEKvPNHG7xBQoE68ntQZHsSSgQx/FoTC9puCulkKuOTLoEI9ecW5II
+	 3i/XgWMVDbT2t/ebkKLhxlUfhUvjGQjXTKKbwOXVMSAHewatwmS7b1qEr2xYcU46kXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bQkKGSA1;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C6E5D1F000C2;
-	Fri,  4 Dec 2026 10:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380036;
-	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kChDO7DB/RSAM39zTjzuyzVpcbEEJkxBNM7wW3Lbq7r9LEWjQa4mFyPE3bRzp7RPh
-	 NGcTIw42xqJzdEdCMIellyj6QlD1ob121w80YCpWl1bv0ja3ENbnDkUyiEW+PkxF1x
-	 FviZJsb/IQS+zsa1JyVI6f2CmojbfznWNST7otvVxNsDUY4wCqGNlzo8JGnWYa2RoP
-	 YpFEoUPd8cXlwWNah1kwryyetAPlCXWmI+D1AXkI5c6f72dZFmLSOLsLYZ63HeWjt3
-	 Db9LX3+W7WjqvShFnz7I4r+BcweWngd00bGphkjjtLz9W0q7W5No6nyqDWy2S8Zw4S
-	 E0f+LY61YvfFw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 54B824DA20;
-	Fri,  4 Dec 2026 10:27:15 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 18:26:18 +0800
-Subject: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA99606A322
+	for <linux-kbuild@vger.kernel.org>; Fri,  4 Dec 2026 14:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA99606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bQkKGSA1
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1218269f8f.0
+        for <linux-kbuild@vger.kernel.org>; Fri, 04 Dec 2026 06:08:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796393285; x=1796998085; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cTVSbuAzwcSBvbq/S9kDVRthvtWSYW/th7oHcslCTPo=;
+        b=bQkKGSA1ZBaAerl9BSw030R5I/cScwf+iOycSTIsgj4t8qDxJP6kUgM4daL8XR04Ep
+         zpcx+sUJko7QrAbjTn09D5ANjTd6g9rENA4WMwEl//ihUuc7aj56hkPAmYC6wkFhlTN5
+         h2dcgGkMerF7F+Ay7QIPnpm/lfUM7VbVMhlO9OdDCqE5Hc5fI0gD7a2G8y8D/Ws16IdY
+         NKt5iBvUmLZxQqRChqZtYQNLz951AupUlkj2649TUR5YTKDEE31pp27MaAQSRvOfcQnP
+         G/yDDyBOVmUqOaLH8eSIkgmwJRotmoUHBY3xquhCAjiPyTHxJrnNwXvy80X7byDZopj5
+         F9qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796393285; x=1796998085;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cTVSbuAzwcSBvbq/S9kDVRthvtWSYW/th7oHcslCTPo=;
+        b=Cj+NcM/sR+s60hgJs3M+Gd3kJj40eysbKqci1Q+wIuLrl+Je3dN3VZS+4R/z9aKANu
+         b8TdhctfRMi6GkBw5YcyFIcgIDp19c3GSSQLrmMiXxKoEeil+8OudDQXTVWRF4rlO90v
+         RfqeRMvo5NFwBTqW7CjAOvSDLbYrf58OssbBJLLNBXn007goNv1b7lenxv42PHnwj7E4
+         WS63gaGiEmeumUf60hqT/BlWwgZ2KikhBIvzmSqP2j8HrZZMKbaWw9vXxVtH47Eu5oLJ
+         3Wi7Hf/FRid6ZxIHCVufjGHA6vHRkdJhOjzO66w1hgkpHuJ3IoMqOhJyjAgGh0vtiB2H
+         bl1Q==
+X-Gm-Message-State: AB4q+uGv2Ze1+JJx0PZ0mFHMV44Wjjjwkqkfdrsn1knURvrlwJN8RheN
+	6pJZVy5p4fmB0PhjTep8SX8KwHqiNirMfMnIfE+6OdmIEaZgWXcBMt2S
+X-Gm-Gg: AZFdTZe7OkzUUz7P5R37nhl1ulh+6PXntkhJHwJrzlHnmltKUZJZzeyF5YZ5rwwX+4t
+	uHtyQE8HqUlIgTJbWNpmBzGXK2zGV97YpKxo8GXkeh/92pAldZL537109+eNGP7k10oheU+eMLn
+	0T51ETDGOz9OuMrWEBY+q/agxmqQadqeJKUtdZHF2g965+sJynvzjNJnqQGtU+FL63r3tfVezrc
+	bkNzXFHNkNEAjhlEng3BzKwu2u1/3U7j/NzoGi0Q9pUuQXzo/mknwEwj11a7w1QRLKWjGqEux1K
+	0Oz1Ie27tML06yBlAMuHFpsvz/O/9bK5E5mwFaLk/qXYn8+IMfEJbuD2sehkzfY7GtxD4VcKKsU
+	WO7Rf2KzoRfoXs3feabSzXz9QFNUZAT4i//1sbSngb3YtZbqiorYv+m0Rc3zE73SVIqd6ynubOr
+	gK/Iz2PvY4f98riiMw2tay5Fm/AC/rCuGZSXVGQPr0M7mdyzTR7x0e6j1w/MtpUZFAP+x+eX012
+	C6lK7nY1lMW4l9qZq75QZiXaNqAZJvAM0NAka4eRnEqNV2vBIQMlQUAuY3+pzmPwGe7x0NbxrU6
+	zFEzNFsu6Q7gL7z1G4+kueKELdcodo5ZfQJ4lWIUvinVSjHJIumb6KzrOt9uyDFY0YJrZon9Yxm
+	mIoG0zWKLcF9Z+iPZsEHn
+X-Received: by 2002:a05:6000:290a:b0:48a:f4d4:e1f3 with SMTP id ffacd0b85a97d-4d1ea1d5cafmr5362830f8f.13.1796393284450;
+        Fri, 04 Dec 2026 06:08:04 -0800 (PST)
+Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm5333007f8f.40.2026.12.04.06.08.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:08:03 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <e9e50640-7067-46e1-87ce-3bd14357fdb7@gmail.com>
+Date: Fri, 4 Dec 2026 14:08:02 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -82,148 +91,81 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dkwpgujKexgWpZ3CqLSkrQ2Gc
- HcBL+DyJS/v/5kF9ISBXbOZeUwUyNkVxCFjqpe2QyC9MhNcVLngBYwyqh6eyllDHUQMMQBO0Ut
- Am4ALXZvyXKiy5WxtjB4NTXv/3vw4vNsHqrhFN6OnEJ3/7AdSvnn/bqUccsBTrUzNdaXLy60bJ
- L2Oyg2sWZblC8/iwzLcAAAA
-X-Change-ID: 20261203-patch-kconfig-tests-extra-env-02d8f573c5b0
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Julian Braha <julianbraha@gmail.com>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380034; l=5213;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=VPUu/ygjcehxxenQhgEPeRpXizg45WAE5pCqvqfI8uE=;
- b=f39wx63/iTsHIQvaJashBlw9o6MXPvEIWSnmaXWyVpMnyKte29Cvb/n3fvtV55yZwn3j6oRRQ
- Zr+lIu6VHNHCjVm4AJmRhzPbaJjfTpow48GbQapPxTIxZEUGoykY0Rh
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261202131558.6820-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261202131558.6820-1-info@daylightlinux.ch>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------ipTy1kQyhoIziUcomWyofEIO"
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------ipTy1kQyhoIziUcomWyofEIO
+Content-Type: multipart/mixed; boundary="------------HWl3MKb3T06it9c6llhGBh1n";
+ protected-headers="v1"; hp="clear"
+Message-ID: <e9e50640-7067-46e1-87ce-3bd14357fdb7@gmail.com>
+Date: Fri, 4 Dec 2026 14:08:02 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261202131558.6820-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261202131558.6820-1-info@daylightlinux.ch>
 
-Ruff's B006 (mutable-argument-default) lint flags using mutable data
-structures such as {} as default argument values because Python
-evaluates default arguments once at function definition time and shares
-the same object across all calls, so in-place mutations persist across
-subsequent calls.
+--------------HWl3MKb3T06it9c6llhGBh1n
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Conf._run_conf() and Conf._allconfig() both declare extra_env={} and
-mutate extra_env in place:
+On 12/2/26 13:15, Hamdy Abou El Anein wrote:
+> checkkconfigsymbols.py does not recognize menu visibility conditions,
+> so undefined Kconfig symbols referenced only in a "visible if"
+> statement are silently missed.
+>=20
+> The syntax is documented in the Kconfig language reference and used
+> in the i915, I2C and media Kconfig files, among others.
+>=20
+> Include visible if in the statement matcher so its condition is
+> processed by the existing symbol extraction code.
+>=20
+> Tested with single and compound conditions, whitespace variations,
+> ordinary depends on and select statements, and comments. Running the
+> script on a temporary Git repository also confirmed that an undefined
+> visibility symbol is reported while a defined symbol is not. Checked
+> actual visibility expressions from i915, I2C and media Kconfig files.
+>=20
+> AI assistance: ChatGPT identified the issue, prepared the fix and
+> commit message, and ran local regression tests.
+>=20
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+Tested-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Julian Braha <julianbraha@gmail.com>
 
-- Conf._allconfig() assigns extra_env['KCONFIG_ALLCONFIG'] when
-  all_config is set. No existing test currently passes a non-None
-  all_config to allyesconfig(), allmodconfig(), allnoconfig(), or
-  alldefconfig(), so this does not trigger a failure today, but a
-  future caller doing so would leave a stale KCONFIG_ALLCONFIG entry
-  in the shared default dictionary for subsequent calls in the same
-  pytest session.
-- Conf._run_conf() assigns extra_env['srctree'], mutating both its
-  default dictionary and caller-owned dictionaries passed via
-  extra_env (such as warn_changed_input in
-  scripts/kconfig/tests/warn_changed_input/__init__.py).
+--------------HWl3MKb3T06it9c6llhGBh1n--
 
-As a defensive cleanup and readability improvement, default extra_env
-to None in both methods. In _run_conf(), merge extra_env into the local
-env dictionary and set env['srctree'] there instead of mutating
-extra_env. In _allconfig(), build a fresh local dictionary copy before
-inserting KCONFIG_ALLCONFIG.
+--------------ipTy1kQyhoIziUcomWyofEIO
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-Found with ruff (B006) and prepared with AI coding assistant help
-(Antigravity). Verified on top of kbuild/linux.git (kbuild-for-next,
-1b9279a567d0) with ruff 0.17.6 ("ruff check --select B006,F,E,W
-scripts/kconfig/tests/conftest.py", 2 B006 diagnostics before and 0
-after), scripts/checkpatch.pl --strict, and in a Linux container
-(Python 3.11.2, pytest 7.2.1) with "make O=/tmp/build testconfig"
-(35 passed) plus an end-to-end regression check against the compiled
-scripts/kconfig/conf binary confirming no KCONFIG_ALLCONFIG leak across
-allnoconfig() calls and no in-place mutation of caller-owned extra_env
-dictionaries in _run_conf() or _allconfig().
+-----BEGIN PGP SIGNATURE-----
 
-Changes in v2:
-- Drop both Fixes: tags since no existing test triggers the all_config
-  leak, as pointed out by Julian Braha.
-- Reframe the commit message around Ruff lint B006 and readability /
-  defensive cleanup.
-- Move AI assistance and verification details below the '---' cut line.
-- Rebase onto kbuild/linux.git (kbuild-for-next, 1b9279a567d0) and trim
-  stale Fixes-derived recipients.
-- Link to v1: https://patch.msgid.link/20261203-patch-kconfig-tests-extra-env-v1-1-e48cf80d6d59@gmail.com
----
- scripts/kconfig/tests/conftest.py | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxLJQgUDAAAAAAAKCRDElYPCBXNxIMSe
+AQDLIBc5JsraZ0AjuGzgyKwmFvuo1I99wAwz3mZuDSyH6wD/Wv9sXl+pa23YmPdqgDn1oXFLJke8
+8PqKiRo2JCc+WwA=
+=Pkft
+-----END PGP SIGNATURE-----
 
-diff --git a/scripts/kconfig/tests/conftest.py b/scripts/kconfig/tests/conftest.py
-index d22c080a4e40..38e6ab2c264a 100644
---- a/scripts/kconfig/tests/conftest.py
-+++ b/scripts/kconfig/tests/conftest.py
-@@ -37,7 +37,7 @@ class Conf:
- 
-     # runners
-     def _run_conf(self, mode, dot_config=None, out_file='.config',
--                  interactive=False, in_keys=None, extra_env={},
-+                  interactive=False, in_keys=None, extra_env=None,
-                   silent=False):
-         """Run text-based Kconfig executable and save the result.
- 
-@@ -54,9 +54,6 @@ class Conf:
-             command.append('-s')
-         command += [mode, 'Kconfig']
- 
--        # Override 'srctree' environment to make the test as the top directory
--        extra_env['srctree'] = self._test_dir
--
-         # Clear all KCONFIG_* environment variables
-         env = {
-             varname: os.environ[varname]
-@@ -64,6 +61,12 @@ class Conf:
-             if not varname.startswith("KCONFIG_")
-         }
- 
-+        if extra_env:
-+            env.update(extra_env)
-+
-+        # Override 'srctree' environment to make the test as the top directory
-+        env['srctree'] = self._test_dir
-+
-         # Run Kconfig in a temporary directory.
-         # This directory is automatically removed when done.
-         with tempfile.TemporaryDirectory() as temp_dir:
-@@ -78,7 +81,7 @@ class Conf:
-                                   stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE,
-                                   cwd=temp_dir,
--                                  env=dict(env, **extra_env))
-+                                  env=env)
- 
-             # If input key sequence is given, feed it to stdin.
-             if in_keys:
-@@ -176,7 +179,8 @@ class Conf:
-         defconfig_path = os.path.join(self._test_dir, defconfig)
-         return self._run_conf('--defconfig={}'.format(defconfig_path))
- 
--    def _allconfig(self, mode, all_config, extra_env={}):
-+    def _allconfig(self, mode, all_config, extra_env=None):
-+        extra_env = dict(extra_env) if extra_env else {}
-         if all_config:
-             all_config_path = os.path.join(self._test_dir, all_config)
-             extra_env['KCONFIG_ALLCONFIG'] = all_config_path
-
----
-base-commit: 1b9279a567d09a2be46f5ac233071b3aea0e7f8c
-change-id: 20261203-patch-kconfig-tests-extra-env-02d8f573c5b0
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+--------------ipTy1kQyhoIziUcomWyofEIO--
