@@ -1,93 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400172;
-	b=ykmlmVkX7pF36R+SqGnMBvOr804MzfIAO2tmR9rlwo+x/dXUDSeFg6UMuIRr0954sT/E
-	 Dnd/h7sPgv2aaaI2XiWHc1N4zqBNOw2OyaA8ieGdH4rvb+GDXI8lh0CV6OOARdhlrJppd
-	 HkP4XubodocBfB+N8zcmlS7fFgyhoNjromrXSDW9OItMjwgQeUYR1UnIcHhtIEBCs4lBl
-	 /SErH5rzlz7SaRdwLiuX2jBpJRDg283mYUpviv6ez1ZBobnsq5FR/EUv8Vun584FPytOF
-	 5w4tqrRtQuXHpXkDJPUKj0zg8BTDlqwcCsHfxHc5BdsZYktG5NCza7lpLXBkj4xaHUw==
+	t=1796401956;
+	b=Dic68PIlKEYboYKwlm7o0/unAAMK2nGbdkpmlxzAXyJJZvukL90dfepWtVB5dtN2nIOM
+	 z8h2mckInxhfg8X71QmOd4ztAdb5Z9cQz8rXWLsRzSyAG2RHaS6WmBOrB/UUXJ/FPntPt
+	 NHsLBm9OzCNp6GnV5L1A8WTmFxBa3ASAZRe2F8ErZ0kQVDuEnce6OoiGut9TdXv5c5PII
+	 dzEMP0YOVS8JPnmUM6CHUlWdXGUGQojWQaj2Q+R8Y7VXy5XK59EKZmX8+dn+JUn1J/w/n
+	 UOiVobLilh2quUmA78d6Pe5ETTsMWT6weposTL+WLUurXxMtnUUOSk+J49zuoBs4wnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400172;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization:x-ms-reactions:X-purgate-ID:X-purgate-type:
-	 X-purgate-size:X-purgate:X-purgate:X-pfmilter;
-	bh=QrXNzbWx5g7bQleTcREXxPLV54nzmWpVKOefEuA1FJQ=;
-	b=dpsXe81PHcIbkxdP7NEVGjVaW/qVBz2kTxAmqwF74Q96i9ijsOEH/Dgrmv50wetUPEB8
-	 uWGYGoOAx18+wyWKZwqLy84wrFDWWWGiW0fYuYADMspIMSzkAQHo2Rqw5mFs9/PJ7EURX
-	 KrFWWLwvyd1w4o8JDfBABQf/vlPCUUI0fl6FKDw5I7XtSAo5FUdUh348o3NelHkw5x2Tt
-	 KndqMV+OqAwecg+wpWfFXVmZQxYgchorSk39drdqFyx9cuRCWzjtoDLag9ZFjCKb1TXB4
-	 HAWRF20G378GOYVMpS1hDopyodc0FGrh4euFL1bvJXEQNR8EnRhr8hFYBMAdOHxHz/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	b=x21BRmpEMfHfr8XDBQTTkEJ3MeHjnX06CVgZs37E3oOuxKr8d4nNDFpaLv793biSLu21
+	 tFRWQ2q+wyixSKixR7dE6xtcJVnNFrSeTE/JqElph/H36Q2D5TDb0yPj2Ow7EW4vp7eBo
+	 fZviEDPoMJYl278EXpXt/5n1QzRh5999hgzqgYtQv+8LEF65kmkGVVoptGOX2+W6LoY9A
+	 RZ/tEiHGAn1j/NeA4BoeXMiiOuF250gj+aMjiKnQ7iypZqA4PbsPkO5BJei/vsUeFEFFC
+	 o9trfad/xgKZarPZzsmYQuV83y/fC9SfwlrgGnC2dkkE7AQdCSSjIYbr6yg38SmpxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX;
-	arc=none smtp.remote-ip=212.42.244.94
-Received: from mail.avm.de (mail.avm.de [212.42.244.94])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FD9606A32D;
-	Fri,  4 Dec 2026 16:02:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FD9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B7F0F606A32C;
+	Fri,  4 Dec 2026 16:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796400169; bh=NyIJ5asqgg0Ij7xQkCzDVR6KMldobEE90eZMthOeluU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=U4dmrXrXaq1qiPR1JtzHVaZVDpMoa4e5mB4jxZm7Mq7dqI2CQ4FaJ8ZMDkeIpSVyz
-	 gdWDYb4+Qn4IxIDooyqg8ejgBo2T/MxnUZwL7418Xk9zfGykOZouEKZ2rDzMAh6TKB
-	 1LJYAvRRypOo0hdgxeLg+x/yKStrjBh5+OsofPyhEjgKq2PhH7Inzz3NgchfXi1IEB
-	 NUdhHMFq1zE5C834OfzW4pY90iwnMYGcPmO5Cv56OwyIyGffyBna//sneS7Cc5gAMX
-	 FH71FpktjIJD8SBvk1+j6608j1nzS8SaXQpoJgBue311U6UWNEOr1yWykhcFdGNFs1
-	 oRaini6+l70lg==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b12e429-072e-7f0000032729-7f0000019118-1
-	for <multiple-recipients>; Fri, 04 Dec 2026 17:02:49 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 17:02:49 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:02:47 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Nathan Chancellor <nathan@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C1A181F000C2;
+	Fri,  4 Dec 2026 16:32:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401956;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CF59zZx6P1qA9e1N2ZLAI+kmlmyg0oNv4m+NTqhbpL7GkEN9y9zsaKHrmSwbcEWDa
+	 Q+XNORs0E4OMIfoduDrLUS/mRP71iPNvOpKu/Gbw7yGWZ3Y4UkiDQgHdCNK+mWtySx
+	 XkbYRrGn/7GzcqMxkGxfFGmECnnOKNGNaGEsQoCMWbmyXbphuJzbS6Y8MPUXXb+yxx
+	 ac6nQ4KXUHQ21GRrZWVvMwPunrO/fA0SYNLWCrTF1KYNWeJwZNq7yaf+BGWg87OlMq
+	 5RCWi6pjr/3DTPzXJn5F2KnWiHSPZI1NEh3LY6uo6JFRg5KrNlj5X4v/h6Y8LluMVX
+	 wEiRbPMwzCHjQ==
+Date: Fri, 4 Dec 2026 17:29:24 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Erkan Erdem <hexvalid@gmail.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
-	linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
- <axLT1tUkIwtwx4W7@monoceros>
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH v2] kconfig: preserve the final answer when input has no
+ newline
+Message-ID: <axLqZHHfY-xYv2y_@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Erkan Erdem <hexvalid@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+References: <20260907103739.23212-2-hexvalid@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -97,55 +70,86 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <axLT1tUkIwtwx4W7@monoceros>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796400169-6259AA2B-991F2E03/0/0
-X-purgate-type: clean
-X-purgate-size: 1595
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-03  mail-id: 4C393A05ED  external: no
+In-Reply-To: <20260907103739.23212-2-hexvalid@gmail.com>
 
-On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > A typical kernel build consists of a frustratingly large amount of time
-> > spent stuck in single-threaded bottlenecks.
-> >=20
-> > It turns out that there's a lot we can do about this and doing so
-> > significantly impacts kernel build times.
-> >=20
-> > This series makes allmodconfig builds up to 36% faster, incremental bui=
-lds
-> > up to ~70% faster, and noop builds up to ~90% faster.
->=20
-> On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
->=20
-> 	cp vmlinux vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	gzip -9c vmlinux.tmp >vmlinux.gz
-> 	cp vmlinux vmlinux.tmp
-> 	gzip: vmlinux.tmp: file size changed while zipping
-> 	rm vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-> 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-> 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] E=
-rror 1
->=20
-> It built fine on retrying (which I guess isn't a big surprise).
->=20
-> I didn't try to bisect, but it seems to fit the other errors reported
-> here, so I just throw in my error, too.
+On Mon, Sep 07, 2026 at 01:37:38PM +0300, Erkan Erdem wrote:
+> conf_string() unconditionally removes the last character returned by
+> fgets(), assuming that it is a newline. When redirected input ends
+> without a newline, the last character is part of the answer instead.
+> For example, feeding 42 to an integer prompt stores 4, and feeding
+> 0xff to a hexadecimal prompt stores 0xf. Both commands succeed despite
+> silently changing the supplied value.
+> 
+> Strip the newline with strcspn() so that a complete answer at EOF is
+> preserved. Keep the existing handling of newline-terminated and empty
+> answers unchanged.
+> 
+> Add regression tests for string, int and hex answers, with and without
+> a final newline, in oldaskconfig and oldconfig.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Assisted-by: LLM
+> Signed-off-by: Erkan Erdem <hexvalid@gmail.com>
+> ---
+> 
+> Changes in v2, addressing Julian Braha's review:
+> - Add an in-tree regression test under scripts/kconfig/tests for string,
+>   int and hex answers, with and without a final newline, in oldconfig
+>   and oldaskconfig. The shared test harness is unchanged.
+> - Submit this fix independently of the checkkconfigsymbols.py change.
+> - Refresh Cc from scripts/get_maintainer.pl, including the LLVM contacts.
+> 
+> v1: https://lore.kernel.org/all/20260905123237.40670-1-hexvalid@gmail.com/
+> 
+> An AI coding assistant found the issue, prepared the fix and changelog,
+> and ran the original verification. The assistant also prepared the new
+> regression test and this v2 revision.
+> 
+> Validation:
+> - Built original and fixed conf with Clang on macOS and GCC in an
+>   x86_64 Linux container, using -Wall -Wmissing-prototypes
+>   -Wstrict-prototypes -Werror.
+> - On both platforms, the original conf fails all six unterminated-input
+>   cases and passes all six newline-terminated controls.
+> - The fixed conf passes the complete 33-test Kconfig suite on both
+>   platforms, including all 12 new cases.
+> - This tests the host configuration tool; a complete kernel was not built.
+> 
+>  scripts/kconfig/conf.c                        |  2 +-
+>  .../kconfig/tests/conf_no_newline/__init__.py | 32 +++++++++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
+>  create mode 100644 scripts/kconfig/tests/conf_no_newline/__init__.py
+> 
+> diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
+> index fe8ba09b0..46c9ca646 100644
+> --- a/scripts/kconfig/conf.c
+> +++ b/scripts/kconfig/conf.c
+> @@ -343,7 +343,7 @@ static int conf_string(struct menu *menu)
+>  			}
+>  			/* fall through */
+>  		default:
+> -			line[strlen(line)-1] = 0;
+> +			line[strcspn(line, "\n")] = 0;
 
-Thanks for the report.  This is actually a long-standing issue that=20
-shows up now.  'make -j2 ARCH=3Dm68k vmlinux.gz vmlinux.bz2' was able to=20
-trigger that before.  A fix is proposed at
-https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-fil=
-es-v1-1-afcc9016a0ce@fritz.com
+What about this instead of the "complex" strcspn():
 
---=20
+size_t len = strlen(line);
+if (line[len-1] == '\n')
+	line[len-1] = 0;
+
+>  			def = line;
+>  		}
+>  		if (def && sym_set_string_value(sym, def))
+> diff --git a/scripts/kconfig/tests/conf_no_newline/__init__.py b/scripts/kconfig/tests/conf_no_newline/__init__.py
+> new file mode 100644
+> index 000000000..0fca696d2
+> --- /dev/null
+> +++ b/scripts/kconfig/tests/conf_no_newline/__init__.py
+
+Did you see Julians feedback?  Or did I miss v3?
+
+Kind regards,
 Nicolas
+
