@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424617;
-	b=Gtce0LBr/LbtdKsy5z/ugO3eiJ6b3PDtIDrSGfFnivOPviQAjz1KwQPvc8QhTtrGQEOl
-	 yk2HA9X8tvmIh9V3Kp+1IR5QZVPw4nf7ZhJ/zM7GuAwEZRH876E7bazzx5TWHHktn0Qin
-	 W37ydWSl6XH6YqDEAn47ip68zM1mQsO96OgcI4KfUvem0DkPrmN7d3wk0qVE+x/PzLBP+
-	 RUKxBSiLjioOp/nTUOqn/bABn13oduwWRgI7arJ4pMAJX9a2hKvzLIkHIxcCOowSu5rST
-	 sMrryvSkJ2nZWWeSKmfjkAPD5wo7W5/Gwi1nk1VJ/BFTVPORz2JoDcWgUwvfga+h6fQ==
+	t=1796424619;
+	b=wiKArVGs8yLMsnmsvv1IUc+WihpvkO+26o9urm77Xd02cghnwVM1sNtlKzuo2wssL1Qt
+	 nbsE5Rttvl4FuYT1/W6XfKtIBmOqHShD8aHqdpnLSC+7g3QKmHMcq82K2mY7RwpPOjWcy
+	 NSV1kXyi8brm9UkvZFnUH+x0Xzy3392dDHUiO+VP1H+ezE4S0Q5RFx2i+rDNsLzBANJG2
+	 HNe4PASyGgEnEXNzlWi0zaJQF3blNXSbShWqi+zx/R5wokaLqWw/Au79yEx+h5ElfO+EB
+	 Rgh33Re+wPNmTE7br5+vPZT9R7o9Dgi9mhddF9RuKS4I+hD0tginRJpXg7Vo+6PsVJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424619;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MknidoK1wTVUtwRATOmxh1CkIEq2ulqhlNmX2Fg6nSc=;
-	b=g/aDQYLvMrclvUMwMfYinlw+RwtyHrIKTmYR8owFiaJQN22xn0tEhSVxQ37vCI/TwU3k
-	 6G7yNIwB3J4iCg24RLgyT3znb158wu79eJjycd8d00ZDz6OudAI6nmUTZF9+dbjAokwQK
-	 pfK0BNzuMH1FNeYcgaPd4YBD+Nb/mG1hbU6jyNrQ9k5EBdLeM2rEhU5nZnOBy2Ehc/uf5
-	 dkQfsobKWboH2IPlZdNXw6Wq/zry3f6G4S/AmTiUlQQlEKvzVqkmg4Tzwm6EUf1L/WIJq
-	 PfQSQ+IyepgExufHMB24WwUmJaV+6q4i+pa37uTRuDwC+fw7zNIBaKzhb2U1gAjPUxA==
+	bh=DWYKQHpJdzcgQI2jh5ltm8fHOhQQNz77leyxKpIlgUk=;
+	b=bNP0a9gAK0+aQOqvnCRM2Wqa7l0NetvxDDo8Q8bqmBWaDNYyI5GuSiGp2O65r/VbAR36
+	 So+izrAhSq1sw4AJjizqCPBgVitJbFuvgdWBLHEIWAW+2qXnjcLeaxwosiXLTmKccvfFs
+	 UaHfdkiMyuyFMxPMnXClR6mTmvsiyv6NPb92Q9Sb/V0hAKsi7SFAd0pShKnxb+oioW80b
+	 0hkhqbb39KSPVkeYXuaFBHkMK9kD3czj5xW8ZpYrPpMHpNFEl7y56K5AxPo1ZgxgVoGlT
+	 EJWEAeQe3O933LkZ6ySdSdxReXFWGv0OgOxCeO64ldPMkWy6cFENUdA59DalzBXRnRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7MU61OU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPOV6S7f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33860606A33C;
-	Fri,  4 Dec 2026 22:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922A1606A332;
+	Fri,  4 Dec 2026 22:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7MU61OU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174C81F00A14;
-	Fri,  4 Dec 2026 22:50:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPOV6S7f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536441F0093B;
+	Fri,  4 Dec 2026 22:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424616;
-	bh=MknidoK1wTVUtwRATOmxh1CkIEq2ulqhlNmX2Fg6nSc=;
+	s=k20260515; t=1796424619;
+	bh=DWYKQHpJdzcgQI2jh5ltm8fHOhQQNz77leyxKpIlgUk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d7MU61OUZrgvCV0d/K6tSgHhr5e7ees72yD0/sQ0WHWfjRjrfqEoW2qwiI7yNWC2b
-	 uTUwIDW/f0FwyOvuHiT5dlqy91yt2BMebSKXfNRjQt9rZI6Z3oOyKfw7ozHlHVj15l
-	 5PYCk1AdCJhpmheryd5pvCEg4kcTSLcMQkmIwnKZyJfw2YPnVIdISa89bY2CsI9ueG
-	 w7HPpC7yuF2TQEpJu4eh0YaIHvwxp4L2J/PBTDNYk3ogOIUJhQ4PDjuc6jjt9RT2db
-	 Nf18D77XKZ/NHd5JMuY9zTzTk6V/pAj40XH89l/MI00JNpUNVc92Om4QYLwe7jPDY9
-	 YMYu4VPIo1Aug==
-Message-ID: <sashiko-outbox-250779@kernel.org>
+	b=DPOV6S7f2XYAY3NE0uL5jSG0STm9aEmCZfneul7Qs67XMTAzTKebxXpHgYa9Y1UVO
+	 lkHV5xGOy7F/EmQwNgn1Lt9kN8UCjNogWKy4loq7U2FoKaWZXut/vtaX9m6/n8Ixen
+	 eJoYEFWP9FUY738JN3nhOi5xbz9myCPpx4qZjWgX5PlyfMSvlusvPjcg7vz6yGVApS
+	 lg7e0+6a7nErx6e04DoQciCMMFh59MIA/YPcg13vhdvntGtgaH/MLUmKQ0Q9SVBqKA
+	 XvH0EMXSDmkqkr3lt+nZoU6VFI/e5pOJ3ClqHu0YWodvYyPhh26MMNgW/VM+2Yazh4
+	 IcDWPH0ICQkoA==
+Message-ID: <sashiko-outbox-250780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
+Subject: Re: [PATCH v2 08/11] Documentation: kconfig-audit: Describe policy
+ overlays
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
@@ -52,12 +53,12 @@ Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
  Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
  =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
  Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203224916.118064-8-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-9-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-8-darwi@linutronix.de>
+ <20261203224916.118064-9-darwi@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:50:15 +0000
+Date: Fri, 04 Dec 2026 22:50:16 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -67,96 +68,107 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] kconfig-audit: PolicyOverlayFile and Overlayer silently drop
-  pattern_prio
-- [Low] kconfig-audit: Overlayer._update_rule() ignores empty rationale
-  overrides
+- [Medium] kconfig-audit: pattern_prio documented for overlays but
+  ignored in audit.py
+- [Low] Documentation: kconfig-audit: Rule fields intro contradicts
+  overlay rules
+- [Low] Documentation: kconfig-audit: docs_url global overlay override
+  undocumented
 --
 
-commit 77e7af9fe203f534d6486ee41fb9f2863605bc4c
+commit 181019824e3f6389f3fdc27e65e9f5241c313cc3
 Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-kconfig-audit: Add support for policy overlays
+Documentation: kconfig-audit: Describe policy overlays
 
-This commit adds policy overlay support to tools/kconfig-audit/audit.py,
-allowing a YAML overlay file to override fields on existing rules, update
-docs_url, or add new rules via the -o/--overlay option.
+This commit documents the format, usage, and field reference for
+kconfig-audit policy overlay files in Documentation/tools/kconfig-audit.rst.
 
-> diff --git a/tools/kconfig-audit/audit.py b/tools/kconfig-audit/audit.py
-> index 94ff427715d11..ba6ba86f2791f 100755
-> --- a/tools/kconfig-audit/audit.py
-> +++ b/tools/kconfig-audit/audit.py
-
-[ ... ]
-
-> @@ -546,6 +551,195 @@ class PolicyFile(VersionedYamlFile):
+> diff --git a/Documentation/tools/kconfig-audit.rst b/Documentation/tools/=
+kconfig-audit.rst
+> index 5b8e2fa842b1e..e83eb56e43ede 100644
+> --- a/Documentation/tools/kconfig-audit.rst
+> +++ b/Documentation/tools/kconfig-audit.rst
 
 [ ... ]
 
-> +@dataclass
-> +class RuleOverlay:
-> +    """Typed overlay for a (symbol or regex) .config rule"""
+> +Overriding an existing rule
+> +---------------------------
 > +
-> +    target: OverlayTarget
-> +    expected: Optional[ExpectedValue]
-> +    severity: Optional[Severity]
-> +    rationale: Optional[str]
-> +    docs_hint: Optional[str]
-
-[ ... ]
-
-> +        return RuleOverlay(
-> +            target,
-> +            expected,
-> +            severity,
-> +            rule.get('rationale'),
-> +            rule.get('docs_hint'),
-> +        )
+> +An overlay identifies an existing rule by its exact ``name`` or exact
+> +``name_pattern`` string.  It changes only the fields it supplies.  Omitt=
+ed
+> +fields keep their values from the base policy.
 
 [Severity: Medium]
-Does this silently drop pattern_prio from overlay rules?
+Does policy overlay support actually honor pattern_prio on name_pattern
+rules?
 
-policy-overlay-v1.yml allows pattern_prio on name_pattern rules via rule.ym=
-l,
-but RuleOverlay has no pattern_prio field, PolicyOverlayFile._parse_rule()
-ignores it, and Overlayer._update_rule() and Overlayer._new_rule() never
-propagate it to PatternRule (leaving new rules at priority 0).
+This section and the Policy files reference describe pattern_prio as
+supported, and schema/policy-overlay-v1.yml accepts it.  In audit.py,
+however, PolicyOverlayFile._parse_rule() drops pattern_prio and
+Overlayer._update_rule() / _new_rule() never propagate it.
 
-A new overlay pattern rule with a higher pattern_prio is downgraded to 0 and
-can lose to a higher-priority base pattern rule, letting non-compliant conf=
-igs
-pass, or collide with a priority-0 base rule in Checker._map_pattern_rules()
-and abort with os.EX_DATAERR.  Overrides on existing rules are also ignored.
+An overlay that sets pattern_prio to adjust precedence or add a
+higher-priority neutral exemption therefore silently gets priority 0,
+causing wrong rule precedence or ambiguous-policy errors in
+Checker._map_pattern_rules().
+
+Either audit.py should propagate pattern_prio for overlays, or the overlay
+schema and documentation should reject and note that it is unsupported.
 
 [ ... ]
 
-> +    @staticmethod
-> +    def _update_rule(overlay: RuleOverlay, rule: Rule) -> None:
-> +        """Apply an overlay's specified fields to an existing rule"""
-> +        if overlay.expected:
-> +            rule.expected =3D overlay.expected
+> @@ -304,11 +402,16 @@ tag is supported so far::
+>  ``kind``
+>  ++++++++
+> =20
+> -*Required*.  Identifies the YAML document's type.  For a configuration
+> -policy file, the value must be::
+> +*Required*.  Identifies the YAML document's type.
 > +
-> +        if overlay.severity:
-> +            rule.severity =3D overlay.severity
+> +For a configuration policy file, the value must be::
+> =20
+>     Policy
+> =20
+> +For a policy overlay file, the value must be::
 > +
-> +        if overlay.rationale:
-> +            rule.rationale =3D overlay.rationale
+> +   PolicyOverlay
 > +
-> +        if overlay.docs_hint:
-> +            rule.docs_hint =3D overlay.docs_hint
-> +            rule._normalize_docs_hint()
+>  ``docs_url``
+>  ++++++++++++
 
 [Severity: Low]
-Should this check overlay.rationale is not None instead of testing truthine=
-ss?
+Should this section document how docs_url behaves in a PolicyOverlay file?
 
-rule.yml defines rationale as a string with no minimum length and rejects
-null, so an empty string is the only schema-valid way to clear an inherited
-rationale.  Because an empty string is falsy, the assignment is skipped and
-the base rule's stale rationale remains in the audit report.
+schema/policy-overlay-v1.yml accepts top-level docs_url in overlays, and
+Overlayer.apply() replaces policy.docs_url with it.  Since
+Policy.get_docs_url_for() prepends that single base URL to every rule's
+docs_hint, setting it in an overlay rewrites links for all inherited rules.
+
+[ ... ]
+
+> @@ -408,10 +511,12 @@ an exact ``name`` rule.
+>  ``expected``
+>  ++++++++++++
+> =20
+> -*Required*.  Describes the expected state of the matching symbol or
+> -symbols.
+> +*Required for all rules in policy files*.
+> +
+> +*Required for newly-added rules in policy overlays*.
+
+[Severity: Low]
+Does the Rule fields introduction above this section contradict the new
+overlay requirements for expected and severity?
+
+Policy files reference now covers both policy and overlay files, but the
+Rule fields intro still states unconditionally that each rule must contain
+one expected value and one severity, even though overlay overrides may omit
+both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
-64-1-darwi@linutronix.de?part=3D7
+64-1-darwi@linutronix.de?part=3D8
