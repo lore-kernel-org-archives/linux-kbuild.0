@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796425690;
-	b=ilwz5KPgz8WnMRXnZQyj1qXuAQgxcE/ipGt02rs29LIRRc1rqEthy7YZPjHcgkDqZP+C
-	 BBpYGCmfmbiUOtVow902Zzfv35ku6a7DhI7MLZ9lVJLFFAF3KYJHL4c94Rk/vVAo5sG0J
-	 pLyTlgtL63gcwLd2z0duTiiDKusluJDATkRkBc4PZeJigjWjIRaKUo4KJrUWS5wQuN6dQ
-	 NDDuB/5J9Us/8W3KF71mLLy//AKq7TVPX2TzJnxNoc+/8pztXpG+vUkbzzbihvtKqHErn
-	 7BW7Bp8F44f9dTLlvyqrbO5Gm0EV+vaw9OwH1thbnNyxRnCWp2szKf914oxWYaUX1ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425690;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796426497;
+	b=F+IOFKyRMvtLTnpErKY1hTXqKleMmyvnfZhst5Mbj02Hl3xb+p4FBU00O/hM7Q3dWxv+
+	 IPHDv3QQM58aWKS+DD4FyfMh3MP6mZaswhi8BaqJm7fX6nG12GKZE/LUmDZjRzXMqBcjr
+	 5CGbsK+lPZi0flp7rNUtVKX42y72bQeJwIEk2OJ92ps3nbaf5C+u5M3kZmc6sCZ7Wk6Ic
+	 tRx48CM38+ee5NW1BCUTGrRbhtutwyXQHOmVvfcL+m1YUqMVdRH93XbnHdkvIIFH7rC+H
+	 5JQRURicnA8R2/VutbwyOaEwuDYDOhOIYYGiiF9rJ8VqMI1is6RNe8wCmP5kZ38qmPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cpg360IEOeg2yrF8AfCkYRIlFN1Zc0cXBKW7Emgo18E=;
-	b=4SipFwVQ1sCwijZWBjHIE8fHOhd1H4uQzMabTa4Q1i2rogM8uXaV4QdpXDescIbQdFNQ
-	 5FliPmQqaiSOoy/hbEnrvNGtBVwo2K0KuNInERH5spEPJ70Sps1hmUuuVxUy897mL9ujq
-	 7GhrdGBlFcUnn350e9gp6Z63IPp+1xKVBfOUx1bsJ/Ci4k2XE8yh1mznl/VGcOulDJ8Nb
-	 hUOYRPvRdSLZlvSp8XOyFdEgc5Me8LyfAfQtuv0THAy8kuM9+QWiPFFbIudqKi+FT6Nl6
-	 LclgNziebSVXGtq85NFnJlKfAHoC35MWznSVMagAt2Zl1OISFLUEMSt7OYVa0MZLeVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+	b=VQihr3AaVRTisbU5YCawqN9vi+AN8Y83MtUpCV6LF/sDVe6Y68oBOnZsWsdbfQ7fUZl1
+	 GXFByfWLb34GedWBvcY1DB+8qLg48xL1sjrriPylWnW+wg76yuqE+altsOVoox/zclsWA
+	 54du9UHq7FpYWL1ZciTENwhUA1X9KExX8H1GQwT1ukSshT44nvjszAPWFJwK/O9arvywe
+	 xBD+2vyHx74rDgxuw3a8UtYW5KzWRbId+aOrOExLrwzrrJ/MxFH2wBmU+yAff/PwUNKoO
+	 Il5X5lU1ZWIMUkO8tUP+j3qT1pRjGfDlnLnegqRKaCpjfSbFIjP7dR6GrOD1+EM7lbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="dwpKbzM/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	spf=pass smtp.mailfrom=flex--elsk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4DD606A322
-	for <linux-kbuild@vger.kernel.org>; Fri,  4 Dec 2026 23:08:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4DD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504D2606A32D
+	for <linux-kbuild@vger.kernel.org>; Fri,  4 Dec 2026 23:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 504D2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elsk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dwpKbzM/
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921365696d9so11053876d6.1
-        for <linux-kbuild@vger.kernel.org>; Fri, 04 Dec 2026 15:08:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796425689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NWN9P4PSg3FjiCD9BDIUfzcxWIXr+8skIJ9FHDTC0IuSukks75IwejbVqEGiRFuBRH
-         HxUutoN2oBi0wjLcSxVQM5PfHzuxVMsMZ4t5TYBGEpWNpBLzga5GFUjD8TWVwWC9mtLq
-         As9Pg7duaUTLhatwKXU7Yy7hZf6jGTKtBwW610N2aj4OLrgz6YMW+6AXIhy/Vks6ATog
-         xBWNZ0KCMOSLpe4/qTU6xG06CTXS/RMizXI19dxiEIuySFQBq7Ki2POg64Ck6VFOtZiC
-         utSzdWRO5TgyNEoHFA8TGG1y4S4A38ZcZ5zaBdpLWnenQ4AvigUyfG7hCb2irYOsxiUj
-         N6oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cpg360IEOeg2yrF8AfCkYRIlFN1Zc0cXBKW7Emgo18E=;
-        fh=z4BHHYfQPHdVr+plMs8SP4lDAKdmFq/Og1xkLwW19h0=;
-        b=imwOniBTVAPCHyEvHBopJqFUp/Ur+2NrXpARw2G4RGZ/JW1maKQgI2rHM3vjF4hmkK
-         Yimy+hfPyDpzpcOh4h0xBLNG57kvYxbGBARqjWrkAQ0LXwOoO6nl20A+9WfvfzqGwtLh
-         Ylh6Db9ewxjFED5YkDcDaq2vQCBfSTBIWG0i3j9rarhzZa4Z1cvN4OzzKFXsh5ukRv3c
-         w6BZVD9ZrlzkSOwtlG6GLyOmzSjTJFTuK7iH3yzcAzt45UV9sjZqS5Q4JDnLKWDQnEDf
-         r8w6af7Tt3cIje1KvwvxPKv3gLqEZzaIh2ONf0MJEuzg/p3njTGYqLoqHJAqs9Z4F3I0
-         o1iA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcAfnoOu
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4cd0f7abfso1881832a91.3
+        for <linux-kbuild@vger.kernel.org>; Fri, 04 Dec 2026 15:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425689; x=1797030489; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cpg360IEOeg2yrF8AfCkYRIlFN1Zc0cXBKW7Emgo18E=;
-        b=dwpKbzM/YVqRdARyuc5DhTKciO2UCyNyvfXDIwa8Rhq+EfgRaxtCZ5MTu5t9xCgB12
-         47oww7b47XLJWU8YGQ2BBxmD2b980en1VHl7qvqUg5tdpi7C2Sfmja45+rTcqZc4Tr6z
-         68NoR0StnbWcxH5hzIUm3dmxWUq0iSoQj7iSIXRdLITE/Oc8bh/q5kOm7MhtcZuOO9V8
-         0YMhjpB/g0LUQUkHUaI7JbZa6DSeGVhbTgSfkHiidRv33Zu2kGTGQn5nzmNTTIVmUOJ5
-         YZFbRvWMVA3e35jTqKEsksPeNaB4mGKaF7M+XyS40I5cyTK3DL6UqJPMzPsOgSdmv8K4
-         sWoA==
+        d=google.com; s=20260707; t=1796426495; x=1797031295; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+        b=pcAfnoOuRPkqiYtwdVmtAeqGyCSrusA0xvLu1qn0UQmC4IfivLNTb9523K9zA0CxXx
+         nZwczOw+dmR+b9xixgmtBcFE4lVTfUFqccoLlH9OSvS8fdNIu/sjn/VMhnWSwLEneunt
+         PvJC8L18FnewHzHFME/Ag7KTCGvYlCit62BkGo0+ak+RH0Kub1Zo6KqhggyZRJ18J7Li
+         HEr9XPzFwG9WbWX4BRk0u4ixH9qKLYUvfzY0A5gzqYzmzk1OuArQl42K0ghZx9+Tbd+8
+         hxb/vA5mPVn/C/Y4DMHXtFh2d46TqAv3ZsHcXP1OPITQucUc6stySoXUz1i2vdrtia7n
+         wKMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425689; x=1797030489;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796426495; x=1797031295;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cpg360IEOeg2yrF8AfCkYRIlFN1Zc0cXBKW7Emgo18E=;
-        b=CWaN2RFIfAcOKQlKvCyNIBfOdqlBNf5yXu9GuVE8yzIGlPJ30ud3v1Zk2ERlWymI4P
-         500676fAzIQ/Cyjwcf1pk9LnDjUimoEsuhqEiB81mC3Ih4wvVOnowZDd7+52NYeVmI8S
-         8KLxzrPYEXWFOsHRKDfAvSQSX+t0pEJZ6M5cpbld/lLibJRsq6F6LIGh7HiwmETpkI+0
-         Tqn6eBTH2NkKdQWUz8uew2DekJrdwrZPITI9MpPKRkEoaQsTAJ3TBX6oGDil/8pWcF4K
-         Yy9V1SYUOinxzas6wKjEOGMos4NDbcm9EriKZfwIVJUyoH83XoOo86MDVsWtHEDSDgtW
-         EQkw==
-X-Forwarded-Encrypted: i=1; AL+hErHCgRB+7rb2tzMNAOrCDPhoO+AURe/vq3zSDSlq/v3SMq5yR3Ue+W3HRleWK/xyS8o6xo9D0VPXW9GXbdQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ1Bsy3PQpuW5UxITCO2nengefkWLJzUevj8A0DnNpN92Dj0Ah
-	vzdoeXuPsI002m9ENDx70sQf1YO7ul8apAji5CTOCkOKLNxPXoPhetYsyEeAZhN8Il9/tjtpS58
-	TntPENMMybekQ3yc97THwzTQl0gCtO7ZMPqF2Qihz
-X-Gm-Gg: AZFdTZe0psUFVJxBHRS2pFzGuRDA2jNfXxRh/Op4B4VM7jRuY5djxnD0XtqxMJtRdNP
-	G1jQwp1uZhzOz6LNojeMvX8zbzwMLB1lGJdjTtUreNscXmTJZpkhNNvLBJQvYYz/WhlGlhr9ebJ
-	Cp4f9zhv0eY3xPIrOrMbg5aHEVvBNJQqI6A4g7LCwVGZa8xWfwe1uHIY+6zSECkkCPgwsTqRueF
-	8QLdixI4V8PUb3GElAG/6QBMVgpqYDGuBd8X21IRLUk8jFKX3+PGvG6n1V6n+gWyo7Um3G3x/y3
-	0zL11mNTbsg4wHTyr2FXoXznGZS9ZdkSvPKQwsBe8UjqxXy0Q0LZ2nF3fY9b5eosqLtsDWY70O9
-	xMG9/TE/3pNEGAAmP7OVvyQ8Ykp000sNB0ptSRqygUI0pBu71vRsCecxgnt0T7gwT/sH6nw==
-X-Received: by 2002:a05:6214:4a93:b0:921:d702:f4ce with SMTP id
- 6a1803df08f44-921e2463eacmr54563146d6.22.1796425688605; Fri, 04 Dec 2026
- 15:08:08 -0800 (PST)
+        bh=+yTJDoJOqp8jdkghb9+wvZsjQmWWGR5VbSfCCIFtAbc=;
+        b=xVFpyovrs9JEhryA/a/LffC5c+4vKfevNNt4bMypGgwIwmBc1Sd+BXQdpgmvRbFB+F
+         ZIvY+61OXvFp7IgYgjUcxdIEbyiTlqYko/wyaqHon4YjtkQ6k+lneyoFvoevoiN46jrY
+         nF/o+zZUHF/yCwnUMysWffa8vEumcFhsIIpNcCI1ThxGsOaCIWukc+tSXy4TnQrenSpz
+         VCTzsmuFTgIaSQz68kohRx7ZZGV/7RLdpw2EpCQ89J23OXdr+A8G4WGw1m5ESa5S+FzU
+         Rh3r0q02G7xElzwJYdM7nJSGQCPcxtgYyXMyCHOraUDuucVu7RHr/OJxcFQOzyrkqecV
+         X4DA==
+X-Forwarded-Encrypted: i=1; AL+hErFrFR1jeoYTMMvSFCNlA9XQ7I5U1k5UhopsAeHiZBZfSeZZtohDm4YpNTCmFEf0G87mMTGqkmprGoseu5k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3RcaJ0Lp0WHCKhX9UNHdTo1ui+I/p+sazaepjjsEyzQcUx/zL
+	mmGX3BQvGvmdZdMikeTjVJfLU9OdEZwazbKHkRist/v5HLfxtInGVRF+AAnwdHhyr5FWiPh55w=
+	=
+X-Received: from pjsc6.prod.google.com ([2002:a17:90a:bf06:b0:3b0:944b:61fc])
+ (user=elsk job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d8c:b0:3b4:9a2:9a2f
+ with SMTP id 98e67ed59e1d1-3b5e0653970mr3210582a91.14.1796426495358; Fri, 04
+ Dec 2026 15:21:35 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:21:02 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -103,108 +75,70 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203191820.2576904-1-elsk@google.com> <sashiko-outbox-250519@kernel.org>
-In-Reply-To: <sashiko-outbox-250519@kernel.org>
-From: "Hong, Yifan" <elsk@google.com>
-Date: Fri, 4 Dec 2026 15:07:32 -0800
-X-Gm-Features: Aa3M54qwwrabrLh93w3pqHsMQOq-xceZTQ4xhof9xZ5dQEXs9uY4DUmBz6aK8OA
-Message-ID: <CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com>
-Subject: Re: [PATCH] kbuild: serialize scripts after scripts_unifdef
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
-	kernel-team@android.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204232102.1380500-1-elsk@google.com>
+Subject: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is set
+From: HONG Yifan <elsk@google.com>
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: "=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?=" <thomas.weissschuh@linutronix.de>, Masahiro Yamada <masahiroy@kernel.org>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+	linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, HONG Yifan <elsk@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 11:18=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] kbuild: scripts and recursive scripts_unifdef still race on
->   ARCH=3Dum
-> --
->
-> commit 4bf37da0ae8b1fb30389763a88c140890a30608d
-> Author: HONG Yifan <elsk@google.com>
->
-> kbuild: serialize scripts after scripts_unifdef
->
-> This commit adds scripts_unifdef as a prerequisite of scripts under
-> CONFIG_HEADERS_INSTALL to serialize the two targets during parallel build=
-s.
->
-> > diff --git a/Makefile b/Makefile
-> > index 5aac6f1b011e1..787e041b5d7e3 100644
-> > --- a/Makefile
-> > +++ b/Makefile
-> > @@ -1518,6 +1518,7 @@ endif
-> >
-> >  ifdef CONFIG_HEADERS_INSTALL
-> >  prepare: headers
-> > +scripts: scripts_unifdef
-> >  endif
-> >
-> >  PHONY +=3D scripts_gen_init_cpio
->
-> [Severity: Medium]
-> Can scripts still race with scripts_unifdef on ARCH=3Dum?
+When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+archheaders a second time.
 
-Short answer: yes.
+Because headers is in no-dot-config-targets, the recursive sub-make skips
+include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
+-Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
+causing scripts/unifdef to be recompiled on every prepare build with
+CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
+recursive $(build)=scripts scripts/unifdef also races with the scripts
+target even when scripts depends on the outer scripts_unifdef.
 
->
-> Adding scripts: scripts_unifdef orders scripts after the outer
-> scripts_unifdef, but not after headers.  On ARCH=3Dum with
-> CONFIG_HEADERS_INSTALL=3Dy, arch/um/Makefile defines HEADER_ARCH, so head=
-ers
-> spawns a recursive make headers that runs scripts_unifdef again:
->
-> scripts                       headers
-> $(MAKE) $(build)=3Dscripts      $(MAKE) ... SRCARCH=3D$(HEADER_ARCH) head=
-ers
->                                 scripts_unifdef
->                                   $(MAKE) $(build)=3Dscripts scripts/unif=
-def
->   cmd_and_fixdep writes         -include scripts/.*.cmd
->     scripts/.*.cmd                <-- missing separator
->
-> Both $(build)=3Dscripts invocations include .cmd files for all existing
-> hostprogs in scripts/ via scripts/Makefile.build, while cmd_and_fixdep
-> writes them non-atomically via shell redirection.  The recursive
-> scripts_unifdef can read a partial .cmd file and fail with missing separa=
-tor.
->
-> With CONFIG_WERROR=3Dy (such as ARCH=3Dum allmodconfig), the recursive he=
-aders
-> sub-make skips auto.conf and drops -Werror and -Wl,--fatal-warnings, so
-> recursive scripts_unifdef also recompiles scripts/unifdef and rewrites
-> scripts/.unifdef.cmd concurrently with scripts.
->
-> Ordering scripts after headers under CONFIG_HEADERS_INSTALL would seriali=
-ze
-> both invocations.
+arch/um/Makefile's archheaders target already invokes
+ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
+arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
+directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
+arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
+into top-level headers.
 
-Problems with ordering `scripts: headers`:
+Investigation, verification, and patch drafting were assisted by Gemini.
 
-- It serializes `scripts` behind installing ~1,000 UAPI headers on all
-  architectures when CONFIG_HEADERS_INSTALL=3Dy.
-- Running `make scripts` standalone with CONFIG_HEADERS_INSTALL=3Dy would
-  install UAPI headers.
-- It leaves the redundant recursive `make headers` on ARCH=3Dum (and the
-  CONFIG_WERROR `scripts/unifdef` recompile) unfixed.
+Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+Signed-off-by: HONG Yifan <elsk@google.com>
+---
+ Makefile | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-IMHO a cleaner fix for ARCH=3Dum is to stop `headers` from recursing into
-top-level `headers` when HEADER_ARCH is set, and invoke `$(hdr-inst)`
-directly with `SRCARCH=3D$(or $(HEADER_ARCH),$(SRCARCH))` (since
-arch/um/Makefile's `archheaders` already generates the HEADER_ARCH UAPI
-headers).
+diff --git a/Makefile b/Makefile
+index 5aac6f1b011e..d990a19e7839 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1509,12 +1509,8 @@ hdr-inst := -f $(srctree)/scripts/Makefile.headersinst obj
+ 
+ PHONY += headers
+ headers: $(version_h) scripts_unifdef uapi-asm-generic archheaders
+-ifdef HEADER_ARCH
+-	$(Q)$(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers
+-else
+-	$(Q)$(MAKE) $(hdr-inst)=include/uapi
+-	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi
+-endif
++	$(Q)$(MAKE) $(hdr-inst)=include/uapi SRCARCH=$(or $(HEADER_ARCH),$(SRCARCH))
++	$(Q)$(MAKE) $(hdr-inst)=arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi
+ 
+ ifdef CONFIG_HEADERS_INSTALL
+ prepare: headers
 
-I will send that as an independent patch targeting commit 268d191abc57
-("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux"), and
-keep this patch standalone for e949f4c2d6a3 for non-UM architectures.
+base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
+-- 
+2.56.1.915.g69d5ec7298-goog
 
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203191820.25=
-76904-1-elsk@google.com?part=3D1
