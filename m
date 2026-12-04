@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416127;
-	b=t5xelKB7UfHFMm8R2QpjnVyq+fOdgD5/02spWMK9646H7HGvCzjkLmPwxowEAppc7UPK
-	 oVcXe/y3DZRMoSkK5A8hh9TW/ehhsJrVcG2lfkPn3X2P3C9X1DaWOdTU7cKXntGVyYWkV
-	 l1Jhmn4GPLVKuvjksP/GhbRGcjLHmeV5TUicfcLly6YP86NxAbJ+4ffl+2Vape2ZVOkJR
-	 W1jxfP0xD+v4nULH33GM3k3NFYipTQqTbBofqSQAurq1m30KpaKP2/aHm+FYUMVIQca+v
-	 XZXs0GZHpadkSpeZeKWV9tA4lDzlSMpBAt8DfXZ944b0JQrSc47HAByZOJnJ+nRaepQ==
+	t=1796424609;
+	b=GCzYTioRiJz8O4dUVk/owtNNnjp83arMYNHIAua8aZqffaPWdu+/CAGdlbeslwz2/Lwf
+	 CL4QTbu7eQcydTnN8x6bwCxhYslFK3EtI9R2REo0DCZhnoyBkAiTmMD0JrfwmfOswPkhi
+	 tvY0pyRHNc1f7jIFpozpc9VMJ27J/iPX1chntF2RZxVHfMAhZUTgY0+EEzn9VDLiYq9k+
+	 3dJEytU8cSasyE+udyoGjhpZ19wmlN5B07RkPEj4Y5o7IrFAueLg8a9UB0X656odCyNlh
+	 iDcaIjRluOrW+OGmxxs2Ix56vQBTintj9bNveStkEthxpJDjiwunR+mDVWNmjPa9TBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416127;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	b=iu6K96IbCh4QjZBqM+11WH9iXtaBBOEgMG9K1oQ3qOp+X4/qJznliRvrXCSKAJBmf1lQ
-	 wLK/DQHEal12CwY4D8McyisEEGZ3HDRTxhbFV6FQpDbXUbjkE+otl5xsDJrN+sk1jX2Ii
-	 R324J/3nEsCr52uxiD8r9nqr3YpLNSN7X7Q4aeLb9LZiJDpvCEXf979u0JP1RzAZmb1yz
-	 AaFIElNkwY/MF8LNPbBrC2BUI6sQLVP9RsIRAy07nQSq6hn0gmeRhmIL2Qd+WjT5i/URY
-	 kW+56Iy8OGUgGtkJjUuEI2XOjjTuUW6lFraYitoKIs7j39NVNqF+IzIEi0WRiYNbmmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424609;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=G7R1GJts2yOa7kk3yuAlEcddYqiUNFhrMlKpKCn/VJg=;
+	b=l62HCLB7YN2npVNky8OJK80tqL9sVnpzVDxSzGoXls9CaoLzUDHSC+6PFC6Xf1+iu/A8
+	 Vte6OcU1bg69eFpbL5gRWazmSDgRC6w3LvVYSI/MGO+1KDNMvRJazYHAGV/C5/j6UWaI+
+	 QTVxKMDHoodoHZCrvYN93Z5xzoLSs5PsjSRE9JaSXPc0YcrKZiW3dO+nKKzz7pgywtq3w
+	 WOEc5IFiZ+PIfmCDT4FUpdv/QrqJTbvKEZL6Z8PNqVGZgoFoCgp7mRZScY1qbSEz7ghR+
+	 8icx9vyYi4scyUHvdqSgBLb+zQ6IxfQfDJamnD7jOknU8MCGThGyWvTrHNqG9l9Kzug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeKACdaz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579CD606A322;
-	Fri,  4 Dec 2026 20:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C65606A32D;
+	Fri,  4 Dec 2026 22:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B141F0093B;
-	Fri,  4 Dec 2026 20:28:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeKACdaz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FBD21F00936;
+	Fri,  4 Dec 2026 22:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416127;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J1VjMvN5ztuwTdnzDPioHbtgCvEvC0veZi6ieseR16dwWSxyNB9CnCdzcqqjXkfBh
-	 nybcvhgH7QvtsLbJb3UzMdQjqC8SMUd4UqT8k/dLKWmYmCF02GWkDQ+wPypmJyFxwL
-	 U9l/vzzPSo40oySPXjXt//R09KYDvpiv92c0U+c4BGUaFkbY8UaVoOZ6LhpYYzAif9
-	 lqvE3s5Jn6xFvZTRQW8RboA23R5scCbiau8YXyyzgtMztHMTgbk9xbeotiVqGE37+G
-	 xUfC7bF4IR2091SYMn7Z0x2baWs9PNFRH2DrMqzhnPilquwp1x6wrMYoUCCnI2ncdY
-	 qbKqcx4Sjeuew==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Fri, 04 Dec 2026 20:27:38 +0000
-Subject: [PATCH v7 7/7] kbuild: build rust crates in parallel with the rest
- of the build
+	s=k20260515; t=1796424609;
+	bh=G7R1GJts2yOa7kk3yuAlEcddYqiUNFhrMlKpKCn/VJg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JeKACdazvQXFtKB47owd77HHsSIOns+iyevKx9hjWXecoGB9dTZjTkLvJWG4Gipkd
+	 M+qtupQWWXAblv2u3RRTedp/wwmxxEk1xuxgVQeHeB+nIOQZAatpK8gV4CMd4xFoyK
+	 +xUx9tgKEVTMfv48XBBmZ21ZciIl1/MvU13qbQWJMHhgKFGzFCAJWzyXUy61h+zxYi
+	 sQSqk9LRN3UpcR/BNeHJCTwcB/jH9syre8aTwV9R3hIA0tnehGGaI8IHCWgm3AIyUY
+	 PXnQ9sQiKlKyrGMCyZtZsd0JaKixb91T0K9EbweVm37553QoiYq52c1bThyLa0AV35
+	 oZe479QixuBAg==
+Message-ID: <sashiko-outbox-250773@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/11] kconfig-audit: Add schema for policy files
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
+ Rocca" <ema@debian.org>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Ingo Molnar" <mingo@redhat.com>
+Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
+ Weisbecker" <frederic@kernel.org>, "John Ogness" <john.ogness@linutronix.de>, "Derek
+ Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
+ =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
+ Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261203224916.118064-2-darwi@linutronix.de>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-2-darwi@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:50:07 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -52,177 +66,85 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-build-speedup-v7-7-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-In-Reply-To: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Geert Uytterhoeven <geert@linux-m68k.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>
-Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
- rust-for-linux@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4608; i=ljs@kernel.org;
- h=from:subject:message-id; bh=YrMgcfw0iKwiNTgr8GoTeIHKGoFjr/h8vZK95LQjFV0=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKFlex+H5Ob59R5NpZN/i5X7F3eJ/taaxb1P2yPOLH+/
- rsN3HMUOkpZGMS4GGTFFFmefxHfHyQSNq/zgr8bzBxWJpAhDFycAjARcyFGhk8rew/91p97acOF
- bWlPd9T4vA2TN3x5T9G+Y4bGxzbm2iaGf3o3C347sxx4Xcf/7NXN1+nxttbvruZFyye1J6S73N2
- 8jgkA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-When CONFIG_RUST is specified make prepare builds all of the rust
-components before descending into the tree.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] kconfig-audit: policy schema name pattern rejects lowercase
+  Kconfig symbols
+- [Low] kconfig-audit: non-canonical https:// URI in Draft-07 $schema
+- [Low] kconfig-audit: docs_hint schema pattern allows # in URI
+  fragments
+--
 
-This means nothing can be done until all of these are compiled, resulting
-in a stall at the start of every clean CONFIG_RUST build.
+commit 922516e5e1ce33b868280571209d1adde89b4e80
+Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-This also implicitly slows down every rust-capable LLVM allmodconfig build
-as this enables the CONFIG_RUST option.
+kconfig-audit: Add schema for policy files
 
-Fix this by allowing rust crates to be built alongside the C code.
+This commit defines the JSON Schema for kconfig-audit policy files in
+tools/kconfig-audit/schema/policy-v1.yml and documents the purpose of each
+field.
 
-Remove the rust build from the make prepare step, then establish a
-dependency between rust code located elsewhere in the tree upon rust
-components contained in rust/.
+> diff --git a/tools/kconfig-audit/schema/policy-v1.yml b/tools/kconfig-aud=
+it/schema/policy-v1.yml
+> new file mode 100644
+> index 0000000000000..10672226415be
+> --- /dev/null
+> +++ b/tools/kconfig-audit/schema/policy-v1.yml
+> @@ -0,0 +1,139 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +"$schema": "https://json-schema.org/draft-07/schema#"
 
-Do this by establishing a top-level list of directories containing rust
-code, KBUILD_RUST_DIRS, upon which the dependency is expressed.
+[Severity: Low]
+Should $schema use the canonical Draft-07 URI
+"http://json-schema.org/draft-07/schema#" instead of https://?
 
-Finally, ensure that no rust code is located elsewhere and fail the build
-if any is found to ensure that nothing is missed in future.
+Draft-07 identifies its meta-schema with http://, and validators match
+$schema as a literal URI identifier rather than following HTTP redirects.
+External validators that dispatch on $schema (such as check-jsonschema)
+will not recognize the https:// URI as Draft-07 and will reject it or warn.
 
-Care is taken to ensure the rust/ dependency is also established for any
-module being built to account for external rust modules which rely upon it,
-and that only one rust/ build will be performed at any one time.
+[ ... ]
 
-External rust modules builds are unaffected - make modules_prepare ...
-(where ... are other goals) will build rust/ first.
+> +        #
+> +        # Exact kernel configuration symbol to check.
+> +        #
+> +        # Example: CONFIG_PREEMPT_RT
+> +        #
+> +        name:
+> +          type: string
+> +          pattern: '^CONFIG_[A-Z0-9_]+$'
 
-The rustdoc and rusttest goals invoke rust/ directly rather than via
-Kbuild, so build rust/ first there too.
+[Severity: Low]
+Does this pattern reject valid Kconfig symbols that contain lowercase
+letters?
 
-Every Rust and C object was confirmed to be byte-for-byte identical after
-this change.
+scripts/kconfig/lexer.l allows [A-Za-z0-9_-] in symbol names, and mainline
+Kconfig files define symbols such as CONFIG_VFPv3 and CONFIG_SCx200.  Any
+policy referencing one of those symbols will fail schema validation;
+relaxing the pattern to '^CONFIG_[A-Za-z0-9_-]+$' would match Kconfig.
 
-Whole build, 128-thread Threadripper 9980X, best of N runs:
+[ ... ]
 
-                                         before   after     delta
-                                         -------------------------------
-  x86 defconfig+RUST, clean                36.5s    32.6s     -3.9s (-11%)
-  x86 allmodconfig, clean                 297.0s   278.3s    -18.7s (-6%)
+> +        # If `docs_hint` is any other string, that string is used direct=
+ly as
+> +        # the HTML fragment identifier.
+> +        #
+> +        docs_hint:
+> +          type: string
+> +          anyOf:
+> +            - const: config
+> +            - pattern: '^\S+$'   # URI fragments cannot have spaces
 
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- Kbuild                 |  5 +++++
- Makefile               | 17 ++++++++++++++++-
- scripts/Makefile.build |  5 ++++-
- 3 files changed, 25 insertions(+), 2 deletions(-)
+[Severity: Low]
+Can docs_hint accept '#' characters and produce malformed rationale URLs?
 
-diff --git a/Kbuild b/Kbuild
-index a6a0192dea08..9670556059dd 100644
---- a/Kbuild
-+++ b/Kbuild
-@@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+= net/
- obj-y			+= virt/
- obj-y			+= $(ARCH_DRIVERS)
- obj-$(CONFIG_DRM_HEADER_TEST)	+= include/
-+
-+# Rust code elsewhere in the tree depends upon rust/.
-+ifdef CONFIG_RUST
-+$(KBUILD_RUST_DIRS): | rust
-+endif
-diff --git a/Makefile b/Makefile
-index b41f613e42e4..879d124e1f69 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1416,11 +1416,14 @@ prepare0: archprepare
- 	$(Q)$(MAKE) $(build)=. prepare
- 	$(Q)$(MAKE) $(build)=scripts/mod
- 
-+ifdef CONFIG_RUST
-+export KBUILD_RUST_DIRS := drivers lib mm samples
-+endif
-+
- # All the preparing..
- prepare: prepare0
- ifdef CONFIG_RUST
- 	+$(Q)$(CONFIG_SHELL) $(srctree)/scripts/rust_is_available.sh
--	$(Q)$(MAKE) $(build)=rust
- endif
- 
- PHONY += remove-stale-files
-@@ -1767,6 +1770,14 @@ modules: modules_prepare
- # Target to prepare building external modules
- modules_prepare: prepare
- 	$(Q)$(MAKE) $(build)=scripts scripts/module.lds
-+ifdef CONFIG_RUST
-+# Avoid two instances of rust/ being built at any one time.
-+ifneq ($(filter modules_prepare,$(MAKECMDGOALS)),)
-+ifeq ($(filter all vmlinux modules %Image% dtbs rustdoc rusttest,$(MAKECMDGOALS)),)
-+	$(Q)$(MAKE) $(build)=rust
-+endif
-+endif
-+endif
- 
- endif # CONFIG_MODULES
- 
-@@ -2035,13 +2046,17 @@ rustavailable:
- # Documentation target
- #
- # Using the singular to avoid running afoul of `no-dot-config-targets`.
-+#
-+# rust/ is built alongside the rest of the tree, so must be built first here.
- PHONY += rustdoc
- rustdoc: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Testing target
- PHONY += rusttest
- rusttest: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Formatting targets
-diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-index 0c4ec5b71658..5fad2bc6130e 100644
---- a/scripts/Makefile.build
-+++ b/scripts/Makefile.build
-@@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs = $(RUSTC_OR_CLIPPY_QUIET) $(quiet_modtag) $@
- 		$(cmd_ld_single)) \
- 	$(cmd_objtool)
- 
-+rust-dir-ok = $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),$(firstword $(subst /, ,$@))))
-+
-+# Ensure that any rust code located elsewhere from rust/ is listed in KBUILD_RUST_DIRS.
- define rule_rustc_o_rs
--	$(call cmd_and_fixdep,rustc_o_rs)
-+	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
- 	$(call cmd,gen_objtooldep)
- endef
- 
+Because '#' is non-whitespace, '^\S+$' allows values like "#my-section",
+which is an easy mistake given the "#config-drm" example above and causes
+the checker to emit a double-hash URL ("##my-section").  Tightening the
+pattern to '^[^\s#]+$' and noting to omit a leading '#' would prevent this.
 
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
+64-1-darwi@linutronix.de?part=3D1
