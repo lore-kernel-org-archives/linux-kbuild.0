@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424615;
-	b=FnxZReWSJewHN5fXyIFDzyh7adKAt1nAwh01Cqhs6uUBBlVIEiAvLALYRGSJ5BNEvxOt
-	 f/8+6tnF29OkZqtxWvghMDDdYCugHjohl5Yx0P+qEyTnLzbP0zC3QBU7IGxKBhALt1+bW
-	 0vc02my1x+jZGajPZjnSm8q/KRxKcezGhbin3PYfIaiCuns2zI5PfKHY9k9x/PJu2xskM
-	 iEWalmwSDZDJH696DMz3Hj3rBf8B/vZ1dIjvTTW+Rf+Z9X38RdF4cWWWgSrAvQOvA/ra8
-	 jnnAKDe25qMGg25SU11ZnLV0t7P2s+FGjHNmg3j1/DX9lu50BB/O07rTcCmGcRgCmPg==
+	t=1796424617;
+	b=Gtce0LBr/LbtdKsy5z/ugO3eiJ6b3PDtIDrSGfFnivOPviQAjz1KwQPvc8QhTtrGQEOl
+	 yk2HA9X8tvmIh9V3Kp+1IR5QZVPw4nf7ZhJ/zM7GuAwEZRH876E7bazzx5TWHHktn0Qin
+	 W37ydWSl6XH6YqDEAn47ip68zM1mQsO96OgcI4KfUvem0DkPrmN7d3wk0qVE+x/PzLBP+
+	 RUKxBSiLjioOp/nTUOqn/bABn13oduwWRgI7arJ4pMAJX9a2hKvzLIkHIxcCOowSu5rST
+	 sMrryvSkJ2nZWWeSKmfjkAPD5wo7W5/Gwi1nk1VJ/BFTVPORz2JoDcWgUwvfga+h6fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=teiye2vuG2dg/MfrGr0L2V4Ta6zQlXSq9GY0h8USJ4E=;
-	b=UXkxrl7rPpXD2ZHPUBPKzPmvYPWcDrWzP95WSPQqp7GCBAtHERdJaK6leabkRJveKCy9
-	 +NkzjpQpXKvlAsofu/XH6L4bsHdmG/aq0I0taSUJLt3xUJtrNuT2zsw4FT/NT+AwbahBM
-	 rjVUoTd75K3bHgk9RVu5gFdPT3TVO3gDbdGD153xcEZ2SnqiVeuG2HPawc40P2WjKda2w
-	 1bWnGksmQ/I/FR5GcSueZkv5+uqgyc1nkuvH2V7O/1/I6aMpmYmYoFSEJFJWYu36Sc2XD
-	 ZF3jn/TivU1pbauB7vK6lOQ1oVq1HMevj4WzKajXyprO3uV4llAO188oQVel3GNCNFw==
+	bh=MknidoK1wTVUtwRATOmxh1CkIEq2ulqhlNmX2Fg6nSc=;
+	b=g/aDQYLvMrclvUMwMfYinlw+RwtyHrIKTmYR8owFiaJQN22xn0tEhSVxQ37vCI/TwU3k
+	 6G7yNIwB3J4iCg24RLgyT3znb158wu79eJjycd8d00ZDz6OudAI6nmUTZF9+dbjAokwQK
+	 pfK0BNzuMH1FNeYcgaPd4YBD+Nb/mG1hbU6jyNrQ9k5EBdLeM2rEhU5nZnOBy2Ehc/uf5
+	 dkQfsobKWboH2IPlZdNXw6Wq/zry3f6G4S/AmTiUlQQlEKvzVqkmg4Tzwm6EUf1L/WIJq
+	 PfQSQ+IyepgExufHMB24WwUmJaV+6q4i+pa37uTRuDwC+fw7zNIBaKzhb2U1gAjPUxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYd5KFBT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7MU61OU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6EA606A68F;
-	Fri,  4 Dec 2026 22:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33860606A33C;
+	Fri,  4 Dec 2026 22:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYd5KFBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C49951F00A14;
-	Fri,  4 Dec 2026 22:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7MU61OU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174C81F00A14;
+	Fri,  4 Dec 2026 22:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424615;
-	bh=teiye2vuG2dg/MfrGr0L2V4Ta6zQlXSq9GY0h8USJ4E=;
+	s=k20260515; t=1796424616;
+	bh=MknidoK1wTVUtwRATOmxh1CkIEq2ulqhlNmX2Fg6nSc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TYd5KFBT8VlpI3mLNU6wdzSvLPmVAGuboVGCwrFqV4nstjnW9FsD8QQtDWC9d/WXw
-	 /ovEOqbLwf6ejil5Ethgs7ZULAp3ZOMk4NTk9X6nkQHwF6tLlmfFT7NYTFD+mJ/wpI
-	 D5d5RWKitfjw4B8dmkIcvWC5R30Um2N+9WDznNIvA7F37p+xwPeP3IdpUMrhdblXHp
-	 PsBPtey7RA4H8G4XtykBzplXcw7hKGPJbQUMa19UqUBxTyy7mUef7rd2VOMDGrmO2Y
-	 EE2uLXRQleDMZ+fMXftN2mnubs7gLXfxJ7iyjE03HS8WZlGHHJpJ5ZqklcfgRmb1uv
-	 KmqSqejtXVBvQ==
-Message-ID: <sashiko-outbox-250778@kernel.org>
+	b=d7MU61OUZrgvCV0d/K6tSgHhr5e7ees72yD0/sQ0WHWfjRjrfqEoW2qwiI7yNWC2b
+	 uTUwIDW/f0FwyOvuHiT5dlqy91yt2BMebSKXfNRjQt9rZI6Z3oOyKfw7ozHlHVj15l
+	 5PYCk1AdCJhpmheryd5pvCEg4kcTSLcMQkmIwnKZyJfw2YPnVIdISa89bY2CsI9ueG
+	 w7HPpC7yuF2TQEpJu4eh0YaIHvwxp4L2J/PBTDNYk3ogOIUJhQ4PDjuc6jjt9RT2db
+	 Nf18D77XKZ/NHd5JMuY9zTzTk6V/pAj40XH89l/MI00JNpUNVc92Om4QYLwe7jPDY9
+	 YMYu4VPIo1Aug==
+Message-ID: <sashiko-outbox-250779@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/11] kconfig-audit: Introduce policy overlays
- schema
+Subject: Re: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
@@ -53,12 +52,12 @@ Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
  Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
  =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
  Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203224916.118064-7-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-8-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-7-darwi@linutronix.de>
+ <20261203224916.118064-8-darwi@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:50:14 +0000
+Date: Fri, 04 Dec 2026 22:50:15 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -70,58 +69,94 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] kconfig-audit: overlay schema accepts selector-only no-op rule
-  entries
-- [Low] kconfig-audit: policy-overlay-v1.yml title omits overlay
+- [Medium] kconfig-audit: PolicyOverlayFile and Overlayer silently drop
+  pattern_prio
+- [Low] kconfig-audit: Overlayer._update_rule() ignores empty rationale
+  overrides
 --
 
-commit 58352cb3df2432252016c1d667a0a661fb223c7b
+commit 77e7af9fe203f534d6486ee41fb9f2863605bc4c
 Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-kconfig-audit: Introduce policy overlays schema
+kconfig-audit: Add support for policy overlays
 
-This commit adds the JSON Schema for kconfig-audit policy overlay files,
-reusing the shared rule definitions in rule.yml, and updates the neutral
-rule description to mention overlays.
+This commit adds policy overlay support to tools/kconfig-audit/audit.py,
+allowing a YAML overlay file to override fields on existing rules, update
+docs_url, or add new rules via the -o/--overlay option.
 
-> diff --git a/tools/kconfig-audit/schema/policy-overlay-v1.yml b/tools/kco=
-nfig-audit/schema/policy-overlay-v1.yml
-> new file mode 100644
-> index 0000000000000..d95e9197a53c5
-> --- /dev/null
-> +++ b/tools/kconfig-audit/schema/policy-overlay-v1.yml
-> @@ -0,0 +1,49 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +"$schema": "https://json-schema.org/draft-07/schema#"
-> +
-> +title: kconfig-audit policy schema
-
-[Severity: Low]
-This title matches policy-v1.yml; should it be "kconfig-audit policy overlay
-schema"?
+> diff --git a/tools/kconfig-audit/audit.py b/tools/kconfig-audit/audit.py
+> index 94ff427715d11..ba6ba86f2791f 100755
+> --- a/tools/kconfig-audit/audit.py
+> +++ b/tools/kconfig-audit/audit.py
 
 [ ... ]
 
-> +  rules:
-> +    type: array
-> +    minItems: 1
-> +    items:
-> +      allOf:
-> +        - $ref: "rule.yml#/definitions/rule"
+> @@ -546,6 +551,195 @@ class PolicyFile(VersionedYamlFile):
+
+[ ... ]
+
+> +@dataclass
+> +class RuleOverlay:
+> +    """Typed overlay for a (symbol or regex) .config rule"""
+> +
+> +    target: OverlayTarget
+> +    expected: Optional[ExpectedValue]
+> +    severity: Optional[Severity]
+> +    rationale: Optional[str]
+> +    docs_hint: Optional[str]
+
+[ ... ]
+
+> +        return RuleOverlay(
+> +            target,
+> +            expected,
+> +            severity,
+> +            rule.get('rationale'),
+> +            rule.get('docs_hint'),
+> +        )
+
+[Severity: Medium]
+Does this silently drop pattern_prio from overlay rules?
+
+policy-overlay-v1.yml allows pattern_prio on name_pattern rules via rule.ym=
+l,
+but RuleOverlay has no pattern_prio field, PolicyOverlayFile._parse_rule()
+ignores it, and Overlayer._update_rule() and Overlayer._new_rule() never
+propagate it to PatternRule (leaving new rules at priority 0).
+
+A new overlay pattern rule with a higher pattern_prio is downgraded to 0 and
+can lose to a higher-priority base pattern rule, letting non-compliant conf=
+igs
+pass, or collide with a priority-0 base rule in Checker._map_pattern_rules()
+and abort with os.EX_DATAERR.  Overrides on existing rules are also ignored.
+
+[ ... ]
+
+> +    @staticmethod
+> +    def _update_rule(overlay: RuleOverlay, rule: Rule) -> None:
+> +        """Apply an overlay's specified fields to an existing rule"""
+> +        if overlay.expected:
+> +            rule.expected =3D overlay.expected
+> +
+> +        if overlay.severity:
+> +            rule.severity =3D overlay.severity
+> +
+> +        if overlay.rationale:
+> +            rule.rationale =3D overlay.rationale
+> +
+> +        if overlay.docs_hint:
+> +            rule.docs_hint =3D overlay.docs_hint
+> +            rule._normalize_docs_hint()
 
 [Severity: Low]
-Can an overlay rule entry pass validation with only name or name_pattern and
-no override fields?
+Should this check overlay.rationale is not None instead of testing truthine=
+ss?
 
-definitions.rule in rule.yml only requires name or name_pattern and leaves
-all override fields optional.  Since audit.py relies on the schema rather
-than re-validating during parsing, a selector-only rule (such as forgetting
-expected: neutral) silently becomes a no-op against an existing base rule.
-
-Adding minProperties: 2 alongside the rule $ref in allOf would reject
-selector-only entries.
+rule.yml defines rationale as a string with no minimum length and rejects
+null, so an empty string is the only schema-valid way to clear an inherited
+rationale.  Because an empty string is falsy, the assignment is skipped and
+the base rule's stale rationale remains in the audit report.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
-64-1-darwi@linutronix.de?part=3D6
+64-1-darwi@linutronix.de?part=3D7
