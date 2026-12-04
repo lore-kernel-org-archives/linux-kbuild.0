@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409882;
-	b=b9IVVxyfoJBo688TwBzUBRtyDQsVx+ZqyRL+ZsBg7P2UXsee/+v8yxjuno3Yfce5VYh4
-	 vTx5PxKp8uWvtmy8vS9vhXmIkjOS1S9DU7QUFC7aF5Id2peRSCZ+dJjK+mMc2OPadN4Jd
-	 M/lL+fwo5O2szgTs+uRq0OS2gxL7VMTtzwkEnR0lxt1UadynyBjTSYGOORHrjzg30gond
-	 G/N7PD8NI/7/VZCMZq+b3XuDJ4x6G5PsaI6v4VTtuFK5ogpMSUXee9DUH4l13TKWyu9eu
-	 ot05Y6LgySy5qFDLt0VCDskVnEtQzg/eq2T7pmE8DrSmwMvTn7+sSKx0xvFCJko+URw==
+	t=1796409884;
+	b=rGP3l8pR8dv+SMauOGIURuPZi8lZZc42dsbWWuLF9jbZvIjLNyc34CcCsD4wWEDcRwfX
+	 WPP5jlk6blSbSc3HwAZR2XqPDOXm+6x/zZuIX8FtBVudugwRfwfKG1VcnYYAz/fK+SDP3
+	 eMiwsr/zXQQ0L3F+YOk7hhieBQbQxXGmALeaeo19nMOJ6Q/e8SoMtWwZ1JstB7I2cwUzs
+	 aKXJoIl/rteUFmqOKJkGcmRfLOde8eXDZSNc56MxQ15uR2yOGqxHP9W38OsSwj+CmY/m9
+	 o0joFjdEqsCDeqGDtuZCDd3xKc6le7H4tlgN1az9JdtIl/gip7XxdF2JqwGbtS3m3sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409884;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3w+o2zYFy5t1WDZYzn5odXDnevBBA2F9O6pbvKmvchY=;
-	b=oiJIKU9lm+zdYeJC8L3phoyIrfw1L8RVMOQ2iFdufDkCdb76Dw4Uu396VNSstxLgz3ha
-	 ccWM8AwRDsnoxusi6AnvzkEdq4cdW84K8X0UbsiJ8WnuqNVP5MP45jfgHcrvMGn5k/vFW
-	 8t3AjQLOwoXiC26qOWIz2sL90JnkiK+nQ5jV5HXvM80fGcF6/YcO4Twedb3Co9UGyqwVp
-	 aEEMX9I4U08Kti8Sn6DCx+p4S4m7P3j3bu+iErT2YgfvjweMADzvBeqB5ZFj7XmasDdCJ
-	 kHYHd0ib9zHsmfoFqzRZkrBrXvbpen4w1hShjSAtzOZ1xdj46+Xyh11ShvrsxhEJnUQ==
+	bh=YPLZ2/WOtaqD1Qk26WdLf2xCC+MFRLj1/GHvNHdN2IA=;
+	b=QqQmuiNYnB1JigkzOYk9hlbnkIPGGqf1AXszv8iJIYlwL2BsiUMlPgV6KBSUni0l5bCw
+	 FnS7ssZOAYSWSASJhqYpkq8/fUVbzOUoCwoq9/+dJMJpwEpTcT9DboHmLuOWy3BAz/Nb4
+	 wOnVLluBpkIJO0imUsE+2qLT4EOu37HPpLpr/jg3tEiDCtwN1qY47T5CiJajbbAtPDCAr
+	 8XgiPOkCtdhrNRftNn8LM6J7qTnCOad41EmshhMl6vhtd2qV9vFMSSHMNrDh6Q5OKnTsr
+	 hZ3DmVwPUM4NDW/g6Y/ymA422hU5es7mNSTlXFcidfdvudiYLMy/R6N0EpHvg+uLsaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q7e6+0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qf/Tr93e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0D84F606A335;
-	Fri,  4 Dec 2026 18:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BC9AC606A689;
+	Fri,  4 Dec 2026 18:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q7e6+0
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 287E61F00A1A;
-	Fri,  4 Dec 2026 18:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf/Tr93e
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B22011F00A22;
+	Fri,  4 Dec 2026 18:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409881;
-	bh=3w+o2zYFy5t1WDZYzn5odXDnevBBA2F9O6pbvKmvchY=;
+	s=k20260515; t=1796409884;
+	bh=YPLZ2/WOtaqD1Qk26WdLf2xCC+MFRLj1/GHvNHdN2IA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=K1q7e6+0/icm8JCMs7/jOK8G09F8jh2/5mI3VlRkrWoVdAZiEnURx3u7X7ck0I7fA
-	 UgvXGlATGqQIUyKr0Dfa+5OAbhwlI0AMc2yurXanhSfvOopx4P3LGNlNX7tR+LvR/v
-	 3LuDLHXgeOEMQTkguLwxtXYwtDm0IQkNNX8FPWWA9wqZ43S/MBooPxZH+rIwLvy8fq
-	 MVLCyCM7+O7LC5FuAPC9kX3MIV61CXbN0BdR1Ceq52r8BNvAK2zbgnixNvys/NyskB
-	 a9rSHiYRp1vKz986BGWq5XRU667UpvR53UXdFw4CzGS5Cj4o1rbSZBRJd2dqo1YG+Y
-	 SXskXuuyNO5kg==
+	b=Qf/Tr93eTcncJRmCxdm5/cx+OEHBRhAp08K7wXRzSqlqjWNserp7RqgLDccdUMVuT
+	 EgdQmeXA4ejz8r7Xx6HcYlI//mFeYsTwZaryyBieFbvs/uEgyxLMhlj8PAzazuABRn
+	 HnpSg89fvXEdf7OfyJP/Wsz6ZIhEcocFN0AZ/2A+0yVTmdVr8Y9s9ZJp1Qs+duSt90
+	 +4uN/8r7KCP/Qn6qUK5QWMb3EguI/Sw/+DMfrX1SgOfiu0tQJy5zEzssJhcOxLenzK
+	 DjWGeYnMyl9jivyQAd4HBsmBMw8dn8wpSTsJ8aRyzfBi6v+Umj5AykkLdu2km/ki08
+	 dCVOKKzahfdkw==
 From: Nicolas Schier <nsc@kernel.org>
-To: nathan@kernel.org, Hamdy Abou El Anein <info@daylightlinux.ch>
-Cc: julianbraha@gmail.com, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, ue081723@gmail.com, 
- valentinrothberg@gmail.com, stefan.hengelein@fau.de
-In-Reply-To: <20261202131558.6820-1-info@daylightlinux.ch>
-References: <20261202131558.6820-1-info@daylightlinux.ch>
-Subject: Re: [PATCH v2] scripts: checkkconfigsymbols: detect references in
- visible if statements
-Message-Id: <179640372706.630805.9610941837997661630.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:02:07 +0100
+To: Nathan Chancellor <nathan@kernel.org>, 
+ Julian Braha <julianbraha@gmail.com>, Pavee Zheng <pavee.zheng@gmail.com>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in
+ Conf
+Message-Id: <179640560400.630805.383022022069459603.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:33:24 +0100
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -63,32 +62,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=797; i=nsc@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=725; i=nsc@kernel.org;
  s=20250924; h=from:subject:message-id;
- bh=N8JIaUZW2OZ4UmG6mr/PuFFDUcZba0R0umdZmYt0uIA=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrEvR82W2Gq1+Srd/pPOWd8/qDmr5E3BizhkT5w
- a/S5zX+dWGJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxL0fAAKCRAHUgpwFiYS
- aQ+REACAucXamOP/XJa2PnXhVKbQIG1zvwn5F30tnAu6H7fmetVC7Nb1kjgtxNyk9g9gffnY9+w
- WRNfTz3npMHpKo3+DlK1x/+jc6UoaEyposvKMjgRNNtc2l4qy3Vyh1+GfOz298GBsI6meVj9JUi
- B7wKVJo4de9fQUmmD9IwgDZ82PzNiz0mUmpz3phR30uorHGa5oeJwV9azxxAA8ajwPT0y0n/3G4
- SBxlvcJTxDKAoSNd7DKSzSCkuRvLY3fyGYyQ4vncPR4TAb3nV8AnFAQmMeyi54Luzv0Rf6Q3A0G
- 6vgHwLacuuWMm2rVC1wDgp6t2gtlfcr+Y5A0FvqKSMs9FGgUrs1dLMsfaOj/xE6whY7yoOKMhmu
- 41LIGHk4EMXrm4h7nImkTbfjNgmE0ecQ8P8sw+Mbq+qqR+dmQE/uLmfVX/pfRgBFdbcEV7L4tQy
- 2bBoCl+ohzl+zapz2YSwqsCFtOCY3ecxZpMZRmN+qQ1nTgGQHdhGU0y31qWGnTl+geDYNK17SCd
- f8rFWMw7gnL8YL7h3tvoHxuRRrKq0kku/CYveEf8P8P/gzTE4I4iVBdb7KJ/aVc6oOqJ5pgJ5Zd
- BbjbwLoAcxPguw6blNKzX60cruohj1GfVrX6GQYgidtt1Du6rSZCsf3taSZwy45cMWYZWx1ZCQH
- kwsGCEKL9q2AM9Q==
+ bh=/qjEoBfXLjYgPB6FdyR1LFW6WlPvbxXYx0Z+DW4o4O0=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrEvlmaciw6X8qL2V+FqnQiuI5rCWMnSQE/PTuk
+ WcbvJinE+WJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxL5ZgAKCRAHUgpwFiYS
+ aZzFD/sHzcGMggA37DVj2mNMIxFZQiTx2t0+f5E4exXhTnbEU+Iltm5Ji29xsjv/k6H6Xi0BJVa
+ CZTVLeJ6m4htEUV7R2xaNO7o9b+mBUmOMR8zq6DiJ9K+umgULRNnvTB84OCK6dhe5bj5YfQzV1X
+ Eog8EPHv0NtToNRxkKcX70bAEU8tCneChriw3DE5i04uK3XFBJhziAASNr2gO1ldVEOMuUCeaVG
+ hZxqkh2OawFRCP3KX5CaKCDQT3QHrX46I5rmeVYbERvRN/ARVeaan+av0ld/S1tSkh63cWZTujx
+ r0AnIUM2JO2dvDAyxRRO92FCPI69zUFkwtDvloe7Q9/rgZFDWXLmXpBzMmf3TWCaa5aC+D8YwVC
+ xKOiBbXp8FDcr4lQBIEs5XVZLNT7EoMyVfkHCCz8LPUUU1lMm2Ozwo+Epu1rhQpaPlvTgP1CRPL
+ ZC3cngxMcyIBNAbzetul8wKF9FEwrGLOuayzyZn+xen2jmgoyz4zlR31z2a5lxZpeoAdpekbtJs
+ 6llsSYj3s5wahv3rPbbwKnpowLVM/O9Ppiwv270lCOgrVlfg2agPFT8YJacXxbDz26zIcKx2l5p
+ Ob+h2U+hPJjoU8tDeW2l3fW1gfXVhu3g7z6nRePeolvX9+d1znBLgLUQ7MamLRERO0gJWXgdrfl
+ S4Z30WwTyL4Yqgw==
 X-Developer-Key: i=nsc@kernel.org; a=openpgp;
  fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Wed, 02 Dec 2026 14:15:58 +0100, Hamdy Abou El Anein wrote:
-> scripts: checkkconfigsymbols: detect references in visible if statements
+On Fri, 04 Dec 2026 18:26:18 +0800, Pavee Zheng wrote:
+> kconfig: tests: avoid mutating extra_env dicts in Conf
 
-Applied w/o the explicit AI naming to kbuild/linux.git
-(kbuild-next-unstable), thanks!
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-[1/1] scripts: checkkconfigsymbols: detect references in visible if statements
-      https://git.kernel.org/kbuild/c/9bf2ea8b
+[1/1] kconfig: tests: avoid mutating extra_env dicts in Conf
+      https://git.kernel.org/kbuild/c/5b6d5e2d
 
 Please look out for regression or issue reports or other follow up
 comments, as they may result in the patch/series getting dropped,
