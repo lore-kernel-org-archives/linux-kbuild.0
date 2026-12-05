@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490754;
-	b=RBYM1P2QGlf/bl59Z5Wn8sUctiM7gSfODTp79KKIeFDIFIctYIu98kvPTCSmuu4SmQeE
-	 MJewERkDJejmvpco4xgXhBgsESreRsgFU1B6HMrbIwSZCwfBqEZz5FVFvnelng8WoryBj
-	 GPvI9FCAgU0GMOu1ShdbSTkSiza/3muitpqE/Pd8qRQ4wWS0+KPho/XKpJIj0OYn9SjQh
-	 /nBzjdu7yNu/GpSXUdUl25CQcHusvIJKaW0bkLw8CGJ+vzK4C3Prbz/3vKIaD+PM1rCMh
-	 rGX3b+7hxUfnm8ziqx4CzN3PhZVTbkvdglikYz7yBh1y56ju7RjJko/Rwjtq74kqd4A==
+	t=1796502543;
+	b=hT65a1F91A8QtmVJGT73E9/gRvSqGWzjrAlPio0IhZ9SYa/49FZcaJYltipNhuY+Q9wa
+	 w8tBqWmrHRDQdJNl97BRxu41Vu/DeGig1D8q4cxqHvey9G76w8BvZU7vEayQsdsS6A+C6
+	 ckOC0YdQmbS7mrOu3AzAB8mdGLp64t+Gz2FiB0ztwOjpN7+e88gQq2ChPOSJaQ4waRIyB
+	 GyXLvMmCxRDJdzNB1oJRU96/ugZu5kWmOb9Va+4LbpbM2/2y9WQ5C1t4MFC5SyU4XEPj5
+	 SoAPlLlu5ei0bn84ai3Cckm1d2KaEiKlPyxkPgblRRduT4wD4oympT8du4Gro+PzmKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type;
-	bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-	b=idKGstpskH1ksYLoa0N4SYuc+1jJn+ei1J57KkMPLEvMpkoe1Gh9ArnUR05cp9h1PdGI
-	 mC+sLi20dFWeuthC6vS5rM/6uReO5mEeDd/M7Ct7dWzWjSUddo4xBaMDkNs2MNJEJyhEG
-	 g9g08C78+DJrFNJswfmLXb2OH5zvWgJur5cMBMiicI8vDAtSUC8KkJDgdcCrss0vwwGsi
-	 cLnwwqpUzbFJvDitzhRsKv4ZCzCzTGHFeXSdUK6Y0t4zGm581NW3WmJO8O1ywoGUwrYQt
-	 pO507O+shsQuN1ubdPTA7aOel2EuZumkLAAGh0+CQoqeJcAIuRUD6pxhOdvwjBvCA/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502543;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
+	b=sEASPfhLztrQBIMfp7EA2HWGR+P06BaETA8btQly7z+KJPEvzuovt4LGrYq4K7gQf9ip
+	 XONVBXQP9zNMGgriby7CEzMAol9spljkt45qYzKeVkkco8H0wJhhe38ZI++UfK1SD0luU
+	 aMbkUMwTQaNDK3byAjE0622svEkLJxOlCzTaTlF2s4Bcr407Kywj8Sx/cItzjhI0BbFob
+	 FL98OMEhAHp2CfOiks90y8ZfIzKJRXXqbi0l/hkzwBesVjy9PFkysWf3L8GMCIW5TPuyZ
+	 2RT5/oQwStI6mpKcMwiILQu4w9UOjzvDpIVlJ6yA0VitTBpEpeWUYLhFHrP0GqK6lkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9Y2ZqJT;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240A7606A31F
-	for <linux-kbuild@vger.kernel.org>; Sat,  5 Dec 2026 17:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8487606A31F;
+	Sat,  5 Dec 2026 20:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9Y2ZqJT
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4b467581b98so15538695e9.0
-        for <linux-kbuild@vger.kernel.org>; Sat, 05 Dec 2026 09:12:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490752; x=1797095552; darn=vger.kernel.org;
-        h=content-type:in-reply-to:content-language:references:cc:to:subject
-         :from:user-agent:mime-version:date:message-id:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-        b=S9Y2ZqJTje0h7vC9emULqgxTqPW0H3t5nO9DfFFf7qBcG7H0YVGaHhsoTZpV2P/0Vu
-         uXlBxCR6IsiB7Hg0G/u4VQMP1mR/mcPIWsOwLQMRWEdNFUfzlwg7ShEQUPf4WPbM98fc
-         zKa5rfLAr5xE4wx5Fmzg6fMitN6xkZ2rUfuS6LWihp1aTOpALIPaarehIq53clYP47v/
-         zvu2cn/W/AEnpRFYhaKsE8B2NLNyxXOZj96W9ynBGFdFS0OzpDgLTkFsUUAIZdJSahsK
-         El8qpq4/CEQvJEGunn00V71dNXK+iq02mSFKnkVb3TaEZA3JSu765EMOHzSCtOzSP6s0
-         Offg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490752; x=1797095552;
-        h=content-type:in-reply-to:content-language:references:cc:to:subject
-         :from:user-agent:mime-version:date:message-id:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-        b=SHEqSl10Eywj/0QThVGgIXDVPU8O/M+5HOPA9umndIMUwubwtlz8t+Vkz8tWW1Eyae
-         vDpTyOg9zDHshCP/Mua4tWxaEm6HIJ4/uW+6y7gntl9Wc01es6rNqzNBEHRNVLZD446m
-         FuAZyDI0bB9Xi9iR8Kxv4awwxQ1RGC5WTQp3aKmJVBQhzHHMBPcJyUn+TceKC4OHMPUl
-         se3uJDrS8FzeVsmzg4+2OsaL0njxWAB5GEDmldmxFrLPK/jKBRX2GExnYLhHx57nGM4h
-         ftSObAaD5H0wAoB9Q53/2K+BC2KdklUiS0jqUF7pNcYIZMolpTEv/A+dAMoi1r+jpDXk
-         6BNw==
-X-Forwarded-Encrypted: i=1; AL+hErGQYDXN8plf+dvmWf90mhVHitnwwKW4cEgC4D/a3kmwL40wTTbGbR0ZufO1MZ3mlWkUgg2HLHnyWISp/XI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fP5skt2ClN3tjEI8av6NTehogfqHGrlvl9XbQimTjIOnVsBA9
-	GkM6Fu46O1YwTifjbI6hqWzNhH4GWGX3YDp25I0hITua2O9ZqadBveHhTip779ual+k=
-X-Gm-Gg: AZFdTZeFyEO3zo3NTATFFmzBVI/aE48/0/hsOZv24+prS3Az5yYYSyjXBDLi0Hmunv4
-	igYVZLalQkRmGEkgNIRBSRw0LIBCZBf08bFl4X0IvlvTCmq+P4Z85o41i4g2HTaakmYVGODaPMo
-	x/BJ8ovWXNCvaq1qU/ZLELysQnjuPSBxtmGAi4c97tuTTFa9NSrRwLti+cbTMSpk2ds8Sk5vD/G
-	1vogfT87xblQPceysLCva4QhoX8FXsXt4yL8kC5XXinHW/VZ1UV9YTa4EEBqsRbShV4FYjuqD/2
-	6HKukwkGPekRRPhnfoDUjr9VGFMn1ZCL54G840DiY59ulhloHVp6MLj5JTaf3etJhCmNlamF/t3
-	0KhhL7cKG3DWnUL/UttanNcL4xeTxTHYuvV6HfKUuX9AKj+kSy29JHmjoqquu9UrkQoQp0i9SzS
-	aSRX7s47lymPojVc2ZN9A0OUswysqliaW4kUASIhr1oSXCvdO9AZXfyFr5wjNQMmoTV5z8MxlOG
-	cSBspMeZ1xY+pilML79T3jY9MGI4jfYSJmoHal2eTofbAtYaELeSz+fR+L6ixuyBEbMlLQYB8QH
-	7JJc1QrfIHRTkzJvVBcI6eRqtf7ikz/hp9yFNm6v4hEu7xCOxEv6+fgU4hF6Ferya+oO8fT0QcS
-	VpbqjXBL6xKgIjMf7sOoU
-X-Received: by 2002:a05:600c:a49:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bbeb8cf03fmr106804665e9.5.1796490752418;
-        Sat, 05 Dec 2026 09:12:32 -0800 (PST)
-Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm269467005e9.1.2026.12.05.09.12.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 09:12:31 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-Message-ID: <129ab38c-294d-4fb1-af23-c66e50774228@gmail.com>
-Date: Sat, 5 Dec 2026 17:12:30 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsxlFUwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DBB1F0092B;
+	Sat,  5 Dec 2026 20:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796502543;
+	bh=RC1gcT6EhDcBoP4AW72OTk7XnMWmuW/Hc87ouPwIsWg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XsxlFUwNmkLy5OEHO2bjQJ4NcRiqUxmdz+JvpnwuVgbtkhWUPxPYO99+19ehgvW+U
+	 suKOVX7rH9fNXF3XxGZ/wAhGH7bxccZQvGq6CsW5H0BsQ1IsnlmJfJ4a4XKn7nHIvh
+	 4o82sqqzRlngmAxUvRl8z/OR1RpzmzlXdbQIBlujWS6dMO8LN5MiEaohiPIvhAXQ2M
+	 bc+jvs9OdGlQAr8md0je5i00LJHBGm1MS71PsDCcXKsY4XyYV0mWhbc/gJtusRGvn2
+	 rRMbPnRnZ+Qy37F01tSL/V/HwlzzYPeF12ylHu92el0JSfsMx8o/2v3J32THslQoVX
+	 AwU8rhgrkXawg==
+Message-ID: <sashiko-outbox-251886@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/7] kbuild: implement and use depcheck to check
+ dependency timestamps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
+ Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
+ Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
+ Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
+ Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
+ Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
+ Cook" <kees@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
+In-Reply-To: <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-2-19a89034d8d1@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 20:29:01 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -91,344 +75,279 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: [PATCH v2 2/2] kconfig: randconfig: validate KCONFIG_SEED and add
- tests
-To: Priyanshu Singh <singhpriyanshu9838@gmail.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: "Yann E . MORIN" <yann.morin.1998@free.fr>, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
- <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------QviXNSDnz4xqXNKT33bqGyP1"
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------QviXNSDnz4xqXNKT33bqGyP1
-Content-Type: multipart/mixed; boundary="------------0U6G0Sw4npEjSH6h9YaMiquz";
- protected-headers="v1"; hp="clear"
-Message-ID: <129ab38c-294d-4fb1-af23-c66e50774228@gmail.com>
-Date: Sat, 5 Dec 2026 17:12:30 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: [PATCH v2 2/2] kconfig: randconfig: validate KCONFIG_SEED and add
- tests
-To: Priyanshu Singh <singhpriyanshu9838@gmail.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: "Yann E . MORIN" <yann.morin.1998@free.fr>, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
- <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] kbuild: depcheck ignores MAKEFLAGS, breaking -W/-L and
+  writing on -n/-q
+- [Medium] kbuild: depcheck process() concatenates truncated .cmd files
+  without fallback
+- [Medium] kbuild: depcheck shell invocation hits 128 KiB MAX_ARG_STRLEN
+  via /bin/sh -c
+- [Medium] kbuild: depcheck treats truncated or unclosed deps blocks as
+  fresh
+- [Low] kbuild: depcheck invocation spawns /bin/sh and runs on dep-less
+  directories
+- [Low] kbuild: depcheck process() omits newline/continuation break
+  after .cmd files
+--
 
---------------0U6G0Sw4npEjSH6h9YaMiquz
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+commit d40b5bf6ef4883f8af87fca5ed44b1b1cea0e1ba
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-On 12/1/26 06:22, Priyanshu Singh wrote:
-> set_randconfig_seed() uses strtoull() without validating where parsing
-> stops or checking errno, so non-canonical or invalid inputs such as
-> trailing whitespace or garbage strings silently fall back to a
-> time-based seed with exit status 0, bypassing KCONFIG_WERROR, while
-> leading whitespace, signs, and > UINT_MAX values pass silently.
->=20
-> Emit "warning: KCONFIG_SEED has malformed format" when KCONFIG_SEED
-> deviates from a canonical unsigned 32-bit integer:
-> - leading or trailing whitespace
-> - negative values or an explicit '+' sign
-> - values exceeding UINT_MAX or overflowing unsigned long long (ERANGE)
-> - unparseable input or trailing non-whitespace characters
->=20
-> When KCONFIG_WERROR is set, exit with status 1 before writing .config.
-> When KCONFIG_WERROR is unset, consume trailing whitespace and preserve
-> modulo 2^32 conversion for non-negative parseable 64-bit integers
-> (including leading/trailing whitespace, explicit '+', and values
-> exceeding UINT_MAX), while falling back to gettimeofday() on negative
-> values, unparseable input, or ERANGE overflow.
->=20
-> Add regression tests under scripts/kconfig/tests/randconfig_seed/.
->=20
-> Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-> ---
->  scripts/kconfig/conf.c                        |  33 +++++-
->  scripts/kconfig/tests/randconfig_seed/Kconfig |  44 +++++++
->  .../kconfig/tests/randconfig_seed/__init__.py | 112 ++++++++++++++++++=
+kbuild: implement and use depcheck to check dependency timestamps
 
->  3 files changed, 186 insertions(+), 3 deletions(-)
->  create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
->  create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
->=20
-> diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-> index 11cf158c8b4e..d80a24e76f67 100644
-> --- a/scripts/kconfig/conf.c
-> +++ b/scripts/kconfig/conf.c
-> @@ -92,11 +92,38 @@ static void set_randconfig_seed(void)
+This commit adds scripts/basic/depcheck to check .cmd file dependency
+timestamps in C and emit a pruned .depcheck.mk fragment for
+scripts/Makefile.build to include in place of individual .cmd files.
+
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index bbe9555c47a8b..0c4ec5b71658b 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -613,7 +613,24 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
+in)) \
 > =20
->  	env =3D getenv("KCONFIG_SEED");
->  	if (env && *env) {
-> +		const char *p =3D env;
->  		char *endp;
-> +		unsigned long long val;
-> +		bool erange;
-> +		bool warned =3D false;
-> +
-> +		while (isspace((unsigned char)*p))
-> +			p++;
-> +
-> +		errno =3D 0;
-> +		val =3D strtoull(p, &endp, 0);
-> +		erange =3D errno =3D=3D ERANGE;
-
-On v1, I only asked you to remove some changes from this hunk, but now
-there are some new mysterious additions (that weren't mentioned in the
-cover letter changelog), like the declaration of 'erange' and then this
-thing:
-
-    erange =3D errno =3D=3D ERANGE;
-
-In v1, you were just checking for ERANGE directly like this:
-
-    errno !=3D ERANGE
-
-> +
-> +		if (p !=3D env || !isdigit((unsigned char)*p) || *endp !=3D '\0' ||
-> +		    erange || val > UINT_MAX) {
-> +			fprintf(stderr,
-> +				"warning: KCONFIG_SEED has malformed format\n");
-> +			warned =3D true;
-> +		}
+>  existing-targets :=3D $(wildcard $(sort $(targets)))
 > =20
-> -		seed =3D strtoull(env, &endp, 0);
-> -		if (*endp =3D=3D '\0')
-> -			seed_set =3D true;
-> +		if (*p !=3D '-' && endp !=3D p && !erange) {
-> +			while (isspace((unsigned char)*endp))
-> +				endp++;
+> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
+> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
+notdir $(f)).cmd))
 > +
-> +			if (*endp =3D=3D '\0') {
-> +				seed =3D val;
-> +				seed_set =3D true;
-> +			}
-> +		}
+> +# depcheck checks timestamps first and outputs only saved command lines =
+of
+> +# up-to-date targets, falling back to .cmd files if it fails. A directory
+> +# whose targets all lie elsewhere may not exist in the output tree.
+> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
 > +
-> +		if (warned && getenv("KCONFIG_WERROR"))
-> +			exit(1);
->  	}
-> =20
->  	if (!seed_set) {
-> diff --git a/scripts/kconfig/tests/randconfig_seed/Kconfig b/scripts/kc=
-onfig/tests/randconfig_seed/Kconfig
+> +# A single target such as foo.s may depend on a header depcheck cannot s=
+ee
+> +# being remade, so leave single-target builds to make.
+> +ifeq ($(MAKECMDGOALS),)
+
+[Severity: Medium]
+Should this also check MAKEFLAGS before invoking depcheck?
+
+GNU Make propagates flags such as -W (--what-if) and -L
+(--check-symlink-times) via MAKEFLAGS while MAKECMDGOALS stays empty in
+recursive Makefile.build runs.  Because lookup_dep() only inspects
+on-disk mtimes via stat(), depcheck treats objects depending on a -W
+header as fresh and strips their dependency rules, so make silently skips
+rebuilding or reporting them.
+
+In addition, make still evaluates $(shell ...) under -n (--dry-run) and
+-q (--question), so depcheck runs mkstemp() and rename() to create or
+overwrite $(obj)/.depcheck.mk in every visited directory (or prints
+perror() errors on read-only build trees).
+
+> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
+> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files) && echo ok),o=
+k)
+
+[Severity: Medium]
+Can this $(shell ...) invocation hit the 128 KiB MAX_ARG_STRLEN limit?
+
+The && operator forces GNU Make to run /bin/sh -c with all $(cmd-files)
+packed into a single argv[2] string, which execve() caps at 128 KiB on
+4 KiB-page Linux hosts.  In Documentation/devicetree/bindings/, targets
+includes over 10,400 .example.dts and .example.dtb files whose .cmd paths
+expand to roughly 800 KiB, causing execve() to fail with E2BIG on
+incremental dt_binding_check runs and fall back to make.
+
+Having depcheck print ok itself allows dropping && echo ok so make can
+exec depcheck directly, and passing the list via stdin or $(file >...)
+would also avoid total argument limits.
+
+> +cmd-files :=3D $(obj)/.depcheck.mk
+> +endif
+> +endif
+> +endif
+
+[Severity: Low]
+Does this spawn /bin/sh and run depcheck even on directories that have no
+dependency lists to prune?
+
+Because && echo ok prevents make's direct execvp() fast path, every
+visited directory pays an extra /bin/sh fork and exec.  Also, rules using
+if_changed such as built-in.a and modules.order always populate cmd-files
+with one-line .cmd files that contain no deps_ block, so pure parent and
+empty-config directories still fork depcheck, create a temp file, copy
+the lines verbatim, and rename it to .depcheck.mk.
+
+Printing ok from depcheck and filtering out known if_changed-only .cmd
+files before invoking it would avoid that overhead.
+
+> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
 > new file mode 100644
-> index 000000000000..28d5cb225b04
+> index 0000000000000..339c058ba1602
 > --- /dev/null
-> +++ b/scripts/kconfig/tests/randconfig_seed/Kconfig
-> @@ -0,0 +1,44 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config MODULES
-> +	bool
-> +	default y
-> +	modules
-> +
-> +config BOOL1
-> +	bool "Bool 1"
-> +
-> +config BOOL2
-> +	bool "Bool 2"
-> +
-> +config BOOL3
-> +	bool "Bool 3"
-> +
-> +config BOOL4
-> +	bool "Bool 4"
-> +
-> +config TRI1
-> +	tristate "Tristate 1"
-> +
-> +config TRI2
-> +	tristate "Tristate 2"
-> +
-> +config TRI3
-> +	tristate "Tristate 3"
-> +
-> +config TRI4
-> +	tristate "Tristate 4"
-> +
-> +choice
-> +	prompt "Choice"
-> +
-> +config CHOICE_A
-> +	bool "Choice A"
-> +
-> +config CHOICE_B
-> +	bool "Choice B"
-> +
-> +config CHOICE_C
-> +	bool "Choice C"
-> +
-> +endchoice
-> diff --git a/scripts/kconfig/tests/randconfig_seed/__init__.py b/script=
-s/kconfig/tests/randconfig_seed/__init__.py
-> new file mode 100644
-> index 000000000000..0008e4fef7b1
-> --- /dev/null
-> +++ b/scripts/kconfig/tests/randconfig_seed/__init__.py
-> @@ -0,0 +1,112 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +"""Validate KCONFIG_SEED handling in randconfig."""
-> +
-> +import time
-> +
-> +
-> +def test_valid(conf):
-> +    groups =3D [
-> +        ('0x0', ['0', '00', '0x0', '0X0']),
-> +        ('0x2A', ['42', '052', '0x2a', '0X2A']),
-> +        ('0x80000000', ['2147483648', '020000000000', '0x80000000']),
-> +        ('0xFFFFFFFF',
-> +         ['4294967295', '037777777777', '0xffffffff', '0XFFFFFFFF']),
-> +    ]
-> +    for expected_hex, representations in groups:
-> +        expected_cfg =3D None
-> +        for seed in representations:
-> +            ctx =3D 'seed=3D{!r}, expected=3D{!r}'.format(seed, expect=
-ed_hex)
-> +            env =3D {'KCONFIG_SEED': seed}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert conf.stderr =3D=3D '', ctx
-> +            assert 'KCONFIG_SEED=3D{}\n'.format(expected_hex) in conf.=
-stdout, ctx
-> +            assert conf.config is not None, ctx
-> +            if expected_cfg is None:
-> +                expected_cfg =3D conf.config
-> +            else:
-> +                assert conf.config =3D=3D expected_cfg, ctx
-> +
-> +
-> +def test_malformed_preserves_config(conf):
-> +    pairs =3D [
-> +        (' 42', '42'), ('42 ', '42'), (' \t0x2a ', '0x2a'),
-> +        ('+0', '0'), ('+42', '42'), (' +42 ', '42'),
-> +        ('4294967296', '0x0'), ('0x10000002a', '0x2a'),
-> +        ('18446744073709551615', '0xffffffff'),
-> +    ]
-> +    for bad, good in pairs:
-> +        ctx =3D 'bad=3D{!r}, good=3D{!r}'.format(bad, good)
-> +        assert conf._run_conf('--randconfig',
-> +                              extra_env=3D{'KCONFIG_SEED': bad}) =3D=3D=
- 0, ctx
-> +        assert 'warning: KCONFIG_SEED has malformed format' in conf.st=
-derr, ctx
-> +        assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +        bad_out, bad_cfg =3D conf.stdout, conf.config
-> +
-> +        assert conf._run_conf('--randconfig',
-> +                              extra_env=3D{'KCONFIG_SEED': good}) =3D=3D=
- 0, ctx
-> +        assert 'warning:' not in conf.stderr, ctx
-> +        assert conf.stdout =3D=3D bad_out, ctx
-> +        assert conf.config =3D=3D bad_cfg, ctx
-> +
-> +
-> +def test_malformed_falls_back_to_clock(conf):
-> +    targets =3D [
-> +        ('-0', '0x0'), ('-1', '0xFFFFFFFF'), (' -1 ', '0xFFFFFFFF'),
-> +        ('-42', '0xFFFFFFD6'), ('-0x1', '0xFFFFFFFF'),
-> +        ('-4294967296', '0x0'), ('-18446744073709551615', '0x1'),
-> +        ('invalid', '0x0'), (' ', '0x0'), ('+', '0x0'), ('-', '0x0'),
-> +        ('0x', '0x0'), ('08', '0x0'), ('42foo', '0x2A'), ('10 20', '0x=
-A'),
-> +        ('18446744073709551616', '0xFFFFFFFF'),
-> +        ('-18446744073709551616', '0xFFFFFFFF'),
-> +    ]
-> +    for seed, forbidden in targets:
-> +        forbidden_line =3D 'KCONFIG_SEED=3D{}\n'.format(forbidden)
-> +        matched =3D True
-> +        ctx =3D 'seed=3D{!r}'.format(seed)
-> +        for _ in range(3):
-> +            env =3D {'KCONFIG_SEED': seed}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert ('warning: KCONFIG_SEED has malformed format' in
-> +                    conf.stderr), ctx
-> +            assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +            assert 'KCONFIG_SEED=3D0x' in conf.stdout, ctx
-> +            assert conf.config is not None, ctx
-> +            if forbidden_line not in conf.stdout:
-> +                matched =3D False
-> +                break
-> +            time.sleep(0.002)
-> +        assert not matched, 'seed=3D{!r} stuck at {!r}'.format(seed, f=
-orbidden)
-> +
-> +
-> +def test_werror(conf):
-> +    seeds =3D [
-> +        ('42', 0), ('0xffffffff', 0),
-> +        ('invalid', 1), ('42 ', 1), ('+42', 1), ('-1', 1),
-> +        ('4294967296', 1), ('18446744073709551616', 1),
-> +    ]
-> +    for seed, status in seeds:
-> +        for werror in ['', '0', '1']:
-> +            ctx =3D 'seed=3D{!r}, werror=3D{!r}'.format(seed, werror)
-> +            env =3D {'KCONFIG_SEED': seed, 'KCONFIG_WERROR': werror}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D status, ctx
-> +            if status:
-> +                assert ('warning: KCONFIG_SEED has malformed format' i=
-n
-> +                        conf.stderr), ctx
-> +                assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +                assert conf.config is None, ctx
-> +            else:
-> +                assert 'warning:' not in conf.stderr, ctx
-> +                assert conf.config is not None, ctx
-> +
-> +
-> +def test_unset_and_empty(conf):
-> +    for base in [{}, {'KCONFIG_SEED': ''}]:
-> +        for werror in [None, '', '0', '1']:
-> +            env =3D dict(base)
-> +            if werror is not None:
-> +                env['KCONFIG_WERROR'] =3D werror
-> +            ctx =3D 'env=3D{!r}'.format(env)
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert 'warning:' not in conf.stderr, ctx
-> +            assert 'KCONFIG_SEED=3D0x' in conf.stdout, ctx
-> +            assert conf.config is not None, ctx
-> -- 2.53.0
->=20
+> +++ b/scripts/basic/depcheck.c
 
-Thanks for shortening these tests, but you can still shorten further,
-because the test runner will handle some these things for you. For
-example, KCONFIG_WERROR will always be cleared before tests, and
-assertions 'conf.config is None' and 'conf.config is not None' are
-unnecessary. Use the other, existing Kconfig tests as reference.
+[ ... ]
 
-- Julian Braha
+> +static bool deps_are_fresh(const char *pos, const char *end,
+> +			   const struct timespec *target)
+> +{
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (line_is_blank(&line))
+> +			return true;
+> +		if (!dep_is_fresh(line, target))
+> +			return false;
+> +		if (!line_is_continued(&line))
+> +			return true;
+> +	}
+> +
+> +	/* The list was cut off by the end of the file. */
+> +	return false;
+> +}
 
---------------0U6G0Sw4npEjSH6h9YaMiquz--
+[ ... ]
 
---------------QviXNSDnz4xqXNKT33bqGyP1
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+> +static bool find_deps(const char *buf, size_t len, size_t *deps_off,
+> +		      const char **list)
+> +{
+> +	const char *pos =3D buf, *end =3D buf + len;
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (!line_starts_with(&line, DEPS_PREFIX))
+> +			continue;
+> +
+> +		*deps_off =3D line.text - buf;
+> +		*list =3D line_is_continued(&line) ? pos : NULL;
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
 
------BEGIN PGP SIGNATURE-----
+[ ... ]
 
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxRF/wUDAAAAAAAKCRDElYPCBXNxIBfD
-AP9vWGvXw8uaU8VxjO2xnmm5zlnRKeRNLlvM+aqNkQ9IgwD+I8//DCpTt8+bxmJEZvICpWGvWGo1
-GSUvggkRYeGU/wo=
-=PRZh
------END PGP SIGNATURE-----
+> +static bool target_is_fresh(const char *cmd_path, const char *buf, size_=
+t len,
+> +			    size_t *deps_off)
+> +{
+> +	char target[PATH_MAX];
+> +	struct stat st;
+> +	const char *list;
+> +
+> +	if (!target_of(cmd_path, target, sizeof(target)) || stat(target, &st))
+> +		return false;
+> +	if (!find_deps(buf, len, deps_off, &list))
+> +		return false;
+> +	if (!list)
+> +		return true;
+> +
+> +	return deps_are_fresh(list, buf + len, &st.st_mtim);
+> +}
 
---------------QviXNSDnz4xqXNKT33bqGyP1--
+[ ... ]
+
+> +static size_t deps_block_end(const char *buf, size_t len, size_t deps_of=
+f)
+> +{
+> +	const char *pos =3D buf + deps_off, *end =3D buf + len;
+> +	struct line line;
+> +
+> +	while (next_line(&pos, end, &line)) {
+> +		if (line_starts_with(&line, DEPS_RULE_PREFIX) &&
+> +		    line_ends_with(&line, RULE_SUFFIX))
+> +			return pos - buf;
+> +	}
+> +
+> +	return len;
+> +}
+
+[Severity: Medium]
+Can truncated or unclosed deps_ blocks be misclassified as fresh here?
+
+If a build is killed after creating the target while cmd_and_fixdep is
+still writing $(dot-target).cmd, the .cmd file can be cut off mid-write:
+
+- A deps_ header truncated before its trailing " \" causes find_deps()
+  to set *list to NULL and target_is_fresh() to return true immediately.
+- A dependency line truncated before its trailing " \" returns true at
+  !line_is_continued(&line) in deps_are_fresh(), bypassing the
+  end-of-file fallback.
+- A file truncated after the blank line without its closing $(deps_...):
+  rule causes deps_block_end() to return len, so write_without_deps()
+  silently discards everything from deps_off to the end of the file.
+
+In all three cases, depcheck strips the broken block and hides errors
+that make would otherwise catch.  Requiring a continued deps_ header,
+continued dependency lines, and a matching closing $(deps_...): line in
+target_is_fresh() would avoid this.
+
+> +
+> +/* The target is fresh: pass on everything but the dependency block. */
+> +static void write_without_deps(FILE *out, const char *buf, size_t len,
+> +			       size_t deps_off)
+> +{
+> +	const size_t tail_off =3D deps_block_end(buf, len, deps_off);
+> +
+> +	fwrite(buf, 1, deps_off, out);
+> +	fputc('\n', out);
+> +	fwrite(buf + tail_off, 1, len - tail_off, out);
+> +}
+
+[Severity: Low]
+Does concatenating .cmd files into .depcheck.mk need a newline or line
+continuation break between entries?
+
+write_without_deps() copies the tail after $(deps_...): verbatim, and
+process() writes non-fresh .cmd files verbatim without ensuring a
+trailing newline.  If a truncated .cmd file lacks a final newline or
+ends with a backslash continuation, the next file's savedcmd_ line is
+appended directly onto it rather than starting a new assignment, which
+cannot happen when make includes each .cmd file separately.
+
+> +
+> +/*
+> + * Generate a fragment for make from one .cmd file - without the depende=
+ncy
+> + * block if the target is fresh, otherwise all of it. Returns false if t=
+he file
+> + * cannot be read.
+> + */
+> +static bool process(FILE *out, const char *cmd_path)
+> +{
+> +	size_t len, deps_off;
+> +	char *buf;
+> +
+> +	buf =3D read_file(cmd_path, &len);
+> +	if (!buf) {
+> +		perror(cmd_path);
+> +		return false;
+> +	}
+> +
+> +	if (target_is_fresh(cmd_path, buf, len, &deps_off))
+> +		write_without_deps(out, buf, len, deps_off);
+> +	else
+> +		fwrite(buf, 1, len, out);
+> +
+> +	free(buf);
+> +	return true;
+> +}
+
+[Severity: Medium]
+Should process() return false when a .cmd file is truncated instead of
+writing it into .depcheck.mk?
+
+When deps_are_fresh() detects a dependency list cut off by end of file,
+it returns false and target_is_fresh() propagates that to process(),
+which then writes the truncated buffer verbatim and returns true.
+Because fixdep ends every dependency entry with a backslash continuation,
+a truncated .cmd file swallows the next target's savedcmd_ line into
+deps_ or causes a make parse error for the directory.
+
+This can happen during a parallel build with CONFIG_HEADERS_INSTALL=3Dy,
+where scripts_unifdef rewrites scripts/.unifdef.cmd via shell
+redirection in cmd_and_fixdep concurrently with depcheck reading it.
+Returning false from process() on truncated input would let kbuild fall
+back to the original .cmd files as intended.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-build-spee=
+dup-v7-0-19a89034d8d1@kernel.org?part=3D2
