@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473852;
-	b=sO91xhl8xhmZCYim3NR6HVJezO5uSdbKpqZAgbShWZEudAwUOudPZME8nX3AOtLDakd7
-	 BFmrhcCACZ3Z10QFwCMho7Vgc26NtL3dYEi04jhdACMADNnmnYabHgdwCxX94nIAfyj+B
-	 Wtjax2i9GgKXWzp9ykTSaQKEB4g2OvFQ/8U+KFzMOEyW6b9bExvB8J6MSXOAEAn9ApPM3
-	 KwI/37Vkxe/Ey0tJLeNjDhMpxfpdeAmIXjOemTW3nu/cYCdZFMU5knlgrlpS+e39G++p3
-	 ijNs5aewZtn2aSFZSX67gCJjfv0CplVvl0qSBMqmQR6lZJXq8cC4B2Is9YUxxX5U0vw==
+	t=1796478063;
+	b=b35bbuC3Ra3y6ZiXsIIQP2whgNuBnG+d7lS+0v93TIxA/Cy08+KvmrcJdRXUW/9UFsJ8
+	 CrqYXyYkAE3ZPN37au9n5WPSq0db1Z9jWK0IagFOn/qNTK0/piEl8VLK7zm6YuQzaziZx
+	 OqVQUZIkMI2V1tQ09+fLwxOocOHwHSaNDDNOwjTeIWqhcZOISfUikf2l5XuTOkxpHlUO0
+	 U26AGIDwDZRg81El39WOanb7VrXKWSxun68yeVFhSLDCwKtUOnlXNoI6M5yJRwrg7uq7R
+	 GinrunbFXf0HwYG7wSNBZK1B7jq1rLePTjFQ475Fvh6eUjOAVpJDZFcTiFTuIcuz1GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473852;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=z1abFEGKZ2YdfS3R2Af+VAvrfFvQFTY2g/nCJfb/1h8=;
-	b=X9rzv+snG8937J2bK9c01bqN268Icta9DTurK4o+GJRMzLiQiKk1Q6MYzUBwxYBNhgEp
-	 3PD4BuT56fh7tq0XFltvfptsYtzxd8TY9ywLcDkIugnDymIUlX6YvyJ4RYs0CjMguzgPY
-	 wZJFe144Qck2SfioLO6Zu0ctt8UyCtoMOkBBILer/nQ6pSUxdEXh4HSUXmsvxSlLQhL4S
-	 n+vFataF9Sy80Y/0mguW/v/MYqyUQUlnwDGTH9/d43G6DTaM37cWPLOXT0VINITZPx9ei
-	 JVKP4mWQ+c4ZEGxzeIzA3BOucpDKe9rIK6CJEus2heR8Q1CxTRWhSoTBJ/Znist0bIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478063;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=G9qrOPPppwZYF7qzHNSTbYyzfoGa/DBdjqCU1PZjXX0=;
+	b=dNQM3tIj1IPCkoVONa7PaQZWQRgVcc3ZH1vz3FZEsNyPVHIgwGtRtbJ78XXxNsaupXUV
+	 BHQVuCeaveX3ofGMxtscv+8FYbRizBwlqzQEG1cO33ZHx0Qp5dZqmA7OTDDkRNuDK4DBo
+	 8OGFQnajwRH5uV2XOQlHDF66ELVKhavMVDNAXg69Un9nuPg6IXV8GB2+W3vMYR5XkoM7Z
+	 FfMe7rl7wtvnXeKE/hzKlRXEu0lkx4lXLt/Kf1o0O5m/IU1b9IuAsBM6OaRKQQYw+lJoE
+	 8PDyIV7d8cDC+oBjMMXLgCGG7rqY5v9UxaUQLEYM6vDkfmB4S7EelMPPixhTXIxb/0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=mVmz8UJR;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522C2606A32F;
-	Sat,  5 Dec 2026 12:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522C2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=mVmz8UJR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1796473849;
-	bh=piPsVo7NAYdmlalCX3Uk3uEdHEbIu3IBi6/Kl7QRAIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=mVmz8UJRLu7bPW9Jg/7Pw+Kq0VxreoPlE8btEJaPZ1K8sQDP96q3jXbpL8peBC3N8
-	 Zsr6ZHX+uYq6LEf1rbHszViGjoeoBw5akzSgX1Y8zatdxjegBCDNsk83CcspPhM0Ji
-	 x4hwhZ1NXrg4Fth0r+etV/PHRk0Cyw4iI2pYmc00=
-Date: Sat, 5 Dec 2026 13:30:49 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Nicolas Schier <n.schier@fritz.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Message-ID: <61b5f5ed-1b37-49f5-86c6-d6365939459c@message-id.t-8ch.de>
-References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF22606A322;
+	Sat,  5 Dec 2026 13:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF22606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id E0CFD100451; Sat,  5 Dec 2026 14:41:00 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id E9D7EC0193; Sat,  5 Dec 2026 14:40:50 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:40:50 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Nicolas Schier <n.schier@fritz.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Kees Cook <kees@kernel.org>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+Message-ID: <axQUYnYcyxOQHSrt@alpha.franken.de>
+References: <20261130151047.14743-1-kaloz@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -59,29 +53,29 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+In-Reply-To: <20261130151047.14743-1-kaloz@kernel.org>
 
-On 2026-12-04 16:59:50+0100, Nicolas Schier wrote:
-> Use target specific temporary files in possibly concurrently run
-> targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> breakage.
+On Mon, Nov 30, 2026 at 04:10:45PM +0100, Imre Kaloz wrote:
+> Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
+> required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
+> objects, such as a lock_class_key without LOCKDEP, fail with
+> "Inconsistent kallsyms data".
 > 
-> A later beautification may provide a central cmd_strip macro in
-> scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> here.
+> gas puts a local common in .sbss when its size is at most -G, so with
+> -G 0 every zero-sized one lands there. ld drops an empty .sbss and its
+> symbols, except in the final link that emits relocations.
 > 
-> Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> Reported-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-> Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> Signed-off-by: Nicolas Schier <n.schier@fritz.com>
+> Keep .sbss in every link with ". = .", which means open-coding
+> BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
 
-Reviewed-by: Thomas Weißschuh <linux@weissschuh.net>
+> Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
 
-> ---
->  arch/m68k/Makefile | 20 ++++++++++----------
->  1 file changed, 10 insertions(+), 10 deletions(-)
+is this a problem in MIPS gas or with the commit ?
 
-(...)
+Thomas.
+
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
