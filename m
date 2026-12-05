@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464447;
-	b=N31eZC7IGdVdFKKORGQ6mznpVMppFlgVpL5ARRb4EdyHOiLvEdKNw+awOMuHw7KmyXps
-	 cN977ResVrxPGIvaT5G/rvG6NHol241ExtEy3NMMHcrjin1jPc+TPsg31uZWkCBgpiu/Q
-	 St6rkgeOzjVydAI+EEicqKn0hsP7m2Ym3PYDd6E/a5q4OPq7DwlCqLyEsq/weweXm4iXW
-	 VJk8VfLGkK9y581+6AuhK8OMSIwZmUDCsa7HBPw5EalrqGAwOYqKho+YSnKnq3niWxFlx
-	 B3HbbX22OR7fxnwmrBe7hmeY4QthCgwK8CZCcyTT9vn0L8pyA4Z5gm/LXv5hPGoTGRw==
+	t=1796472295;
+	b=Sudkee3hkmXzFwoSevse549kBbUWHAjWLyWbv7V0wEHNtETY/t/0SWqX1ULIf2IyqJg9
+	 1czeC73+U9aH93sGO4a8LMk511cVOuBtBEM/x5GFmEZhpg5yzLFczNmKXuD6zCb2UZ7to
+	 x2F0dmXtQchimnPP6Q9D6Mzgh91HiG2e2h22JS3+nOOtnBvYZlmuHQEUa6Lqu4tV3pvon
+	 FUcj1+biPZLgqW1YbQVwoBBc1hjfyCNMCW0QsW7xi3Hpcss/jDk2Ct4ajWT+eOGqZeX/C
+	 iS/uXAr4Emxqz1ZA0vpF4s3mW8jJ0craDu0mIozAap4NaEjoKC5puTyatfw1a9p4oug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464447;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Sqg3PDLenIbvpZ1ch6Mjh6PH2WSc5mpyZ3QBBRVx3UY=;
-	b=Va4y4+fwy8YmE0aa9AJ3KimiVVKq9dWu0MJVMbwQXIXumuB/obc1elz03dQrhy7dz/EN
-	 sM+yYhTWQcGNMr5uk3nY6zURiZKeURAaewm05qfHxqgrvfDtgCfJcDWffOWdkI7csqjk/
-	 cUDPZ4QPzmOePi9g4yVge3VMgS5OBGBGUeoBrREBA3e4N7h1JZ3mD0Pn2P9WqpFFjTz5e
-	 +ATfOkLgUgyDUGLraMMSqIQAG6+nA9StYH91UogQY5ueref25QZmVM8WFOOMqTO2F7KvC
-	 aa+SDBSvJtzZz3/8d2YcUwEDwU56bLWaxM+g+mF6vIG8i4BZQKX1ffIN3IOMTYc3XOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472295;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=O4LwAlQyYabnESngVz/Xw0EXO0dXL8tW2FeKsVAR0oM=;
+	b=hUpYPElH1ekoxTrrq58cwbiS9aj26JOSkt8w2df/UDjc/y8eVgC9DlE1yTwgrGmcYjU8
+	 UoADCUPxVMSXP0MVjJFhqBKaiY4DHm01XxQO7w5JjybNd/n2VVyzfJlXdeEA2LY4mugso
+	 572jyPRTKmr3OO4Proo5gnwY0RkPHj1raa1akipIlAwZV1gDCG2rJoDd1wcko70wg/0Qu
+	 CDwhIqOVDtW6oRJyX6e2TZ2Yun0qODCr0vnNWAdTzg7kBnkegW07QQNzIBsz3LCcfD3qp
+	 zVOwOr2NJTTWPukegO/yE7uR1S8Vuqm8EVKLTLOAZkaOLUQtsxlJ5IbjTNYecjQIBWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=V9J9ggLB;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=KSC1wuCD;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44423606A322;
-	Sat,  5 Dec 2026 09:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44423606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E065B606A32F;
+	Sat,  5 Dec 2026 12:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E065B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=V9J9ggLB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796464442; x=1796723642;
-	bh=Sqg3PDLenIbvpZ1ch6Mjh6PH2WSc5mpyZ3QBBRVx3UY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=V9J9ggLBOPUCFUIAa1BsfKEhaRN3TYhwJ1DnI4IbWS5zDeSRFxn/nPCgEwKlZc8qK
-	 W+6VPYYlOpBkno5E4mgqFCBGRYsz48Zd6dAyNupOS66/FtfjGHK14kWzMUHWRPHTrA
-	 BO93drGrsr9geQ4WSehLg+RTHSwZAhi8cuzv4iSTi51PSqfRI74w+ZbiVy8tqyuSh7
-	 e8Ekx3NN5sZsn93Ay8Km/HFP4t4DzwKSNpI/MFtHHUZg7sfOpVoDURRd8lavJ52qJS
-	 gDulm3uho8OKfo/iFBmZWMVusSs4y/4QkYx5f4kPv+CABz64+7UxZns4bFTVY2QLQy
-	 2N3nf7XEIyY/g==
-Date: Sat, 05 Dec 2026 09:53:56 +0000
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-From: "Can H. Tartanoglu" <canhtart@protonmail.com>
-Cc: "bpf@vger.kernel.org" <bpf@vger.kernel.org>, "ast@kernel.org" <ast@kernel.org>, "daniel@iogearbox.net" <daniel@iogearbox.net>, "andrii@kernel.org" <andrii@kernel.org>, "eddyz87@gmail.com" <eddyz87@gmail.com>, "memxor@gmail.com" <memxor@gmail.com>, "martin.lau@linux.dev" <martin.lau@linux.dev>, "song@kernel.org" <song@kernel.org>, "yonghong.song@linux.dev" <yonghong.song@linux.dev>, "jolsa@kernel.org" <jolsa@kernel.org>, "emil@etsalapatis.com" <emil@etsalapatis.com>, "ihor.solodrai@linux.dev" <ihor.solodrai@linux.dev>, "alan.maguire@oracle.com" <alan.maguire@oracle.com>, "acme@kernel.org" <acme@kernel.org>, "jose.marchesi@oracle.com" <jose.marchesi@oracle.com>, "david.faust@oracle.com" <david.faust@oracle.com>, "nick.alcock@oracle.com" <nick.alcock@oracle.com>, "bruce.mcculloch@oracle.com" <bruce.mcculloch@oracle.com>, "nathan@kernel.org" <nathan@kernel.org>, "nsc@kernel.org" <nsc@kernel.org>, "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>,
-	"dwarves@vger.kernel.org" <dwarves@vger.kernel.org>, "llvm@lists.linux.dev" <llvm@lists.linux.dev>
-Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
-Message-ID: <nhYdnyA2nZY_CJx5Ppa9t4dM765KHFQGsdWU9B-MOcU_dzpbOHpBLnQ2Tj8wbQA5mGXTkG73a-E9P9NzWNGbKggwa8y6aoXdpe_MLaVVVgY=@protonmail.com>
-In-Reply-To: <DNCM4BUCOCJH.31LQ4X8EYDTH9@gmail.com>
-References: <5_2j2Qu0yqAfDduigqWyA3PiXe1QR1QYpa84SI9cQ8KqCRbVCTtNHJT6FodDVEvSDlwDhZM8Uy0FqqYwI6TXV4ZQ9-L54QgJD0sRG3KaZWY=@protonmail.com> <DNCM4BUCOCJH.31LQ4X8EYDTH9@gmail.com>
-Feedback-ID: 31132479:user:proton
-X-Pm-Message-ID: dfd2b9d93d20808e3e76950139a845c76c9af0d3
+	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=KSC1wuCD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796472285;
+	bh=OjWr/8Wv0NwbbUp+N+T7Usd1fTgmm6ngStyIs3JHEDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=KSC1wuCDdL6WSjsMxsSNKVc/H+Yppr1fXq2Ik7vsRupQu6+cxnBPDrBvDa2+UMNo8
+	 wS0wtdkkMFXHmmgHIfbhsfcg2dW8utzDVgCiKiWLJWJv4opW3DJmU4fePwVKsWcLiA
+	 HIg6QPVVORrnCottdP75kje8tPIm6ZobIJLaQuGI=
+Date: Sat, 5 Dec 2026 13:04:45 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: HONG Yifan <elsk@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, Masahiro Yamada <masahiroy@kernel.org>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
+ set
+Message-ID: <6e624021-d4ee-4a17-aa53-2d068e08697f@message-id.t-8ch.de>
+References: <20261204232102.1380500-1-elsk@google.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -66,25 +62,27 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
 
-Hello, my email server has been acting up, I thought the previous email had=
-n't gone out.
+On 2026-12-04 23:21:02+0000, HONG Yifan wrote:
+> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+> archheaders a second time.
 
-Will get back to you on the feedback
+(...)
 
+> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+> Signed-off-by: HONG Yifan <elsk@google.com>
 
-Sent from Proton Mail for Android.
+Reviewed-by: Thomas Weißschuh <linux@weissschuh.net>
 
--------- Original Message --------
-On Saturday, 12/05/26 at 08:15 Alexei Starovoitov <alexei.starovoitov@gmail=
-.com> wrote:
-On Thu Dec 3, 2026 at 6:16 PM UTC, Can H. Tartanoglu wrote:
-> Hi,
->
-> Alexei asked in llvm/llvm-project#183915 [1][2] for native-vs-pahole
+> ---
+>  Makefile | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
 
-you got feedback before. ignored it and just resent the same wall of text..=
-.
-what do you expect?
-
+(...)
