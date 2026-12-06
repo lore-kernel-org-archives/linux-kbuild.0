@@ -1,71 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502546;
-	b=Mdrl4ACZA0vQoOXZSgth4jJ3+0eVKVlu7xTCdz5gsG49V4skohtjmtzbJa0CfhTNjyki
-	 nOwrh4dMBu8ocJOdWm6qZWHLZPEq3JXuYlQFTZ2WcCAwzFLgMSK2tVZwo+g8ukQqUm78Y
-	 LJ2k5PsLYmQ6JFVOTOtJLzffAccnGHEE3RnJzv2fjbQg6r+b41sQvZNNNxBX+A6EiQSvd
-	 i6Z4eCm2wzomZHK7czSpHNySgxe+iSbUXOorjkwyZuwYjokKSCzkG5DYz7aMAa3/YjCuC
-	 37Ijom9Jj9O0GrE/g9mAMJc/nGGj9ATYNTs57IFmHzfDlZof8DEIlw6o4zVzaK/ZgEg==
+	t=1796546443;
+	b=Eo8egRHOeUx7b5zJHaDyqaMe30FU8eMM8WK8IUepJHIr0X7GYyUhFcDmiS9V+/OsMnSS
+	 Pz9ewBduj7A4A6gZg0LqbvELCv7zFa7OMzx+T+NVsIaJyH7BvV04dRTg+sYnnI3vp8D/A
+	 vjfykJD6QLtImx5z9XlDPdhCaNMbKKqSjV8MdjdFzpTRQtx+EDKWk4VIdNJUf2gAhJF/h
+	 L6wJ2NXzu7Vr/6S2voW9QyelTK2tq1ob2q0Pf0jm0sY8Qaa4/nT3GO53mrVF/IdF+cY2G
+	 wvAsgjZsjCCAzwtb+QhKRSj6uWGhBfmaH3Bh0Qaw8z7Xvpi2m+ad+iJJh1utyVDOCcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502546;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
-	b=DAw8eNOS2khnrbE4T0c3UR9r2mlWuqlD/eCE8Y8gU37hLaNZt1Zu17ZPDnYw8jJgezCs
-	 dqJ92dsRmpNU27dTvigv5xaX0l+BRccRCfXtZWij1tt6v6HJndnXq0eso+bXnu1KjLhqn
-	 +tncorJ+y3QJasUIAXqifx5PXFtAP3StN2S1iZbmvx2jWAgrb7DsMjTHpVmTbc2jyPGj1
-	 J0HVfTPIdKTXCPiStlh9X5vIlV8j4C+HkIqSS/uGf0IePyOhalTVVVx2Y9tEDNIDirvH5
-	 woDKPSyRONHhUITXRDcYNKcHx/qTB5B+UDxrJnqvC1FeWROMW8+2ynKQWliLDhi7nZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546443;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
+	b=P6BOD7Tj5AOra/Qi1SxJ8KXCNH2g7+7rSLLTHmc3VlgvjGp18PkLOD2X9sufi4CG6kg6
+	 k6TJbhnh6GEVOlBx3zt2K+icKWheZ7kv12uv8tgzijjKOFgnqSV4eIY6ma7dOow1BdDkR
+	 3dTZiqtF53sPmpkfOUsBDKIu4odJmY6Y4hTOuTS1LvR8LxONMR4XVG2pXuJ7SPApx0nxF
+	 mM5HRX4sTNwjT4yqO0ADe9V+hjTx/vb22b3vVD/A6165WcaIq+yTHDPgZDtAY1/C7HBon
+	 pyIf+9AyIHbBjioMwRv6YBAO8EPAcH4RwqDDcnvOfPI56c6AXGZlbipbeuR98a9ZbLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f3R2U/5q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TkmaYXHL;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C083D606A334;
-	Sat,  5 Dec 2026 20:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AB3606A330
+	for <linux-kbuild@vger.kernel.org>; Sun,  6 Dec 2026 08:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8AB3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3R2U/5q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4D51F00936;
-	Sat,  5 Dec 2026 20:29:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502546;
-	bh=gS+Swzf7BAbDeOfNsPlZ8foydsy2JdCI6jh6+yzaSbM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f3R2U/5que7s4rTu5wRzwDJg9vMgcCfGhzVjLYaMltes6SRxMsWKLANKlxv/5bB93
-	 KkAa9LKhTzeMUFjM+IrLErD2amgxXXcnu46piMWarEglWQRxXYtEg2IYwMK8W8OlbJ
-	 U80aLEqHZgPYJ2RPqD0uTRfSGydKLbpspjWCRk1+d1zkGc/S9XoP3rVCGlUGY7BQnO
-	 MtsDmlur3YCzeBxKTF7dUsXR9SphR7/aDyOHfd7P6Rfd1I2fWfJiW+dB0TdixPrQdx
-	 /DVh5jtqeoTWUhxmPbyM7wbTqVLpNFCFHEpWaW2rKyeV/kWQj13hhtS1vJNeNmmfjN
-	 XZpHEgQEDHA7g==
-Message-ID: <sashiko-outbox-251888@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
- Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
- Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
- Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
- Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
- Cook" <kees@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 20:29:05 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TkmaYXHL
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso2392994f8f.0
+        for <linux-kbuild@vger.kernel.org>; Sun, 06 Dec 2026 00:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796546441; x=1797151241; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
+        b=TkmaYXHLbXvQrxU8cwbsP701ZsU/s7AgC7TEnlpB/DT9qWUE/DgC/aY8sYmwGgFcU8
+         wqAWN9mZJaMC2eRTt7Vr4HUrbZFQJdYijU5R+ucPr7feyFeWgAyFark649PEP8JAF36I
+         57YRVx1euTZxU3SUxiZ8LYKuEluza49VmhBQJ3HJGCGeru0CoQqhWul0Wxp3rSYV32XI
+         j+2C9qYCOG7Ul3Ma8871EQJR2RpxXhTg2jtoYhhSRf6GlVltVvblDIPErix9uJjAH1Qm
+         98QN4QxIDJVrbqSOLH0hXG9dHeh2Uf2Q2bZ4tFELqk+peD3S73JdwP3dr9OHWJQAlqZJ
+         IlmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796546441; x=1797151241;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TluJSlOhDyCHLq/GncX3Az8fYo77U1kysblXQ9FRlbU=;
+        b=PMKsWsCjBkMTlKeeIcjN73cRt5WK26TsZqH5ARw86LAqRArkpw/lsy0Q9Pzae9Rmo9
+         2PbqFM7hmpqILOjPzLei/SmcNlAN71/NEsVN10iuDbWC4mKpN/Hxv6CgK9Wk829OnKK5
+         GVup8PAs4G+fvj1NvbwLAOFqaRPixT90gt4QyMbvqabGxLsgOg5CK00Q85YrqM3d9Mdy
+         orm00v9bh4NeLk/6WRgVD0TqwKA5RH3zhhracjh28RCJcw0WZgS+l/njArtIWRfr4tmX
+         677Ndo/3Jy/pcGTjO6+xTVqkKc05NbPa+vEHPuHCN2qsbWqpUoODOc7rHBXIyC52dUaK
+         sMsQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxFXUTdth9xztOaCxSyUMfnACOQCgCjZQRQhCxN/2xklQryUVt3FfbySwuxXZwRhaoYLFGabcgcjqZBNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+l1OWausBwMw6gu0xLNQTGzQprrjXdV1KIACw7YCl32oJ9yfF3
+	VnuJKoEXxIGcpDVmiODArB1/bXtIpWMdGFfEm3ftaHbuQi1O2ibpUeCJmrjHRUcAdJc=
+X-Gm-Gg: AZFdTZffMu3WT4eSVliS+a0NNScw/Kvo8GMr+b8M10AsceQ9HVhpKI0+AOqM90CZ0Vf
+	bG6ZgWNRfcciQqoKWiXDVrnCxOsshBv00QaTb8bpyDRMzbtxVMM8P4X0CmIEriXzHB370DyqNtU
+	FZexD7jxP5D+r+XT0f7kFo3u6VUIuBBfKOdNZ9Y7Xx71SFw6jH8QRdTDmofQr/dyfg76LK2nqIO
+	i/+ioiR9huzhhDuKHztiqyJKjcYxbV8DmrXZJTz/mQrUh9Wdz3UiMDyNAVtrNJ8jwNbzrUmv/71
+	/yUWCwlSF9jdxyE0NWwjViMqeuEDAZdASktKDpyxofAEUEf7XnCcoVC+riHqZEjfhblbPAGlaWA
+	v/alxVhRWqs5c7dFVoTIG1k5KG+049VtFG4SQb06vud5nYMjV/g/KsJ+7o1Ge6xaQ1SfGTMWsxb
+	EKphsoB6ccG3esX03cJxlZvzMB4WL7DWM5p04yJrYqJR2ojzo2IX50/3Lc8N+6VlF+R45qYwmGG
+	bGxWuoVG6FthFhGSZJcTKgtfWmjPzT+H4YcRoLr14wNu3J2VZk+/1Ro7M5fEK716fcaoX479TwP
+	sWAvY/IqRUVqRhXO6ZKvUtEO+KZ+ssyp
+X-Received: by 2002:a05:600c:1391:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bbeb8b9ce7mr148592185e9.19.1796546441042;
+        Sun, 06 Dec 2026 00:40:41 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe06edeb7sm496949875e9.11.2026.12.06.00.40.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 00:40:40 -0800 (PST)
+Date: Sun, 6 Dec 2026 09:40:38 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nicolas Schier <n.schier@fritz.com>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org, 
+	nsc@kernel.org
+Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
+Message-ID: <axUdTMwqtxHSXJzn@monoceros>
+References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+ <sashiko-outbox-251721@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -74,136 +98,75 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vc763435hkjfrqw6"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-251721@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] modpost: overlong module name triggers fatal() abort in
-  add_asm_this_module()
-- [Low] cpupower: debug kernel Makefile clean target omits *.mod.S files
-- [Low] modpost: buf_escaped() invokes buf_printf() per character
---
 
-commit 7d565296db2d42a69262e66c5af6b91f8029de16
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+--vc763435hkjfrqw6
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
+MIME-Version: 1.0
 
-modpost: emit module descriptors as assembly
+On Sat, Dec 05, 2026 at 04:00:30PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] kbuild: m68k: Fixes trailer cites merge commit instead of
+>   introducing commit
+> --
+>=20
+> commit 758b9e4b902b32f5076a4e81338eb88b1bff6e51
+> Author: Nicolas Schier <n.schier@fritz.com>
+>=20
+> > kbuild: m68k: Use target specific temporary files
+> >
+> > Use target specific temporary files in possibly concurrently run
+> > targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
+> > breakage.
+> >
+> > A later beautification may provide a central cmd_strip macro in
+> > scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
+> > here.
+> >
+> > Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
+> > Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+> > Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
+> > Signed-off-by: Nicolas Schier <n.schier@fritz.com>
+>=20
+> [Severity: Low]
+> Should the Fixes tag cite 1da177e4c3f41 ("Linux-2.6.12-rc2") instead of
+> 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")?
+>=20
+> Commit 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles") only
+> merged arch/m68k/Makefile_mm back into arch/m68k/Makefile after
+> 66d857b08b8c ("m68k: merge m68k and m68knommu arch directories").  The
+> shared vmlinux.tmp rules were already present in the initial git import.
 
-This commit changes modpost to emit <module>.mod.S assembly files instead of
-<module>.mod.c files, deriving structure layouts from a new
-scripts/mod/module-offsets.h header.  It also updates Kbuild, .gitignore,
-clean rules, and scripts/tags.sh for the new .mod.S files.
+At first I thought that Sashiko is wrong here as the two different
+Makefile snippets merged in 281eff5322fd cannot be active at the same
+time, but indeed arch/m68k/Makefile_mm has the two conflicting targets
+and in 1da177e4c3f41 the same issue exists (in arch/m68k/Makefile).
 
-> diff --git a/Makefile b/Makefile
-> index 809ae80d5d70a..b41f613e42e40 100644
-> --- a/Makefile
-> +++ b/Makefile
+Best regards
+Uwe
 
-[ ... ]
+--vc763435hkjfrqw6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> @@ -2259,7 +2259,7 @@ clean: $(clean-dirs)
->  		-o -name '*.dt.yaml' -o -name 'dtbs-list' \
->  		-o -name '*.dwo' -o -name '*.lst' \
->  		-o -name '*.su' -o -name '*.mod' \
-> -		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' \
-> +		-o -name '.*.d' -o -name '.*.tmp' -o -name '*.mod.c' -o -name '*.mod.S=
-' \
->  		-o -name '*.lex.c' -o -name '*.tab.[ch]' \
->  		-o -name '*.asn1.[ch]' \
->  		-o -name '*.symtypes' -o -name 'modules.order' \
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Low]
-Should the clean target in tools/power/cpupower/debug/kernel/Makefile also
-remove *.mod.S?
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsVH4MACgkQj4D7WH0S
+/k4iOwf/UwhAtHZVRumFSVsFgjdGkhVk7bK1D//NJpzeBkB+dz/R9xXG0gjlJ3E3
+F1Of3bPfgRv5PUxVY4AVGOi0oJNQeFRVX+S+jQs6kaOnuWn9paXNy8+MQgdXJ8Fd
+2oAGMsmB9GMK2HOjQot7wiTjQLkr6Le5PoaOMpnF9bnomOv2m0YRnDoWHn68AtyE
+IvAX0CJY/jnqn6wm36J+0REpAC6/Qny0ruLnoAlxcg9c37p0OohsVWOT6UcVyl/6
+GMZvoOjcPA6M/dBwLwPaSHeeQwQ3CkiNCXLzx8OMsIHv+VBJMEVnUaBvC7oQokKY
+9UsBvacl4n3wBzWrPnrT3hDzRMSWTQ==
+=wIll
+-----END PGP SIGNATURE-----
 
-That Makefile builds an external module via Kbuild but runs its own rm
-command on clean (deleting *.mod.c without *.mod.S), so make clean will
-leave cpufreq-test_tsc.mod.S behind.
-
-[ ... ]
-
-> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-> index b23b2bd727a81..7d908bfcd002b 100644
-> --- a/scripts/mod/modpost.c
-> +++ b/scripts/mod/modpost.c
-
-[ ... ]
-
-> +/* Append the body of an assembler string literal, escaped as needed. */
-> +static void buf_escaped(struct buffer *buf, const char *str)
->  {
-> -	struct buffer buf =3D { };
-> -	struct module_alias *alias, *next;
-> -	char fname[PATH_MAX];
-> -	int ret;
-> +	unsigned char chr;
-> =20
-> -	add_header(&buf, mod);
-> -	add_exported_symbols(&buf, mod);
-> -	add_versions(&buf, mod);
-> -	add_extended_versions(&buf, mod);
-> -	add_depends(&buf, mod);
-> +	while ((chr =3D *str++)) {
-> +		if (chr =3D=3D '"' || chr =3D=3D '\\')
-> +			buf_printf(buf, "\\%c", chr);
-> +		else if (isprint(chr))
-> +			buf_printf(buf, "%c", chr);
-> +		else
-> +			buf_printf(buf, "\\%03o", chr);
-> +	}
-> +}
-
-[Severity: Low]
-Can buf_escaped() batch contiguous printable runs with buf_write() instead
-of calling buf_printf() per byte?
-
-buf_printf() is a non-static variadic helper that runs vsnprintf() on every
-call.  Because add_asm_aliases(), add_asm_ksymtab(), and
-add_asm_extended_versions() route every alias and symbol string through
-buf_escaped(), an allmodconfig build incurs millions of single-byte calls.
-
-[ ... ]
-
-> +/* Zero fill up to the offset. */
-> +static void asm_skip_to(struct buffer *buf, unsigned int *pos,
-> +			unsigned int offset)
-> +{
-> +	if (offset < *pos)
-> +		fatal("__this_module field at offset %u overlaps the previous one\n",
-> +		      offset);
-> +	if (offset > *pos)
-> +		buf_printf(buf, "\t.skip %u\n", offset - *pos);
-> +
-> +	*pos =3D offset;
-> +}
-
-[ ... ]
-
-> +/* Emit one field of __this_module, returning its size. */
-> +static unsigned int add_asm_this_module_field(struct buffer *buf,
-> +					      const struct this_module_field *field)
-> +{
-> +	if (field->is_name) {
-> +		buf_printf(buf, "\t.ascii \"%s\"\n", field->value);
-> +		return strlen(field->value);
-> +	}
-> +
-> +	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s\n", field->value);
-> +	return MOD_SIZEOF_LONG;
-> +}
-
-[Severity: Low]
-Can an overlong module name abort modpost via fatal() in asm_skip_to()
-instead of letting check_modname_len()'s mod_error() stay non-fatal?
-
-When a module basename is too long, check_modname_len() records a non-fatal
-mod_error() so modpost can report remaining diagnostics, but main() still
-calls write_mod_S_file().  add_asm_this_module_field() emits the unbounded
-name and returns its full strlen(), pushing pos past the next field offset.
-
-asm_skip_to() then exits immediately with a misleading field-overlap fatal
-error (and skips checking any later modules).  Clamping or skipping the name
-when it is >=3D MOD_NAME_LEN would preserve the non-fatal behavior.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-build-spee=
-dup-v7-0-19a89034d8d1@kernel.org?part=3D4
+--vc763435hkjfrqw6--
