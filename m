@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662024;
-	b=M7pf4JnuRTMIeW6sbBebInBj6I1JE3oAwu2lYUsAZQpxnNN+LKCnsvLJbe17uOH5fo3t
-	 aMYbc0R7gEgW+6iuLZ7FHh1yZKH8CZcLMafUzXiBb3ndt7OX13ZknIq8KZYcCTyljjF6s
-	 tTAfnbTMmNBkf+E4E3lV4R9DZSBfJWvHIYk5eqVadQLVObvuULYdu7PTOqJ9yALRmScFu
-	 SvmfpdSPCiJKYy5q0A5cOWXQxJxgcIP1EyrAyYs8INuoECOSrg+gz4+DVi5NtKuufkZal
-	 sFXVEiluHUfpCTEQQ73KtcnDGDkVsG6B4l5ex8pk9MsvxgnEI+LS06ki3W5l+71n79Q==
+	t=1796662203;
+	b=wI/e1oXJdgkIxvOglFwxO09K2o6XctPBcwgcs7YHI4SZY7Ta6NVoXLEkSpBSTZ2PsIe1
+	 eP3swITmbX3+71zpcz94PCc+9ibyAuLPutQ+6wRQaUfoQgwzygpLU7d4mYElCcGbhN9zu
+	 P5BXKS4Nc2GMJdfB3tOmGrnG2KdWZkVLfTXFHa+DQzCQKGzcbvQSLMiwCz/01G2TOyYgv
+	 T/6rQSKJyKYtY9tZp4x4DkTx1JFDi90xSHpAepKB5+Bgbe3Ev2idGvgedW2SSTimJulNM
+	 qIwJWFOuTkwdhe3qtgGPgEvZ3O9/OOnotOIWBCF6Wumx50mMiMN2jNC1hwSyA/ZKKRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662024;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:Organization:
-	 x-ms-reactions:X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:
-	 X-purgate:X-purgate:X-pfmilter;
-	bh=HaI2o8BO4gOLzW4jAyeBK7ybxbOz6+P94j/MjfBoaBM=;
-	b=5U2iPxta7FrgECMALWYzJmJPUxzsjk9a1bKjyH8Ujt6sCLaxUfvxvVi+Xgllb/pE//1u
-	 9rTiHXexHm4F3liLstoOywgYGMoWLG4d7oZfLMJLTFKJ8kwQlCn8psyhPTD2bXP5IIE2I
-	 GUDMe7jGn/rLZqWojWdj/iRqNNl49MwYqh2pc5rXyQoIRj9l6NtbDby4+giPiJju0BxMQ
-	 mYrZyk54Sykr6Dm5wWguTrAe86bzKY096guXywWI7kLWN7MjEWaobJvl7eL7cOum3IuMN
-	 zgVVd9/iMXeAtOYJneXiVjQ7VKhJXjo2iK4FnzJ5jWswg5LsEKa5d2W/AjlNfQkqvUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662203;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	b=ZXMNIcpB0Y8J0RH4JwRpbXzkIEjODRScio1WcNbKhbvfverOgBq1EebTcZk0Sp/0xqea
+	 4otDS9zTMPsJbB4WT0oYOYcY4eM9zy0A95TCwFQFsj525UU63fCTAiSq7FjzH75TdWkq4
+	 ZAW/ly73+CGL9i7HqOzVd+Yz5o+ASUXgIK4gon4zQpzlPwNCydZ69MRvJa2KvvuqqW1Ir
+	 K0AIjSe6iegCzlYBGPW/wy6TtWSykvAr0e+yl9oYvLYUQS7CK+s+iQbziRrYe+YXWrogl
+	 JUjyyk2rPe+yboOm/Lz+ADaMOEMsnGD9Hj27ik6MlufAGVa63GCP9++9akPeCQgXVRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s;
-	arc=none smtp.remote-ip=212.42.244.119
-Received: from mail.avm.de (mail.avm.de [212.42.244.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E57A606A31D;
-	Mon,  7 Dec 2026 16:47:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E57A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DE772606A321;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796662019; bh=QT5+cTdtQCw0/ltuRO0kwc9CF0Z/efj8S2OSNqkPliA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bPzABF7swGtxa830o7tiOBw4xoJGXBUUC0q+NdnAjDhdcFCaWZUSoOO7ywMPmIztd
-	 eYVtl6cp3Xssit5ohQyUMsJXiYTp3JKaGfZLgNhe06WR01mOsdPnGNKE2J1bF+7MtI
-	 vLVpmib+a2P4cGL1tmx/v2Un0ZZwA6+0COyvfssLgyEtSN0mTZhFnzplmVMJSUtyUx
-	 JRcRwDHt+A12sYHPb6ZhKbJPN+VirYpZake1Is8JNWrPjrIeJeA3SUXawW/1AnUdGI
-	 /O6oO+e1qf85qkkWRRCH4uqZPrzcfaHqACQk6ezkNX73z8Xogf7htFHUc9P1fK79cR
-	 TLoYYwTpYkLuw==
-Received: from [212.42.244.78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b16e303-9684-7f0000032729-7f0000019978-1
-	for <multiple-recipients>; Mon, 07 Dec 2026 17:46:59 +0100
-Received: from mail-auth.fritz.com (unknown [212.42.244.78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 17:46:59 +0100 (CET)
-Date: Mon, 7 Dec 2026 17:46:58 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: "Ahmed S. Darwish" <darwi@linutronix.de>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
-Message-ID: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
-Mail-Followup-To: "Ahmed S. Darwish" <darwi@linutronix.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-11-darwi@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 45FEC1F0093B;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662203;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=C+RrHxYqiHoh8NEWBQ3WFnYmLHnR13wohQ+RlP0LMNygGGvXlWnusKpUwE0fjZNl2
+	 TlNW1HieRGm+EsgRTgd1rRIcXA4+nrNFSiCEbMUkTqZOvGi2fT+CPS16RBRmA3gtFi
+	 AhC8fEFDKW1/ShSoZeQuceFhvSsTTGf5OItOBfT5KRldnzQfMpDOzLYlSbctd0HeRw
+	 xncWAGkz3dRsQgHmH4SvuXgxa/kYr3V4/9NjuxqMtZP5qMBCqfRaxwY3AcaJ1e7jlI
+	 6vQyX7j0eKQvnT3dOFWqVj5Z/+IKjKpfqCMumf4sfFq//wIk1Rrz0M/IPMedRjafOu
+	 etUYZksYNsxPQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
+Cc: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ Masahiro Yamada <masahiroy@kernel.org>, Richard Weinberger <richard@nod.at>, 
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+ linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+References: <20261204232102.1380500-1-elsk@google.com>
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH
+ is set
+Message-Id: <179666028251.634644.11000162281106441279.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:18:02 +0100
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -101,78 +63,46 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203224916.118064-11-darwi@linutronix.de>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796662019-D15A1B72-9555B079/0/0
-X-purgate-type: clean
-X-purgate-size: 2002
-X-Notice: Whitelisted
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-02  mail-id: 8F988A0122  external: no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=55VE46ndIiNHYhjsUznvKi7Tn79UOrtkJ9kuKJxB6rY=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtw9H1CoHIGZQuRSkaF5HuQATAxJQy6N9wFIE
+ DrlHPPjfpiJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcPQAKCRAHUgpwFiYS
+ aco2EACeqY7S0jqbkCFm8bkNw6C4egWheS1GHY+0aVPtzY8uF9RrDtU+1d5qaXi/iBLJnXTfdrC
+ vBmBdX15kJx/E+Ekj5qgd0La6kT/8VQfuxwJmASniu80MRb+v73CVE6I6BBIQX7TiPjHkrGL+S8
+ U/5Co4XAsSoMLBCwF10zMCdLgWPzeL+Qg1t9XW5rdIMHqlJxAM2TbqXJgXbsx9zh5g5PTLB06cH
+ NY13d8qKy69Wt4MUxJ0FY4V0nVLoC1TB/4kvFFMU9jF3dvYjzfdGgUj3Bmzs6Ik9cZHuaL9RiWP
+ N6PikvlFGKePGSCT43GpVqrj/42LRG3SU3LpbZd6EaS2Fb5Sed9i/MxepWQ9IvdJ4eI+HEkm4jQ
+ z2Yie7Yk0bp3s2V4liZmE1BbtDxR0KtxCFmDsOt3DAJu1E7NBdYfLomWtoepJjJgrfRLGZk739n
+ s6btiTUMwU2ywNL1Lm+9YNA9HI8Igf0y3CxrU3w0NcNqYYJazjD1Ef4/QF/sxdH2jE9PuP1DosX
+ xIdln99NrYtSEEp+82Tvyzm8B8Ha2fyBhD210rjp7+NLsQ/kQWonwzUoQk3yG7zO1/vMuIYzkeG
+ 428EJVie2k7fLoCRuMkurLjANXAh67pMADmHv5DdRNFNY5cKXYx4YtG6wnC3ia9nJ29MzMwxDW3
+ HSBvWU3yS3clDsQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Thu, Dec 03, 2026 at 11:49:11PM +0100, Ahmed S. Darwish wrote:
-> Add an auditconfig target to check the current .config against a selected
-> kconfig-audit policy.  Accept an optional overlay through OVERLAY=.
-> 
-> Use kconfig-audit to perform all sanity checks.
-> 
-> List the target and its usage in make help.
-> 
-> Example usage:
-> 
->    make POLICY=preempt_rt auditconfig
-> 
-> Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
-> ---
->  scripts/kconfig/Makefile | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
-> index 5baf1c44ffa2..b216761c534f 100644
-> --- a/scripts/kconfig/Makefile
-> +++ b/scripts/kconfig/Makefile
-> @@ -125,6 +125,28 @@ testconfig: $(obj)/conf
->  	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
->  clean-files += tests/.cache
->  
-> +auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
-> +auditconfig_overlay = $(if $(OVERLAY),-o "$(OVERLAY)")
+On Fri, 04 Dec 2026 23:21:02 +0000, HONG Yifan wrote:
+> kbuild: avoid recursive make headers when HEADER_ARCH is set
 
-Do we really have to support spaces in OVERLAY names?  If not, a simple
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
+[1/1] kbuild: avoid recursive make headers when HEADER_ARCH is set
+      https://git.kernel.org/kbuild/c/5c07d041
 
-could be enough.
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
 
-> +
-> +list_auditconfig_rules =						\
-> +	echo -n >&2 "Available POLICY: ";				\
-> +	$(auditconfig) list-policies >&2;				\
-> +	echo >&2
-> +
-> +PHONY += auditconfig
-> +auditconfig:
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
-> +	$(Q)if [ -z "$(POLICY)" ]; then					\
-> +		echo >&2 "Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig"; \
-> +		$(list_auditconfig_rules);				\
-> +		exit 2;							\
-> +	fi
-> +	$(Q)if ! $(auditconfig) list-policies | grep -qw "$(POLICY)"; then	\
-> +		echo >&2 "Unknown POLICY profile = $(POLICY)";		\
-> +		$(list_auditconfig_rules);				\
-> +		exit 2;							\
-> +	fi
-
-Personally, I still don't like turning kconfig-audit into a make target.
-
-But if it shall come: Wouldn't it be possible to have a seperate 
-make-entry into kconfig-audit, that handles these cases from the python 
-code itself?
-
-Kind regards,
+Best regards,
+-- 
 Nicolas
+
+
