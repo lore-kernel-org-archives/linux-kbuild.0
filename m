@@ -1,74 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654900;
-	b=3T52McORe/ZatVcF9K1Ed5oyIqH+bE5Rro7AnqFMS9h9xU48efWbFepdrteyuW5R77C6
-	 SvUy+Orq4BG0YraNHgBnC5M2cO0/VE2HHDhYhGN05ZUr3o+EQ91LiYkyEZjURPFQbUVgu
-	 SI5abRFUuz0HtkBckwKrfCb3Qsmx9CAUeSPSY49dwHWmJMnCrXeLB8L0ahjQCCdFdmoPs
-	 /AKzdgOAyH0UgtQyC1qSNAOy+m/WhW82+BQjGtt78Ap7D1D739WWKgvuzVq93mPvjpwR3
-	 xYB7n5KgKM2T1C9BPARk1nEcWROCL18KIHX3SKdKs28aBTH2in3svkFOAYysjeC8eFA==
+	t=1796662024;
+	b=M7pf4JnuRTMIeW6sbBebInBj6I1JE3oAwu2lYUsAZQpxnNN+LKCnsvLJbe17uOH5fo3t
+	 aMYbc0R7gEgW+6iuLZ7FHh1yZKH8CZcLMafUzXiBb3ndt7OX13ZknIq8KZYcCTyljjF6s
+	 tTAfnbTMmNBkf+E4E3lV4R9DZSBfJWvHIYk5eqVadQLVObvuULYdu7PTOqJ9yALRmScFu
+	 SvmfpdSPCiJKYy5q0A5cOWXQxJxgcIP1EyrAyYs8INuoECOSrg+gz4+DVi5NtKuufkZal
+	 sFXVEiluHUfpCTEQQ73KtcnDGDkVsG6B4l5ex8pk9MsvxgnEI+LS06ki3W5l+71n79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654900;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Organization:Date:Message-ID:MIME-Version:Content-Type;
-	bh=r+IZxgMULEPrFO6twEPBPUtZGsV3oesNVSrXYV4ipnM=;
-	b=b2sMIk2gXA9KMJdjEzOR5/KOI+bzgVLAETNLUhWhT0M9SZeHYkw3cGzTAFQe2Rw4YFvQ
-	 zHpafIL9QR0YeqhOaFSAaxtYaBZTUCJ0WJWTQOrt17xiw/4AblI1SlOsviNGD1t4E6edX
-	 f92e8LYlq9pUGBvdzXqWVyFxvooJqYBiR8Sm4k69lMryCEV7fHEhhEh+uvTcJlTdUNMfb
-	 D2aJC8YWe8yF56keAlbnyNBNCpm8zNm80NdKe2I1aQoMgJxG+6L/rwrfnDwcR1Fc9EWY7
-	 abI4mDphU+DK8UUMpy1l4Y1c5av2CGQiNyuFebuMIuT4EZE++n36uyDo/WpID0cwm7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662024;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:Organization:
+	 x-ms-reactions:X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:
+	 X-purgate:X-purgate:X-pfmilter;
+	bh=HaI2o8BO4gOLzW4jAyeBK7ybxbOz6+P94j/MjfBoaBM=;
+	b=5U2iPxta7FrgECMALWYzJmJPUxzsjk9a1bKjyH8Ujt6sCLaxUfvxvVi+Xgllb/pE//1u
+	 9rTiHXexHm4F3liLstoOywgYGMoWLG4d7oZfLMJLTFKJ8kwQlCn8psyhPTD2bXP5IIE2I
+	 GUDMe7jGn/rLZqWojWdj/iRqNNl49MwYqh2pc5rXyQoIRj9l6NtbDby4+giPiJju0BxMQ
+	 mYrZyk54Sykr6Dm5wWguTrAe86bzKY096guXywWI7kLWN7MjEWaobJvl7eL7cOum3IuMN
+	 zgVVd9/iMXeAtOYJneXiVjQ7VKhJXjo2iK4FnzJ5jWswg5LsEKa5d2W/AjlNfQkqvUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jPofdwx/";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B380C606A688;
-	Mon,  7 Dec 2026 14:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B380C606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E57A606A31D;
+	Mon,  7 Dec 2026 16:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E57A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPofdwx/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796654899; x=1828190899;
-  h=from:to:cc:subject:date:message-id:mime-version;
-  bh=r+IZxgMULEPrFO6twEPBPUtZGsV3oesNVSrXYV4ipnM=;
-  b=jPofdwx/CTJ07VGUl4uxfIsuO2GQHp7DqxWUphfBcTZXJVxF8uDY4eMh
-   5RPK3Vpqx+ZSRqkThtUz8U+tkRmn/u60IjOYGDxUIVO396Hb3RLQ+3xg4
-   NUvH0sYiFYxzE5S/ZgIZ1Fu/Gq4IuJhdW4zNYT/dE4nPnBXhxz10YB8Tz
-   B7azMbkIo87KXVMIKr3GhyLRPmdWNiVUGUDudwLXBNCNm4itxwOKUWN7y
-   3gSFEUtJ75BfdNCX/X4iaqsBTCplUFFzXE0YFwwVYWw2nvZMkaNAReru8
-   CTJ4cyx72d3wyf1ENOD+3PP4vR/FfofxhQzVKrjR6dxWP/Yi4o1JemJbW
-   w==;
-X-CSE-ConnectionGUID: 0LVVGCQJTiiSGkXQabcbVw==
-X-CSE-MsgGUID: AtwjGPPhQ+aHJA63IjqfUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5484818"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5484818"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:48:18 -0800
-X-CSE-ConnectionGUID: E7gWYyrqTsWg5RBlvr5msw==
-X-CSE-MsgGUID: PpDaVQsdRTq3IuGK3gP/9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14513783"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.40])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:48:15 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: kconfig transitional symbol woes
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Date: Mon, 07 Dec 2026 16:48:12 +0200
-Message-ID: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796662019; bh=QT5+cTdtQCw0/ltuRO0kwc9CF0Z/efj8S2OSNqkPliA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bPzABF7swGtxa830o7tiOBw4xoJGXBUUC0q+NdnAjDhdcFCaWZUSoOO7ywMPmIztd
+	 eYVtl6cp3Xssit5ohQyUMsJXiYTp3JKaGfZLgNhe06WR01mOsdPnGNKE2J1bF+7MtI
+	 vLVpmib+a2P4cGL1tmx/v2Un0ZZwA6+0COyvfssLgyEtSN0mTZhFnzplmVMJSUtyUx
+	 JRcRwDHt+A12sYHPb6ZhKbJPN+VirYpZake1Is8JNWrPjrIeJeA3SUXawW/1AnUdGI
+	 /O6oO+e1qf85qkkWRRCH4uqZPrzcfaHqACQk6ezkNX73z8Xogf7htFHUc9P1fK79cR
+	 TLoYYwTpYkLuw==
+Received: from [212.42.244.78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b16e303-9684-7f0000032729-7f0000019978-1
+	for <multiple-recipients>; Mon, 07 Dec 2026 17:46:59 +0100
+Received: from mail-auth.fritz.com (unknown [212.42.244.78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 17:46:59 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:46:58 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: "Ahmed S. Darwish" <darwi@linutronix.de>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
+Message-ID: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
+Mail-Followup-To: "Ahmed S. Darwish" <darwi@linutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-11-darwi@linutronix.de>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -78,35 +101,78 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203224916.118064-11-darwi@linutronix.de>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796662019-D15A1B72-9555B079/0/0
+X-purgate-type: clean
+X-purgate-size: 2002
+X-Notice: Whitelisted
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: 8F988A0122  external: no
 
+On Thu, Dec 03, 2026 at 11:49:11PM +0100, Ahmed S. Darwish wrote:
+> Add an auditconfig target to check the current .config against a selected
+> kconfig-audit policy.  Accept an optional overlay through OVERLAY=.
+> 
+> Use kconfig-audit to perform all sanity checks.
+> 
+> List the target and its usage in make help.
+> 
+> Example usage:
+> 
+>    make POLICY=preempt_rt auditconfig
+> 
+> Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+> ---
+>  scripts/kconfig/Makefile | 25 +++++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
+> 
+> diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
+> index 5baf1c44ffa2..b216761c534f 100644
+> --- a/scripts/kconfig/Makefile
+> +++ b/scripts/kconfig/Makefile
+> @@ -125,6 +125,28 @@ testconfig: $(obj)/conf
+>  	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
+>  clean-files += tests/.cache
+>  
+> +auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
+> +auditconfig_overlay = $(if $(OVERLAY),-o "$(OVERLAY)")
 
-I'm trying to use the "transitional" kconfig symbols, seems like a
-useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
-and drivers/gpu/drm/xe/Kconfig.
+Do we really have to support spaces in OVERLAY names?  If not, a simple
 
-Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
-block, and that is in turn included from drivers/video/Kconfig inside an
-"if HAS_IOMEM" block.
+auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
 
-It took me a while to realize those if clauses were the cause for the
-"error: transitional symbols can only have help sections"
-messages. Apparently they effectively turn into dependencies for the
-transitional symbols which you can't have. The error messages weren't
-really helpful at all, but I figured it out.
+could be enough.
 
-The bigger problem is that I'd have to move the relevant kconfig symbols
-somewhere pretty detached from the driver Kconfig files to not have the
-dependency. It's ugly, and I fear they'll also be forgotten there.
+> +
+> +list_auditconfig_rules =						\
+> +	echo -n >&2 "Available POLICY: ";				\
+> +	$(auditconfig) list-policies >&2;				\
+> +	echo >&2
+> +
+> +PHONY += auditconfig
+> +auditconfig:
 
-Is there a way to ignore the dependencies for transitional symbols that
-are not immediately in the kconfig description itself? I think we'd want
-to use the feature all over the place in the drm subsystem, but as it
-is, this requires a separate "Kconfig.transitional" dumping ground
-Kconfig files included somewhere high up or similar.
+> +	$(Q)if [ -z "$(POLICY)" ]; then					\
+> +		echo >&2 "Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig"; \
+> +		$(list_auditconfig_rules);				\
+> +		exit 2;							\
+> +	fi
+> +	$(Q)if ! $(auditconfig) list-policies | grep -qw "$(POLICY)"; then	\
+> +		echo >&2 "Unknown POLICY profile = $(POLICY)";		\
+> +		$(list_auditconfig_rules);				\
+> +		exit 2;							\
+> +	fi
 
-BR,
-Jani.
+Personally, I still don't like turning kconfig-audit into a make target.
 
--- 
-Jani Nikula, Intel
+But if it shall come: Wouldn't it be possible to have a seperate 
+make-entry into kconfig-audit, that handles these cases from the python 
+code itself?
+
+Kind regards,
+Nicolas
