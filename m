@@ -1,45 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674108;
-	b=AMlIs1A7bYzDnsIor6NnY8enwNZmvkLw8cKMsja/8XNvZc2ewMoNMPE8reo7iS/xQVxw
-	 Xj9RIbNbNh9pUE87voc+uWJvlSyoMLbw8dNmP5ruc3RKHXP88ck/wXFF0xeuA0yh/+vvn
-	 aIKwF/DEom9YiSN5c/ckvqGA2B9WV5iEYwGy6JUl55zdqT+vhtwNRUtcc7HYTp0DJ43JZ
-	 nX+zlpKuzGxRwTspHVXLhKl45SYofnltlJZA0iegvAza6dkqkIuOZnWtxnWdu+i9SwiBK
-	 JR9L7nt4Mn4WqQCUzETDFFFR9WNoXKt0L1zZWF2h+hfWuM8BxOTz+ulc30JO4hcnQeg==
+	t=1796677189;
+	b=VXTJxWKnF4KX6JVNoxlGJnH4+mIPRWQvkJWmZpUy40v+B1Y9LakXt6NJfprOTIOqRCPX
+	 vfFsAWXySZ9IYr1HOz9fpLATM2qb8WeFnK1ecoEW3X4SYYyivsCAIf4upam8H82WniFFu
+	 S0TZLtT+Hg+aiRoX3VOVZYGEvLSZhyaShQ1M61iyUO0xMCWe0nyd26J2yxVw/8BS3uSTM
+	 GJH1tW46yGoNAlLNf3HINe5TMZIP1J/RNofr+Pry97fKcOCp/r6PFhZMl2frNSnIiZpar
+	 lQs5HTMp1ujBdK14ymhLh4adkOh/nCM4ePW1m+pWGl5+hKODX6Lzs7NkK5tskq/SMlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674108;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=/npX+nZuBisSINCZCJF1tCQaKIqOhrqcvqFAC1UjZrE=;
-	b=4KEqTtVznRQJIpYGeBKGJ57M46jy+gK4uUZ8eRD/TU5uRQTMsQkUJgKA6Wn+8hckdicl
-	 xoEqv7b3rQAFHxx/TDbvePNePKoQvG8ZDOYnS5Es2aVcDXKhcRVMpqC+uAgCCdYrQVuY1
-	 yQ6yRf5tnci6hjNV520GMe8WW0dtcud6OxpWJ1tIZMLup6c0Jn1DYAKfp7n8qKQPs7Wjh
-	 0fLYpDmX5phyFD78pNti2iriBgjG6XUt2TllESJfhz7++T6chLQqU6Kw8aVMfmCIdlfOJ
-	 CatzGSzFFq6vRWqbuBQnj0n12YmKVKDw55uMWA4MN9NGPDnDRuyHXw/S+84mbE73+sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677189;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TiLtuiOhF/xbhbQ6F7IH53DNIdse9kukV6sz6nwpGmY=;
+	b=4FY6BJbGJa5hdS9NvhG1x0Ly1CWnIWjgdHaeT+SNbTBhxcllvWucrvrv/YEvN0TBWsmX
+	 /PkreejiJWoJFUm8XQRdDkeQDN5+nB2IBqqkDSSQSFqG0uS+BFBU8Q5xDu9cXc0zI8Yqm
+	 kOnxXaw3PFg1/Vc7fNRHO1ZlWnX+eKup6ScEa30G9UxtqsL0/eRQhVtcNFFSjS7Vahg7/
+	 tIYm1sPjUwaplxKJk+EWdSeZ8D6tnv+q3x74a0/+rfwfL6xMrKrHQTPJ4PJgjH41IB7f1
+	 qtJN+pex8Jnp/58+wNOLUY6LqIQ5wbZap9wmS+j+nRMiSYRPPGK8JPMSteht/+PeS4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvOlGu7S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr8CNcbc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3A5606A31D;
-	Mon,  7 Dec 2026 20:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC14C606A31D;
+	Mon,  7 Dec 2026 20:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvOlGu7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573611F00936;
-	Mon,  7 Dec 2026 20:08:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr8CNcbc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F2B1F0093B;
+	Mon,  7 Dec 2026 20:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674108;
-	bh=/npX+nZuBisSINCZCJF1tCQaKIqOhrqcvqFAC1UjZrE=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=NvOlGu7SXT8cbV0erC9Dbe7faT5Y4kU5jUrCz9mWbum3nnF86jZJ/a+sA6A4cZtDo
-	 DWUNqAXszNKa1saOyY5oHUZcHcaCI8YLsBm2ik0rqTR9tNPb9ye26jFI6z1F7oDaIZ
-	 y/+JgK6yWWNUfrJQXjzIWwYKttqMzXWHAogAbWKYhFD4l4Vs47z62Q8hOV/92ltz2f
-	 VMxuLPGx7IcihJAbT50jmvsBofLQn/YTxlaRGABN+QmUC5KBeCXjPRcQ6/ShilAm79
-	 Qnaw6sebLXVJkVynO+DDdd42YaarP07bEyfaXqGhPEYNpbDewW3jhAo6afk0eWFZfI
-	 mkRB9wyMHsewQ==
-Content-Type: multipart/mixed; boundary="===============9027505205349711859=="
+	s=k20260515; t=1796677188;
+	bh=TiLtuiOhF/xbhbQ6F7IH53DNIdse9kukV6sz6nwpGmY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dr8CNcbcRKHJO5u/IauOaaCFO4iQMiOVCe2mm1E7WL3GpMGg3/NYZ4rGNV1Bklx1a
+	 gNduPqWkNF84cJQt4sKmThGfmNbwYsW0apfo+01HID3R5DbYtQXczZba2jHTl8jOJz
+	 nvjbbZGYrhH44sph5f4QKGP0GQjmgjo23xiXXgSTi49+Fc/XWQYyKfs25TnJOSAth/
+	 QJ0zOGwssk8fImuSYnIuKdqSqX5yZW4NcZTbAin6fMcxuOi0vUovsN8iukhmvfr2JA
+	 i1vkRQL3lwYqG2QbnRGWNfR80ZVMsN5dKbCGLTpd0jBO1fyMJ5loSpC61W33kL21UC
+	 OFwUm8MrCTFsQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: ChunAn Wu <an.wu@canonical.com>,
+	Greg KH <greg@kroah.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the tty tree
+Date: Mon,  7 Dec 2026 15:59:46 -0500
+Message-ID: <20261207205946.962696-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axbnubwZEwq3UnyG@sirena.org.uk>
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -49,87 +66,51 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e44a618b431b9111f782d38b746e49fd26dff5763aac818974fc7047c61fa548@mail.kernel.org>
-In-Reply-To: <20261207192655.247988-1-vineet.gupta@linux.dev>
-References: <20261207192655.247988-1-vineet.gupta@linux.dev>
-Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu variable declarations
-From: bot+bpf-ci@kernel.org
-To: vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,bpf@vger.kernel.org
-Cc: dennis@kernel.org,tj@kernel.org,cl@gentwo.org,linux-mm@kvack.org,akpm@linux-foundation.org,chris@chrisdown.name,acme@kernel.org,yonghong.song@linux.dev,eddyz87@gmail.com,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,linux-kbuild@vger.kernel.org,ndesaulniers@google.com,morbo@google.com,justinstitt@google.com,llvm@lists.linux.dev,linux-kernel@vger.kernel.org,vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 20:08:26 +0000 (UTC)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---===============9027505205349711859==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> percpu: do not put btf_type_tag on per-cpu variable declarations
-
-TL;DR: Commit message only: it reads as a fix for a current GCC -Werror build
-failure, but in this tree BTF type tags are clang-only, so the failure and the
-defconfig numbers don't apply. The code looks correct.
-
->     percpu: do not put btf_type_tag on per-cpu variable declarations
+On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
+> Caused by commit
 >
->     __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
->     points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
->     variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag
->     in declaration specifier position on the variable's own type.
->     arch/x86/include/asm/processor.h has
->             DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
->     which an x86 defconfig preprocesses to
->             extern __seg_gs __attribute__((btf_type_tag("percpu")))
->             __attribute__((section(".data..percpu" "..read_mostly")))
->             __typeof__(struct cpuinfo_x86) cpu_info;
->     and GCC warns:
->             processor.h:232:36: warning: ignoring attributes applied to
->             'struct cpuinfo_x86' after definition [-Wattributes]
->     which -Werror turns into a build failure.
-[ ... ]
->     A side effect is that an x86 defconfig built with clang (not GCC) loses
->     140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
->     3360 bytes.
-[ ... ]
+>    d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
+>
+> I have used the tree from next-20261204 instead.
 
-Is this description accurate for the current tree?
+This is a semantic conflict with the kbuild tree. Since 3727d0f61858
+("devicetable-offsets: Include the needed device-id headers instead of
+the catch-all") and the matching file2alias change, scripts/mod lists
+the device-id headers one by one, and the new serdev.h isn't on the
+list.
 
-BTF_TYPE_TAG() is only non-empty when CONFIG_DEBUG_INFO_BTF and
-CONFIG_PAHOLE_HAS_BTF_TAG are both set:
+Adding it in the merge fixes arm64 allnoconfig here:
 
-    #if defined(CONFIG_DEBUG_INFO_BTF) && defined(CONFIG_PAHOLE_HAS_BTF_TAG) && \
-        __has_attribute(btf_type_tag) && !defined(__BINDGEN__)
-    # define BTF_TYPE_TAG(value) __attribute__((btf_type_tag(#value)))
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-and lib/Kconfig.debug restricts PAHOLE_HAS_BTF_TAG to clang:
+diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetable-offsets.c
+index 1ff2fdac71eb3..8aa00a2cd32ed 100644
+--- a/scripts/mod/devicetable-offsets.c
++++ b/scripts/mod/devicetable-offsets.c
+@@ -43,6 +43,7 @@
+ #include <linux/device-id/scmi.h>
+ #include <linux/device-id/sdio.h>
+ #include <linux/device-id/sdw.h>
++#include <linux/device-id/serdev.h>
+ #include <linux/device-id/serio.h>
+ #include <linux/device-id/slim.h>
+ #include <linux/device-id/spi.h>
+diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
+index 0f1c93e8cfe80..fbebd441f275a 100644
+--- a/scripts/mod/file2alias.c
++++ b/scripts/mod/file2alias.c
+@@ -162,6 +162,7 @@ typedef struct {
+ #include "../../include/linux/device-id/scmi.h"
+ #include "../../include/linux/device-id/sdio.h"
+ #include "../../include/linux/device-id/sdw.h"
++#include "../../include/linux/device-id/serdev.h"
+ #include "../../include/linux/device-id/serio.h"
+ #include "../../include/linux/device-id/slim.h"
+ #include "../../include/linux/device-id/spi.h"
 
-    config PAHOLE_HAS_BTF_TAG
-            def_bool PAHOLE_VERSION >= 123
-            depends on CC_IS_CLANG
-
-Also, x86_64_defconfig does not enable CONFIG_DEBUG_INFO_BTF.  With GCC,
-BTF_TYPE_TAG(percpu) therefore expands to nothing, and no btf_type_tag
-attribute reaches the cpu_info declaration.  The preprocessed output and the
--Wattributes/-Werror failure quoted above would need a tree that allows
-PAHOLE_HAS_BTF_TAG with GCC.  The RFC cover letter
-(<20261110012235.1024461-1-vineet.gupta@linux.dev>) said as much: "Currently
-PAHOLE_HAS_BTF_TAG is gated on CC_IS_CLANG and the goal is to allow
-CC_IS_GCC."  That context is missing from this changelog.
-
-The "x86 defconfig built with clang (not GCC) loses 140 TYPE_TAG records"
-sentence has the same problem, since a plain x86 defconfig has no .BTF.  The
-measurement presumably used defconfig plus CONFIG_DEBUG_INFO_BTF.
-
-The code change itself looks correct, and in this tree it only affects clang
-builds with DEBUG_INFO_BTF and PAHOLE_HAS_BTF_TAG.  As written, the changelog
-reads as a fix for a current GCC build failure.  Could it name the needed
-configuration (GCC with btf_type_tag support, PAHOLE_HAS_BTF_TAG allowed for
-GCC, DEBUG_INFO_BTF enabled) and describe the patch as groundwork for GCC BTF
-tag support?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47903617434
---===============9027505205349711859==--
+-- 
+Thanks,
+Sasha
