@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677189;
-	b=VXTJxWKnF4KX6JVNoxlGJnH4+mIPRWQvkJWmZpUy40v+B1Y9LakXt6NJfprOTIOqRCPX
-	 vfFsAWXySZ9IYr1HOz9fpLATM2qb8WeFnK1ecoEW3X4SYYyivsCAIf4upam8H82WniFFu
-	 S0TZLtT+Hg+aiRoX3VOVZYGEvLSZhyaShQ1M61iyUO0xMCWe0nyd26J2yxVw/8BS3uSTM
-	 GJH1tW46yGoNAlLNf3HINe5TMZIP1J/RNofr+Pry97fKcOCp/r6PFhZMl2frNSnIiZpar
-	 lQs5HTMp1ujBdK14ymhLh4adkOh/nCM4ePW1m+pWGl5+hKODX6Lzs7NkK5tskq/SMlQ==
+	t=1796680067;
+	b=ntU1MuEgyx/tSud4VJ/F73pms3HT/1q8E8qByxu4BfcLHmvScLu7XcsZA4oArIoTJIgI
+	 1BCdTxwn0eGjsRfWh3o8zVGPYWh05pq159UMVE/+9fXkQyEA1Nvuh6G4ExRX8/L7Dyevx
+	 4/jOguBdT9RtwuPRZXP09AQNA7awtQOOH63dz2Ol1uVx+ya4LKm4c7Qo2f3sRz1PnUhF9
+	 GMspRIgTr02CAcoSC1Smqud19SB8tKD8UgdPzLfi7927/KuOgeBwm4p71r2c4kIxPtfGY
+	 idgtWz8Qf454hMH3uecReYGjtClopMi+d69ARAg0PEdkEbJtKlHFXTLzqk4KJivQUWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677189;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TiLtuiOhF/xbhbQ6F7IH53DNIdse9kukV6sz6nwpGmY=;
-	b=4FY6BJbGJa5hdS9NvhG1x0Ly1CWnIWjgdHaeT+SNbTBhxcllvWucrvrv/YEvN0TBWsmX
-	 /PkreejiJWoJFUm8XQRdDkeQDN5+nB2IBqqkDSSQSFqG0uS+BFBU8Q5xDu9cXc0zI8Yqm
-	 kOnxXaw3PFg1/Vc7fNRHO1ZlWnX+eKup6ScEa30G9UxtqsL0/eRQhVtcNFFSjS7Vahg7/
-	 tIYm1sPjUwaplxKJk+EWdSeZ8D6tnv+q3x74a0/+rfwfL6xMrKrHQTPJ4PJgjH41IB7f1
-	 qtJN+pex8Jnp/58+wNOLUY6LqIQ5wbZap9wmS+j+nRMiSYRPPGK8JPMSteht/+PeS4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680067;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G+aalf1kOTz9HKMrVrCvEuOeRcQlbQ9MewD5X4kYblE=;
+	b=K7n4kzvtvwUQiWqVu8+mZMSGnk6J558L8oemtQs7Oy4J37yZnt4UvIKsFoWtGF81tx6L
+	 ikjY1uv7yOqqsKcoV11lXhEKy/0+YiRsMxWxD55alZFRFirdPaCKN4XmlE6cXKeFq0TLN
+	 pYuFU/d8L4e5cWLnnNoVorvcU56K9cTceD133l50TDVHg5DXec54BhdXyqOCjOc5bpmE2
+	 6NuGvuRfkOy5Jp8iVs7wbqhBQ1jrx2nRNdgvLsmzLqzFOKH1xa5AeyeFJDxYTkoQ1PvZe
+	 2waMpb5qYULeG309WT1bOp9GCwSXndK5c6kfEcRgpphO3Lkl4k+GrF/pJriSRXplzEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr8CNcbc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q;
+	arc=none smtp.remote-ip=95.215.58.125
+Received: from mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC14C606A31D;
-	Mon,  7 Dec 2026 20:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E91D606A31D
+	for <linux-kbuild@vger.kernel.org>; Mon,  7 Dec 2026 21:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E91D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr8CNcbc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F2B1F0093B;
-	Mon,  7 Dec 2026 20:59:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677188;
-	bh=TiLtuiOhF/xbhbQ6F7IH53DNIdse9kukV6sz6nwpGmY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dr8CNcbcRKHJO5u/IauOaaCFO4iQMiOVCe2mm1E7WL3GpMGg3/NYZ4rGNV1Bklx1a
-	 gNduPqWkNF84cJQt4sKmThGfmNbwYsW0apfo+01HID3R5DbYtQXczZba2jHTl8jOJz
-	 nvjbbZGYrhH44sph5f4QKGP0GQjmgjo23xiXXgSTi49+Fc/XWQYyKfs25TnJOSAth/
-	 QJ0zOGwssk8fImuSYnIuKdqSqX5yZW4NcZTbAin6fMcxuOi0vUovsN8iukhmvfr2JA
-	 i1vkRQL3lwYqG2QbnRGWNfR80ZVMsN5dKbCGLTpd0jBO1fyMJ5loSpC61W33kL21UC
-	 OFwUm8MrCTFsQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: ChunAn Wu <an.wu@canonical.com>,
-	Greg KH <greg@kroah.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the tty tree
-Date: Mon,  7 Dec 2026 15:59:46 -0500
-Message-ID: <20261207205946.962696-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axbnubwZEwq3UnyG@sirena.org.uk>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q
+X-Envelope-To: linux-kbuild@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CiTYk3KHl1QJifOh0Qbph2dZLa8fBCarZpQ1h7pgMiU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796680064; v=1; x=1797284864;
+ b=WPY9hD5Q2W904wrlZOiI0ZSRoT3D2O364cUstHXb0bRpHk4YnaOuQ4NcOMgmpAP9HeF0V/W+
+ OzESm1o1UQASdnwFSmh77JP6cNXVKNcF3DV4q4IntorfzRH5kn90k1W8UHpyw+l4b2NHJoyvlg6
+ JUw3JJ2WwlbOQIt3KIbFi49k=
+X-Envelope-To: linux-kbuild@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7f5c2678c9b68755;
+	Mon, 07 Dec 2026 21:47:44 +0000
+X-Mizu-Trace-ID: 7f5c2678c9b68755
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <18dd786c-87c9-407c-88f5-51b6e6303cbf@linux.dev>
+Date: Mon, 7 Dec 2026 13:47:39 -0800
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -66,51 +58,107 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+To: sashiko-reviews@lists.linux.dev, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, bpf@vger.kernel.org
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org,
+ akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <sashiko-outbox-254975@kernel.org>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <sashiko-outbox-254975@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
-> Caused by commit
+On 12/7/26 12:08 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] percpu: missing Fixes trailer for commit 9216c9162378
+> --
 >
->    d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
+> commit 2d0a97d09df486ff2765c2d9c7dd9d96617fe41c
+> Author: Vineet Gupta <vineet.gupta@linux.dev>
 >
-> I have used the tree from next-20261204 instead.
+>> percpu: do not put btf_type_tag on per-cpu variable declarations
+>>
+>> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+>> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+>> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+>> declaration specifier position on the variable's own type.
+>>
+>> arch/x86/include/asm/processor.h has
+>>
+>>          DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+>>
+>> which an x86 defconfig preprocesses to
+>>
+>>          extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> and GCC warns:
+>>
+>>          processor.h:232:36: warning: ignoring attributes applied to
+>>          'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
+>>
+>> The compiler is right to object to a type tag on the aggregate, and the
+>> issue is fundamental: every variant of an aggregate shares one DIE, so
+>> there is nowhere to put it. clang drops it silently and GCC warns.
+>>
+>> The tag is meant to record that a pointer points to per-cpu memory, and
+>> cpu_info is not a pointer.
+>>
+>> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+>> the tag to the pointee, so
+>>
+>>          static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>>
+>> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+>> is the other way round: hrtimer_running lives in per-cpu memory and
+>> points at ordinary memory, while that record says it is an ordinary
+>> pointer to per-cpu memory. clang emits no tag there at all.
+>>
+>> Add __percpu_var, which skips the BTF tag (__percpu under sparse) and
+>> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>>
+>>          extern __seg_gs
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>>
+>> A side effect is that an x86 defconfig built with clang (not GCC) loses
+>> 140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
+>> 3360 bytes. The reason is that before the patch, the tag on the
+>> declaration also tagged the type of the explicit cast in
+>> __verify_pcpu_ptr():
+>>
+>>          const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
+>>
+>> clang records the type of each explicit cast in DWARF, and pahole
+>> converted these types to additional "orphan" BTF records, not referenced
+>> by any other BTF record. The verifier uses the percpu tag only on attach
+>> function arguments and struct members. So the loss of these tags is
+>> actually a net improvement.
+>>
+>> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+> [Severity: Low]
+> This fixes a GCC -Wattributes build failure and wrong BTF type tags on
+> per-CPU variable declarations introduced when __percpu gained
+> btf_type_tag("percpu").  Should this include:
+>
+>    Fixes: 9216c9162378 ("compiler_types: Define __percpu as __attribute__((btf_type_tag("percpu")))")
 
-This is a semantic conflict with the kbuild tree. Since 3727d0f61858
-("devicetable-offsets: Include the needed device-id headers instead of
-the catch-all") and the matching file2alias change, scripts/mod lists
-the device-id headers one by one, and the new serdev.h isn't on the
-list.
+This is more of a side-effect thing and not really in fixes territory.
 
-Adding it in the merge fixes arm64 allnoconfig here:
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetable-offsets.c
-index 1ff2fdac71eb3..8aa00a2cd32ed 100644
---- a/scripts/mod/devicetable-offsets.c
-+++ b/scripts/mod/devicetable-offsets.c
-@@ -43,6 +43,7 @@
- #include <linux/device-id/scmi.h>
- #include <linux/device-id/sdio.h>
- #include <linux/device-id/sdw.h>
-+#include <linux/device-id/serdev.h>
- #include <linux/device-id/serio.h>
- #include <linux/device-id/slim.h>
- #include <linux/device-id/spi.h>
-diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
-index 0f1c93e8cfe80..fbebd441f275a 100644
---- a/scripts/mod/file2alias.c
-+++ b/scripts/mod/file2alias.c
-@@ -162,6 +162,7 @@ typedef struct {
- #include "../../include/linux/device-id/scmi.h"
- #include "../../include/linux/device-id/sdio.h"
- #include "../../include/linux/device-id/sdw.h"
-+#include "../../include/linux/device-id/serdev.h"
- #include "../../include/linux/device-id/serio.h"
- #include "../../include/linux/device-id/slim.h"
- #include "../../include/linux/device-id/spi.h"
-
--- 
-Thanks,
-Sasha
+-Vineet
