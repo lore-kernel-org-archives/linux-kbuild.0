@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649698;
-	b=j3B4GwHayMviSYMAblBaZUkQZkOig9Vh5a/A2RVF4qIhGcGA4mgTHrFJ7QSDk4F6pj2D
-	 TTeoWy8iZj616mosTaaEEQ5qOw1Za9RhiQRtdXfBwz2N2XKNHIyO37uPJ+zq6OTDSx9nU
-	 RfKvFvAPtgyan7xAsauJwSDIEyR/ueaeU1ta/s8lY3vZaiN95JtbVXQujchwUoQ7wtdXt
-	 BlMcdklzPZRPY8wvd5udIgImrhwRj3zfd9l/UYE/idVQwsxMshm+KpVDViCe85v/30Gk4
-	 lLpR2cpLE8p/9NsAzdK3Qilx8+Eni/+EZVDfi6UpQGldiLaqDzUtBu+iCUWtWRfJZKA==
+	t=1796654900;
+	b=3T52McORe/ZatVcF9K1Ed5oyIqH+bE5Rro7AnqFMS9h9xU48efWbFepdrteyuW5R77C6
+	 SvUy+Orq4BG0YraNHgBnC5M2cO0/VE2HHDhYhGN05ZUr3o+EQ91LiYkyEZjURPFQbUVgu
+	 SI5abRFUuz0HtkBckwKrfCb3Qsmx9CAUeSPSY49dwHWmJMnCrXeLB8L0ahjQCCdFdmoPs
+	 /AKzdgOAyH0UgtQyC1qSNAOy+m/WhW82+BQjGtt78Ap7D1D739WWKgvuzVq93mPvjpwR3
+	 xYB7n5KgKM2T1C9BPARk1nEcWROCL18KIHX3SKdKs28aBTH2in3svkFOAYysjeC8eFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649698;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
-	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
-	 X-pfmilter;
-	bh=I7HF0GEnr5CgLs4qyzhj3kmzxvNbAkdlwELwc/ZyrWA=;
-	b=hMyQ0S8olIPZ9Cd+UZoc6nCRvydFgTfonyl5KnFFjnSvJGdJEj1KRM2innBKeFwRpv+T
-	 n/rvo1ulq08KPnMZPos9xVWhjrpe2nPve9N2YwF+iLaKaelc+GJeqDS0LXMNJSLCSL5Ja
-	 qPiUY0iTzu3oIU1ZS1LS0Pp3ikxE90TR4wdzDOEml72dLQteu6wEExYGHqBr8rfQyw1HV
-	 e+7UMQ+H048idfO9mPVs27rgCVMFoJ99nEcfB0tjCx+gmyGvOoSIBA+6OtQQFaw7h4nX9
-	 3ZOJm7n/IGjCa61Yrt38K1x3nrT69vDlpN5nuRkevZJ271CRq6T3RTivVErBJquGc9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654900;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Organization:Date:Message-ID:MIME-Version:Content-Type;
+	bh=r+IZxgMULEPrFO6twEPBPUtZGsV3oesNVSrXYV4ipnM=;
+	b=b2sMIk2gXA9KMJdjEzOR5/KOI+bzgVLAETNLUhWhT0M9SZeHYkw3cGzTAFQe2Rw4YFvQ
+	 zHpafIL9QR0YeqhOaFSAaxtYaBZTUCJ0WJWTQOrt17xiw/4AblI1SlOsviNGD1t4E6edX
+	 f92e8LYlq9pUGBvdzXqWVyFxvooJqYBiR8Sm4k69lMryCEV7fHEhhEh+uvTcJlTdUNMfb
+	 D2aJC8YWe8yF56keAlbnyNBNCpm8zNm80NdKe2I1aQoMgJxG+6L/rwrfnDwcR1Fc9EWY7
+	 abI4mDphU+DK8UUMpy1l4Y1c5av2CGQiNyuFebuMIuT4EZE++n36uyDo/WpID0cwm7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3;
-	arc=none smtp.remote-ip=212.42.244.119
-Received: from mail.avm.de (mail.avm.de [212.42.244.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jPofdwx/";
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0A606A31F;
-	Mon,  7 Dec 2026 13:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C0A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B380C606A688;
+	Mon,  7 Dec 2026 14:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B380C606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796649687; bh=nQMDah5T0LU3DfuHkkJeYlQ/pOXC4ahw3KNXP7vglts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ilDPiTk3a2GpigVVovQsZNNegBXgIixzgtmJiJAzRTtWubeQBNoripzw7ovqNZmzQ
-	 aMU8/0iVPgZ07+OM3D0eroYI12lO9jLXGF8gGh7zny26G3OPwtdB2crMIFRNXlTrp7
-	 98/ET36nVU1EaSfAsI/gr5lT8Jw0kcPMOVnIdX/+ovSUY8bp1yLZiE9mS7N9+I1hrD
-	 6NKCUqtwpOALmLK3UP9/mpsPRTDE7FrhPev89h4WVpbS8cZtfeCo+5B/6hxb4rLI6C
-	 tMELk7ktPyVqPFFOsWzhgj9arBcngLeDJX2AX3KR7yq657Z6Jt9bldBm+UM9XLpJW2
-	 DWf1moMRDfTHw==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b16b2d7-9684-7f0000032729-7f000001c9c6-1
-	for <multiple-recipients>; Mon, 07 Dec 2026 14:21:27 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 14:21:27 +0100 (CET)
-Date: Mon, 7 Dec 2026 14:21:26 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: HONG Yifan <elsk@google.com>
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Masahiro Yamada <masahiroy@kernel.org>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
- set
-Message-ID: <20261207-sophisticated-fine-starling-1818ae@l-nschier-aarch64>
-References: <20261204232102.1380500-1-elsk@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPofdwx/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796654899; x=1828190899;
+  h=from:to:cc:subject:date:message-id:mime-version;
+  bh=r+IZxgMULEPrFO6twEPBPUtZGsV3oesNVSrXYV4ipnM=;
+  b=jPofdwx/CTJ07VGUl4uxfIsuO2GQHp7DqxWUphfBcTZXJVxF8uDY4eMh
+   5RPK3Vpqx+ZSRqkThtUz8U+tkRmn/u60IjOYGDxUIVO396Hb3RLQ+3xg4
+   NUvH0sYiFYxzE5S/ZgIZ1Fu/Gq4IuJhdW4zNYT/dE4nPnBXhxz10YB8Tz
+   B7azMbkIo87KXVMIKr3GhyLRPmdWNiVUGUDudwLXBNCNm4itxwOKUWN7y
+   3gSFEUtJ75BfdNCX/X4iaqsBTCplUFFzXE0YFwwVYWw2nvZMkaNAReru8
+   CTJ4cyx72d3wyf1ENOD+3PP4vR/FfofxhQzVKrjR6dxWP/Yi4o1JemJbW
+   w==;
+X-CSE-ConnectionGUID: 0LVVGCQJTiiSGkXQabcbVw==
+X-CSE-MsgGUID: AtwjGPPhQ+aHJA63IjqfUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5484818"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5484818"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:48:18 -0800
+X-CSE-ConnectionGUID: E7gWYyrqTsWg5RBlvr5msw==
+X-CSE-MsgGUID: PpDaVQsdRTq3IuGK3gP/9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14513783"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.40])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:48:15 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
+ Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+Subject: kconfig transitional symbol woes
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Date: Mon, 07 Dec 2026 16:48:12 +0200
+Message-ID: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -76,50 +78,35 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796649687-DBDB4B72-06A7E1B2/0/0
-X-purgate-type: clean
-X-purgate-size: 1714
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-02  mail-id: 85772A0536  external: no
+Content-Type: text/plain
 
-On Fri, Dec 04, 2026 at 11:21:02PM +0000, HONG Yifan wrote:
-> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
-> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
-> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
-> archheaders a second time.
-> 
-> Because headers is in no-dot-config-targets, the recursive sub-make skips
-> include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
-> -Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
-> causing scripts/unifdef to be recompiled on every prepare build with
-> CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
-> recursive $(build)=scripts scripts/unifdef also races with the scripts
-> target even when scripts depends on the outer scripts_unifdef.
-> 
-> arch/um/Makefile's archheaders target already invokes
-> ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
-> arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
-> directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
-> arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
-> into top-level headers.
-> 
-> Investigation, verification, and patch drafting were assisted by Gemini.
-> 
-> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
-> Signed-off-by: HONG Yifan <elsk@google.com>
-> ---
->  Makefile | 8 ++------
->  1 file changed, 2 insertions(+), 6 deletions(-)
-> 
 
-Thanks!
+I'm trying to use the "transitional" kconfig symbols, seems like a
+useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
+and drivers/gpu/drm/xe/Kconfig.
 
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
+block, and that is in turn included from drivers/video/Kconfig inside an
+"if HAS_IOMEM" block.
+
+It took me a while to realize those if clauses were the cause for the
+"error: transitional symbols can only have help sections"
+messages. Apparently they effectively turn into dependencies for the
+transitional symbols which you can't have. The error messages weren't
+really helpful at all, but I figured it out.
+
+The bigger problem is that I'd have to move the relevant kconfig symbols
+somewhere pretty detached from the driver Kconfig files to not have the
+dependency. It's ugly, and I fear they'll also be forgotten there.
+
+Is there a way to ignore the dependencies for transitional symbols that
+are not immediately in the kconfig description itself? I think we'd want
+to use the feature all over the place in the drm subsystem, but as it
+is, this requires a separate "Kconfig.transitional" dumping ground
+Kconfig files included somewhere high up or similar.
+
+BR,
+Jani.
+
+-- 
+Jani Nikula, Intel
