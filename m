@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586168;
-	b=4nJiaAI3tzr3CJ/xR77SPtblD2j5YUtmvGjX+vWHq4Mbmbp4OWuAbH/mYLLwbDkz225n
-	 oUo9l5P4p6veLYAC3X1OP4kJr+jnhbZFUdKgY1Y0N2IujN3Z/u6OwfPH8zJaUfzxO9218
-	 6f9raedI8rw2ewgTSS4TkcG6zBpNebIpkV9zvGOXA3v8tnNzhBYP7q0WHcTom9EanJ1dv
-	 kylswfOa3VWOJoeyGgnRDlOS/NTQJ4nyADoevDq2VL2SrAJuKbeTPYzwyOE3ft4ldTxkh
-	 +0Ji04wW+o4e5+xRUtB2zWXoakv/24nOX4F7vs+AG1tAfqYgirMglhrUfGsaGfjNJ5A==
+	t=1796649698;
+	b=j3B4GwHayMviSYMAblBaZUkQZkOig9Vh5a/A2RVF4qIhGcGA4mgTHrFJ7QSDk4F6pj2D
+	 TTeoWy8iZj616mosTaaEEQ5qOw1Za9RhiQRtdXfBwz2N2XKNHIyO37uPJ+zq6OTDSx9nU
+	 RfKvFvAPtgyan7xAsauJwSDIEyR/ueaeU1ta/s8lY3vZaiN95JtbVXQujchwUoQ7wtdXt
+	 BlMcdklzPZRPY8wvd5udIgImrhwRj3zfd9l/UYE/idVQwsxMshm+KpVDViCe85v/30Gk4
+	 lLpR2cpLE8p/9NsAzdK3Qilx8+Eni/+EZVDfi6UpQGldiLaqDzUtBu+iCUWtWRfJZKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586168;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
-	b=Zknjkszgooe66dP38esTZ4N/1nr0Gr7c/eeMc/Vxominqhd9eJ+6FntDio6e1VLXqPyp
-	 mS1XkS8Mc0X06mdm9NRxHSDcVT2CX9oDVUf2TzTFDslMSdsVD4sypHySs3Digr5jdzWx9
-	 FpNzNshfSbAL15lYardggNDvfc59kO44ZMIqPGll95djkHYuPxH2k+o74aHxI9D4NB3fk
-	 99Rf0sjBdsIGkbpQ+Xlyfj3b066nkNaQmuI8CflvX0wjaARCE960lePNfgLyFEeK9EFzy
-	 Er4v+u3CpQgmovEcMQlZ2L8fPho1H2P2mM902cRnbuKvPM4j1vjWBrqlZdlam3sDwqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649698;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
+	 X-pfmilter;
+	bh=I7HF0GEnr5CgLs4qyzhj3kmzxvNbAkdlwELwc/ZyrWA=;
+	b=hMyQ0S8olIPZ9Cd+UZoc6nCRvydFgTfonyl5KnFFjnSvJGdJEj1KRM2innBKeFwRpv+T
+	 n/rvo1ulq08KPnMZPos9xVWhjrpe2nPve9N2YwF+iLaKaelc+GJeqDS0LXMNJSLCSL5Ja
+	 qPiUY0iTzu3oIU1ZS1LS0Pp3ikxE90TR4wdzDOEml72dLQteu6wEExYGHqBr8rfQyw1HV
+	 e+7UMQ+H048idfO9mPVs27rgCVMFoJ99nEcfB0tjCx+gmyGvOoSIBA+6OtQQFaw7h4nX9
+	 3ZOJm7n/IGjCa61Yrt38K1x3nrT69vDlpN5nuRkevZJ271CRq6T3RTivVErBJquGc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55926606A31F;
-	Sun,  6 Dec 2026 19:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0A606A31F;
+	Mon,  7 Dec 2026 13:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9AEFF1F0092B;
-	Sun,  6 Dec 2026 19:42:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586168;
-	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmf3ydpbd3OMpUMDnvBOMVfh6xrwfKYELjx9Q5/9m/OhRN0oyp3h+Qn4XXM2kH117
-	 CgIzf/w/cL7XlXuyk0E/5wDh2pIVZE5xoN0kiJcITB5sxhexeBV0tsWU4y3o1EinqB
-	 lLtJPz+Vee4CVkGWlslpY9BDf/uUaxUtkSkqxrJmyFKf7YDcMhS2oQ+lHOdJJQeQt2
-	 AzQYnna2th7lcl79VZpQkNs98tkIkD/KbQfj7FZFxEN1nFFSCQ6TtTmdA4hkfdGRHg
-	 cSsOG9cLfxvbA3CoCr6vuh2CDggqIczwgpf696udJIFkgtlIteKe6QZNg86yatK8WJ
-	 Z9kL4rys7hguA==
-Date: Sun, 6 Dec 2026 20:23:20 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Message-ID: <axW2KJXo72cUJMh6@levanger>
-Mail-Followup-To: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
-References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
- <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796649687; bh=nQMDah5T0LU3DfuHkkJeYlQ/pOXC4ahw3KNXP7vglts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ilDPiTk3a2GpigVVovQsZNNegBXgIixzgtmJiJAzRTtWubeQBNoripzw7ovqNZmzQ
+	 aMU8/0iVPgZ07+OM3D0eroYI12lO9jLXGF8gGh7zny26G3OPwtdB2crMIFRNXlTrp7
+	 98/ET36nVU1EaSfAsI/gr5lT8Jw0kcPMOVnIdX/+ovSUY8bp1yLZiE9mS7N9+I1hrD
+	 6NKCUqtwpOALmLK3UP9/mpsPRTDE7FrhPev89h4WVpbS8cZtfeCo+5B/6hxb4rLI6C
+	 tMELk7ktPyVqPFFOsWzhgj9arBcngLeDJX2AX3KR7yq657Z6Jt9bldBm+UM9XLpJW2
+	 DWf1moMRDfTHw==
+Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b16b2d7-9684-7f0000032729-7f000001c9c6-1
+	for <multiple-recipients>; Mon, 07 Dec 2026 14:21:27 +0100
+Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 14:21:27 +0100 (CET)
+Date: Mon, 7 Dec 2026 14:21:26 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: HONG Yifan <elsk@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
+ set
+Message-ID: <20261207-sophisticated-fine-starling-1818ae@l-nschier-aarch64>
+References: <20261204232102.1380500-1-elsk@google.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -66,58 +76,50 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XSrGQ1/wOrmLlZdS"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796649687-DBDB4B72-06A7E1B2/0/0
+X-purgate-type: clean
+X-purgate-size: 1714
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: 85772A0536  external: no
 
-
---XSrGQ1/wOrmLlZdS
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Dec 06, 2026 at 07:38:26PM +0100, Geert Uytterhoeven wrote:
-> On Fri, Dec 4, 2026, at 16:59, Nicolas Schier wrote:
-> > Use target specific temporary files in possibly concurrently run
-> > targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> > breakage.
-> >
-> > A later beautification may provide a central cmd_strip macro in
-> > scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> > here.
-> >
-> > Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> > Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-> > Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> > Signed-off-by: Nicolas Schier <n.schier@fritz.com>
->=20
-> Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-> i.e. will queue in the m68k tree for v7.5, with the Fixes-tag corrected.
+On Fri, Dec 04, 2026 at 11:21:02PM +0000, HONG Yifan wrote:
+> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+> archheaders a second time.
+> 
+> Because headers is in no-dot-config-targets, the recursive sub-make skips
+> include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
+> -Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
+> causing scripts/unifdef to be recompiled on every prepare build with
+> CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
+> recursive $(build)=scripts scripts/unifdef also races with the scripts
+> target even when scripts depends on the outer scripts_unifdef.
+> 
+> arch/um/Makefile's archheaders target already invokes
+> ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
+> arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
+> directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
+> arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
+> into top-level headers.
+> 
+> Investigation, verification, and patch drafting were assisted by Gemini.
+> 
+> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+> Signed-off-by: HONG Yifan <elsk@google.com>
+> ---
+>  Makefile | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
+> 
 
 Thanks!
 
---=20
-Nicolas
-
---XSrGQ1/wOrmLlZdS
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsVtigACgkQB1IKcBYm
-Emkd5xAA7hBQcIi6CKgLSiapnKGTjrmRRvR36EdYD5hYA5XyOKO7Mv8aXCLQva01
-nAchNMOJf7TDc9gg9udZXttRtx6iUj0n1F6Gu6ZWvvOUHmJON+LAgorsZq4X6nfB
-9fFZCeBTIDfIBDum6hPfhpqeQqhw3U/WxLWUaRDBnmPlM972MMYk9QcgaMbfJbhN
-PGj1aptlIb1MZFDRVxKdwl/331YbfcdYQUXG5ibqb0Tcm7Qwgxw1AA5aXTGpuB3x
-/Bz8sIy/n60vunl/RzHMvsTNeHb7PQAGixNnQja84OXNyV03x8Sv0BpGuoNSMv0f
-5rY1FNXpviFO7W9ZlYJi3HK302ZJiRP7jp3i/aov5FtkH7Bbbb/lXwHWFK2xBjlI
-iFmiFrHlSy0au9NwtTyYCiUyjb++w2aBVVIeMPTPnImSVZXoML9soQpwDwHw6QZL
-/MwEV9ISmMi9U4EpNGGrnBYZCWu7iJgJZSSsR+sSaAAdkhx5pjYO0T/aNozqdwOe
-mqqaN0QhaD3j9dyA8gwF5EYq3dF2U9URvEuSDf/trZYLr8ZusLL899gqyd+0ZVfR
-ogKW7Us4WQ+UgVzzYSYVDFN82RjBnPjEKQvt+For2EgzMknDZfpNlHWJbiwJMfoB
-78QUprabeDh4RGDThFAUsRvz2N6V/M0Xc6hQXERK7WiB/TVr99o=
-=lSGH
------END PGP SIGNATURE-----
-
---XSrGQ1/wOrmLlZdS--
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
