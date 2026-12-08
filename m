@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730215;
-	b=tyVcgncJkNeZVZcaUdOhD0b73dg1bnzFh2SfHWliKN8MQNCk79o3MKthqTUzoNc3Fl6U
-	 5TVJssltTilMCHgrGmkGmMsiMNheTuylJNYhGBlf6CJf8S5ClHEZ0COVjzEZ6mMNjBohM
-	 rTLW7du0G2V+xHTuy1NVJQeLvDkwpashs04bPkeU7Wm7RvLqjNMx0JikOK/uSYDa/QHld
-	 T5ydjLqhfic8DR4y+Qo1tLEgRgvJ7+RlcElrUiIYx2/pJNoUV5wNwbxLPSd4w2X2zTOkr
-	 7sZjqQhzWIXWSa/FKgRv9G4KjcezhQB9IyHMQYV3oSXgAjmB9JAyaujRHFunFb9Lbcg==
+	t=1796734842;
+	b=S77tVMbcbsFLKceNQJM/1x42iEGdZN1PShqj9u//Rin3W4liFs1D68xGOwJIy7waGWUl
+	 IfYaPudA0DZ9OB1aNqMHggzq0SSWfFpYRTpz9DdqZg4KVW+IPEG+ZjiCvBUSW1cTnRnyQ
+	 uW0uPi9Uqa+uQ3nxGe6dwGuB+UptE0ml7r2k2UT+Cdi2rVJ3KDF4vHqlguE6LqwqdEJha
+	 CibjrCSnE7n8zEQXjn4dDddvSWDVfH44hjjjPCL2tLQyKd+aBUOiQjRDMIqcSeTQkWjEx
+	 v0xJ5xSdg0YAq6IdQBbI+q1hjaB4BwRTXhkeLEpMVwYBuC0+TaX6vmdiC4kiRCvThrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=LD3qyceoq/gLdOc4tYXJmnmlcA6AW3PLK5H3ioxEmqo=;
-	b=3I/JrbwE86GiZzNxQzdhcbR34GbkQ4QlEmrYe2kyVAk5Xynyrri0vZ3vUvKbdRvVYmmP
-	 sMSBZJ6ZGBxewRdlWft+kmScqGqQFW8NdysLtd3iA/OhCtPAd6BxU6SxGe36MDXjV5ctt
-	 0HM9Kpy7bMIEUP2onlMST1LXOV5c49f3HQfg+7qhYFosgGKjSVpICnfTlYjhNK9rqmype
-	 Dxt6KggIHyZr8Yc1+d+Ss5NM+0CHfGejslBDtokRqQbHhtwxLH7+623LfmZRSgT9f+HRf
-	 XhoFPzD3xI8j1Hl9PZQ7+JIQ08cMOJ6RsX4fM1TIA0NDcSqR++kBJZGyUL1qaXbXJRQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+	b=SFzI1acAkGI3VBUJUEcpNbvFvvmz8qAQWeWmGqyqCCkqdMD9USet3hehU7iU6zOSpXSk
+	 nQsqQDolD4h55Vi6MP7w+ZeaMII9J/S5AlFirMAi+o2eobvRm+V5+tw47vAANo5Ppad0N
+	 5My4rxk0sdyvRJtEq2KgMWgF0eigcoetUh2HKKTRgNEi1VzLONAerjnPCjpLdKqY/U2Dk
+	 dE+KQ/YkwyWFo1poSlwkp0LjCgrgbXGea4gqddfFI/7rrDjHDW0ohABPyY3REXsGZMhhR
+	 bA1RcpBW4leXBDi0hXwCcqIl37dzj8qShxyx7388f2nTsZqf1dhBQQqeyncy/B9TfEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nvP5oEYH;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A7606A31D
-	for <linux-kbuild@vger.kernel.org>; Tue,  8 Dec 2026 11:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C64A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AD0606A335
+	for <linux-kbuild@vger.kernel.org>; Tue,  8 Dec 2026 13:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91AD0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nvP5oEYH
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2951611f8f.3
-        for <linux-kbuild@vger.kernel.org>; Tue, 08 Dec 2026 03:43:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso39839065e9.3
+        for <linux-kbuild@vger.kernel.org>; Tue, 08 Dec 2026 05:00:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796730213; x=1797335013; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LD3qyceoq/gLdOc4tYXJmnmlcA6AW3PLK5H3ioxEmqo=;
-        b=nvP5oEYHgS8e8Q7JgytqrxmW2YtsFVnxOgCYOK5qxUcHbaluxaddR3JjtNOVTvtf2B
-         r6Uu2H2ygYN2rFRrXLMrPBvYHbhVOvw9W2LYqVvXuqLhbY1Bc+hhmEtNBFH0A6htwQZ+
-         06Z7b/M04m52wSr4hSqUUup3YVkQpMR97sB/cl7gv5AOef8ty2/x9Wv/84UAC3vLaHXZ
-         nEdmhUaDW3Q34wLmccv0pHOdufAgrzp5ZgQBHsgwNrbRdyrU8f3eZEIVGKG/k6EEchGQ
-         4L59fgxQzWYaE/uyxJTGCuxCQ1nUK6+haXWyBD9eeyDNeDAvFhSiHrAgx1m0V1VMXrhN
-         hDXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730213; x=1797335013;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796734841; x=1797339641; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LD3qyceoq/gLdOc4tYXJmnmlcA6AW3PLK5H3ioxEmqo=;
-        b=vyJveE4VOR1BQk3KFLgspraKqi6DQMcac8Z0SrUuOwlwTnAQ4B6oNsAibnAmNIrtKq
-         +ewgm2qXNHga1pNWGFvv7iLEw9Kw3D2TSBiOYSb1mYEDXh6s9cKh2ZiS2Tbe/h+PAshj
-         2BfQ0aVD3aSwRpCLUySbkyjlsHibyNOuHxc8IAIvQ8tLLqlqiMWTIJkt0Fthfgz622C8
-         O57a5x34g5JQaQUNbRBaDc9jwg11dVeXf9xdtGgrlodtFJgAfP3YHrQDlnT5BvmoAXqA
-         NodQ+nsOHydbmGnCQNja1FOKbpLUHObZrlXseUBEe/meuOOvGgpQ641EvPpuVOjcuwnr
-         gAGw==
-X-Forwarded-Encrypted: i=1; AL+hErECwIf07+1km/5L9eF2cmc4Gaj7k3LSqqwJkiwogdeWTZIYYv9gFKfqYTykkpw13xHYv4ruGnGe8mEgRFc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAAyX4E17z/PMDEYcwFO7bRL9UfAnimFZYEjkyeIpOWcQM/7Dv
-	qvaBGVx/pzl39pHtDN3T2G0cU7cBMJmYUi97//hwyZUC5xdUsLNCCw7VH/OwBY2Y6PI=
-X-Gm-Gg: AZFdTZe8kw41rtdO9qiFoJGK9HslcDLwXtW3KkiqLfH3Gg5z+QvKybp8dNidJw8mJDI
-	vCS0Bln5Iu9EFrIlHbJsd/scI4K7Jzzv74AU4uGMUo99YiHnWoYDlSGSX4+n/lmhCj1P6IJ3hzX
-	kFmLn5bdbKOdGdq9tDa+HXX/hOF7WTGMRfQFk7wmdt3ko4fEFMi97Fr7JvbNyvXqAO7KeS0vcC6
-	epPoYmF4Dh9xQW3QoJlr0xCd+MsGSTad/kIx73YNfN8mn0l62henNwiY/il//x7Jx9FJhpw7ik5
-	AgXIWMGSZNyv8M6CO6DckU/Z4mrTH7MIyP4dTsepFYEi2JxMRWrSEqblBh0zon8X2N8UIa5LUUH
-	KeSMqGKSYGz4Is1Pzeh/i0RxwVIXdOmctT/2cqjupJTF0/yd/lQaf57e68gezcnfkahTlPVgwzP
-	+EaioV4dk+ualxVUmEI+XgCz10BCBFP7YE1pEj2a8ZQbbsQiOfYxvcH3VNVnPIhvbburra0ClbS
-	05g3ham0a+6eOEaCt8rg1Ad9ETxmrKYeLFg2YCnfJ6PO/kHUj5wQes2f+/1zsFzFBRS7r1lAGlq
-	UJ5XPWkgcgPKkrFTG7KBJyTevC9+eNJV9uyyhc0ip2W7MVYMFhOQdtWKhpsvVUPguXwIBTeevGv
-	mAttpdGjftXpM36Q9F7Q=
-X-Received: by 2002:a05:6000:2909:b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4d413456125mr22158938f8f.2.1796730212998;
-        Tue, 08 Dec 2026 03:43:32 -0800 (PST)
-Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d17302b07dsm30137913f8f.30.2026.12.08.03.43.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:43:32 -0800 (PST)
-Date: Tue, 8 Dec 2026 12:43:30 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Greg KH <greg@kroah.com>
-Cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
-	ChunAn Wu <an.wu@canonical.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, linux-serial@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <axfs90RheYB8YSlU@monoceros>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
+        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+        b=Wc4IO4eux6yNJw5CqQ8DInlZqZaG8+qrQ6ouNsxHJA99xgpVPvztfNcEwd8WqCeKys
+         EWI9/uNAO/Yv3SUQp3ia/pxQ7aYFywxRgguSxVf+gj3Jvxu/XzlY/e0GOFJPerL/dTa3
+         LtaDpLFjVXCluQuCdCyG/QwvsAvsY5Il6QvinIUUPCCC6CaHGPWmhoBVoLeGzPHCDZUg
+         2zXBxeDx3Jsd1L9BxTiJh+jXhvYHahPhtuOL7Z5dbUoijzFyFjmxf6bgO9OBcWVPlQn/
+         +ll7z/61TDmktRX/9cFC7hkHPvfq4XKiX6swh/QYkmZn/Gnt64pS1xFio+Lc0MTnehDE
+         6YRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796734841; x=1797339641;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+        b=OAk8Z//x6v/kOyW+cS3AgpJgoNEOnPb1bao9Py37ByOr7Q64SvyiOJPLAgujiUzTYr
+         Og1xi00OJHQGY6OFvExqRQ8x3l3oHJgJCZRLv7ipK/GTUlhHOuGJn+vB4rY6pZGbxF72
+         kDnq1JmHl67Jlc6ZNTLRu7iUtfBf3Z2MgIDpnA7t088MTqaP9UWC/qDjJ9qmyogcF4JG
+         6/1ZinR6x7u5D4addFV9xCoR0C/mF9Y2Ng2ZLZ3oLv2N0lPinvYTFHJZW3Y16ilGpp9G
+         e8eNmMJ4laB+7Q7d6DIH5j6eEliy7j7jxMG5iCX9SJ+LFMJG4dSjXdKYwAYSc2UmTODY
+         h1wQ==
+X-Forwarded-Encrypted: i=1; AL+hErFb5zAjAi7bNXRtvvBUwI3/U0gNzWGs4WJfnU7Hv0XwUnhhAUjAxpMuIMe+Gf1zpG2BPBpCTRfkdVWG4q4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rz8FJhuXOo/Z8ozBJVxZyXR4jRcjrM1rCk+3bvUuXcH15ERR/
+	zFnJPw3kyVXimWLPuXN/pIZQQI7+Rn6ZDqG+u0Jwd3MZtzoIYzkCGNiqhJKegqYkGp4=
+X-Gm-Gg: AZFdTZcKXV9+1aUPrfnSlvkg6+JvD9w7UxFVx3GQWK/g5gci7Fc536PKndM0R+Hog4i
+	uPPvwNOcHM8HqPVD/zG3LN+Mbg+F9xgRUfXJq2mCdOqlnHIlHnd4a/FwZYHUayqlyLb0H6GG6iw
+	BRmx5b3+l9VtCEJdJmaTtmsIy4TnsPgdJq7bMW4ZRCFxd78X2G5MZtq6CCu+bsyRUt9e3dBYDxq
+	mRGq/ANcEpVHnOubM6F9npIa1FDlRftM+9FJ9GJKRN6vCD2iFGN/NHcQpGPFdHPRx5DuCyNMEg4
+	Qs68cbnhSBQm+APRzlbaczjLzbzMXy53/1Hq9/NOnQ2Jhr/AEX0eL/TNSMpi7Q/uaDAX/jVRkgV
+	2Xodkwx6Z7Z2//m3lG8fae14gzzzYaPGTcWM4vK17TRMVROAxBSP7DhKXl40r2ODnc3z8PK+UT9
+	gCzNzcZM4zAw2UPdlxDllgm3zL74kP6GUeHsMF2wE9f3j+UpmRWgVu45gEF2iKbt9RBBIfI/zr/
+	b1/iq5lPi/Zs4U+aT8y3epo+FF8qfFYbonLJ/ZSpvOXS5ZkJtzi2agGN1Sv+iWx6kr5VRDook7K
+	nHOhDNpw27rBxSVefvaB/4teQA8cKUluEG/REiz81Za1qR97nSjhXYw46LnrfUkdoaOqLTrSJOP
+	L8KRoVV8IyQ==
+X-Received: by 2002:a05:600c:4595:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bbeb8795damr269314235e9.9.1796734838904;
+        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5206bsm71330875e9.13.2026.12.08.05.00.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
+Message-ID: <92159c20-baf7-4a07-9f23-4e7835cc7edb@suse.com>
+Date: Tue, 8 Dec 2026 14:00:37 +0100
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -101,89 +93,110 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pzlgzt3yvgabqgb6"
-Content-Disposition: inline
-In-Reply-To: <2026120839-debunk-ducktail-ce82@gregkh>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 3/7] modpost: cache section relocation mismatch state
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>,
+ linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/4/26 9:27 PM, Lorenzo Stoakes (ARM) wrote:
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index 75374c64b8cc..b23b2bd727a8 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
+> @@ -886,6 +886,10 @@ static const struct sectioncheck sectioncheck[] = {
+>  }
+>  };
+>  
+> +#define NR_SECTION_CHECKS	ARRAY_SIZE(sectioncheck)
+> +/* A source section's class is the set of sectioncheck[] entries matching it. */
+> +#define SECTION_CHECK_CLASSES	(1U << NR_SECTION_CHECKS)
+> +
+>  static const struct sectioncheck *section_mismatch(
+>  		const char *fromsec, const char *tosec)
+>  {
+> [...]
+> @@ -1155,12 +1159,79 @@ static void check_export_symbol(struct module *mod, struct elf_info *elf,
+>  			 name);
+>  }
+>  
+> +/* Which sectioncheck[] entries apply to a source section decides the result. */
+> +static unsigned int section_check_mask(const char *fromsec)
+> +{
+> +	unsigned int mask = 0;
+> +	int i;
+> +
+> +	for (i = 0; i < NR_SECTION_CHECKS; i++) {
+> +		if (match(fromsec, sectioncheck[i].fromsec))
+> +			mask |= 1U << i;
+> +	}
+> +
+> +	return mask;
+> +}
+> +
+> +static void init_mismatch_caches(struct elf_info *elf)
+> +{
+> +	elf->mismatch_caches = xcalloc(SECTION_CHECK_CLASSES * elf->num_sections,
+> +				       sizeof(*elf->mismatch_caches));
 
---pzlgzt3yvgabqgb6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: linux-next: build failure after merge of the tty tree
-MIME-Version: 1.0
+Doesn't mismatch_caches end up rather sparse? The entries in
+sectioncheck have disjoint fromsec selectors, so most of the entries in
+mismatch_caches never get used.
 
-Hello Greg,
+section_mismatch() currently iterates over all entries in sectioncheck
+until it finds the first problem, but it could also be changed to stop
+at the first fromsec match.
 
-On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> On Mon, Dec 07, 2026 at 03:59:46PM -0500, Sasha Levin wrote:
-> > On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
-> > > Caused by commit
-> > >
-> > >    d3b245616fff4 (serdev: handle devices without an ACPI or device tr=
-ee node)
-> > >
-> > > I have used the tree from next-20261204 instead.
-> >=20
-> > This is a semantic conflict with the kbuild tree. Since 3727d0f61858
-> > ("devicetable-offsets: Include the needed device-id headers instead of
-> > the catch-all") and the matching file2alias change, scripts/mod lists
-> > the device-id headers one by one, and the new serdev.h isn't on the
-> > list.
-> >=20
-> > Adding it in the merge fixes arm64 allnoconfig here:
-> >=20
-> > Signed-off-by: Sasha Levin <sashal@kernel.org>
-> >=20
-> > diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetabl=
-e-offsets.c
-> > index 1ff2fdac71eb3..8aa00a2cd32ed 100644
-> > --- a/scripts/mod/devicetable-offsets.c
-> > +++ b/scripts/mod/devicetable-offsets.c
-> > @@ -43,6 +43,7 @@
-> >  #include <linux/device-id/scmi.h>
-> >  #include <linux/device-id/sdio.h>
-> >  #include <linux/device-id/sdw.h>
-> > +#include <linux/device-id/serdev.h>
-> >  #include <linux/device-id/serio.h>
-> >  #include <linux/device-id/slim.h>
-> >  #include <linux/device-id/spi.h>
-> > diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
-> > index 0f1c93e8cfe80..fbebd441f275a 100644
-> > --- a/scripts/mod/file2alias.c
-> > +++ b/scripts/mod/file2alias.c
-> > @@ -162,6 +162,7 @@ typedef struct {
-> >  #include "../../include/linux/device-id/scmi.h"
-> >  #include "../../include/linux/device-id/sdio.h"
-> >  #include "../../include/linux/device-id/sdw.h"
-> > +#include "../../include/linux/device-id/serdev.h"
-> >  #include "../../include/linux/device-id/serio.h"
-> >  #include "../../include/linux/device-id/slim.h"
-> >  #include "../../include/linux/device-id/spi.h"
->=20
-> So I shoudl apply this to the tty tree, right?  Let me go do that,
-> thanks!
+> diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
+> index 666beca685e4..98c06e78db38 100644
+> --- a/scripts/mod/modpost.h
+> +++ b/scripts/mod/modpost.h
+> @@ -160,6 +160,17 @@ struct elf_info {
+>  	Elf32_Word   *symtab_shndx_stop;
+>  
+>  	struct symsearch *symsearch;
+> +
+> +	/*
+> +	 * Section mismatch caches, one per class of source section (the
+> +	 * sectioncheck[] entries matching it), indexed by destination section:
+> +	 *   0 - uncached.
+> +	 *  -1 - no mismatch.
+> +	 *  >0 - mismatch index + 1.
+> +	 * mismatch_cache is the one for the section being checked.
+> +	 */
+> +	int *mismatch_caches;
+> +	int *mismatch_cache;
 
-Well, not if 3727d0f61858 isn't in your tree. I guess you're aware of
-your options, if not, feel free to prod me.
+mismatch_cache(s) could be declared as 'char *' to reduce their memory
+usage. Potentially, this could be reduced to 2 bits per tosec by taking
+advantage of the fact that the mismatch index is already encoded in the
+row selected from mismatch_caches.
 
-Best regards
-Uwe
-
---pzlgzt3yvgabqgb6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsX7WAACgkQj4D7WH0S
-/k5a/ggAj4HfkzjIZpEQo+S3oi55keoLGgvYk/mzvr7tfaDlAP/+49gl1M0SzLXl
-GpP1RNTkCi2gpSvqQc0a6e2kqAMAAt++c3r4AXvXX6g6VelmmhywH6gGTbnbXxDO
-BE8mow+R0J2rqPKPAytPaoEOiy6FFj188Bqpq621FJVQbSkyVTTu6RScF01gGKbM
-wPc2Q3TjgpILORr6F18GrWCm6UIzpgY4ITMGL838ZnS0bDdB5mVpzN4j/xELKcsb
-wYprwORgwXVdHsz0/AJvjAhEinXy5izDSWNnMt2xDe6CjLm4Tj6tdfLZXEmuj9EL
-gXF9B/9WO23Re4MxbjcBLNf2em1EDw==
-=d+UI
------END PGP SIGNATURE-----
-
---pzlgzt3yvgabqgb6--
+-- 
+Thanks,
+Petr
