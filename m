@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844828;
-	b=zEEp5+RzFh8SXEQwvocHLCIy0RLF7BXtkyfu7ys3PqOrxfmjrOqI7ZbEnyjk0O/aLlSr
-	 DtY61iwyCnwvPqUzNm0LDthnmrqhNhzZkQo8N9VmyuX7Rf80031o5UKoYXkOu0aflIzY+
-	 tzGVqFboAohcj5qNzEB9SMXvAdMFQ5AY2PouN5jK2iqnSy8FoavVMr2eNppISsrSYVXhJ
-	 tUiDtsuMbzRPdJYMMV9P7zh9IdUCNcOyrWTACz2FigtLlYt27tY2PrSn37/uAvA/4NgQ8
-	 f4vPidLnVdLNNliAgBNX+TM6mSlPaZTeaD/w9T3coV/x9F3/TlN/9W1aIADgZ4pzF3Q==
+	t=1796844834;
+	b=dDePQnUEyZRlV2cCBTizLw/C1I5ai7rZO67rP1Xo/mF9vR1p9lO0V9FuE1zBDRan6Rw3
+	 RdQXBbh+Vpp2wltupNYFZ5eO52PaZPtSD5BW0r0GC7Nd/Dpb8XNOVFHiUN1sP4xq5fbSN
+	 sTYAkli6glyR/PPZbrbFwn7gvngc8gWEodRvLUEvteJbSEASq7zKTD4GBR8c96BAF7IYS
+	 vmvIGPPFnbqfm715B5LUrYOtaPOTpHOE5i8I6cS2e8Xuuenj/cy5cgVqTjklV0a9Y/6+2
+	 ZzWwdn3k662MJ9TUjLZUVSI78JWsp6Qal9qFqQjgs0+SLXXVtz+f3pKvWcK5HT6E5BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844834;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lwpZYTr/OU/5eqPliHDyeT+tbht7ZYA2sfFOoPeRdf0=;
-	b=Fo/SgHk5zFmo1B7vrylJeHHSCBk3PPi3zDkpVg9sOSB+uzbQMGjnJy1x+hm7e48ShsUx
-	 n4eWhiYhM6qDyU+awc4Irf12aPQOc1rbViytR8fjsc1Mbe5jqZN94V3N9LGVd7BOvF+zN
-	 DO4vas1Xq6taXSKmuLGw3udQKYnFd2EwpGJ+MfkELqKpxp+mp2EqTm6OQLimeuAD1IOIS
-	 yNTvR4a9eEczC24w8eFxAttvYNA0vbMSmpwtJNuUyjSx7N6F2JP9JD2tFWQgBVBO5B4Jg
-	 EaogM+yp55HyO4627dVacLP5Iy0LyuTNNrM/1b5jqmKQ+obLGmMeS8KAMeFRhhdRqtQ==
+	bh=6A1RkBGg2jwrnDD4FaDQd/wu3nW9Qcoc7Kl9mNppGQo=;
+	b=PrK/q/zzDNT+W8HpggcJ9WrRmtM5Q/CrduWBH6flCV1Wb/FvEPvpwXPS1Zp0U+Ra1xb3
+	 O1WsmEmgHLKurE8VEn6FuA+n278QXTEyWN2V9md/3SFhvjPNfQhu096yVOvwX8qLZXjIF
+	 bUQZjSO6W6AJ9+2wBQv8hFPqQuUtNjmjM3M1JndHHVAadlgI8pndUAfTOWQzZjfDjvqqb
+	 ApfGqOyp0Bp6f67yEdn6rQ+q+fKP6Q6NXApmAA7YcDh0C0pywa+FEEsdZUCl74FXlnHxd
+	 ihF9IIUmj+2x3uZHQHdKJDpKkMIhzdO3LWkxWqr9uMBXWZM5syhW11lEPiN9yU/gp0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWToxIsk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALcuyb9f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D831C606A68F;
-	Wed,  9 Dec 2026 19:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296A6606A32A;
+	Wed,  9 Dec 2026 19:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWToxIsk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E96521F00A06;
-	Wed,  9 Dec 2026 19:33:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALcuyb9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B581F00A24;
+	Wed,  9 Dec 2026 19:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844828;
-	bh=lwpZYTr/OU/5eqPliHDyeT+tbht7ZYA2sfFOoPeRdf0=;
+	s=k20260515; t=1796844834;
+	bh=6A1RkBGg2jwrnDD4FaDQd/wu3nW9Qcoc7Kl9mNppGQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AWToxIskOKwyMSxH41JfiLmEKlJFq+4TJj74LyZ5lDRiqx8wvMquP65ZRa834vCk7
-	 J5LFy0efhxHeIdtvL1EZF6PMkRiIbf95j50O6umbIXTtx+JdG5JoZQSaNZUb9VbV3b
-	 QmM8rgONtWuQFWlYobRmQzetsm7FOTrqlDEt7SFzt3gLojwlWY6JtzPEO/PLYCYOPW
-	 OzfSxDqMcIJMqqdfFEhu9E/MQT+uQADYlsJVXaoHi+DYAxLEWYN41XkrjQ0xBV2a62
-	 yKYKVTHHe8+BGnce/nThSzUGNif/8ZphEo5XCVhpXxW45DMQscg3PF9YAYnETshJT3
-	 WkmHS/HB1ADDA==
-Message-ID: <sashiko-outbox-259498@kernel.org>
+	b=ALcuyb9fCmgfLYhFY3s98tRi77Lp3EQ3xsRcx2Dvb7SEhSLV19QjJkd+r97LWaEuH
+	 YUE4dRIAwDPSx9CQXK2F4mJtLNfT7hTEo4vrVYwyvXx1Jm0wqwBVWdUUE3d0SsHmEX
+	 m5trBHiNLe3thw0MK79YP5sIw/BsjCYlc+yGl+XBR6DjSKBWa0nacrivFtio+LdvSC
+	 eeA+LqRYLPJH0CiCe6BUg3qnCyjm8+KRM6JyGUJVoopwwhZ7vfjLo/s/mTh1vjiNKd
+	 J6s+Mv59Mfkhl5tlGPiZlsfIjPMe7oQ1x7ShnFlJEmy48wRmeH9XOVGG/FD9twWY8X
+	 yli7Sv8eX2aGA==
+Message-ID: <sashiko-outbox-259502@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 11/16] alpha: Use the common syscall table
+Subject: Re: [PATCH v11 15/16] perf: Add an option for common table for
+ build_tables()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
  Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
@@ -52,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kern
  Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-11-6785839ca190@igalia.com>
+In-Reply-To: <20261208-tonyk-syscall_table-v11-15-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-11-6785839ca190@igalia.com>
+ <20261208-tonyk-syscall_table-v11-15-6785839ca190@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
@@ -66,84 +67,78 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:47 +0000
+Date: Wed, 09 Dec 2026 19:33:52 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] alpha: --common-offset emits unevaluated expressions in UAPI
-  unistd_32.h
-- [Low] scripts/sbom: syscall savedcmd parsers ignore --common-tbl input
+- [Low] perf: aux_file not initialized or cleared across build_tables()
+  calls
+- [Low] perf: /tmp files leaked on error or signal exit in
+  build_tables()
 --
 
-commit 46818ab73dfffb2867bcf5d69c0038e7f70c9318
+commit aa5d3c3cdf417bb93038ca55b8950d02158f95ed
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-alpha: Use the common syscall table
+perf: Add an option for common table for build_tables()
 
-This commit switches Alpha to generate its syscall header and table using
-scripts/syscall_common.tbl with an offset of 110, removing the duplicated
-entries from arch/alpha/kernel/syscalls/syscall.tbl.
+This commit adds a fifth argument to build_tables() in syscalltbl.sh to
+concatenate a common syscall table with the architecture table, and
+tightens the ABI grep pattern with a trailing whitespace match.
 
-> diff --git a/arch/alpha/kernel/syscalls/Makefile b/arch/alpha/kernel/sysc=
-alls/Makefile
-> index b265e4bc16c2e..d12454986a0b6 100644
-> --- a/arch/alpha/kernel/syscalls/Makefile
-> +++ b/arch/alpha/kernel/syscalls/Makefile
-> @@ -7,17 +7,23 @@ $(shell mkdir -p $(uapi) $(kapi))
->  syscall :=3D $(src)/syscall.tbl
->  syshdr :=3D $(srctree)/scripts/syscallhdr.sh
->  systbl :=3D $(srctree)/scripts/syscalltbl.sh
-> +systbl_common :=3D $(srctree)/scripts/syscall_common.tbl
-> +abis :=3D common,clone3
+> diff --git a/tools/perf/trace/beauty/syscalltbl.sh b/tools/perf/trace/bea=
+uty/syscalltbl.sh
+> index e70a8c79e0190..241ca2447a0ab 100755
+> --- a/tools/perf/trace/beauty/syscalltbl.sh
+> +++ b/tools/perf/trace/beauty/syscalltbl.sh
+> @@ -36,14 +36,24 @@ build_tables() {
+>  	outfile=3D"$2"
+>  	abis=3D$(echo "($3)" | tr ',' '|')
+>  	e_machine=3D"$4"
+> +	common_tbl=3D"$5"
 > =20
->  quiet_cmd_syshdr =3D SYSHDR  $@
-> -      cmd_syshdr =3D $(CONFIG_SHELL) $(syshdr) --emit-nr $< $@
-> +      cmd_syshdr =3D $(CONFIG_SHELL) $(syshdr) --emit-nr \
-> +		   --common-tbl $(systbl_common) --common-offset 110 \
-> +		   --abis $(abis) $< $@
-
-[Severity: Medium]
-Does passing --common-offset 110 to scripts/syscallhdr.sh change Alpha's
-exported UAPI header unistd_32.h to emit unevaluated expressions like
-"(424 + 110)" instead of plain decimal numbers for syscalls 534 through 582?
-
-In scripts/syscallhdr.sh:gen_hdr():
-
-	if [ -n "$offset_nr" ]; then
-		nr=3D"($nr + $offset_nr)"
-	fi
-
-This changes macro stringification and token pasting and can break userspace
-scripts or binding generators that parse asm/unistd_32.h expecting bare
-decimal literals.  Evaluating nr=3D$((nr + offset_nr)) in gen_hdr(), matchi=
-ng
-scripts/syscalltbl.sh, would keep the generated UAPI header identical.
-
->  quiet_cmd_systbl =3D SYSTBL  $@
-> -      cmd_systbl =3D $(CONFIG_SHELL) $(systbl) $< $@
-> +      cmd_systbl =3D $(CONFIG_SHELL) $(systbl) \
-> +		   --common-tbl $(systbl_common) --common-offset 110 \
-> +		   --abis $(abis) $< $@
-> =20
-> -$(uapi)/unistd_32.h: $(syscall) $(syshdr) FORCE
-> +$(uapi)/unistd_32.h: $(syscall) $(systbl_common) $(syshdr) FORCE
->  	$(call if_changed,syshdr)
-> =20
-> -$(kapi)/syscall_table.h: $(syscall) $(systbl) FORCE
-> +$(kapi)/syscall_table.h: $(syscall) $(systbl_common) $(systbl) FORCE
->  	$(call if_changed,systbl)
+>  	if [ ! -f "$infile" ]
+>  	then
+>  		echo "Missing file $infile"
+>  		exit 1
+>  	fi
+> +
+> +	# if there's a common syscall table, join to the arch table
+> +	if [ -f "$common_tbl" ]
+> +	then
+> +		aux_file=3D$(mktemp /tmp/syscalltbl.XXXXXX)
+> +		cat "$common_tbl" "$infile" > "$aux_file"
+> +		infile=3D"$aux_file"
+> +	fi
+> +
+>  	sorted_table=3D$(mktemp /tmp/syscalltbl.XXXXXX)
 
 [Severity: Low]
-Will scripts/sbom now miss scripts/syscall_common.tbl when tracking inputs
-for Alpha's generated unistd_32.h and syscall_table.h?
+Can aux_file be left behind in /tmp if build_tables() exits early?
 
-Because these rules use if_changed, scripts/sbom extracts inputs from the
-saved command via _parse_syscallhdr_command() and _parse_syscalltbl_command=
-()
-in scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py.
-Both only return positionals[2] and ignore the --common-tbl option, so
-scripts/syscall_common.tbl is omitted from the SBOM dependency graph.
+Because syscalltbl.sh enables set -e without a trap handler, a failing
+command (such as cat or the subsequent mktemp) or an interrupted build
+exits before the cleanup at the end of build_tables(), leaving the
+temporary file behind alongside sorted_table.  Adding a trap to remove
+the temporary files on exit would prevent leaking them.
+
+[ ... ]
+
+>  	rm -f "$sorted_table"
+> +
+> +	[ -z "$aux_file" ] || rm -f "$aux_file"
+>  }
+
+[Severity: Low]
+Should aux_file be initialized on entry to build_tables() and cleared
+after removal?
+
+Because /bin/sh function variables have global scope, once a call uses
+common_tbl, aux_file keeps that path across later build_tables() calls
+that omit common_tbl and runs rm -f on the stale path again.  If
+aux_file happens to be set in the environment, the first call without
+common_tbl will also delete that path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D11
+all_table-v11-0-6785839ca190@igalia.com?part=3D15
