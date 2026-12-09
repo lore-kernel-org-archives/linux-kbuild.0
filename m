@@ -1,63 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844835;
-	b=vDHAH3mBLBO39A0uwZnFHztjg5uVwNCWi/0cYG1zYQjdxAMTGwgAA7rgXsSwKl7Ggw1n
-	 oQ0e7mrkpL1YW2woSL3ath2gE402aa+UCjmuYP+qxT655aLXeNlVvd6fIpTpCyDZp9iWc
-	 qkNYBOlHt/XwhjogqcD5OZkPVOfi8Hg8DI9BKJKQCQRs0gbFmgm4QgLRlQ/kXLvoselDZ
-	 3DusW+5x6L1gbWWOqgQFuuHPvqBjUCxEU+HQCas4YElBsWFSWKATNT+6Nt2yBPBGfw7kQ
-	 BCJeDigfx5PsIeyZr02P4190+vuur5ebKBFAAZ1rUyncqc9NPBZWlQn2n6eGQknuKXw==
+	t=1796847511;
+	b=JTas3sjQgP50z6Y/x3frt9A8sFuCjT9Wv2kpB7HP7LodojchsfrfRe6LoAuV/1kJg8+i
+	 Pl29aE3p6mydQ2JII7OuW79vCz2m7acXrlhbNGEe4SywdcjBazU7pYzUnxtjFHkg23YRp
+	 CpwoC644CkGPTMsWv3uDJZ/BMvlR09mvWn/DCDiZ8tfkS+vqFDZQcxGlTrnsA/msijqvr
+	 gKoz8H/PvZNKsykjm03APWkwZJhOy/Fr2BS+Wq9WileqclinypprWHgd8FGcMEhPW3ttC
+	 fT6vI6vtAJtYHxwqCfFRnBBMNY1flhk6iqjJ8MbNzpNaoKqVhCA1+TtN8NvW4FT5DNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844835;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=t7qdYZfjX/Si3Yp9MQ2mr+Am6SDkKYBGZ1MMBXodxK4=;
-	b=G5dI9Dt9kvZsXUKipfcftlmT0RjERingfdO4AirAqNDxM7nTyDm6pE6R3UdJmpCEIEFx
-	 YNNoK+kGrd0TCSbieYjTIrFreCsv0YoT61tDO9Bo6ITX73ZRzkjUcdjoLl3tNNxvI/UfW
-	 uQ9k4H2OwucYN85e56dtAvTmgdM1sve7Sf9C3Cg30igjc0y13Pvn53RU/h9Rgh3NZrn0P
-	 6p5s+Kf9P73ll/E/ZRIB3RHGtQwj7VcENREy2UwgW1tcsFHCVAaF39L4PEaf+KHcfZ5Z2
-	 YsA13ggXtsUu8izUT+qE7YT4470ZBgtwiYZLzYb7LH/PFGZ41TIAU9QjRhSTBP3bmug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847511;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
+	b=Y7x3QHLR414a8SA5sPIJ0yxIQoaiUpTx/CYTY3UnPWe+zuhbtUADAnm47fAd6r0GpYZP
+	 rAlfbnkzHvfoBGfrkpQgnemlbw5c+eNwXaCnBpFOZxojQVdL77kxeHDx/WqfZV2vbVLYh
+	 nlyZt9C2dWWCqwwnKDBrLdZhnTInn+Zwd/hUwRfyd1Vyr0ncml6ie9dw3wiKolDajhB2e
+	 vXmHw6jAdr9baWUqKxaF2NDyqh7qEZQXZZvKav80vFm2gECxEHuxdigdM4bInKK2gqznV
+	 1IfiyZzIh5VlNOdc8pTw3v6P6zRcGpctwr2z6UhRppDeinH8acwgOfqPa0RmaWQZ+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDk9YhdF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DAB606A31D;
-	Wed,  9 Dec 2026 19:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F17606A31A;
+	Wed,  9 Dec 2026 20:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDk9YhdF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797DF1F00A07;
-	Wed,  9 Dec 2026 19:33:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53191F0092B;
+	Wed,  9 Dec 2026 20:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844835;
-	bh=t7qdYZfjX/Si3Yp9MQ2mr+Am6SDkKYBGZ1MMBXodxK4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eDk9YhdFLGQcjYrB6UxgKRU3oOtX27MOU45nDtBbUVK7lbMCUxma5qH65rBEz4rLJ
-	 hPhWXnlS2PmlqWQGmcevklHmuF8a3fw3UTGL75RFCdmI1dMsGVXOyNnAIUahqVqIyo
-	 pLs2aR79Ds+IyrRFJnuM6inI+jzzCSCuCCzZch83W4IbmQOoIb+29eD0Dt+CTYH6Eg
-	 Yht1eRG0tzF2hPv7bDhS9Bmscd/lc+H6lB5T4Wl654HxAXTNojN0nnZwen0PvSYbGD
-	 Ofz8c91jq3vVHO6ld+wNo+cfMkicgRIQfP3EvPEy74C2c9f8vRYMALtIG7vshhWdmy
-	 l+zZic8gxfElA==
-Message-ID: <sashiko-outbox-259503@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 16/16] perf: Synchronize syscall tables with shared
- table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
-Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kernel-dev@igalia.com, "Thomas
- Bogendoerfer" <tsbogend@alpha.franken.de>, linux-s390@vger.kernel.org, sparclinux@vger.kernel.org, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, "Ingo
- Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-16-6785839ca190@igalia.com>
-References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-16-6785839ca190@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796847511;
+	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iIJAgWoP03aKivF8AIve0JvrEarQk49sPK1vif/reS9kFGU1IrKSgpXQ0zAqifcqa
+	 1gIti6a9o8NItokGO1U0nLGzWBQyifFRVO5DLl5PO+nAe7q5VA+TOsHj+Qf+GXhWTt
+	 CGB12cYZ0V+nrqBTJsqSJKgkrM3r1df7yCqxcDr86QM6xgwX+VTjwXU2Zt7/q1aKon
+	 QpqKUKTD1wOBaF4s+rT8Z6KxOEdwPVP7sVkrW9ioWzuyKuBk+4/AeqvRfIIUAiqmAW
+	 7NqwN5UCgu+BctSZGJ/OFhg9qhgZyAJeq9zhcPiFZoxb/2ikvdS8Xx4Wz3Ud8aumlP
+	 QqDxCFrn0fvLQ==
+Message-ID: <1c1729d4-a281-4294-986a-eaf79308ffaf@kernel.org>
+Date: Wed, 9 Dec 2026 20:18:21 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -67,86 +51,212 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Stephen Brennan <stephen.s.brennan@oracle.com>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <87pkvb4pz7.fsf@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <87pkvb4pz7.fsf@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf: alpha and arm64 compat syscall tables not synced to
-  common table
-- [Low] perf: tools/scripts/syscall_common.tbl line 8 mismatch fails
-  check-headers.sh
---
+On 12/8/26 5:55 PM, Stephen Brennan wrote:
+> Hi Alexei,
+> Thanks for taking a look so quickly.
+> 
+> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
+>> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+>>> Since this extra BTF data is not expected to be frequently used, we need
+>>> a way to have it enabled without costing much system memory. We use the
+>>> same tristate approach as was introduced for BTF inline call site info:
+>>> a new "vmlinux.global" sysfs file is created. The data itself can be
+>>> built-in, or built as a module which is loaded on demand.
+>>
+>> Let's put the VARs into .BTF.inline instead.
+>> vmlinux.inline is loaded on demand already.
+>> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+>> The kernel code doesn't change, and the next kind of debug info can go
+>> there too.
+> 
+> That seems reasonable. I agree there's a cost to adding each new sysfs
+> file (especially per-module).
+> 
+> It is disappointing to lump it in with the vmlinux.inline data, since
+> users lose out on the fine-grained control over which data they keep in
+> memory. Put bluntly, it's a harder sell to dedicate 13 MiB than it is 2
+> MiB.
+> 
 
-commit 7664685c49df04b6070e768b31be2ebb1269d712
-Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+Would it be doable I wonder to keep variable info in the .BTF.global section
+that is associated with the vmlinux inline .ko? (we could rename the module
+without affecting the user-visible sysfs representation if needed). Then
+it would just operate as parallel split BTF relative to vmlinux BTF and users
+would just have to read the 2Mb of variable-related info without having to
+parse the full 10Mb of inline data.
 
-perf: Synchronize syscall tables with shared table
+We'd need to add a BTF_GLOBAL_LINK and second --btf_link specifying
+.BTF.global.link:<carrier>:vmlinux.BTF.global to ensure we record the
+size+SHA (to allow us to create the sysfs representation prior to loading
+the module), but seems possible.
 
-This commit updates perf's copies of the syscall tables and syscalltbl.sh to
-use a shared tools/scripts/syscall_common.tbl, and adds
-scripts/syscall_common.tbl to tools/perf/check-headers.sh.
+Downside vs a separate module is that we incur the load size including inline
+info too, but upside is it's a single module containing vmlinux extra BTF
+info. 
 
-> diff --git a/tools/perf/trace/beauty/syscalltbl.sh b/tools/perf/trace/bea=
-uty/syscalltbl.sh
-> index 241ca2447a0ab..17fa3c9eb9cb4 100755
-> --- a/tools/perf/trace/beauty/syscalltbl.sh
-> +++ b/tools/perf/trace/beauty/syscalltbl.sh
-> @@ -104,20 +104,20 @@ cat >> "$outfile" <<EOF
-> =20
->  #if defined(ALL_SYSCALLTBL) || defined(__arm__) || defined(__aarch64__)
->  EOF
-> -build_tables "$tools_dir/perf/arch/arm/entry/syscalls/syscall.tbl" "$out=
-file" common,32,oabi EM_ARM
-> -build_tables "$tools_dir/perf/arch/arm64/entry/syscalls/syscall_64.tbl" =
-"$outfile" common,64,renameat,rlimit,memfd_secret EM_AARCH64
-> +build_tables "$tools_dir/perf/arch/arm/entry/syscalls/syscall.tbl" "$out=
-file" common,32,oabi,clone3 EM_ARM "$tools_dir/scripts/syscall_common.tbl"
-> +build_tables "$tools_dir/perf/arch/arm64/entry/syscalls/syscall_64.tbl" =
-"$outfile" common,64,renameat,rlimit,memfd_secret,clone3 EM_AARCH64 "$tools=
-_dir/scripts/syscall_common.tbl"
+> But so long distros are willing to set it to =m, then I suppose that's
+> fine. Drgn can even load the data from the module file on-disk to avoid
+> consuming the memory. Incidentially, in testing I noticed that Fedora
+> rawhide enabled DEBUG_INFO_BTF_INLINE=y, which surprised me. I wonder if
+> they will keep it that way?
+> 
+>> Also drop DATASECs. kallsyms has the addresses.
+>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>> kallsyms can stay where it is.
+> 
+> This is what CTF does in Oracle UEK: it maps variable name to type, but
+> not memory location. We use kallsyms to lookup the location.  It's...
+> totally workable, and I'd be happy enough if that was the way forward.
+> For a debugger, it's ugly and a hack. But then again, debugging with
+> BTF, kallsyms, and ORC was already an ugly hack!
+> 
+> I chose to implement DATASECs because they did add some value:
+> 
+> * They provide a mechanism to distinguish between multiple same-named
+>   variables (e.g. from different CUs). Even if a two same-name VARs are
+>   both in ".data", their btf_var_secinfo entries distinguish which type
+>   applies to which memory location. This ensures that the debugger never
+>   confuses the two variables' types. (Though without a mechanism to
+>   associate one definition with a CU filename... users don't really see
+>   much benefit, because they can't specify WHICH variable by that name
+>   they want.)
+> 
+> * Knowing the datasec for certain variables helps understand how to
+>   handle them. EG percpu variables, initdata. In practice, this isn't
+>   really a huge deal though.
+> 
+> That said, the trade-off of that small value vs the added complexity is
+> not worth it, you're right. And I don't think I had considered that we
+> could just filter out the DATASECs in resolve_btfids, so this change
+> wouldn't even require a pahole update.
+> 
+>> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+>> The name .inline doesn't fit then. It's new in 7.4, so it can still be
+>> renamed. The diff doesn't do that.
+> 
+> I can come back with a pared down version of the series according to
+> your feedback. It shouldn't take long. The main complexity will be in
+> updating my drgn code to handle the different BTF data.
+> 
+> Thanks,
+> Stephen
+> 
+>> It replaces the whole series:
+>>
+>> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+>> index 1d35a99..caad9e7 100644
+>> --- a/lib/Kconfig.debug
+>> +++ b/lib/Kconfig.debug
+>> @@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
+>>  	  Generate compact split BTF type information for kernel modules.
+>>  
+>>  config DEBUG_INFO_BTF_INLINE
+>> -	tristate "Provide information about inline sites in BTF"
+>> +	tristate "Provide information about inline sites and variables in BTF"
+>>  	default n
+>>  	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+>>  	select DEBUG_INFO_BTF_MODULES if MODULES
+>> @@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
+>>  	  These sections contain split BTF relative to the kernel or module BTF
+>>  	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+>>  	  The information describes inline locations and how to retrieve their
+>> -	  associated parameters.
+>> +	  associated parameters. It also has the types of global variables.
+>>  
+>>  config MODULE_ALLOW_BTF_MISMATCH
+>>  	bool "Allow loading modules with non-matching BTF type info"
+>> diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+>> index 8cd8c88..7c2513a 100644
+>> --- a/scripts/Makefile.btf
+>> +++ b/scripts/Makefile.btf
+>> @@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
+>>  
+>>  btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
+>>  ifneq ($(btf-inline),)
+>> -btf-inline-feat := inline
+>> +btf-inline-feat := inline,global_var
+>>  pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
+>>  endif
+>>  
+>> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+>> index 5d307d7..5f61d27 100644
+>> --- a/tools/bpf/resolve_btfids/btf_colors.c
+>> +++ b/tools/bpf/resolve_btfids/btf_colors.c
+>> @@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+>>  	for (i = start_id; i < type_cnt; i++) {
+>>  		if (colors[i] != BTF_COLOR_LOC)
+>>  			continue;
+>> +		/* VARs are enough, kallsyms has the addresses */
+>> +		if (btf_is_datasec(btf__type_by_id(src, i)))
+>> +			continue;
+>>  		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
+>>  		if (err < 0)
+>>  			goto out;
+>> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+>> index 919b301..1ea5671 100644
+>> --- a/tools/bpf/resolve_btfids/main.c
+>> +++ b/tools/bpf/resolve_btfids/main.c
+>> @@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
+>>  	case BTF_KIND_LOC_PARAM:
+>>  	case BTF_KIND_LOC_PROTO:
+>>  	case BTF_KIND_LOCSEC:
+>> +	case BTF_KIND_VAR:
+>>  		return false;
+>> +	case BTF_KIND_DATASEC:
+>> +		/* The verifier needs percpu variables only */
+>> +		name = btf__name_by_offset(obj->btf, t->name_off);
+>> +		return !strcmp(name, ".data..percpu");
+>>  	default:
+>>  		/*
+>>  		 * Ordinary types stay in base btf even if only inline records use them.
+>> @@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
+>>  	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
+>>  	if (!worklist)
+>>  		return -ENOMEM;
+>> -	/* First, mark all types reachable from LOC BTF entries. */
+>> +	/* First, mark all types reachable from LOC BTF entries and variables. */
+>>  	for (i = start_id; i < type_cnt; i++) {
+>>  		const struct btf_type *t = btf__type_by_id(btf, i);
+>>  
+>> -		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
+>> +		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
+>> +		    !btf_is_var(t) && !btf_is_datasec(t))
+>>  			continue;
+>>  		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
+>>  	}
+>>
+>> pw-bot: cr
+> 
 
-[Severity: Medium]
-Should the alpha and arm64 compat syscall tables also be synchronized with
-the common table?
-
-Earlier patches in this series migrated arch/alpha/kernel/syscalls/syscall.=
-tbl
-(with --common-offset 110) and arch/arm64/tools/syscall_32.tbl to
-scripts/syscall_common.tbl, but perf's alpha table still keeps syscalls
-534-572 inline (missing 573-582) and its arm64 compat copy keeps 403-462.
-
-In addition, syscalltbl.sh still builds EM_ALPHA without
-tools/scripts/syscall_common.tbl and build_tables() has no offset support.
-Syncing perf's alpha table with the kernel copy will silently drop alpha
-syscalls 534 and above unless build_tables() supports an offset.
-
-[ ... ]
-
-> diff --git a/tools/scripts/syscall_common.tbl b/tools/scripts/syscall_com=
-mon.tbl
-> new file mode 100644
-> index 0000000000000..8085030eb869e
-> --- /dev/null
-> +++ b/tools/scripts/syscall_common.tbl
-> @@ -0,0 +1,84 @@
-> +# SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
-> +#
-> +# syscall numbers shared by all architectures
-> +#
-> +# The format is:
-> +# <number> <abi> <name> <entry point> [<compat entry point> [noreturn]]
-> +#
-> +# The abi can be "32", "clone3", "__cln3" and "memfd_secret"
-
-[Severity: Low]
-Does this comment mismatch cause tools/perf/check-headers.sh to warn on eve=
-ry
-perf build?
-
-scripts/syscall_common.tbl includes "common" and spells "__clone3" in full,
-so check-headers.sh's diff -B check will report a header sync difference
-between tools/scripts/syscall_common.tbl and scripts/syscall_common.tbl.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D16
