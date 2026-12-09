@@ -1,55 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767165;
-	b=zyfldXx8w/pfIA5KiKEZTny75hgB70OrpRNcCMQONaPAwDM6ECoRPu+jgipEhq5bmCrw
-	 VNzDCLHGPyy5lUDzBeqk/fa5odyk7RyEfd6/m9PiS5rmCcm60CETGtY0EhN1M4QcOeunj
-	 GMdDgL62mRHyGxiXVBKnJkDQry1SrvWQEOxOcGPoen8R07B3+emxi+AhrieXP9Npp87T+
-	 ux/XNCYazq9pXM1is1e8r4bHbfxwK+yoHl6wrePAmqdzLxO1CpWmn6QcfRJtU6HHKRVrS
-	 zDdTZ14Bk2ydZggXMwoo7KghIT/M0axyciE2zF9GoF1F/7r4wtYPZZTrAI8ALNDD+mQ==
+	t=1796799126;
+	b=jiIViCXaXYHjdzy3hpNujoZFEvPNdHdFF+NCKNoAKyw+Wo+8yE7brHvcjATa8fKVYz8L
+	 u9N2zLoSumIg4MYwMWwVa2InJIplzFGN9yMY+U68feO/CxZgHvwEw7U3haFEICJsfu6JJ
+	 fh21Kl2zrcQZknWcdj8ibw1F5VmdfkjtbwnOufWco6h1RxLOVmSNR3u10/mYYPC4FVAW1
+	 aTXYH/lUh/ATwpbGJDnpc7fPEPGpQsTWV8TkiKeM46FuffAacskj1SzbV1L6J7TsZS4AS
+	 XCnrxPIpzO9B8eiH8ro4gIdlhufnHMfQonBw3f7urGz1HDujQqQ6ZaQbfdjb76da56w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
-	b=iUlZ9kbUEvi9l9Ey3/Ttr2oSlTttx0BZ8d2kbWdwQqW7dQvn/41WL0vIoDra/zPp3pI5
-	 EKbkQvsZhKOd+feDJSG3TYz+pmy8aP/sfWEdv3Rx4G5c7PBb38q+wIrQ7MF3fh2LL2stL
-	 UxrnmFyPtiBkTtTvHh0yjyY+xdpQjGrE/qu6NmFdAhxfub8vJDgySqDGVidEi+3WVoIf9
-	 KAKP2wV02BSxQRVPWkJb1LO3GeW1Aepwwt+eqOI3ctHV/+AQUeu+7FUiHsxrBgeKDYXpW
-	 1YyCt3+z2ghIdynFJ2tjPIVUk7NdWTEKBmRroctrKYAV8U/gWh/chYqdwRxFbsk4Hmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799126;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=wLdReaNv8w2wlb6DQEzaFqQP+lnabyk9Zu3pTU6LnIY=;
+	b=48UCtuBF0Gjq2KZHvLDyjcdSg3Uw6cK9f/zDOxq4sd6jN6hOG21BDKqy1DhwV4gvDaSc
+	 KxJz82wdBTXmb8dHR0BhaP9/BDFuSPa7m34Hz1a80euuk93IpJNQ/nGsKtdhKbpccHsaT
+	 N0/MOR7CTYC9zfVSIff95/a2obLKGmaKdutmTeK8PgsVZQ2T/gb2jqckw8cxiuYm0Jvst
+	 73Vdpo8GXvfD0q3Q6uXMJwRUQ0wRmOC/2W4b5vJcHR66z7JVqbTfPCRGQYDuWo2bLwu49
+	 xGOFkv4kVEhhwbJ1qKv66czi4aU/4Cum4vPKdapUcJO0JvY/oL/mgKkfvtHRNUs14ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=e89OhKh3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="R7JW/QUz";
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43A606A31D;
-	Tue,  8 Dec 2026 21:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33E2606A32D
+	for <linux-kbuild@vger.kernel.org>; Wed,  9 Dec 2026 06:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B191F0092B;
-	Tue,  8 Dec 2026 21:59:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767165;
-	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dAwEjlHe1CMFGIk44ZnQFBCDrarayWx34xP6SNCGgnJzO0kL/lMdAkf3LMlODR8wB
-	 w4PUtJuUSVXXxBfyqe0ONJyQkZOoJS8gqvO1o5u/hWtMbppniiSS7rtLUSH7E8oaIs
-	 0DD0ePwc2IXthr/yFbfkpezX4Mc2i/uYFwgmENzWD1zhkQQKESsk9geYRfRthv3DZ1
-	 CE0LhUavvUv93S231rlmOhpcLCAn+c+N/DcaNB/4Oaq2SsCX0vxeNp3Hv9V5KHpgI2
-	 JXQ6nrNIIlXcyAzR+LAk9gVHu7dvCpiuoRvEg7Kh+otPWSomamqW5cjjVGursutheq
-	 Zn9rdsEt91oNA==
-Date: Tue, 8 Dec 2026 14:59:20 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
-	linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: Re: kconfig transitional symbol woes
-Message-ID: <20261208215920.GA858219@ax162>
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=e89OhKh3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=R7JW/QUz
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 4C6867A0276
+	for <linux-kbuild@vger.kernel.org>; Wed,  9 Dec 2026 01:52:05 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 01:52:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796799124;
+	 x=1796885524; bh=wLdReaNv8w2wlb6DQEzaFqQP+lnabyk9Zu3pTU6LnIY=; b=
+	e89OhKh369irooLQaiQmxJZghVeXA2cQjUMqGkJ2VmsZxzH4usIwxP5eT8Ov9NKn
+	doil28KmvnW/MB4cGHhSez7l33XOMnyuc51iy3eyyyJ6+CtylyvGvPdk5HhpRkw7
+	VyIcQwl7QLONYd7CGBpKMGg0x+CYMNd+vmW2SgCDNBrCy1XwVAF4E8dL3LejE+Rl
+	QSQRCbXPYhYdlmpTHc49fPe6LyB/wxUmswlYID/BQQQfWrrRmcw+9tAXBKOd4c51
+	TLp4g99h2QhQUB0okddnr7BKO+XpK19++4Fa16y4ypBKYkLFde2cJr74zZ1uwzDR
+	Y1HYtR1vc7znPPFVYUaHWg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796799124; x=1796885524; bh=w
+	LdReaNv8w2wlb6DQEzaFqQP+lnabyk9Zu3pTU6LnIY=; b=R7JW/QUzQM5jNZ51Q
+	WWgagCrnVRb4z8Ad0/AM92dSIisGKv++bA8yEHCIOuhBzuS9Iar/iCIBXLLoLtNF
+	iSJS8piDkvingNU6a2rAVj2vh6pXMP02TiG68pvrbEh+nesKQJwRrTBQPS81KfEf
+	yax5E6wAVBiVdTY4kbfL2b/pwF2MkHD9HBEX+w9c3zpWeUv9jsdibF49DbEdk0kU
+	5qUMiCRMZK8oYh47+nZg0psVObPdS6w+IUL2zLEtznY/JRzu1Cvf/RRBODtgpJB2
+	XFX5MKC+NdEaE6PAfWscPH2SKUB9fngWkEc04fnVwfumE/xXagA0K8EwtFpnj9u5
+	jSsVw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796799124; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LWtidWlsZEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:KOVE0lFQrS22SDVzaPtYwH5aSw/HwY+g9YdoiC8UEURPREd
+	dfYyQiYOCQ+Snrwxn+JdZbd+WmQ0ZdfjkjUDKTk0k8ZaYuDpvbMWvCTDc9BSYrwL
+	d1Z5ImiKOtOLE8N66zmOA2KvsB5tdU+pkENJ0XhtGUUWuiO2GpNPUMwnNrjJbiqo
+	pR9Ht17y2URBDdgHgjnrFmwIjykn8unWmIg0laoBER09mRgoMSs0mQAhLbsmpVuc
+	QAytoVMtfGuelh7zl+CQ6PCgZA6OF4nLhgMASBW+zLGvaixIpJXtdlE33wilJp8L
+	uuUqkvjNwAIGLvgOFL+bZJwphxNjuot+RxyFZmw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=content-disposition,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to;
+Message-Instance: m=1; h=sha256:yD8p59EjasqLqQyZTkACmSBAdB4n2lZZjtJnjnmeM4w=:wnFXP+34AVCeWztH39TIAgQ4Y3eFS0U9pUNQnf/A1eA=;
+X-ME-Sender: <xms:k_oYayOBPoxdskTlD2pkecgeeox-qoMaB6yH_0FXf1p--vjs9Mktwg>
+    <xme:k_oYa7cVou8747h6r8t3OYrZrtbpcc5s4MDdcINkE90KSXLtlpOq9EwVKckobJ14k
+    luCRW7sY4PpbU9jg6uATpoFyGcz46_uiApkzVN0hy3lhimKjks>
+X-ME-Received: <xmr:k_oYa2NGX6TcUVemmC-4KK6iNJRltJJOPYvY7AoFporN_X_X_IhiV78Wz2nXsJPtFxL8kD5i3iI2BEhR3AZz9KFQRg>
+X-ME-Proxy-Cause: dmFkZTFdhOlXbmZ89wV6YnPb/2BTWCfSvSqUXksx1ohcfXtBVuNC7T2VslQTXkcTzdJRSr
+    RQzCOrH5tSS4KVqyhGCMdiuaOHTw2WwMFroY/J4igfWpSe8zEZYSGS7is9EdwTSBsjnmph
+    m8SNT4b3vuYfxlggperwXnya/n0hzNrBW+Q86eED8JMVLda2SAszvOCDOvFZcD+FcYoEFJ
+    Qg83KajoY5obc7EQYKgx6Q0yuSv2CBcNjzw08+rEsbP3KzRa/YZgcyaxfoBZJ/j2H90qX6
+    3pYae7Me7XP5v+K56lfkdB5yjMlUZK68E/5fgUpqeQYNItf8IxIrOYOwkJO35HSwdCvBPK
+    Yn7Tne3bEt6EDoiEJJfjx0n0pFesOquYdaw+DFVp0tJVCgVXqyM3/LJJsNBYB0SB0YKnYo
+    mdnFOv9x/i7SgYxHhJUOtGeZKVIWMNafocQnIwSYAZlyGQQQQmyPCacBm0bcw2Mwo0gIwa
+    +ONkijVMHJCQRga4X2TYQzOd7UeE/jZrTFZULf1x3buB7LGUgHcNK+uH2nLQ19ytHOju2P
+    RahD7/kN3WuLrEXz+BAPZD6kDZ88FxK8xWvHlsplSiLQ5vNOb4rI8pHsjOJgPnZ8AX6bly
+    iITIKs/RRo3Dm5xJmHN7g4MHY2xDnYzb03JacNitmRdhATsV8brku7gEj6YQ
+X-ME-Proxy: <xmx:k_oYa1axfm4C7sGgmP2JyFJ5JE8hSmeTOvoJM9HHI88eexRjuwr3Qg>
+    <xmx:k_oYaysJS8PnXB0WumO7zDRWkq1d8pm9_eYX04PE7uu2Eu9A-_SVxg>
+    <xmx:k_oYa0rgC2Us-OrgWTYtdeajBSApL5iqyLuCutwDvyBvVN0phRscWA>
+    <xmx:k_oYayR0gJmn4bbZgEJLiu2XGti150S_mI4Ma-OuWpfz0jIa3zLHJQ>
+    <xmx:lPoYa3c_qdKDfIngT5rRMHYfABBh1cck7bRI3VM4_7sjjivsbTY8S_6x>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 01:52:02 -0500 (EST)
+Date: Wed, 9 Dec 2026 15:51:59 +0900
+From: Greg KH <greg@kroah.com>
+To: Nicolas Schier <nsc@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <2026120938-crease-earful-1602@gregkh>
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
+ <2026120839-debunk-ducktail-ce82@gregkh>
+ <20261208144949.2562130-1-sashal@kernel.org>
+ <axg1EsXcg5uv1Cud@monoceros>
+ <axhXwbxl2zFsK0yj@levanger>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -59,50 +134,55 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axhXwbxl2zFsK0yj@levanger>
 
-Hi Jani,
-
-+ Julian, in case he has some thoughts
-
-On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
+On Tue, Dec 08, 2026 at 08:17:21PM +0100, Nicolas Schier wrote:
+> On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-König wrote:
+> > On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
+> > > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> > > > So I shoudl apply this to the tty tree, right?  Let me go do that,
+> > > > thanks!
+> > > 
+> > > Sorry, I should have said: it won't apply to tty, Uwe is right. The
+> > > list of device-id includes in scripts/mod only exists in the kbuild
+> > > tree. tty still has the mod_devicetable.h catch-all there and builds
+> > > fine by itself.
+> > > 
+> > > It's only needed once the two trees meet, so it has to be a fixup in
+> > > Mark's merge, and a note to Linus in whichever of the two pull requests
+> > > goes in second.
+> > 
+> > Alternatively if one of the two commits is considered stable (or can be
+> > made stable) that one can be merged into the other tree to reduce the
+> > burden on Linus and the one creating the PR description because then git
+> > gets it right by its usual magic.
 > 
-> I'm trying to use the "transitional" kconfig symbols, seems like a
-> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
-> and drivers/gpu/drm/xe/Kconfig.
+> Thanks for the suggestion!
 > 
-> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
-> block, and that is in turn included from drivers/video/Kconfig inside an
-> "if HAS_IOMEM" block.
 > 
-> It took me a while to realize those if clauses were the cause for the
-> "error: transitional symbols can only have help sections"
-> messages. Apparently they effectively turn into dependencies for the
-> transitional symbols which you can't have. The error messages weren't
-> really helpful at all, but I figured it out.
-
-Thanks for trying to use this and reporting the poor experience. It
-definitely seems like we should do better here. I am not sure how
-quickly I will be able to look into this though.
-
-> The bigger problem is that I'd have to move the relevant kconfig symbols
-> somewhere pretty detached from the driver Kconfig files to not have the
-> dependency. It's ugly, and I fear they'll also be forgotten there.
+> Greg, I pushed tag
 > 
-> Is there a way to ignore the dependencies for transitional symbols that
-> are not immediately in the kconfig description itself? I think we'd want
-> to use the feature all over the place in the drm subsystem, but as it
-> is, this requires a separate "Kconfig.transitional" dumping ground
-> Kconfig files included somewhere high up or similar.
+>   kbuild-mod-devicetable-deprecation-cont-7.5
+> 
+> to
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
+> 
+> which could be merged into your tree and then Sasha's fix can be
+> applied.
+> 
+> 
+> Otherwise, if you can provide something stable from the tty tree, I can
+> happily pre-merge this into kbuild for v7.5 instead.  I think that would
+> be even cleaner than using the kbuild tag mentioned above, as we should
+> get better bisecting compatibility.
 
-It is possible that we may want a Kconfig.transitional file anyways if
-we want to clean these symbols up periodically. We had briefly talked
-about  letting them proliferate to a certain number of LTS releases so
-that configs could get updated then removing them at some point upstream
-but it has not been long enough to actually consider doing that yet.
+Very cool, I've taken this in my tty tree now, along with Sasha's fix,
+so all should be good going forward.
 
--- 
-Cheers,
-Nathan
+thanks,
+
+greg k-h
