@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800992;
-	b=lT4CHgNhOyuUsjEqnJ5IoyF51D4ArUKpTvoPNOqY/5qspeFmLu6F8dexgsEO1B2hCF1z
-	 ji5xra/Cu/s9yiJqx8L55f7gRX7t6ssMQKycC+ostd+bZj3U7f844nz1+q67UrMMLKyeG
-	 P8VKEA0Nv4IlDZNRY5OLYY6Qxc1TCg1XV+P0oapg330HafgmXZPM9+OpLxSCVfNTTa2p5
-	 jXKPVM8j9BZlXoZKzcBydPhI9eqrxC9EZS1sxWD2FRr4k/qZ7Ht3G79Tr8plOFxC0GiZP
-	 7efZHmq7Lyv2sUZ0flmtQMlbe2ioptIXJeoBdXixDmBvewm/rkCXm3vuQuAsVz0eaLQ==
+	t=1796802784;
+	b=AYapiegXQaOIL1tuUHFyrwpSejyMDtGyT4xJxPUQP7s9LRvFLdPgfZ7GuYGLb27iyGl9
+	 rDzhqag3PpWcSuXYIWE0WoGyTRvveenuoHXhGMLQDz6AQ+rPWGzPx7ohyVUsh9fgXpb9O
+	 d1orDTQLP3EOPcEfxeT442lEP3CmjP8uu131uiF5l7EBAdQsv8q6vPSy+2O4OyPV3kSR+
+	 AiB3/5V0Po0CFY2YcnHHHu6ylCvG14IXF5uH89bNDMI3iHdJ4gRvdMCdgzs1OdJPyck4d
+	 oyFR9Ir99V6zB7dUvU6DHcDFLGz22+jPNBBcrYeqf0279AbDZ5LbfyKGxDdl51VrHUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HGBI9WteqPzU/rIERNvL4RgQoyNuQ2lWMaH4T6EEQWs=;
-	b=co0DkwtMvRWqs66l2CpJFJHxkb8UPt90I7NsejfjlDcA3NjUUaffpSX9rSS5mp5bxlZU
-	 qWjs/Zd4SGhwlU6YdPr2bfiQTiOoR7lPUPs5KpShY5oiZO4B60DLOmS/flEmiBHJMY0Gb
-	 +vSTSvr0fFHSRPn2A4PrXUVhe0flPmIXbT/BMVzGEjQPZz5N4/UEzX0ekiXtnPzTWd//3
-	 Feg0h8DfrweriSH5flJtJZgwWqMB0x51uMjqyC0v9oub/ycNPvnixeUYNFor2LbiAShdt
-	 ljcU67qrQTIOo7CnM9GtJb8opyD1BYKkVRKL+XETSHW/NsKCBpF9edZzMN0xWGkt3rg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=SYpS1P1qxrrnvOo09X1Bouxxu+pgcq7EDGfcqQIsdJM=;
+	b=TgKUMolO0YxKODq+AnF/S9xUVncZzJSLOQV1VXehIE8G66UwcWdy8Pxmp+YYpG0ZwBC6
+	 9JBf6V60K8sFYPuhIzieOMlFxW6FZ/cWSthkAZxQmVBAjd9H4G70oP1ogR0SgllTHdJ4k
+	 RBmbTz5Zpgpe3zahH+/5IMy27qzKqpm0PabF+g4wOmEY2jfXNcJqTamUbqlcrary8WJd1
+	 X97L9G2sG0nyRPWsfgrCUxVnxUAt8ZBNHKC5j7hMBr4AdAEYhjgWSmN8OjNtvneQH6aqZ
+	 yydiF5lDUQe6Xf++fR880pzzQgCeDb/5zKxu7dN/HlUKaNNaBEBChLd/WvuOxhoBIdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gKdv5zm;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eHkEaws+;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5369E606A330
-	for <linux-kbuild@vger.kernel.org>; Wed,  9 Dec 2026 07:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5369E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2BE606A31D
+	for <linux-kbuild@vger.kernel.org>; Wed,  9 Dec 2026 07:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gKdv5zm
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso250772a12.2
-        for <linux-kbuild@vger.kernel.org>; Tue, 08 Dec 2026 23:23:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eHkEaws+
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso321212f8f.3
+        for <linux-kbuild@vger.kernel.org>; Tue, 08 Dec 2026 23:53:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796800991; x=1797405791; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HGBI9WteqPzU/rIERNvL4RgQoyNuQ2lWMaH4T6EEQWs=;
-        b=0gKdv5zmQKaX3JOY+j+Ss1udab6qZQh61hyy9hGNe/7U3YjZqI+c7ng2CEeeZI0fXu
-         HvemEI0IyiuZD1SoiNGfX7iM3UQruw0ipvUoAidgwPwTzJrS/GVM2m/hND7Ai1w/kgik
-         vA+jlqxUWEwQ0d1ThYVhek8PcnpKLTxcL3JZtE7HiV+M/tAbd0Ohj7jD0E5J7GD98AOz
-         uqEMhucXt4dq294SWkEXJ2oa7dVO4g4qnE7e3Ugi8dL+ej8/yfknIGuZPZFAAopo/qwT
-         MIk1RtiX0F/EIfiRbPpyMLwztA5/Ay79Unjmtnv+pQ34pNaOy97zYmFTmhaMCYmdKLr+
-         w6pg==
+        d=baylibre.com; s=google; t=1796802781; x=1797407581; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SYpS1P1qxrrnvOo09X1Bouxxu+pgcq7EDGfcqQIsdJM=;
+        b=eHkEaws+zbu/l4vVeJo5lkfPLpQvoYI9+L0QwiMX80meTgXk6ZkHXdtB2RFlN5isyd
+         fXdeRolU7ewRNOSPTDls1tGbwscT1G2kbcj8ax8Pl2HrNG+JicW8Xy+dGZZWFohRAgnB
+         g5gl8aCJgGuX+lafRWweCkJjJJVRQU0eMUQmJhaV+wnIWF28msYFCt4ar4DAP+hztpYM
+         dbxwtOKOZYQZ0uP41LL73bX0mYGUdV5YB3xR4pxjbzO/pm8FjtD70gVLJiGvth5MXkhY
+         x5q1ojRJ2opFk+Niems2pd9sILuMNaoe8/w9KM5/ZI5BaN0Npzgq/bIUz8OiqhXbKwTN
+         cdUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796800991; x=1797405791;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HGBI9WteqPzU/rIERNvL4RgQoyNuQ2lWMaH4T6EEQWs=;
-        b=BZieP3KBeynDEpDAo6Z8s4cmVG4Tw5oImOaJDLplaNShOmHQcGqjTr/xW0x0Yf/bii
-         qGJ9RgUwPV5EPgp2vUciTL4DR1VNFFOCIENLir7zWPiAXJ3dT2KmM9HHHzJ1BmtvCX3a
-         Zk3wpvsP12cW2O/yqblgJ1N4wOciqWcBuh0pmjUoQn6YGVb7SVgLLog+KGvGooYmw67L
-         0AA07Z74Dg1RaIOHJbHDaE/35la19IVzTBa3lHwj/oBDckaAE52juYwyBHyYwQ5qX9se
-         wmLSPVKlpSRMk+Z8E9lW3jwJTQqIRF6m2mEAcm07ry1m9XuM8ztRIkOn+jtYoCw+L7g6
-         YPNw==
-X-Forwarded-Encrypted: i=1; AL+hErFCJL2V3gxQNaXBEsI1hXDtB8KOdyLrjxetnF+w07Ik9i40PpkkT9smpGe0itoZ1tRd7V2aCzwa4oL56so=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/eagPJaMy1HLCFrFJhNlfgniw2/P8ggu/bccyPjrNNe0/yTbQ
-	rUNe5vwSlLd3qXZ96q+IVOPy9q0C4jSdLblHEb4Orcq6tCnHBFyIzLTA6o/1b0NFwXY=
-X-Gm-Gg: AZFdTZehhDwEDpHFzDvEgrwRUgbN0AqCkr1ZKI9jrBjENZ9q5jXtYEd/YHOGkB28E4+
-	zk3W6Qp/K7fiNkaqCreru0ThsipVo4y2IgyybisW2huRqu9Gnoh/jeDaxYKtAZqIZPWVfHVJFYi
-	8kmGqe47Stsc8/V9qGuSOoMoo6ZRvY2/+r0bMsDJMDgCLX7yMWPI4I3wxQ33rnOdnpRqrudCmiL
-	0m/+IgvKfgHmiD7lvpsA8uo5uKpg/l+6ExPn9uOex1y5DWrytIUfkMkkLNigBA2IfJe9Cpt/a5b
-	FGUk0uFP8p9cOet0pfPGtW2Wv8OHekY7xwrkLCQ5U/VCp2eBhZ+MBA+/xpqK+gntCvB/+DJOPk9
-	F8hI1xQlthIPRrlekukfgXLfWmRmoUlhdNyaEjZ/S398oE+db1NaPDFyEwtBOS9s6gnR23qcG3S
-	dpanuYA67XWSd8Pvz4tbRHvw9SFBQFxE4f1Q1DNSxVggRJzvbabhJShBwbGjBqwb6EAIMh3RrJF
-	hV+4zu55XvVrQSw0XPVorTePX9kGbX8aDGGri6AUgU9ddLXXCG6KjTtEAe8pS0G38fpN+Vh03xq
-	wuCCyr6EotUXKi2djNlIjuU9nyJtfk+FrW/tzvn/z52hLI4MA1TUFXRB6VXBr09x1bznUax34ML
-	qj5n4iiU3u+QRFP3PVOMA21O/0FpoucDLpA==
-X-Received: by 2002:a05:6a20:2cf:b0:3e2:3392:53f0 with SMTP id adf61e73a8af0-41c5a7098b9mr2087592637.14.1796800991362;
-        Tue, 08 Dec 2026 23:23:11 -0800 (PST)
-Received: from lenoq.localdomain ([49.43.113.190])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17474f4casm877118a12.25.2026.12.08.23.23.08
+        d=1e100.net; s=20260707; t=1796802781; x=1797407581;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SYpS1P1qxrrnvOo09X1Bouxxu+pgcq7EDGfcqQIsdJM=;
+        b=YWzSFdu5MBZF2os6N77WMd29WF6jUy3Hy4+OI3Q90u6HEsiDX77Q4bkMBQUj6RXSwS
+         BgvnI+5ej9je9Poy5C8yta0+02cFB3DsMZMuzdXXFBcJeOxtwdNmMJ59PcYzsnqGBpCA
+         sqoPCvD3r4oY017WGm+q4nbpWtcTY8Zd17Q3n4x3Sj9i15S3MXgRHNatIwiIkuLd8KvK
+         ZvAj5hT9EEYzW3epM98jFO4T4QtosRTcZDsHiEHgZJQSaPU6GKU2Ot9bCHVJel1KrcGB
+         QMCyv3hOmDp5x63XxvlMe9kiVIw0nVMPuNWGBJHu31qFAxt8av9KhGtX3pH/BeURFypF
+         91fQ==
+X-Forwarded-Encrypted: i=1; AL+hErGuInDx0IpyG5AkjngYUmF7mL7x9z1vIoV6CYuh86qOj14UfQVzhaXubpcAO8wgABD84Zbmx8u3taAfUe4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z88wvnD9Sm+eFVKtDhNlKCuThQDcdb0j8QWRsWM8SFv6MgF0F2I
+	XNIa4VLm+YdShEM09Mj/DlOInv1I4UrFSojsmcQ5KJplXdYd6gMWjJiB3dTsC+a8l8Y=
+X-Gm-Gg: AZFdTZd3FRldP8UkAYcH6wlQj/tLA8KxXP7QK6VsGctrkrqutiAxfTWX8tRqm77HiAj
+	jEGQ/rIO5UB7cnTlXilfeT2s0yg6uZsva60CfpDPmQB1P55qP6mLXgifwzQiiomTLdUYm8bNHtV
+	wwQYb07AC65WMtuN9IPFhr5/o3miATmvt8SPWMzZKsUIxxzshH7wTZY8SFsAoFVNuUhJdp62QxW
+	smT5JeMEi1ic4ypk09eMOrdsg0+kDbLmODskSO5/z2ZWCEiRB6tDE0F8YzDQnAKsJpqJcJP6oZ/
+	JKumxFg+daqxTQdMmJhh88q7EJemWQDgj85N5ZVgNzeyLhXHFiHjTDjgrD+6/5JBYB9QdnwnpFE
+	+JQPwjarpVEdJ7N22ERcnHj68trCXJaBN2mOvbiSnnbGXQcB48ZL7MkfT9/Sj/cIcIYHnBftYVQ
+	4WVtAgA3+E3UXH8y4H/zCDU+Zvi31yXQnTtTLOpUuanMk9gt+K4pM4I4nqA0cD0ZFcra/QrWshR
+	wDtb5lStea9f16ZaqSGjFD9bWi7MwSxpJTKBAUCFDBNB/31FLPRseiRRT/2jo1LC0P5GTWILqm2
+	TDnU1n5kPQcRqmri+0mBcdCnLl18r+ImXQ==
+X-Received: by 2002:a05:600c:8b17:b0:4bb:e992:1dd7 with SMTP id 5b1f17b1804b1-4bc0ed19727mr37258035e9.14.1796802781469;
+        Tue, 08 Dec 2026 23:53:01 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc0edc66a1sm29448675e9.2.2026.12.08.23.53.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:23:10 -0800 (PST)
-From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>,
-	"Yann E . MORIN" <yann.morin.1998@free.fr>,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Subject: [PATCH v3 2/2] kconfig: randconfig: validate KCONFIG_SEED and add tests
-Date: Wed,  9 Dec 2026 07:22:51 +0000
-Message-ID: <20261209072251.349171-3-singhpriyanshu9838@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209072251.349171-1-singhpriyanshu9838@gmail.com>
-References: <20261209072251.349171-1-singhpriyanshu9838@gmail.com>
+        Tue, 08 Dec 2026 23:53:00 -0800 (PST)
+Date: Wed, 9 Dec 2026 08:52:59 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Greg KH <greg@kroah.com>
+Cc: Nicolas Schier <nsc@kernel.org>, Sasha Levin <sashal@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <axkHistG7qn2a3JX@monoceros>
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
+ <2026120839-debunk-ducktail-ce82@gregkh>
+ <20261208144949.2562130-1-sashal@kernel.org>
+ <axg1EsXcg5uv1Cud@monoceros>
+ <axhXwbxl2zFsK0yj@levanger>
+ <2026120938-crease-earful-1602@gregkh>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -102,244 +104,104 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3d26krbrxeub2zv2"
+Content-Disposition: inline
+In-Reply-To: <2026120938-crease-earful-1602@gregkh>
 
-set_randconfig_seed() uses strtoull() without validating where parsing
-stops or checking errno, so non-canonical or invalid inputs such as
-trailing whitespace or garbage strings silently fall back to a
-time-based seed with exit status 0, bypassing KCONFIG_WERROR, while
-leading whitespace, signs, and > UINT_MAX values pass silently.
 
-Emit "warning: KCONFIG_SEED has malformed format" when KCONFIG_SEED
-deviates from a canonical unsigned 32-bit integer:
-- leading or trailing whitespace
-- negative values or an explicit '+' sign
-- values exceeding UINT_MAX or overflowing unsigned long long (ERANGE)
-- unparseable input or trailing non-whitespace characters
+--3d26krbrxeub2zv2
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: linux-next: build failure after merge of the tty tree
+MIME-Version: 1.0
 
-erange captures errno == ERANGE right after strtoull() because
-fprintf(stderr, ...) in the warning branch can overwrite errno (for
-example with EBADF when stderr is closed) before the second if checks
-errno != ERANGE.
+Hello,
 
-When KCONFIG_WERROR is set, exit with status 1 before writing .config.
-When KCONFIG_WERROR is unset, consume trailing whitespace and preserve
-modulo 2^32 conversion for non-negative parseable 64-bit integers
-(including leading/trailing whitespace, explicit '+', and values
-exceeding UINT_MAX), while falling back to gettimeofday() on negative
-values, unparseable input, or ERANGE overflow.
+On Wed, Dec 09, 2026 at 03:51:59PM +0900, Greg KH wrote:
+> On Tue, Dec 08, 2026 at 08:17:21PM +0100, Nicolas Schier wrote:
+> > On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
+> > > On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
+> > > > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> > > > > So I shoudl apply this to the tty tree, right?  Let me go do that,
+> > > > > thanks!
+> > > >=20
+> > > > Sorry, I should have said: it won't apply to tty, Uwe is right. The
+> > > > list of device-id includes in scripts/mod only exists in the kbuild
+> > > > tree. tty still has the mod_devicetable.h catch-all there and builds
+> > > > fine by itself.
+> > > >=20
+> > > > It's only needed once the two trees meet, so it has to be a fixup in
+> > > > Mark's merge, and a note to Linus in whichever of the two pull requ=
+ests
+> > > > goes in second.
+> > >=20
+> > > Alternatively if one of the two commits is considered stable (or can =
+be
+> > > made stable) that one can be merged into the other tree to reduce the
+> > > burden on Linus and the one creating the PR description because then =
+git
+> > > gets it right by its usual magic.
+> >=20
+> > Thanks for the suggestion!
+> >=20
+> > Greg, I pushed tag
+> >=20
+> >   kbuild-mod-devicetable-deprecation-cont-7.5
+> >=20
+> > to
+> >=20
+> >   git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
+> >=20
+> > which could be merged into your tree and then Sasha's fix can be
+> > applied.
+>=20
+> Very cool, I've taken this in my tty tree now, along with Sasha's fix,
+> so all should be good going forward.
 
-Add regression tests under scripts/kconfig/tests/randconfig_seed/.
+The history looks as follows there now:
 
-Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
----
- scripts/kconfig/conf.c                        | 33 ++++++-
- scripts/kconfig/tests/randconfig_seed/Kconfig | 44 +++++++++
- .../kconfig/tests/randconfig_seed/__init__.py | 98 +++++++++++++++++++
- 3 files changed, 172 insertions(+), 3 deletions(-)
- create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
- create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
+	$ git fetch https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git=
+ tty-next
+	...
+	$ git log --oneline --graph --decorate --boundary next/master..FETCH_HEAD
+	* 0fc23d8d9db8 Fix build failure after merge of the tty tree
+	*   eadf17512399 Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' o=
+f ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux into tty-=
+next
+	|\ =20
+	| * 89e9e9d94b9d file2alias: Include the needed device-id headers instead =
+of the catch-all
+	| * 011c25a11656 devicetable-offsets: Include the needed device-id headers=
+ instead of the catch-all
+	| * 019f9dc4b0d2 Move struct cpu_feature to a <linux/device-id/cpu_feature=
+=2Eh>
+	| * 44b3ba9aa197 s390/pkey: Include <linux/device-id/ap.h> for struct ap_d=
+evice_id
+	* | 5bcb6363c45c serial: sunzilog: remove unused linux/circ_buf.h include
+	* | c7aad0a0dc0a serial: sunsu: remove unused linux/circ_buf.h include
+	...
 
-diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-index 11cf158c8b4e..d80a24e76f67 100644
---- a/scripts/kconfig/conf.c
-+++ b/scripts/kconfig/conf.c
-@@ -92,11 +92,38 @@ static void set_randconfig_seed(void)
- 
- 	env = getenv("KCONFIG_SEED");
- 	if (env && *env) {
-+		const char *p = env;
- 		char *endp;
-+		unsigned long long val;
-+		bool erange;
-+		bool warned = false;
-+
-+		while (isspace((unsigned char)*p))
-+			p++;
-+
-+		errno = 0;
-+		val = strtoull(p, &endp, 0);
-+		erange = errno == ERANGE;
-+
-+		if (p != env || !isdigit((unsigned char)*p) || *endp != '\0' ||
-+		    erange || val > UINT_MAX) {
-+			fprintf(stderr,
-+				"warning: KCONFIG_SEED has malformed format\n");
-+			warned = true;
-+		}
- 
--		seed = strtoull(env, &endp, 0);
--		if (*endp == '\0')
--			seed_set = true;
-+		if (*p != '-' && endp != p && !erange) {
-+			while (isspace((unsigned char)*endp))
-+				endp++;
-+
-+			if (*endp == '\0') {
-+				seed = val;
-+				seed_set = true;
-+			}
-+		}
-+
-+		if (warned && getenv("KCONFIG_WERROR"))
-+			exit(1);
- 	}
- 
- 	if (!seed_set) {
-diff --git a/scripts/kconfig/tests/randconfig_seed/Kconfig b/scripts/kconfig/tests/randconfig_seed/Kconfig
-new file mode 100644
-index 000000000000..28d5cb225b04
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/Kconfig
-@@ -0,0 +1,44 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config MODULES
-+	bool
-+	default y
-+	modules
-+
-+config BOOL1
-+	bool "Bool 1"
-+
-+config BOOL2
-+	bool "Bool 2"
-+
-+config BOOL3
-+	bool "Bool 3"
-+
-+config BOOL4
-+	bool "Bool 4"
-+
-+config TRI1
-+	tristate "Tristate 1"
-+
-+config TRI2
-+	tristate "Tristate 2"
-+
-+config TRI3
-+	tristate "Tristate 3"
-+
-+config TRI4
-+	tristate "Tristate 4"
-+
-+choice
-+	prompt "Choice"
-+
-+config CHOICE_A
-+	bool "Choice A"
-+
-+config CHOICE_B
-+	bool "Choice B"
-+
-+config CHOICE_C
-+	bool "Choice C"
-+
-+endchoice
-diff --git a/scripts/kconfig/tests/randconfig_seed/__init__.py b/scripts/kconfig/tests/randconfig_seed/__init__.py
-new file mode 100644
-index 000000000000..0ac59ead8bde
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/__init__.py
-@@ -0,0 +1,98 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+"""Validate KCONFIG_SEED handling in randconfig."""
-+
-+import time
-+
-+
-+def test_valid(conf):
-+    groups = [
-+        ('0x0', ['0', '00', '0x0']),
-+        ('0x2A', ['42', '052', '0x2a', '0X2A']),
-+        ('0x80000000', ['2147483648', '020000000000', '0x80000000']),
-+        ('0xFFFFFFFF', ['4294967295', '037777777777', '0xffffffff']),
-+    ]
-+    for expected_hex, seeds in groups:
-+        expected_cfg = None
-+        for seed in seeds:
-+            ctx = 'seed={!r}'.format(seed)
-+            assert conf._run_conf('--randconfig',
-+                                  extra_env={'KCONFIG_SEED': seed}) == 0, ctx
-+            assert conf.stderr == '', ctx
-+            assert 'KCONFIG_SEED={}\n'.format(expected_hex) in conf.stdout, ctx
-+            if expected_cfg is None:
-+                expected_cfg = conf.config
-+            else:
-+                assert conf.config == expected_cfg, ctx
-+
-+
-+def test_malformed_preserves_config(conf):
-+    pairs = [
-+        (' 42', '42'), ('42 ', '42'), (' \t0x2a ', '0x2a'),
-+        ('+0', '0'), ('+42', '42'),
-+        ('4294967296', '0x0'), ('0x10000002a', '0x2a'),
-+        ('18446744073709551615', '0xffffffff'),
-+    ]
-+    for bad, good in pairs:
-+        ctx = 'bad={!r}, good={!r}'.format(bad, good)
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': bad}) == 0, ctx
-+        assert 'warning: KCONFIG_SEED has malformed format' in conf.stderr, ctx
-+        assert conf.stderr.count('warning:') == 1, ctx
-+        bad_out, bad_cfg = conf.stdout, conf.config
-+
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': good}) == 0, ctx
-+        assert 'warning:' not in conf.stderr, ctx
-+        assert conf.stdout == bad_out, ctx
-+        assert conf.config == bad_cfg, ctx
-+
-+
-+def test_malformed_falls_back_to_clock(conf):
-+    targets = [
-+        ('-0', '0x0'), ('-1', '0xFFFFFFFF'), (' -1 ', '0xFFFFFFFF'),
-+        ('-4294967296', '0x0'), ('invalid', '0x0'), (' ', '0x0'),
-+        ('+', '0x0'), ('0x', '0x0'), ('08', '0x0'), ('42foo', '0x2A'),
-+        ('10 20', '0xA'), ('18446744073709551616', '0xFFFFFFFF'),
-+    ]
-+    for seed, forbidden in targets:
-+        forbidden_line = 'KCONFIG_SEED={}\n'.format(forbidden)
-+        ctx = 'seed={!r}'.format(seed)
-+        for _ in range(3):
-+            assert conf._run_conf('--randconfig',
-+                                  extra_env={'KCONFIG_SEED': seed}) == 0, ctx
-+            assert ('warning: KCONFIG_SEED has malformed format' in
-+                    conf.stderr), ctx
-+            assert conf.stderr.count('warning:') == 1, ctx
-+            assert 'KCONFIG_SEED=0x' in conf.stdout, ctx
-+            if forbidden_line not in conf.stdout:
-+                break
-+            time.sleep(0.002)
-+        else:
-+            assert False, 'seed={!r} stuck at {!r}'.format(seed, forbidden)
-+
-+
-+def test_werror(conf):
-+    seeds = [
-+        ('', 0), ('42', 0), ('invalid', 1), ('42 ', 1),
-+        ('+42', 1), ('-1', 1), ('4294967296', 1), ('18446744073709551616', 1),
-+    ]
-+    for seed, status in seeds:
-+        for werror in ['', '0', '1']:
-+            ctx = 'seed={!r}, werror={!r}'.format(seed, werror)
-+            assert conf._run_conf('--randconfig', extra_env={
-+                'KCONFIG_SEED': seed,
-+                'KCONFIG_WERROR': werror,
-+            }) == status, ctx
-+            if status:
-+                assert ('warning: KCONFIG_SEED has malformed format' in
-+                        conf.stderr), ctx
-+                assert conf.stderr.count('warning:') == 1, ctx
-+            else:
-+                assert 'warning:' not in conf.stderr, ctx
-+
-+
-+def test_unset_and_empty(conf):
-+    for env in [{}, {'KCONFIG_SEED': ''}]:
-+        assert conf._run_conf('--randconfig', extra_env=env) == 0, repr(env)
-+        assert 'warning:' not in conf.stderr, repr(env)
-+        assert 'KCONFIG_SEED=0x' in conf.stdout, repr(env)
--- 
-2.53.0
+So eadf17512399 still has the build failure. IMHO the build fix by Sasha
+should be squashed into the merge commit to make every commit buildable.
 
+Best regards
+Uwe
+
+--3d26krbrxeub2zv2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZCNgACgkQj4D7WH0S
+/k78hggAjBSfLicqCjQO8umwtjlKZ8JS5Vd7ZKXrWYjh0skU00B8kLwdcJW5+euC
+uz/RmMB+q0omrsAhDH1xwNx13LQNsLlGkukH6vWG0aTlkLC0LuFgmtkS9oO8diUz
+L9U4PEdvgkThG4FboUwRbW6kSEIZTXTAsaCK7J1QbaPm5cy8Vwt6VWmrLVU1qUox
+zAvqIX8pVYzyCmewwtVo1Xsq8c6U1WBAHx1uIeuv4ZY3qnGOpTZ5M06DewveJii6
+fMArsYjcS/Y6ZZBcetCMyDxTec1ffCGsSB9+0+RXZDNHkfeSuqbsx26htuNq7WzJ
+nsxdQtg/U8FkVKmi3xgSNlgMyvaZ2w==
+=y8oq
+-----END PGP SIGNATURE-----
+
+--3d26krbrxeub2zv2--
