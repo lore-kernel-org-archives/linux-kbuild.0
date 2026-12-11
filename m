@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017006;
-	b=sBhdFHemqvIl+HKBN+j85EuE3oIUxcYHPO50FADluH9LfYWep6czKBJEh4D+Fe/RwpaY
-	 w67r0Kwztc3vEUsOPng01pw67wYruXtmtLGWc0uTHrhSlsOmiHd0XYFgcujOeGqbyj2oV
-	 NEuYFnqXe+w0tbL/Etevt0t0lMM4VIiEudUjke0U+sxju2ZnlPDD4wwCKiT/ajZp9z/qt
-	 44VjLApxOXnj0fdtghgs0Vsj0+NVYetTescaTgh2ZxLXkWAhaP4EFWnA7DIId0VJxqIBJ
-	 fLa05qmQA/udZgeRw81pBvftSqv9U4paNpaIVezANdTRsveAWD9kJkVY6J3/hZCBVCw==
+	t=1797018493;
+	b=qBRni24WU0jubUmJuWNEtsRFb+eoZEtVj8p0t42YGpfwGnUrbbe2+YyuRxC2iVus5hvP
+	 KFmIwmHndPyVBHdU9olyl9iaYEpjI8do0yM4nQSB+H9vtqb6jUjQd7NkeBiqnu9ZBZIII
+	 9yiAekzFGPLCTfJEluGsVkYoJT0lOPZW8kZgmvqT/AufrlzGy+I3asCSFfQotuCvpRNE3
+	 +iCodyhty+UR1rpn3smQ2Iyx2K4pOnQIqueM07hHLk6O33hc16VHLPHjegTaBCt35QbW+
+	 nwaBlfaiWF2jle4chNE6ZCwnESKBoEDPUR6KW1k8kKmD0QrEJKTJm4ua2Cee7TooUMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017006;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=MYsjT2nt9MQpslBS1opyk2cTi139juy8mOa6ZbMAQRk=;
-	b=qdFnL6CaxUyhv2Mmh6m+zdMaC6QiPH4owSx74FyLJ4uAtzTQcB33E1TvWQIP0lLXhjdy
-	 a9soV1aghdPFWo8W2K/3wLPbFGUtHK/eRX5DJGCFmlgQtCl/HLSiBdd0xS5JFGh7e3bgo
-	 HHrCBjBjUFzzLOAy19MAna5qzDPoIFF4SPcnmuZuvo0IJFUg8BMCtuk8A3X2DomW6UV+4
-	 kHjevIvwIN3zJD4JXYeU7d8lgT4Bg04YnZWezflP+hdj8utczPuCP0Hy7ONWgi0GY6Fgv
-	 Pkb6hv/aFK7XaYT4J0Fcaja/ug3i3pBzgV9ubrBdFSVbd5lOzS4kX9pi0oS16MUC86A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018493;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rnxvhLawh5B3QeRMSeq5ZH8gQluvAAVZVsX4SrygfF8=;
+	b=de6LECL/iP/9JGCcTByYCRvimfBf8a/kozRH53n/F6JkydeZigJQtLRrWuidt7H69FcE
+	 k9jk+4S/6lNwePBjzMFxfVb0sYbBF+e8sRhc00RPZJ4aaCgoyzxA7f/7bi7WdIq6CTC/L
+	 Oxo2kNkR/JMYkjRmKtUTLb8FHX6D9Zl/r2UfMrah8EXMYVXHDq7K6EYDOrjMJDTD/1/hg
+	 +FfK8J6rBr9aggb1filCyh2dEnavzDStPkDhTUTps5vCZiVGuGKQkNpXVhN1BAGQ9vcrT
+	 W9xH4oQ6vT/jYdg1mqgSRkCTe8LK3JLxB274MxXu1VXxCq0L1qU+tc+nxuLdIo0Q77g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtG3l9vK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GNPmPq1N;
+	arc=none smtp.remote-ip=95.215.58.44
+Received: from mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054EA606A31A;
-	Fri, 11 Dec 2026 19:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D78606A31A
+	for <linux-kbuild@vger.kernel.org>; Fri, 11 Dec 2026 19:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D78606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtG3l9vK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F05001F01562;
-	Fri, 11 Dec 2026 19:23:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017005;
-	bh=MYsjT2nt9MQpslBS1opyk2cTi139juy8mOa6ZbMAQRk=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=dtG3l9vK5PYWZ8kyuGWHSiTrOAOE3Ph7U9nJhvq7ZHU9fM8K3YGHrbMwOy9YxBT6H
-	 IxvwADwmznCIPk4kbnha9dKgrjrbyIq6XABv16U/PlaSfXgq0tS3AzJqMVDbn9wFAC
-	 88Q0FFXxHb06KRS/pWlPLu15ZLgjRuPaOHYI5XiCtqaii9DiIUyzpiOS/NkL9DBgQd
-	 r1/lu9Zia9Xvd56ApKr5uQ3vYhWr9uafRrSqrlMSw3uIz0MuHbclr25AFuDNtaWhlk
-	 ZMcnJh0DAZ7HxVpNso4xr1UEiSk3JNcGDiLy76J32uhS8n1kDaETiRPq3dCWmjkU4N
-	 XK09F7Frwagzw==
-Content-Type: multipart/mixed; boundary="===============8030594893520995838=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GNPmPq1N
+X-Envelope-To: linux-kbuild@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eF5Lb4ZZ7AJZmNUaFXea5BN1TyarxKaoTLFguqCdW/c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797018489; v=1; x=1797623289;
+ b=GNPmPq1Na51q0qCGMbVfMiDblSze9WUeOhnG6pDYP9DBb021/tEryHsU9ApGd46YLk+ZlxDz
+ LfSJnu5GJrpFQc2fw1N2NwXKZjJ8EIJ+1wQuapm2t+4RGXL+VUpPBUnSBuhGtcUQWNJj4TzzNC6
+ AS9CDjC+TGs04+X+t6Qr+JB4=
+X-Envelope-To: linux-kbuild@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 91a81971bcc298af;
+	Fri, 11 Dec 2026 19:48:08 +0000
+X-Mizu-Trace-ID: 91a81971bcc298af
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <54fd4a21-529e-4713-9f71-bc39a84b6a79@linux.dev>
+Date: Fri, 11 Dec 2026 11:48:03 -0800
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -49,50 +58,41 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <22ffb79e72c71db55472768575773c9c72e4c50e324c63146514991e2072c15d@mail.kernel.org>
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-From: bot+bpf-ci@kernel.org
-To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
-Cc: atomlin@atomlin.com,almagui@kernel.org,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,osandov@osandov.com,petr.pavlu@suse.com,samitolvanen@google.com,shuah@kernel.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 11 Dec 2026 19:23:21 +0000 (UTC)
-
---===============8030594893520995838==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+To: Nathan Chancellor <nathan@kernel.org>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
+ bpf@vger.kernel.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org,
+ linux-mm@kvack.org, akpm@linux-foundation.org, chris@chrisdown.name,
+ acme@kernel.org, yonghong.song@linux.dev, eddyz87@gmail.com,
+ martin.lau@linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <DNF2EAZH47YZ.COJV5I8150K5@gmail.com> <20261208203007.GA3637786@ax162>
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Content-Language: en-US
+In-Reply-To: <20261208203007.GA3637786@ax162>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> bpf: rename BTF ".inline" to ".extra"
+On 12/8/26 12:30 PM, Nathan Chancellor wrote:
+> On Tue, Dec 08, 2026 at 04:25:56AM +0000, Alexei Starovoitov wrote:
+>> On Mon Dec 7, 2026 at 7:26 PM UTC, Vineet Gupta wrote:
+>>>   include/linux/compiler_types.h | 8 ++++++++
+>>>   include/linux/percpu-defs.h    | 2 +-
+>>>   2 files changed, 9 insertions(+), 1 deletion(-)
+>> Nathan,
+>>
+>> this is a prep for GCC build, so kinda in your domain.
+>> pls ack so we can take it via bpf-next.
+> Sure, this seems reasonable.
+>
+> Acked-by: Nathan Chancellor <nathan@kernel.org>
 
-TL;DR: Nits only: in the BTF ".inline" to ".extra" rename, the selftests still
-use the BTF_INLINE_SUFFIX macro name and a stale "foo.inline" comment.
+Alexei, gentle ping in case this slipped thru the cracks.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> index 3fde8598189f..76834fa31e18 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> @@ -11,7 +11,7 @@
->  #include <unistd.h>
->  
->  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
-> -#define BTF_INLINE_SUFFIX	".inline"
-> +#define BTF_INLINE_SUFFIX	".extra"
-
-This isn't a bug, but would it make sense to rename BTF_INLINE_SUFFIX to
-something like BTF_EXTRA_SUFFIX, now that its value is ".extra"?  The same
-macro in btf_inline.c has the same mismatch.
-
-In test_btf_inline_sysfs_all(), the comment still refers to the old suffix:
-
-	/* Skip ".", ".." and "foo.inline" */
-
-Should that say "foo.extra" so it matches the new suffix?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48853174598
---===============8030594893520995838==--
+Thx,
+-Vineet
