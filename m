@@ -1,73 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078823;
-	b=bxR5T1TbM31Qgoby0N8NxFbIb67/NUWkMbM4kP4gRdaQRLqlc4d/0xH3C7rsuridikHj
-	 8cHj8rc6Z6uMkGdxKuwkiSADPRfXubzMj6G6iq2XsLvy++9LFqryfk9rK8E/RIl3oS3or
-	 dZK256qEs741oF67xvqbW9VlTCUtBLn5KsvlJsDltrePu983TIDH2P+BAvWhPojAvAAD5
-	 mpIaeDwDWLOrOFUNK5SZz1lfcTXnJi3VnP74M4tXqto7Eoi8CCHRqKHdd5Sj69LZEm8Mj
-	 x2+JVkgfsL+GeD8rt8j5Xq3Dwd2KZKeDq0TLF2poY19v4bULVno6qX9pVbTTMi8ZJbQ==
+	t=1797088910;
+	b=TTr/WCpXM6mm+nXZChQKR+ngEqTA/UN/42mVv+pu8wB7+iIVr+CtK4q3NCd7jDXVz6pc
+	 vu2ntP58F4v5p/cUHVF1NypR/B3D3jaiCMPs/i0ZBgSMyFoMP5mVad4Mfxj6NCLWEK2Ha
+	 x/W00us9erts4a2zxL9znYSWqTXSge1tIUvcqTjinqbX+4BL9gJT/IVuHYF+7Jeh5TV0c
+	 lHAR7idMZKcVWEPi7AKQCp3O8DXbtJezX0xa/AtL+o/2XYVmgsfwX4x04x08cLYIMkS+b
+	 OehTDfIERWf1ujE3pcRXw6UVBCVsB05B3ZZpbLMV8xoVwvYC5guO9SpvYkH2eD99njQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078823;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eVQj18H+VSKqr/bj5E/9uC+SJIje9ppSrealRwe6/zA=;
-	b=sm3YpZu/kA31Me7VR9HrmYqmlhRcogXDU9FJt8Ov+5jgVbUzH3g3hXnjJP3dHtXC7Ls7
-	 9n534U+DcUX1+8TmqL7oEbUIEK9jrVA8HJXTKOP9CZuY4QWK3IlD2EysS7gEn4C1tVh7H
-	 9HdcPiT+5O9Z4A+2f0HcXCQkcyPP4qfe41X5HnzUtsyva5Om8Da1mBT0Qq+kDvY/cF+U8
-	 Mmym/DgfLo7qbHk5dhI4QpVCNp6fOEmGS1QPA0aq9L36fMrK+CWFPJr3baAao7G2+DfxQ
-	 CZYVaSM+l8gQKQGKh5axd6TEVbl7RnV+ptpN0JsRiw4XOlgMwZw7ceBFCYsAw2nf4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=04q3MV/yGPcJIWKXj7GmnL6WGBaqfz6UQUtDhzwXe84=;
+	b=zv9nAns6iIgKxtRUmuh8H8YPyko7UQmbF3Mfd4lQhK0VBO7aKJdZI7PBOnsk5LK4B+sS
+	 wiG3RWywmMZQ1HcGNgfMSlNRvVVlPgCamGrL9ttTOqd94fFn1iPauzn27Oz7Shr4Ut1YS
+	 2fPDaP/b7rWc6zBss+1NFbDsU2htLNb9dxZPXz8+PsUqVIUN7oLUcmQU7J0rg8PkQARxR
+	 AN6SRLq75gH/iv9uYUmf7cVOzZ94RKMeRQT0Y+7GRu9OXjzYFi9YeB/87neRrHjyCV2MH
+	 7prSf6jseViNQdvqMzuoA+Ec+xVdRkYnK/UQNtqKy1jwyyVwfaY4LwhNHuCWj4t6qEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lrfD1xe7;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbNiMGjf;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEE0606A31D;
-	Sat, 12 Dec 2026 12:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEE0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33740606A31A
+	for <linux-kbuild@vger.kernel.org>; Sat, 12 Dec 2026 15:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33740606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lrfD1xe7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797078820; bh=eVQj18H+VSKqr/bj5E/9uC+SJIje9ppSrealRwe6/zA=;
-	h=From:To:Cc:Subject:Date;
-	b=lrfD1xe7yNaaVCXtFfAkj5arFpPp6j2CAPkAtxuD3gXioW46hv0Zf/liDDiNRPNpv
-	 E0OEU+kgyHN0UHcGs/+ZhNPu34fXFMFIjvP5eFrlR1TricaIZwXrE9eLGF13TuvrPv
-	 wQAs9hXwuF+TRcVGZ63Y9XjPgL4oSmw9vlNjO43o=
-Received: from localhost.localdomain ([123.116.51.103])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 863AC0D1; Sat, 12 Dec 2026 20:33:35 +0800
-X-QQ-mid: xmsmtpt1797078815toa6c9x0l
-Message-ID: <tencent_E5D7A7FA7AF7B05D6FC183463F771E52BB07@qq.com>
-X-QQ-XMAILINFO: NX3IH4pixvQAkjcfVf+wIUQ8vcZhKAM6JdjGp9d25nr40D4DNtLnsTLSECDX+U
-	 cY0lNBvJKFXT6GREmJQXl1XXu/gRmPWDnSh/Dpkp5u/8SIqnae51Bni2KB0zb4ZKPammXeT0C+Ye
-	 rlA6eAKz143E+8kqXKWDe7btxbmrZDNIN0eM/+BManp2SyUCIANlqnWm2dLTozPwi6oTnilk/HLE
-	 LPIGsc7VfBIhoeU6pL5C9XBe6u1AaTNrWC+5mSjJeix7fUbweCAXlL1sNY/JsY1UvMl3AWN08ynX
-	 RlsRhvtJHSsXN13RDWrCGwcN/zhwD+6I7/gKdVNlXVPQ+eA7znU34RXsNhuxSJfkYPpt9VGx23kI
-	 nziIVck8immzRnbVQukFKmHP98ysbAHXZP/DQtNRTq5IjztOOyZNa696JYXv6d+JkJmVLgLXmuk5
-	 9Dla5V+stkXDYnm2ylbkMKnq9x6zTjhSq1C/XSevRAwsGCcB3aA3xSXSKDJxHbtwOOAUTkLNb6hI
-	 /VBoJWTgV2yoieXA0r/QY1AO6Kzoi/LImfxtDBgyv2H43f59bUsJre3XJtRnaW/8U4Lb4hGHuVQc
-	 +ASPVkZxXjvj1p+JER6AogwHzhlZAI3ydas6S9rhN5HTenyHEwa/lZYFriBTVfxBoMqjgGAbWHwk
-	 JBsS8ZMX0jRmYFUHSQNlzoLmRGIkWHQSS5qXwC9JQojgkXQAO65nwte4Yw4fjbRG8jqG0+hqje8/
-	 ORkmcw7mN7ZOHs8+cU1gIbAkm6FTEKz4dOg9m4OmdbQXeEXWKzDGIWl8VUKNZOD1y21LN1sDJwaR
-	 8kH4F4cg8mx0Fi/leOqMYfLga2+9A/VSheNAytMaEFcL9u1bkWCX9yVWHiTvTqpBKm0fmStcbgYW
-	 gF3kvzszWTAtbq6N+p4j5vygqSUTCn7LKqEX+Tef0ZkHzSSK69oFDU5eGRDIQ8zOr762N0PmTz2U
-	 mHcoclokJitWRN7Wk1EU4++26fTjlycGSVeKNNNfjLxSQGuoDl39h//0wFkwl733kij1VGZmOHDB
-	 7HOVuUadaS5lgMAneZH8opDiVjoX0awAcGxxDzXQ==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: liushuai <770722922@qq.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbNiMGjf
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce17beaecd3so659652a12.1
+        for <linux-kbuild@vger.kernel.org>; Sat, 12 Dec 2026 07:21:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797088909; x=1797693709; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=04q3MV/yGPcJIWKXj7GmnL6WGBaqfz6UQUtDhzwXe84=;
+        b=PbNiMGjfbbINyN6YNPVKdJH4A80jTDoeoi896dqftu3lRWMNHr9Szc0F2NiH0TebMp
+         IYMb/U9MS/9GXuxNhq6UX/81hm2iVq3YDziUkwRNyuwJG5m4NL/L3FRh6Hv13o/hCdCH
+         TExcbzXvrq4loQZ0yc5qB0calQg7wq69A9hgHtItWlGVv4++tchZNLYaJ8XB6B3aZ2ax
+         yjieTSyh5ycijF92DBBX+xx9xI4yGToZxHCPKti0pOY/pb7zcztGZWJLsVI2JPpztZkE
+         bXZUbRT4wfqp88ZUjK+LXzcotQ1v4ykLEg01B55bm57XrSNRyIxRpjHztAyjfrcmenSg
+         bgYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797088909; x=1797693709;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=04q3MV/yGPcJIWKXj7GmnL6WGBaqfz6UQUtDhzwXe84=;
+        b=1B5nzm4XyvGQsVPGkB7F4h7/SxA06FqkKKwKD5/uHDwvuFX/+i1x7VVkyyxGghqfw0
+         D7nGhFAtJChAn409LG+Mym7TeMBV1iuJFNe/7FKUECevPagGHeW0LCEsIKcZK5xE9vsQ
+         LIVeb35rxgTu1EyHcD90Wf7PmE/O+BAF86X8KLmVmoan82Ilc3UKgo5XAQ7+YC2qzw21
+         RYRUfl7pB0M6Jyih5YQOkeBGUty9RoaV1GCNNP1Qhx1JMbiqyrPcP2esXG1agcVaGSHC
+         ZoV4HLKOVmtJiQNsPfOyGo9Jj7CjcWMCb1wIwjSCsDgiIRgwwu4D50JR5mHgyFiwA32C
+         lE+A==
+X-Gm-Message-State: AB4q+uGIVhuSMXrKnH5HfzALTVDHmoHwyWccGvBxGzGz6FRvOAZ9Ntwy
+	hOz0DPfJtpZZIqYwnDICXVCAQeSt8d0oPlpENU7wEfN/hcfoo8Z7sWEssC4wrrCz7jTlXg==
+X-Gm-Gg: AZFdTZcJwseDLVbRP2bVMQWtjhnQJR9INPJUK67jAZBgf9X/QqiFrH64k8pjJZAVzTZ
+	pTEKaH880akASNR45QCDGMymhzhtLOs6/+AyS7tFrqNivE+XA9I1KMI+CMyhd9vzwpZXocEt7V2
+	ORdmYXIXa2+cBudGpDassqCA5LdzP447qHcWWJ3ApFFvvswFke8cQjcxfrzlmON0j1en5Am07pk
+	MYagDp/J7jIjQiptvZDOriib+VWNYGtTVj0eeDvIWyxQEFsyT1oBb4Ob2XjjSQagc09hn9KXt97
+	bsU+CNkRj/zqM4rSdTo0wo6ay87+4lexdXpShfIYvP6Pp3uK4Awi2legJWJCOaNGbD+ZQH0nyZl
+	x14zYurr9sRJEOVKdmY+b08n/GxD7YjAlUMRWzKnUO/CnH4QuMx4qS89hiDvyEq9djoDtZvgFJN
+	BwYWSqAGO1dN5ACRfKXIwG7CCXqxVZtyzuQhHW808hELR4ue8ZeNyIE6SCFfJPxssJ4peZ/A0Cb
+	fFKI4zI3d99Y9CONxxNds5REjoOVGnrtWkRrH395qw5nsawBav9aY9ppj6Z9cvHf5uP8iHilvcW
+	QPGUYNpOh7maOHUy1F7n49jrK8ZW0uYB70wquA==
+X-Received: by 2002:a05:6a00:330f:b0:8e0:8137:5277 with SMTP id d2e1a72fcca58-8e97e7926admr1542275b3a.0.1797088909451;
+        Sat, 12 Dec 2026 07:21:49 -0800 (PST)
+Received: from mac ([117.185.177.57])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea451737e0sm368323b3a.33.2026.12.12.07.21.47
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 07:21:48 -0800 (PST)
+From: mahuixin <enjoyyourlife615@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
 Cc: linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts: bloat-o-meter: read each input once in category mode
-Date: Sat, 12 Dec 2026 20:33:34 +0800
-X-OQ-MSGID: <20261212123334.37095-1-770722922@qq.com>
-X-Mailer: git-send-email 2.54.0
+Subject: [PATCH] kallsyms: sort only symbols that share an address
+Date: Sat, 12 Dec 2026 23:21:36 +0800
+Message-ID: <20261212152136.75961-1-enjoyyourlife615@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -77,106 +93,75 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With -c, each call to print_result() runs nm on both inputs. This
-repeats the same sort and parse for each of the three categories.
+sysmap_read() already sorts ELF symbols by address and name.
+Collecting symbols and pruning the table preserve that order, so
+sorting the entire table again repeats the address comparisons.
 
-Map each requested symbol type to its destination dictionary before
-reading nm output. Keep the dictionaries separate so normalized names
-can occur in more than one category. Release them as each report is
-printed. Combined reports still accumulate all selected types together.
+Sort each group of symbols with the same address instead. Keep the
+existing weak symbol, linker-provided symbol, leading underscore and
+input order tie breakers within each group.
 
-Compared all four modes against the original on two arm64 vmlinux
-builds and synthetic symbol tables. Output matched byte for byte.
-The -c invocation count dropped from six to two. Across eight runs
-on the small kernel builds the median fell from 103 ms to 64 ms.
+On an arm64 vmlinux in an Alpine Linux container, qsort comparator
+calls fell from 32,361 to 299. Across 40 paired runs, the median CPU
+time of the second sort, including the scan for equal addresses, fell
+from 234 us to 36 us (368 us to 71 us with --all-symbols). The 60-pair
+measurements of the whole kallsyms invocation showed no clear change
+in wall time.
 
-OpenAI Codex assisted with identifying the issue, preparing the patch
-and testing it.
+An arm64 Image build and relink produced byte-identical System.map,
+vmlinux and Image. The host tool also produced identical output on
+the same vmlinux, an ELF with symbol aliases, and an empty input,
+including map-only, binary output and combined output modes.
 
-Signed-off-by: liushuai <770722922@qq.com>
+Codex assisted in identifying the redundant sort, producing the
+change, and writing and running the comparison tests.
+
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
 ---
- scripts/bloat-o-meter | 37 ++++++++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ scripts/kallsyms.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/scripts/bloat-o-meter b/scripts/bloat-o-meter
-index 5868a8b11..bffd44780 100755
---- a/scripts/bloat-o-meter
-+++ b/scripts/bloat-o-meter
-@@ -25,8 +25,9 @@ args = parser.parse_args()
+diff --git a/scripts/kallsyms.c b/scripts/kallsyms.c
+index ecb444078..bcb97c09a 100644
+--- a/scripts/kallsyms.c
++++ b/scripts/kallsyms.c
+@@ -789,12 +789,6 @@ static int compare_symbols(const void *a, const void *b)
+ 	const struct sym_entry *sb = *(const struct sym_entry **)b;
+ 	int wa, wb;
  
- re_NUMBER = re.compile(r'\.[0-9]+')
+-	/* sort by address first */
+-	if (sa->addr > sb->addr)
+-		return 1;
+-	if (sa->addr < sb->addr)
+-		return -1;
+-
+ 	/* sort by "weakness" type */
+ 	wa = (sa->sym[0] == 'w') || (sa->sym[0] == 'W');
+ 	wb = (sb->sym[0] == 'w') || (sb->sym[0] == 'W');
+@@ -819,7 +813,18 @@ static int compare_symbols(const void *a, const void *b)
  
--def getsizes(file, format):
--    sym = {}
-+def getsizes(file, groups):
-+    sizes = {label: {} for label, types in groups}
-+    by_type = {t: sizes[label] for label, types in groups for t in types}
-     nm = "nm"
-     if args.prefix:
-         nm = "{}nm".format(args.prefix)
-@@ -36,7 +37,8 @@ def getsizes(file, format):
-             if line.startswith("\n") or ":" in line:
-                 continue
-             size, type, name = line.split()
--            if type in format:
-+            sym = by_type.get(type)
-+            if sym is not None:
-                 # strip generated symbols
-                 if name.startswith("__mod_"): continue
-                 if name.startswith("__se_sys"): continue
-@@ -49,11 +51,9 @@ def getsizes(file, format):
-                 # statics and some other optimizations adds random .NUMBER
-                 name = re_NUMBER.sub('', name)
-                 sym[name] = sym.get(name, 0) + int(size, 16)
--    return sym
-+    return sizes
- 
--def calc(oldfile, newfile, format):
--    old = getsizes(oldfile, format)
--    new = getsizes(newfile, format)
-+def calc(old, new):
-     grow, shrink, add, remove, up, down = 0, 0, 0, 0, 0, 0
-     delta, common = [], {}
-     otot, ntot = 0, 0
-@@ -83,11 +83,11 @@ def calc(oldfile, newfile, format):
-         delta.append((d, name))
- 
-     delta.sort(reverse=True)
--    return grow, shrink, add, remove, up, down, delta, old, new, otot, ntot
-+    return grow, shrink, add, remove, up, down, delta, otot, ntot
- 
--def print_result(symboltype, symbolformat):
--    grow, shrink, add, remove, up, down, delta, old, new, otot, ntot = \
--    calc(args.file_old, args.file_new, symbolformat)
-+def print_result(symboltype, old, new):
-+    grow, shrink, add, remove, up, down, delta, otot, ntot = \
-+        calc(old, new)
- 
-     print("add/remove: %s/%s grow/shrink: %s/%s up/down: %s/%s (%s)" % \
-           (add, remove, grow, shrink, up, -down, up-down))
-@@ -102,12 +102,15 @@ def print_result(symboltype, symbolformat):
-     print("Total: Before=%d, After=%d, chg %+.2f%%" % (otot, ntot, percent))
- 
- if args.c:
--    print_result("Function", "tTwW")
--    print_result("Data", "dDbBvV")
--    print_result("RO Data", "rR")
-+    groups = [("Function", "tTwW"), ("Data", "dDbBvV"), ("RO Data", "rR")]
- elif args.d:
--    print_result("Data", "dDbBrRvV")
-+    groups = [("Data", "dDbBrRvV")]
- elif args.t:
--    print_result("Function", "tTwW")
-+    groups = [("Function", "tTwW")]
- else:
--    print_result("Function", "tTdDbBrRvVwW")
-+    groups = [("Function", "tTdDbBrRvVwW")]
+ static void sort_symbols(void)
+ {
+-	qsort(table, table_cnt, sizeof(table[0]), compare_symbols);
++	unsigned int start, end;
 +
-+old = getsizes(args.file_old, groups)
-+new = getsizes(args.file_new, groups)
-+for label, types in groups:
-+    print_result(label, old.pop(label), new.pop(label))
++	/* sysmap_read() supplies symbols in address order. Sort aliases. */
++	for (start = 0; start < table_cnt; start = end) {
++		end = start + 1;
++		while (end < table_cnt && table[end]->addr == table[start]->addr)
++			end++;
++
++		if (end - start > 1)
++			qsort(table + start, end - start, sizeof(table[0]),
++			      compare_symbols);
++	}
+ }
+ 
+ int main(int argc, char **argv)
+
+base-commit: 1fe824029e30e5192eeeee71c4259ad2d8d64b00
+-- 
+2.50.1 (Apple Git-155)
 
