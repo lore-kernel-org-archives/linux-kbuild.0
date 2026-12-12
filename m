@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098854;
-	b=S0yTNSOlrnb7NBflvvZ5rFLyu22/jzeLXsd43MwvPhTMxHG/JaNe1h7nqK2Q3pbJd2DY
-	 MYlNShSaOrXpi6fQtpufKYJqhfdTZG5USDR4811gSbvBGMXEfgfj5thzmdkF6qehv6i+W
-	 YPAQAyvg7RqqcAtWMybr5rhXlZZh04YhUHmSk4qw/6mfGVYC6XO4sednrjO01C1vTewua
-	 UfE4vbhjH23T36B82GavBAZg7YSCb2bqnrKSSs7Jrx9Tde3vtz/DJSPVBN9vn58cgrYur
-	 NL4m87HnovzGErdr9ROGhe2BW6UpSZ3OGExuLWX1ASrhCGlZU1oIO5gX/mK5Y3AiAPg==
+	t=1797108119;
+	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
+	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
+	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
+	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
+	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098854;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pDpsfZgbDx+AVvMelLJpPaugiXgTqJP/Dzxt4TKXkuI=;
-	b=pHGDt3QiaLh9sCm1vmK/7TSnCva0UkG7CaUkrfhrta8nDXk5DI49T7Cg1c2o4bsfrOnf
-	 iNvLOWHqSk2O6IKlTSylJBVSpLSeuKqzLANbaD3gdwJNBas/NkdZUm6F3u3pGw7aEq5yV
-	 JSUjFcErv7+ApXfoJPitiv71SQp46E4g3prQ+S4rYpvWBE7Sw6zPSq3uXewwQ9xRBtou/
-	 poNEfcS9PWKzjC6+j44lk2Wu/s9rod4k/H/BwzxYEt5U0zCBBxcOe4usb8IDok7h4ebbD
-	 Zr+SY4OpjkUkwsZqQ40Phnuexuw8zw2o5+AN2BZEiOuMNnrsa9Rbywn6K822O9u/90w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
+	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
+	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
+	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
+	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
+	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pOqazK5R;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BB5606A31A;
-	Sat, 12 Dec 2026 18:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pOqazK5R
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=pDpsfZgbDx+AVvMelLJpPaugiXgTqJP/Dzxt4TKXkuI=; b=pOqazK5Rcru9WQfBlVbBESiu6A
-	eb7nj4sOfz0PHgQZZ/fvF0FdY5aXmMQB7I/Trjn3zdUQ08YDvnMPjoAbs8GPoA9xSvN1yyOwBLZXz
-	8phcgSRbbnRWeD62uMALjxJE/6anV+JH0ikQZYiI+7QqoJ4htb5eAuHSiGGq+l7Opz2TXPYhT89Kg
-	c3ezQ0oEt7WLFlJQ6lRunBxcSfRydh+9rN2N1qr00fcgCC5phj3OP/uruZ0VMSCqL8U/4c+xkxImV
-	TeIyy0NZ0MGYVE5WdIZSae8/SDJTuBaLkSex6/0pqUbFXzsaup57X/JzXJ0wyXFUjKBlxJlsd37vr
-	jpCayjhg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRVG-00000003ODY-3rbx;
-	Sat, 12 Dec 2026 18:07:26 +0000
-Message-ID: <c7888bdc-5470-4517-9abf-968767d6fd66@infradead.org>
-Date: Sat, 12 Dec 2026 10:07:26 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797108118;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
+	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
+	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
+	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
+	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
+	 guWefd991fm7g==
+Date: Sat, 12 Dec 2026 21:41:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <ax2xcUEG8504_-T1@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -58,136 +102,98 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
- (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
-To: Christoph Hellwig <hch@lst.de>, kernel test robot <lkp@intel.com>
-Cc: Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev,
- linux-kernel@vger.kernel.org, Anna Schumaker
- <anna.schumaker@hammerspace.com>, linux-kbuild@vger.kernel.org,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>
-References: <20261207171941.O8nx8vgR-lkp@intel.com>
- <20261211161348.GA26527@lst.de>
- <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
-Content-Language: en-US
-In-Reply-To: <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 
 
+--jhL2h6T8ts/zYF9n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 1:30 PM, Randy Dunlap wrote:
-> 
-> 
-> On 12/11/26 8:13 AM, Christoph Hellwig wrote:
->> I have no idea what this even means.  Adding the kbuild list and the
->> xtensa maintainers to see if someone understand the warning.
->>
->> On Mon, Dec 07, 2026 at 05:23:08PM +0100, kernel test robot wrote:
->>> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
->>> head:   292ac9b693fa0ccb541abb54c60a8507507ce364
->>> commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
->>> date:   9 weeks ago
->>> config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
->>> compiler: xtensa-linux-gcc (GCC) 15.3.0
->>> sparse: v0.6.5-rc1-94-g0d159c10
->>> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
->>>
->>> If you fix the issue in a separate patch/commit (i.e. not just a new version of
->>> the same patch/commit), kindly add following tags
->>> | Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
->>> | Reported-by: kernel test robot <lkp@intel.com>
->>> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
->>>
->>> All warnings (new ones prefixed by >>, old ones prefixed by <<):
->>>
->>>>> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> The ".inline" BTF may soon contain more data than just inline function
+> call sites. To reflect this, adjust the component naming to use "extra"
+> rather than "inline". This means:
+>=20
+>  * The ELF section becomes .BTF.extra
+>  * The kernel module name becomes btf_vmlinux_extra
+>  * The sysfs file suffix becomes .extra
+>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
+>=20
+> In addition to these global renames, adjust local variable names and
+> comments to refer to "extra" BTF rather than "inline" where appropriate.
+> There are no intended changes to the BTF itself. This is just a rename.
+>=20
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
+>=20
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> ---
+>=20
+> Hi Alexei, Andri, Alan,
+>=20
+> Although the discussion on the BTF global variable approach [1] is
+> ongoing, it seems like there is concensus that .BTF.inline should have a
+> more broad name like ".BTF.extras", and that this should happen soon --
+> before tools begin consuming it. This patch does that rename.
+>=20
 
-This issue only happens on ARCH=xtensa and does not happen if the "__ro_after_init"
-is removed in kernel/kheaders.c:
+[...]
+> diff --git a/.gitignore b/.gitignore
+> index f3efefe2db77a..0f76aae80596e 100644
+> --- a/.gitignore
+> +++ b/.gitignore
+> @@ -73,7 +73,7 @@ modules.order
+>  /vmlinux.symvers
+>  /vmlinux.thinlto-index
+>  /vmlinux.unstripped
+> -/vmlinux.BTF.inline
+> +/vmlinux.BTF.extra
+>  /vmlinux-gdb.py
+>  /vmlinuz
+>  /System.map
+> diff --git a/Makefile b/Makefile
+> index f60562fdd64b3..50653a3655bd9 100644
+> --- a/Makefile
+> +++ b/Makefile
+> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
+>  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
+>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
+>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
+> -	       vmlinux.BTF.inline \
+> +	       vmlinux.BTF.extra \
 
-static struct bin_attribute kheaders_attr __ro_after_init =
-	__BIN_ATTR_SIMPLE_RO(kheaders.tar.xz, 0444);
+iff this renaming will take place after v7.4, please keep the old entry
+in .gitignore and add a line for vmlinux.BTF.inline to
+scripts/remove-stale-files.
 
-I *guess* that it has something to do with xtensa's vmlinux.lds.S and how it
-dynamically creates one.
+Thanks.
 
-It would be helpful if the XTENSA maintainers could jump in here with
-some ideas.
+--=20
+Nicolas
 
+--jhL2h6T8ts/zYF9n
+Content-Type: application/pgp-signature; name="signature.asc"
 
->>> WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+-----BEGIN PGP SIGNATURE-----
 
-At the end of the function trace_define_generic_fields(), objdump lists this:
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
+EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
+eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
+TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
+056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
+PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
+LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
+7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
+wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
+bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
+t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
+m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
+=DP83
+-----END PGP SIGNATURE-----
 
-repo/linux/XTNS/../kernel/trace/trace_events.c:211
-}
- 188:	0c08                	movi.n	a8, 0
- 18a:	0c0a                	movi.n	a10, 0
- 18c:	0c0b                	movi.n	a11, 0
- 18e:	0c0c                	movi.n	a12, 0
- 190:	0c0d                	movi.n	a13, 0
- 192:	0c0e                	movi.n	a14, 0
- 194:	0c0f                	movi.n	a15, 0
- 196:	1df0                	retw.n
- 198:	00000000          	
-			198: R_XTENSA_32	.init.data
-
-It looks to me like having a 0 value after the return is marked as
-data and it points to .init.data offset 0 = initcall_level_names.
-
-I don't know what to do about this.
-AFAIK this section mismatch only shows up on ARCH=xtensa.
-
->>> WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
-> 
-> I can reproduce these section mismatch warnings.
-> 
-> I'm looking into the first (weird) one.
-> The second one (concerning trace) has been around for a long time.
-> 
-> For the third one:
-> pnfs_unregister_blocklayout() should not be marked __exit.
-> 
-> 
-> Also, the stubs for
-> static int __init pnfs_register_blocklayout(void)
-> {
-> 	return 0;
-> }
-> 
-> static void pnfs_unregister_blocklayout(void)
-> {}
-> static int __init pnfs_register_scsilayout(void)
-> {
-> 	return 0;
-> }
-> 
-> static void __exit pnfs_unregister_scsilayout(void)
-> {}
-> 
-> could be static inline functions... optional.
-> 
-> 
-
-I see some other section issues on ARCH=xtensa on some builds
-(using gcc 16.2.0-nolibc from kernel.org crosstools). E.g.:
-
-`.exit.text' referenced in section `.init.literal' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
-`.exit.text' referenced in section `.init.text' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
-`.exit.text' referenced in section `__jump_table' of fs/ceph/super.o: defined in discarded section `.exit.text' of fs/ceph/super.o
-`.exit.text' referenced in section `__jump_table' of fs/ceph/super.o: defined in discarded section `.exit.text' of fs/ceph/super.o
-`.exit.text' referenced in section `__jump_table' of drivers/target/target_core_configfs.o: defined in discarded section `.exit.text' of drivers/target/target_core_configfs.o
-`.exit.text' referenced in section `__jump_table' of drivers/target/target_core_configfs.o: defined in discarded section `.exit.text' of drivers/target/target_core_configfs.o
-arch/xtensa/kernel/entry.o: in function `fast_syscall_spill_registers':
-/work/lnx/repo/linux-next/XTNS/../arch/xtensa/kernel/entry.S:1436:(.exception.text+0x233): dangerous relocation: windowed longcall crosses 1GB boundary; return may fail: make_task_dead
-`.exit.text' referenced in section `__jump_table' of drivers/net/can/dummy_can.o: defined in discarded section `.exit.text' of drivers/net/can/dummy_can.o
-`.exit.text' referenced in section `__jump_table' of drivers/net/can/dummy_can.o: defined in discarded section `.exit.text' of drivers/net/can/dummy_can.o
-`.exit.text' referenced in section `__jump_table' of net/ceph/ceph_common.o: defined in discarded section `.exit.text' of net/ceph/ceph_common.o
-`.exit.text' referenced in section `__jump_table' of net/ceph/ceph_common.o: defined in discarded section `.exit.text' of net/ceph/ceph_common.o
-
-
--- 
-~Randy
-
+--jhL2h6T8ts/zYF9n--
