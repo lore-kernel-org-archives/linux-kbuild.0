@@ -1,114 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053264;
-	b=tNa0Vd9eXmkE43JF3PpMJPQq7hteJMduuyDm02PB2cfTjOli0HKrvnbgAS3L9of5H8sb
-	 CYGmaE4KoIUfYCzOuYtIQ/jvwJ9qeAA5JZM+Gv4MVOQFXVJebFwwGSDq4lLiS12PwCrQL
-	 H+qM+XH2LskPrHDVXgCGjPvsvizBsDBGRNR7luR0KGzJb6JVGdfwgpuXO7kSygzPRcbkQ
-	 5mRkyiJkK4+3tumYXYrPjzS8L0Rdc9im69bg7y3+W4Fl7YlAaABR+Zz9eIntFMuwoBdsb
-	 uS4neDGqGBmgnleV4hsGc1lrshZ8bj9cOGdC7geqf9d/OBULUEMlS29bjrhje+0hbiA==
+	t=1797072526;
+	b=BKyUIcdhYVW8P0ucS26DVIRwcQSRiaRF2dQJxeI9s+u7S05pt5cB8K1eO87PoZ2XHFsX
+	 /3z3acZQBrvY9wEGCQjXHIm25K2/1619tzkglMkBULv5icVffs7gcg1W82a2pGoEXZiLC
+	 8zHYmoBZARtHo03tQAyoDdCdimFcVG6qQeT6XYix0Tvh4tkYk8J9M2LtRE02U554d4/Ou
+	 2Pa5K9rKV4GSVXGQQIieWsDD+aRQn892G5CiEr0r2mXOSaoi9wZLOvjzsqhaKP47PDjrT
+	 tF0VPXIHmSE3uefbAf1260/96vCGy28ldiXk0CVzU2c67GuMVp4SrsZyE0Q90Lhrl+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
-	b=JrhSC10Z6U5YSOe0YNgsE6GNBTr/RKY0HOOsoDXuqIUeXXAONLtVf/5T+bcjRO0MB5qz
-	 wp3ZXL9PmjvKxtm9e8YvFXYzJR1l782UbUas0FRYtxj3eRtRokkfwNAUrsrm+eDDPGB0F
-	 8OPuyHXvhf+W3ne4c+nRs/Xz14NeNF6/E7bZkSnmilNbZIQbHmJF9RTfZnQdAHPb975Gj
-	 v4fNRLyNqTO6McdnS62hx3OYCP6NNa/R9oiSaBlca6+eVCR0LKpmgErrtTBUjz/Xw26Vx
-	 OwGM0mpoIlwjQvc/AOsCkc1hnSMVV9w7uI0q1R6aU0CXpVyTd89eNi/GBBpFbH4xLjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072526;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cWRZ9+Wb1lLBMJlg2hCw9QGcMuwKJLd3vCobqwrDzWo=;
+	b=nVwj8kImnGkkc6GamJouUrjF2M4VqmYVnBR6qrcjbozOmIZDwtnUTwFk3Hc0v2C1MfCh
+	 iO7aVWmDl/YefTYotyv3D1LuFcc6WxaypgqoTp9ReCoAnOUeLGhEMqWp4cskTecjAxKQL
+	 dwHst1wbbcrXStzNSEHaCHvELKWnBw74kLNiY0ela/6aT2W0q5DjQ5C2x8wi1d3XLOmCw
+	 JyiKrDKbzYQBQzNvRAgoIEBxqw61mSU4xMonmS24mZoIg3gTjVVBARUEjFrl3nMYwW7dc
+	 y3bb34lmX6gt9XRLpiGpEQRiJdqzgvlzqu99dptbG2Jp5w8j2od26tzUyZPJ9qQWa+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb9oEZCz;
-	arc=none smtp.remote-ip=209.85.222.45
-Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RCoti1FY;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D49606A32C
-	for <linux-kbuild@vger.kernel.org>; Sat, 12 Dec 2026 05:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36D49606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285A1606A31A;
+	Sat, 12 Dec 2026 10:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb9oEZCz
-Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso1073849241.3
-        for <linux-kbuild@vger.kernel.org>; Fri, 11 Dec 2026 21:27:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797053263; x=1797658063; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
-        b=Bb9oEZCzCeeGW4clIevc/mUBb+0HgnQDzj9t3EwtLqM73vpohP2LJcetCp91n+1BXi
-         7hMhXzCy4TKmhW38YzIHGUMmfXRO70HBbe/clHA8Dt7bKD3upay9oNO9NVvJbA2ikwX6
-         OLv1N3inJS8bE02c1GUihBfJhjnEuaNuJXR8nrZ2KPzRIbK/kUuEhpqxA+mOZNZrTYpJ
-         Kei2V0hGq5rujpsdSZOj82JrpBtOAfofy5zmFXLoVPTEpykDGCxUKjc1xmyBB8mmuPX/
-         UcfhG2mZZQcssiKCg0pW1foV9RkKxCsuhMcw0XoeFfLiMze1javIsl0pXI4ThLUlEnIc
-         w1tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797053263; x=1797658063;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
-        b=Oh68/PhwbVu3aRJOdsu6VSdeoSORkpmNJlddxZAj5lJwcIM7iEGJhkocelug+bxVjR
-         omf8AnBT/jrDnacsgfnk711xH/7DpJQhdf9WCXo4SEwOihr0AhZe//SCarsMrVS5R4VN
-         q7Mz52i1LGiJAF3H4t+yp9GH8V8Zqn+3tOA4CQ2Mg9MNnQjJNZ4T+Xa+LHO3toYfoLhE
-         eXK5ugYn3gNazkipQfjeIHANj6LtcZ7HBrxw5nQtmjyv7hrQM2HBa6ETCLPVZtRiKgLM
-         L8lK4dNsgNQg90sKfV7TvaRe/59PcZqKpGyyiSCcBFfXTqsLK+DV0thX/v62rGnrJSD0
-         cB6g==
-X-Forwarded-Encrypted: i=1; AL+hErFMQeA/T2JcDYrFKM0BJ7xIywVuqQDMNNwwZyfhaiyMuPyV5UgX3w02WV4tBam8KskXv6KK5uh/TvH56BA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtgUdT9fe+N/NttXTJHM1tPVtMXivs1vcxhjR+2lfCll1OkHij
-	3F/nN8hwbh+qNmdHm0EtkGPMV9ZWFhe+inhsJA/KDQH6KislpYtUPx49
-X-Gm-Gg: AZFdTZdwkxBfFehsF99LgdKjo9a1/A65UxzeKPVmDuPlsuuqrrvCBKKOXrau5/tdJj6
-	xWgMQS9RCho+B++nlkS8uZusDws0IQGZosZukbrH2niW+IwQKPEREPmAhCXsZCjrN4NzoD1AhV2
-	0Zep/AdJXFObpYjQjF4H21G2/TCO8/CEGkVYUCHFDBqmLyY4KjuXl3qXDAJK1QmHSQVtJlwR077
-	FsPHk4RHFXLKw23/ex3zKvIeBrtL9OCu0VNqIYgYQzVklQAQc8sljG6ZsHt1WsC2hKwyfWGmuyQ
-	2g6guuQ7JjE7ZGxRkYKSGxbJZ9yE/q6o/HOX4/pcEzjnzMDuISjG5DkkPvdc5HDQLqvQ6+YAm/+
-	hW3hirMpvYHyfV/1d9ikP/1XhCRJ2v7sysjNLocZKut+L2/FV/PVY46HQjNKr6XQi5cUWLAnI6S
-	v+oE9Zp5LLpEGTkp8FbQ4YgOQ5K5WMf/Nxnsl6tVQ+loBgiCtrtnYB6r/H6ws67382+UfgCIAJU
-	8ACDTh4fKcywdMXz5TEbUwgqfnGR8iN7/CE3sLMdIZYYxbeuOx2gRUxeP6Dezc4vNj6rwiO+F9E
-	EtdalBiiv5ELA8SoAvYw0HgGUN8HE+Hp1PphSLiCIMm32BxO1IT9wq3pR9sGWvvmSnRDL5Ij9d6
-	6rINYLQ+JEMEiRU8dLxYsQc2wdjpFUOpY2w==
-X-Received: by 2002:a05:6102:c13:b0:7cc:2712:caf2 with SMTP id ada2fe7eead31-7db8e17bc10mr88975137.23.1797053262967;
-        Fri, 11 Dec 2026 21:27:42 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db72d5b1adsm1837449137.4.2026.12.11.21.27.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 21:27:41 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 21:27:39 -0800
-Message-Id: <DNII7QHCS1SP.3BDHHU8GJL9WX@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-arch@vger.kernel.org>,
- <linux-debuggers@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-kbuild@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-modules@vger.kernel.org>, "Aaron
- Tomlin" <atomlin@atomlin.com>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
- "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel Gomez"
- <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen" <samitolvanen@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Tony Ambardar" <tony.ambardar@gmail.com>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
- module BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, "Andrii Nakryiko"
- <andrii.nakryiko@gmail.com>
-In-Reply-To: <875wwz4oxu.fsf@oracle.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com> <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com> <875wwz4oxu.fsf@oracle.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RCoti1FY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797072521; bh=cWRZ9+Wb1lLBMJlg2hCw9QGcMuwKJLd3vCobqwrDzWo=;
+	h=From:To:Cc:Subject:Date;
+	b=RCoti1FYCexFE0YfVsehaFQKlrlBB8oUP9NvUJAseKAjrlZMd3THSb2bO5eIj68Ny
+	 O6XY1UMCyzC+MUorlikH5SChnvDsR6SFT5MfYbMMVOhem7glQPvWTmt/su7et6/oED
+	 wdpxrNE/2ZFCbvNO5Z1zQOtlzthJAGr4akRASRRY=
+Received: from localhost.localdomain ([123.116.51.103])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id B14A18DC; Sat, 12 Dec 2026 18:44:20 +0800
+X-QQ-mid: xmsmtpt1797072260tqm0r553o
+Message-ID: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
+X-QQ-XMAILINFO: MfXGqYrvPcUteRn3RByuq387WTuZH/SmWVUzjERhCE/oa/w8dcCDEd8J7+9XpN
+	 vWoxl14C/omTlnFc8AdPBtGLT9KGhK2DRf2Sn7QgzXczbIJtQLDjz8skHCLmxL8R7RTE4prod7N9
+	 7OABn6qV3cu5kAx/D/77/EZ+dkuLnNv0sS1eAlkZqGsf7bMgDhi1qsnbd4kYVTAW5OjWsR1RGO7k
+	 KsaTKbbPkBgITPpbo6F2lDNQhMPZuHzokDO9AO3LjkIyZjE+GbEYHVqKaQaHBMclEf2tNzS+hmDK
+	 h3EuGjsL4DsD7utJ3NdzK0zkigYO3P1uwhJZEKT92CCO3lw7wKhp6G9r4AY/r8ISMZl0LiqdYMMQ
+	 vQeXzxO4OV8VPgjWuyKNpN07IzMhU8w7W2zSVVYEDxClVNxYWckzB1MHsU9kOA+C6RK5fyvZVWZj
+	 COg2pqxIWi5QmEfYxCXm9SGPJvGuyOZ41/dE1Kf3Cf7L+unZPzkrQCKSkbpc61tv4LDmqv9L/TCF
+	 9zuNKFapvwSBlJtscof01khg80Gen6rd5QMpXp+ZkpkmlbzdDWZtCGBZ6FdKTvOZAjzSSTKweyjN
+	 FmFBa+pm0DkEzihLhKtbL1ZFaZRDWG4z+Sf6oXinSV12rp/JOMrf8HOIoi+fZipxEbN9BhfOOGH2
+	 g+Yv4tnYeKVa7ZB+qklk2ZBuGKwPFk7YvVG66+LmFBPs/o25NVYsYL17efAPQ+5osBhJ6Ol+eafU
+	 jlnwlgTy+7+3rYyKnPHBEu/nSMUbLZ7UO7VMZLPJfctD4h1Tk73gsqQfqGGr+8zWXTLHhaUgMPzF
+	 nViKJCMyPJSRtDhlN4MZrKrN5kQsRTzZaA6uFrgX4q7pIYlw1eKYEYYPp/WqywDHiMXqM9CwgmW5
+	 6ZP32YVA/pWlX3tTgMze7jIgWFZK/274Os2BRGOiYQ6g2mPbKL4GfXjd7v++pRCf12xKvEKV3F4A
+	 /83C1az0yXF3qEO2cvVb903aiuv6Yca85DdApJiaL+Kzi5QEqbzIdIwqV3PZdM4kXqoKXyBo/wVI
+	 ZdOW8BanNk0ozLCGdmvEPEW7wd90HZXdY7u5tNMW4TiBRCnaWQ
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: liushuai <770722922@qq.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scripts: diffconfig: return failure on input and argument errors
+Date: Sat, 12 Dec 2026 18:44:18 +0800
+X-OQ-MSGID: <20261212104418.30655-1-770722922@qq.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -118,17 +77,78 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:06 AM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
-> This was my approach last year. At the time, the concensus[1]
-> seemed to be that adding global variables to the core BTF would
-> be too large for some consumers, and the extra ".ko" approach was
-> brought up to solve that.
+When diffconfig cannot read a config file, it prints an error and
+calls usage(), which exits with status 0. A caller checking the exit
+status cannot tell whether the comparison ran. Passing the wrong
+number of arguments has the same problem.
 
-> If the concensus has shifted, and we think it belongs in core (with the
-> option for embedded use cases, e.g. Openwrt, to disable), then I'm even
-> happier with that. (Ccing Tony from that discussion since he had chimed
-> in regarding Openwrt).
+Report file errors on stderr and exit with status 1. Use status 2 for
+an invalid argument count and send the usage text to stderr in that
+case. Keep explicit help and successful comparisons at status 0.
 
-I'd go with base btf.
-keep the kconfig default n. Then nothing changes for Openwrt.
+OpenAI Codex identified the issue, drafted the change and commit
+message, and ran the local tests.
+
+Fixes: 6bf2e84b8ceb ("diffconfig: Gracefully exit if the default config files are not present")
+Signed-off-by: liushuai <770722922@qq.com>
+---
+Tested on macOS with Python 3. Checked missing files, a directory
+as input, an invalid argument count, help, default input files and
+explicit file pairs. Normal and merge output matched the original.
+
+ scripts/diffconfig | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/scripts/diffconfig b/scripts/diffconfig
+index 43f0f3d27..b2531e4db 100755
+--- a/scripts/diffconfig
++++ b/scripts/diffconfig
+@@ -10,7 +10,7 @@
+ 
+ import sys, os
+ 
+-def usage():
++def usage(status=0):
+     print("""Usage: diffconfig [-h] [-m] [<config1> <config2>]
+ 
+ Diffconfig is a simple utility for comparing two .config files.
+@@ -33,8 +33,8 @@ Example usage:
+  EXT2_FS  y -> n
+  LOG_BUF_SHIFT  14 -> 16
+  PRINTK_TIME  n -> y
+-""")
+-    sys.exit(0)
++""", file=sys.stderr if status else sys.stdout)
++    sys.exit(status)
+ 
+ # returns a dictionary of name/value pairs for config items in the file
+ def readconfig(config_file):
+@@ -79,8 +79,9 @@ def show_diff():
+ 
+     argc = len(sys.argv)
+     if not (argc==1 or argc == 3):
+-        print("Error: incorrect number of arguments or unrecognized option")
+-        usage()
++        print("Error: incorrect number of arguments or unrecognized option",
++              file=sys.stderr)
++        usage(2)
+ 
+     if argc == 1:
+         # if no filenames given, assume .config and .config.old
+@@ -96,10 +97,8 @@ def show_diff():
+     try:
+         a = readconfig(open(configa_filename))
+         b = readconfig(open(configb_filename))
+-    except (IOError):
+-        e = sys.exc_info()[1]
+-        print("I/O error[%s]: %s\n" % (e.args[0],e.args[1]))
+-        usage()
++    except OSError as e:
++        sys.exit(str(e))
+ 
+     # print items in a but not b (accumulate, sort and print)
+     old = []
+
