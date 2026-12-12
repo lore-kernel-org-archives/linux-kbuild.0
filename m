@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072526;
-	b=BKyUIcdhYVW8P0ucS26DVIRwcQSRiaRF2dQJxeI9s+u7S05pt5cB8K1eO87PoZ2XHFsX
-	 /3z3acZQBrvY9wEGCQjXHIm25K2/1619tzkglMkBULv5icVffs7gcg1W82a2pGoEXZiLC
-	 8zHYmoBZARtHo03tQAyoDdCdimFcVG6qQeT6XYix0Tvh4tkYk8J9M2LtRE02U554d4/Ou
-	 2Pa5K9rKV4GSVXGQQIieWsDD+aRQn892G5CiEr0r2mXOSaoi9wZLOvjzsqhaKP47PDjrT
-	 tF0VPXIHmSE3uefbAf1260/96vCGy28ldiXk0CVzU2c67GuMVp4SrsZyE0Q90Lhrl+A==
+	t=1797072541;
+	b=rNjTfO2ZDePBLb65MUpdBRvTh9iYSXZbuhUHgvSCFAjXiQx4UiOb4n3GJB928PdoDiZ0
+	 UGryKtv/0ZvI7+8kD4P7PadU0zQkcHrqKh6xqqPz5x6tr6VFBPyVTp5Nt9Px7zPgRZRxP
+	 D1moVW2dYOQqfH4eUUhkF9eESaS3066CKDl18/2BM3H65TJHWfHUnp06XVPO/BRpMGpuO
+	 kszpZu2yN1RwXSuyYzDneV5ld9GtOUbo3gD9W9oku+Bf6YTK43Q0khY6f0+lE20iOPnOM
+	 DBVBUWgrBtdaHh5sm7vQWjaTmWgkBsNi4XzDL5ZuZ9A2jAggY1nJ5haAD0Sr+TzcB2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072541;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cWRZ9+Wb1lLBMJlg2hCw9QGcMuwKJLd3vCobqwrDzWo=;
-	b=nVwj8kImnGkkc6GamJouUrjF2M4VqmYVnBR6qrcjbozOmIZDwtnUTwFk3Hc0v2C1MfCh
-	 iO7aVWmDl/YefTYotyv3D1LuFcc6WxaypgqoTp9ReCoAnOUeLGhEMqWp4cskTecjAxKQL
-	 dwHst1wbbcrXStzNSEHaCHvELKWnBw74kLNiY0ela/6aT2W0q5DjQ5C2x8wi1d3XLOmCw
-	 JyiKrDKbzYQBQzNvRAgoIEBxqw61mSU4xMonmS24mZoIg3gTjVVBARUEjFrl3nMYwW7dc
-	 y3bb34lmX6gt9XRLpiGpEQRiJdqzgvlzqu99dptbG2Jp5w8j2od26tzUyZPJ9qQWa+Q==
+	bh=YDO7wykxJl9Jl/zm3gAH0fhmQhVBHEEVD4bd7by3i4g=;
+	b=eu3m9v/pK/2nsSu1L25bXtJYYtYDTg8MeM+4hRTOPlWnqAJzLcjDuIRDyzfpCxfyJKPf
+	 4eZSSEWjPmT0CQA4EvLBXAdiNXCC2AHYXFLPJGY5EBHs+HN+Q8VQX9FTkfgaoHrEqd3B/
+	 u4wmctrOL8tVMztXOPx9Pr/+GoHBM4snTxdSeYwiaY9aNHJFJtUi2VvfuPyFm2wMRD/BS
+	 jB8Qklcs80k01WqnhP7qDt2jr75J/mWK8c2SfNJgni2/C2a7EeU9g1MV6Jyk/XLJLAfKm
+	 TCs0HRnYRNTOWge8I4c+R8QUioqcNyU7Lzf7i8m6Qnm6CM5s6qz7I+8Xml6myFuPYKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RCoti1FY;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C3SQWTjI;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285A1606A31A;
-	Sat, 12 Dec 2026 10:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285A1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD4E606A31A;
+	Sat, 12 Dec 2026 10:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD4E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RCoti1FY
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C3SQWTjI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797072521; bh=cWRZ9+Wb1lLBMJlg2hCw9QGcMuwKJLd3vCobqwrDzWo=;
+	t=1797072537; bh=YDO7wykxJl9Jl/zm3gAH0fhmQhVBHEEVD4bd7by3i4g=;
 	h=From:To:Cc:Subject:Date;
-	b=RCoti1FYCexFE0YfVsehaFQKlrlBB8oUP9NvUJAseKAjrlZMd3THSb2bO5eIj68Ny
-	 O6XY1UMCyzC+MUorlikH5SChnvDsR6SFT5MfYbMMVOhem7glQPvWTmt/su7et6/oED
-	 wdpxrNE/2ZFCbvNO5Z1zQOtlzthJAGr4akRASRRY=
+	b=C3SQWTjILKcF9vtwPLmemH+E58KZ5cYZNK7/6DeAWtkpYEI68Uh+/JQ6Una0r31PB
+	 6LX5BwYTiijnmBC+vPc2auZDGfCmoKr0mq3wBzSgfoXG1XVaWlZreT3H+jEfkzHjse
+	 Qbgqzpk3H+DuRy0KxabeLIVcjuq+MBVpjHpF5Puc=
 Received: from localhost.localdomain ([123.116.51.103])
 	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id B14A18DC; Sat, 12 Dec 2026 18:44:20 +0800
-X-QQ-mid: xmsmtpt1797072260tqm0r553o
-Message-ID: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
-X-QQ-XMAILINFO: MfXGqYrvPcUteRn3RByuq387WTuZH/SmWVUzjERhCE/oa/w8dcCDEd8J7+9XpN
-	 vWoxl14C/omTlnFc8AdPBtGLT9KGhK2DRf2Sn7QgzXczbIJtQLDjz8skHCLmxL8R7RTE4prod7N9
-	 7OABn6qV3cu5kAx/D/77/EZ+dkuLnNv0sS1eAlkZqGsf7bMgDhi1qsnbd4kYVTAW5OjWsR1RGO7k
-	 KsaTKbbPkBgITPpbo6F2lDNQhMPZuHzokDO9AO3LjkIyZjE+GbEYHVqKaQaHBMclEf2tNzS+hmDK
-	 h3EuGjsL4DsD7utJ3NdzK0zkigYO3P1uwhJZEKT92CCO3lw7wKhp6G9r4AY/r8ISMZl0LiqdYMMQ
-	 vQeXzxO4OV8VPgjWuyKNpN07IzMhU8w7W2zSVVYEDxClVNxYWckzB1MHsU9kOA+C6RK5fyvZVWZj
-	 COg2pqxIWi5QmEfYxCXm9SGPJvGuyOZ41/dE1Kf3Cf7L+unZPzkrQCKSkbpc61tv4LDmqv9L/TCF
-	 9zuNKFapvwSBlJtscof01khg80Gen6rd5QMpXp+ZkpkmlbzdDWZtCGBZ6FdKTvOZAjzSSTKweyjN
-	 FmFBa+pm0DkEzihLhKtbL1ZFaZRDWG4z+Sf6oXinSV12rp/JOMrf8HOIoi+fZipxEbN9BhfOOGH2
-	 g+Yv4tnYeKVa7ZB+qklk2ZBuGKwPFk7YvVG66+LmFBPs/o25NVYsYL17efAPQ+5osBhJ6Ol+eafU
-	 jlnwlgTy+7+3rYyKnPHBEu/nSMUbLZ7UO7VMZLPJfctD4h1Tk73gsqQfqGGr+8zWXTLHhaUgMPzF
-	 nViKJCMyPJSRtDhlN4MZrKrN5kQsRTzZaA6uFrgX4q7pIYlw1eKYEYYPp/WqywDHiMXqM9CwgmW5
-	 6ZP32YVA/pWlX3tTgMze7jIgWFZK/274Os2BRGOiYQ6g2mPbKL4GfXjd7v++pRCf12xKvEKV3F4A
-	 /83C1az0yXF3qEO2cvVb903aiuv6Yca85DdApJiaL+Kzi5QEqbzIdIwqV3PZdM4kXqoKXyBo/wVI
-	 ZdOW8BanNk0ozLCGdmvEPEW7wd90HZXdY7u5tNMW4TiBRCnaWQ
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+	id C302304A; Sat, 12 Dec 2026 18:48:48 +0800
+X-QQ-mid: xmsmtpt1797072528t3uhcvflm
+Message-ID: <tencent_29BA57ECE608623632B86391CABCCAD71F0A@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XjIvm2fA25/WFEuikLF/ViUtsrohqvzz7GbQDjsdIAoUmwnbHz8
+	 T8gkEm1Wan8TOjOsiFbJaQ7LNZuLPyOEy29efaJSMav9+0oSlCbMs4wbBN3xZ7dC9Xk0seJx1GsV
+	 VCKc/jZkZj6bGlGdKy69RQ5+kSdGXWdxtJlxkz4dpfmL3lZSMqeRvGfAxY6oraTeRxkafCdxHkEd
+	 gcVkD85DkfX5faPHtaigcKT3MjV9WBhO7LTf/ENEfOeHtS+judBmbCmBFYqRpYSemUvA7yoE8gmp
+	 4RjShfUvMiz4C5npxysVPzXQ8wyOQ7K24qfMHLr07J0hFQop7OynyzRr+dKmiq/l3LsGR4drosK+
+	 0+1pEFHl+W7qbJCiYk/wND0QB9kt0bp+oWczDGOBUy2bKPcX+hl5LjtAC80JN4bYnEurhjnrGZRb
+	 0PVrNTzU8oxF5Dnx1VB441Zn6jXaZh6LKX0zzkoiUsfbAwuyTPxe8RuGPTajbsv0snh1UdCd7Zlb
+	 uv8adDQ4PwS9JUllF06FqaaspxD0qHbZIP5tbVMug1FjUVy3dtagQN2vtzGJCrl1EDflIXvrbt8s
+	 B74ky2xNap/aoOVE4zu1a3T8HbMe/pbhovo2CI62Aq1Xmv1TZF1YWgocKada6c2Lvk+4Gnjw4i/t
+	 f5Xj1qtP9tMOWf9AV+j4aM0Otizqc87osvQGyHpUfRL901d4830x/5/6UNxQQySrFtT1lJLR3x6O
+	 yP3TqOw6dDUR3I+b+QXQ0UaoYQLU+PiaqZtfMhYRD3YqYcy9vtKCNxDQaDRPr8QekIO1fff28jAs
+	 TLiLw2LUYydeKINBmAJ0UKrnh+pBGfngNoC810R1WRCi3DnQ++238H4Xek+DYWoZLF6A2C9C4o7E
+	 Ejg0RiDQNtPXbLw28ldrN+jMZXosUf/2K71GlUYvfDotSM5tUGWMNsFNeLztIqxvQniH1nxXg/We
+	 Uoomc6Q3e5thqGmq/kaXQUPwor6CDP3w9Ur21BogN05DXwAjctiVdi2F9jLQgghs3LGOsw3KdQlM
+	 KnKpbx0lpf18jrf+b3ZP3xP2KvDcYGwyZ179yPk/qpl8MuuWEV7akNUgMM9xQ+A08jHZeL3BfZir
+	 M/ub1s
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: liushuai <770722922@qq.com>
 To: nathan@kernel.org,
 	nsc@kernel.org
 Cc: linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts: diffconfig: return failure on input and argument errors
-Date: Sat, 12 Dec 2026 18:44:18 +0800
-X-OQ-MSGID: <20261212104418.30655-1-770722922@qq.com>
+Subject: [PATCH] scripts: stackusage: propagate the exit status of make
+Date: Sat, 12 Dec 2026 18:48:46 +0800
+X-OQ-MSGID: <20261212104846.30894-1-770722922@qq.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
@@ -80,75 +81,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When diffconfig cannot read a config file, it prints an error and
-calls usage(), which exits with status 0. A caller checking the exit
-status cannot tell whether the comparison ran. Passing the wrong
-number of arguments has the same problem.
+When make fails, stackusage continues collecting stack usage data
+and exits with the status of the final echo. This can make a failed
+build look successful to a caller checking the script's exit status.
 
-Report file errors on stderr and exit with status 1. Use status 2 for
-an invalid argument count and send the usage text to stderr in that
-case. Keep explicit help and successful comparisons at status 0.
+Save the status of make and return it after writing the report.
+This keeps the stack usage data from files compiled before the
+failure available for inspection.
 
 OpenAI Codex identified the issue, drafted the change and commit
 message, and ran the local tests.
 
-Fixes: 6bf2e84b8ceb ("diffconfig: Gracefully exit if the default config files are not present")
+Fixes: 56d4a3814690 ("scripts: add stackusage script")
 Signed-off-by: liushuai <770722922@qq.com>
 ---
-Tested on macOS with Python 3. Checked missing files, a directory
-as input, an invalid argument count, help, default input files and
-explicit file pairs. Normal and merge output matched the original.
+Tested on macOS with a small Makefile that compiles a C file and
+optionally fails in a subsequent recipe. Both runs produced the same
+stack usage entry. The script returned 0 and 2 respectively. A local
+find wrapper listed .su files without GNU find's timestamp filter.
 
- scripts/diffconfig | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ scripts/stackusage | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/scripts/diffconfig b/scripts/diffconfig
-index 43f0f3d27..b2531e4db 100755
---- a/scripts/diffconfig
-+++ b/scripts/diffconfig
-@@ -10,7 +10,7 @@
+diff --git a/scripts/stackusage b/scripts/stackusage
+index 56ef1ab67..406539553 100755
+--- a/scripts/stackusage
++++ b/scripts/stackusage
+@@ -23,6 +23,7 @@ then
+ fi
  
- import sys, os
+ KCFLAGS="${KCFLAGS} -fstack-usage" make "$@"
++make_status=$?
  
--def usage():
-+def usage(status=0):
-     print("""Usage: diffconfig [-h] [-m] [<config1> <config2>]
+ # Prepend directory name to file names, remove column information,
+ # make file:line/function/size/type properly tab-separated.
+@@ -32,3 +33,4 @@ find . -name '*.su' -newermt "@${now}" -print |                     \
+     sort -k3,3nr > "${outfile}"
  
- Diffconfig is a simple utility for comparing two .config files.
-@@ -33,8 +33,8 @@ Example usage:
-  EXT2_FS  y -> n
-  LOG_BUF_SHIFT  14 -> 16
-  PRINTK_TIME  n -> y
--""")
--    sys.exit(0)
-+""", file=sys.stderr if status else sys.stdout)
-+    sys.exit(status)
- 
- # returns a dictionary of name/value pairs for config items in the file
- def readconfig(config_file):
-@@ -79,8 +79,9 @@ def show_diff():
- 
-     argc = len(sys.argv)
-     if not (argc==1 or argc == 3):
--        print("Error: incorrect number of arguments or unrecognized option")
--        usage()
-+        print("Error: incorrect number of arguments or unrecognized option",
-+              file=sys.stderr)
-+        usage(2)
- 
-     if argc == 1:
-         # if no filenames given, assume .config and .config.old
-@@ -96,10 +97,8 @@ def show_diff():
-     try:
-         a = readconfig(open(configa_filename))
-         b = readconfig(open(configb_filename))
--    except (IOError):
--        e = sys.exc_info()[1]
--        print("I/O error[%s]: %s\n" % (e.args[0],e.args[1]))
--        usage()
-+    except OSError as e:
-+        sys.exit(str(e))
- 
-     # print items in a but not b (accumulate, sort and print)
-     old = []
+ echo "$0: output written to ${outfile}"
++exit "$make_status"
 
