@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076888;
-	b=G9EepdXCb68mEfKFyH//xm7MmOzZxla4O3lLbBs/O7mBGKqK2VXFqDaHojVi7C74vQTK
-	 3m9wwiF5/RaI5pm/7EKN9+pQJyUfVqOaj9t6wN0N5iHUY/1dBfDsx6K9Atx1tXNnJDcv0
-	 ItUQquSBtUC7KDuUT8Rgq314Z9tjgSSOpJszV6rhxJznrrP5KHa7gqOJIygKzHaHEGt+0
-	 0cTivdYoH06ql7p3Jv8vLE+ahvQfTF9nARQVkz2JkHgD9XCeHJS0X1LYZbHRNzBKtUrxG
-	 x4CbPCY30ExYJ+afYbFAAtz3zi+DC/qd4W6oXa1JYWkF7bQsooek6ZiC1RW0n48728w==
+	t=1797078815;
+	b=wrvkwxn0jiU9H0l4AEqVe8i7wak5HjAOICqxvdbnLZIYkcoHCzNMLN2leduLKl0mOS/b
+	 5VdYw4wIjwnwl15jM4+3Rf9HrmVZCR02rG1Se0hNXXXBx5bbENOJmLDBVK2kw80PivwzT
+	 uh8LiTnYRwxWB3b13SrLRaXN8yyniCk/oTMKFh/EYjSkPwX5B5H/z7PbZjkOR6iBM3HVc
+	 ACG8N2R61yPYFgTWujGVdpL3XkNv2LSHjVl4Lcxh0/h4VkRUEK2l0u1x/GFo2QUateH7O
+	 MGx4DzhtiyvhwuI0zrd7fpXNQ6V200OBAw6r7BYeI/t0a0gU6CsSZsCqwXDN0zHhyMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076888;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Fff02wgllodSaHl2+jA19mP4Q3cc2w+apRNBUjqBd6Q=;
-	b=OpD7CZdtSrpOj6T1J7FPdKx/8UR4GGmIN5xG159UtXju8c8neuTl87n2jrtuWEVVez5A
-	 u0aho0i5NvIl23RoGNbm/dznWkODiONK1gLGX8DLrF3qh2PhixLD913eYa4DvzOcYf+TC
-	 lipcJf9kgDxfLFCc+uQBgAEdxlUhFwNA97NmQCBG35++7N3Klqnv9Tnt0ZoRFGgHZIns+
-	 Vm2bYOF68ju8EKtCT8ult3A3yPkLZpXxm/QYCJ+rfEAp5W3H25qDM8NtS570AJA67s2TP
-	 QGaXxNXheEmYH5tKgMvfEyRVuDMkzGbJoTS5trVp3J/1NmnVB9LbwMWhx2rYVXimWYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078815;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=me3g7MzKpvJTj51Ht+Rc5ojUpYZcFiYHgUEUYFbjbMg=;
+	b=rd9GrNP9/XMjDmKujH3uOJSacuB9A+wYzbKxqMGA16ODXmBR/sMV9e/PGOMvFDY11cSf
+	 1BRHgayEknme/P6jC8lVDiql4mapNtk43x87iu0iyekMsRM2CsgpQYUKldM9JyzAa6ZrF
+	 wZCoBEWv0MlNc8VDoBNAZEzyWDnBgPZ0nJdHwwvSXD4Ul7CH058VtNpnYy/7Ewb8FV0fp
+	 eKfF+poZnkYPhfbj4qBT9FOuaFvv+grS0/PIU4+AmCLXEcqeeyMOLNDImidSfkrYKEiLd
+	 BS/n+HYxl0Zr3MiAuVurQS41G7SONozb0NJ+9IedjO6MfIobYv4BdVKjNrdMz3/64Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aybrTQ7n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="B37c/aQy";
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63799606A31A
-	for <linux-kbuild@vger.kernel.org>; Sat, 12 Dec 2026 12:01:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3926F606A31A;
+	Sat, 12 Dec 2026 12:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3926F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aybrTQ7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4001F01562;
-	Sat, 12 Dec 2026 12:01:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797076887;
-	bh=Fff02wgllodSaHl2+jA19mP4Q3cc2w+apRNBUjqBd6Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aybrTQ7nZeUvVH8DcOXXWTkzIm711ZM8sGDL20j9FnAH/+WOC2ubq+XzpTMhKaWYs
-	 qCAd2r6FQAp1R6M/cooQ89t7vpnTf5Y0ityJZKniCfw0mOcch0OqhLlakWA2wEiMb5
-	 fW4VH7O/TVX+dvT9s5Rr2gwOVupg9NjGVhRAfevRuZu3pZIhdsj8xlL/UrQEYj547A
-	 xNXaJymREC8KgbyVBJe6S9kFDxxuehiXGwrr4o2weqtlZXys1yXG2XAJ382QJl8yUJ
-	 pMoIqBawff1avPUHyLAJ89pyqt7mz5HJOxGRqX+v+7f4ei3P6IHQVIsaFRxi7tVb4u
-	 tTEzdjtYKNSIQ==
-Message-ID: <sashiko-outbox-265503@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] rust: core_builtins: Implement __aeabi_uldivmod()
- for arm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "FUJITA Tomonori" <tomo@flapping.org>, ojeda@kernel.org
-Cc: a.hindborg@kernel.org, acourbot@nvidia.com, aliceryhl@google.com, ardb@kernel.org, arnd@arndb.de, bjorn3_gh@protonmail.com, boqun@kernel.org, chrisi.schrefl@gmail.com, dakr@kernel.org, daniel.almeida@collabora.com, gary@garyguo.net, guptarud@gmail.com, linux@armlinux.org.uk, lossin@kernel.org, tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, nathan@kernel.org, nsc@kernel.org, julianbraha@gmail.com, linux-kbuild@vger.kernel.org, "FUJITA
- Tomonori" <fujita.tomonori@gmail.com>
-In-Reply-To: <20261211120006.199386-1-tomo@flapping.org>
-References: <20261211120006.199386-1-tomo@flapping.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=B37c/aQy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797078810; bh=me3g7MzKpvJTj51Ht+Rc5ojUpYZcFiYHgUEUYFbjbMg=;
+	h=From:To:Cc:Subject:Date;
+	b=B37c/aQyfvn11Mj2OI16fSw976pJAS+iw0SLbhBFlInXcjRYfkMfOajFRsLc2ScyA
+	 ZQL1tCMsM1Gg+z2tUg5bH85peLE+0Garoys2OfRKLqoaL6+uu19a2d8cbr3E7wvMBZ
+	 tRRZirH52cS9/EVXOOboFCC4zLozE+l6+zOFsZV8=
+Received: from localhost.localdomain ([123.116.51.103])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 84A2767C; Sat, 12 Dec 2026 20:33:10 +0800
+X-QQ-mid: xmsmtpt1797078790tggqe0psl
+Message-ID: <tencent_1A5D4541DE4669F71DD2E857C57A15779A07@qq.com>
+X-QQ-XMAILINFO: MlsYLnHA0UVjBbg9FhD0kcyVwVK5liOEDIu79RbKOmaHVvTYvES1TdzFOC8hJn
+	 s4Vkkz8YIsMWepXDCCD4XmziEVpDm0flx/+4kIqaUIV/cxRmb7OON9JtR72QqHRkcJljkJl90VCE
+	 mq2dPniVn4PeJcgqoYdf6Y6uodtdBjJKXymK5bo1kzVY2HWMG5j8VG4e/lkbYqWivRMk8pt70xWf
+	 Pxz7rX2D4AUgGm2YQoSMveA37ia+dE4txLuT9IR1l6ILIte091T+HltoRAzqtyOSHXVbBSpffC1N
+	 bnDWC8eyrpqkz5POb48VtmH4hbCzN2as/c0EdVrmDQs0xLhF8L7hn8oi7DQzoHYygwyOy5DQDZoT
+	 a4bk30x7Q1/8iiQMOaypFHh6Ta01Uj+9tD3Q354x4AFfECt2D2HpKqsB0CyCnQjqo/2nAPEEp7fW
+	 UovC56mCybnRe3Vy7qo/BAhX8RksjvFQQ9/TKWzT+6sPL8KRhGMeGNeh5Uom8HEYE4pGtIJzqGwT
+	 bzg+Qdrjm4fudPVDmh94fxGJlPNawyWHMY/KrsHQHdnvN5AWHXr7AoZW7AwrXoIwX0Z2CLInmk1z
+	 pUyd5qKNqPyYJ8o8jpSK6By9zAAIF8PtwbTtYulPF7F7N2nPteHmQa+3Z+bdC+kN/w20QAFO6WXt
+	 fq6V9mCAhy4+hFvqphHDA7y6RVNXzW1gbFdOTN74lmZUdCcRcgQKKos5+fsBmcs32LP++xYymP4e
+	 XE2IJjusju93veJHKU+znLCBhIkfUr2fANoXd5XLpwPYMeixed4ss/ha2ihGYm69Ocl27x41pI8d
+	 fVJHUbeqLtf3y/IjP4NO6CVLYa/ukdcJvKpz6YkKXCyl31btshbsMXM/rJMzrwxQ9UuZgn937qPP
+	 afNEM+tm+Lodycy98pwvS/wPGeX3i+dx+IDFYFUarsuvz4eQll03EqoLcZay0/KQ5wc5uLWqBO9T
+	 OCly0rW9Li7ycwbjixEvJto+bgnocvHbjV0sjAfeDzcew57qkzIkL6NpBkZoftVuaEzRRwoJyHqm
+	 IOKI4k3ETbGTwXN5W5os2cy9OMeLDvKt6TZ/jRBeg/R472SxIkDG5mVTBowFWKxco/Nif63g==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: liushuai <770722922@qq.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scripts/config: move an existing option when using --*-after
+Date: Sat, 12 Dec 2026 20:33:08 +0800
+X-OQ-MSGID: <20261212123308.37053-1-770722922@qq.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -61,99 +77,75 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 12:01:26 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rust: test_aeabi_uldivmod() breaks host rusttest builds
-  without not(testlib)
-- [Low] rust: generate_crates() omits generated_cfg for core_builtins
-  crate
---
+With CONFIG_A=y followed by "# CONFIG_B is not set", running
+scripts/config -E A B inserts CONFIG_B=y but leaves the old setting
+in place. A subsequent --state B still reports n.
 
-commit 7ba5d906106bbc52236dcb561af1a8c3ab5cdc41
-Author: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Find the first anchor's input line and remove prior settings of the
+target in the same sed invocation that appends its new value. This
+also handles a target before the anchor and repeated invocations.
+For a missing anchor or a self-reference, use the normal setter.
 
-rust: core_builtins: Implement __aeabi_uldivmod() for arm
+Tested with GNU and BSD sed, including disabled anchors, multiple
+target entries, repeated operations and a custom prefix.
 
-This commit replaces the panicking __aeabi_uldivmod() stub on 32-bit ARM
-with a naked assembly implementation that calls div64_u64_rem(), and adds
-KUnit tests for u64 formatting and __rust__aeabi_uldivmod().
+OpenAI Codex assisted with identifying the issue, preparing the patch
+and testing it.
 
-> diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
-> index 5eaabff876015..2867228e64360 100644
-> --- a/rust/core_builtins.rs
-> +++ b/rust/core_builtins.rs
+Fixes: 8e54701ea85b ("kconfig: add script to manipulate .config files on the command line")
+Signed-off-by: liushuai <770722922@qq.com>
+---
+ scripts/config | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-[ ... ]
+diff --git a/scripts/config b/scripts/config
+index 32428ea90..317782067 100755
+--- a/scripts/config
++++ b/scripts/config
+@@ -68,9 +68,10 @@ checkarg() {
+ }
+ 
+ txt_append() {
+-	local anchor="$1"
++	local lineno="$1"
+ 	local insert="$2"
+-	local infile="$3"
++	local remove="$3"
++	local infile="$4"
+ 
+ 	# sed append cmd: 'a\' + newline + text + newline
+ 	cmd="$(printf "a\\%b$insert" "\n")"
+@@ -80,7 +81,8 @@ txt_append() {
+ 	# arguments in incompatible manners.
+ 	# Create a backup file anyway to ensure portability. The file will be
+ 	# deleted on exit.
+-	sed -E -i.swp -e "/$anchor/$cmd" "$infile"
++	# sed counts input lines even when an earlier match is deleted.
++	sed -E -i.swp -e "/$remove/d" -e "$lineno$cmd" "$infile"
+ 	SED_EDITED=1
+ }
+ 
+@@ -103,11 +105,15 @@ txt_delete() {
+ 
+ set_var() {
+ 	local name=$1 new=$2 before=$3
++	local anchor
+ 
+-	name_re="^($name=.*|# $name is not set)"
+-	before_re="^($before=|# $before is not set)"
+-	if test -n "$before" && grep -Eq "$before_re" "$FN"; then
+-		txt_append "$before_re" "$new" "$FN"
++	name_re="^($name=.*|# $name is not set$)"
++	before_re="^($before=|# $before is not set$)"
++	if [ -n "$before" ] && [ "$before" != "$name" ]; then
++		anchor=$(sed -En "/$before_re/{=;q;}" "$FN")
++	fi
++	if [ -n "$anchor" ]; then
++		txt_append "$anchor" "$new" "$name_re" "$FN"
+ 	elif grep -Eq "$name_re" "$FN"; then
+ 		txt_subst "$name_re" "$new" "$FN"
+ 	else
 
->  #[cfg(target_arch =3D "arm")]
-> -define_panicking_intrinsics!("`u64` division/modulo should not be used",=
- {
-> -    __aeabi_uldivmod,
-> -});
-> +#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
-> +#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
-> +#[export_name =3D "__rust__aeabi_uldivmod"]
-
-[Severity: Low]
-Should scripts/generate_rust_analyzer.py also pass cfg=3Dgenerated_cfg when
-registering core_builtins in generate_crates()?
-
-This is the first CONFIG_* cfg used in rust/core_builtins.rs.  Without
-generated_cfg in rust-project.json, rust-analyzer on Rust 1.88+ with an
-ARM config evaluates not(CONFIG_RUSTC_HAS_UNSAFE_NAKED) as true and
-selects the legacy #[naked] attribute instead of #[unsafe(naked)].
-
-[ ... ]
-
-> diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
-> index 29582b053ab1f..abbbc74d729df 100644
-> --- a/rust/kernel/fmt.rs
-> +++ b/rust/kernel/fmt.rs
-
-[ ... ]
-
-> +    #[cfg(CONFIG_ARM)]
-> +    #[test]
-> +    fn test_aeabi_uldivmod() {
-> +        extern "C" {
-> +            // Not the real signature. It is only called from the assemb=
-ly
-> +            // below.
-> +            fn __rust__aeabi_uldivmod();
-> +        }
-
-[ ... ]
-
-> +            unsafe {
-> +                core::arch::asm!(
-> +                    "bl {f}",
-> +                    f =3D sym __rust__aeabi_uldivmod,
-> +                    inout("r0") dividend as u32 =3D> q_lo,
-> +                    inout("r1") (dividend >> 32) as u32 =3D> q_hi,
-> +                    inout("r2") divisor as u32 =3D> r_lo,
-> +                    inout("r3") (divisor >> 32) as u32 =3D> r_hi,
-> +                    inout("r4") R4 =3D> r4,
-> +                    clobber_abi("C"),
-> +                );
-> +            }
-
-[Severity: Medium]
-Does test_aeabi_uldivmod() break host rusttest builds when CONFIG_ARM and
-CONFIG_KUNIT are enabled?
-
-cmd_rustc_test_library in rust/Makefile builds rusttestlib-kernel for the
-host target with include/generated/rustc_cfg and --cfg testlib.  Because
-kunit_tests only gates mod tests on CONFIG_KUNIT=3D"y", host rustc compiles
-this function and fails on the ARM assembly on non-ARM hosts.
-
-Even on a native 32-bit ARM host, core_builtins.o is not linked into host
-rusttest targets, leaving __rust__aeabi_uldivmod undefined.
-
-Gating test_aeabi_uldivmod() on #[cfg(all(CONFIG_ARM, not(testlib)))]
-avoids breaking rusttest.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211120006.1993=
-86-1-tomo@flapping.org?part=3D1
