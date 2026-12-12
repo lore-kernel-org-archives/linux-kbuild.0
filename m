@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078815;
-	b=wrvkwxn0jiU9H0l4AEqVe8i7wak5HjAOICqxvdbnLZIYkcoHCzNMLN2leduLKl0mOS/b
-	 5VdYw4wIjwnwl15jM4+3Rf9HrmVZCR02rG1Se0hNXXXBx5bbENOJmLDBVK2kw80PivwzT
-	 uh8LiTnYRwxWB3b13SrLRaXN8yyniCk/oTMKFh/EYjSkPwX5B5H/z7PbZjkOR6iBM3HVc
-	 ACG8N2R61yPYFgTWujGVdpL3XkNv2LSHjVl4Lcxh0/h4VkRUEK2l0u1x/GFo2QUateH7O
-	 MGx4DzhtiyvhwuI0zrd7fpXNQ6V200OBAw6r7BYeI/t0a0gU6CsSZsCqwXDN0zHhyMQ==
+	t=1797078823;
+	b=bxR5T1TbM31Qgoby0N8NxFbIb67/NUWkMbM4kP4gRdaQRLqlc4d/0xH3C7rsuridikHj
+	 8cHj8rc6Z6uMkGdxKuwkiSADPRfXubzMj6G6iq2XsLvy++9LFqryfk9rK8E/RIl3oS3or
+	 dZK256qEs741oF67xvqbW9VlTCUtBLn5KsvlJsDltrePu983TIDH2P+BAvWhPojAvAAD5
+	 mpIaeDwDWLOrOFUNK5SZz1lfcTXnJi3VnP74M4tXqto7Eoi8CCHRqKHdd5Sj69LZEm8Mj
+	 x2+JVkgfsL+GeD8rt8j5Xq3Dwd2KZKeDq0TLF2poY19v4bULVno6qX9pVbTTMi8ZJbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078823;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=me3g7MzKpvJTj51Ht+Rc5ojUpYZcFiYHgUEUYFbjbMg=;
-	b=rd9GrNP9/XMjDmKujH3uOJSacuB9A+wYzbKxqMGA16ODXmBR/sMV9e/PGOMvFDY11cSf
-	 1BRHgayEknme/P6jC8lVDiql4mapNtk43x87iu0iyekMsRM2CsgpQYUKldM9JyzAa6ZrF
-	 wZCoBEWv0MlNc8VDoBNAZEzyWDnBgPZ0nJdHwwvSXD4Ul7CH058VtNpnYy/7Ewb8FV0fp
-	 eKfF+poZnkYPhfbj4qBT9FOuaFvv+grS0/PIU4+AmCLXEcqeeyMOLNDImidSfkrYKEiLd
-	 BS/n+HYxl0Zr3MiAuVurQS41G7SONozb0NJ+9IedjO6MfIobYv4BdVKjNrdMz3/64Uw==
+	bh=eVQj18H+VSKqr/bj5E/9uC+SJIje9ppSrealRwe6/zA=;
+	b=sm3YpZu/kA31Me7VR9HrmYqmlhRcogXDU9FJt8Ov+5jgVbUzH3g3hXnjJP3dHtXC7Ls7
+	 9n534U+DcUX1+8TmqL7oEbUIEK9jrVA8HJXTKOP9CZuY4QWK3IlD2EysS7gEn4C1tVh7H
+	 9HdcPiT+5O9Z4A+2f0HcXCQkcyPP4qfe41X5HnzUtsyva5Om8Da1mBT0Qq+kDvY/cF+U8
+	 Mmym/DgfLo7qbHk5dhI4QpVCNp6fOEmGS1QPA0aq9L36fMrK+CWFPJr3baAao7G2+DfxQ
+	 CZYVaSM+l8gQKQGKh5axd6TEVbl7RnV+ptpN0JsRiw4XOlgMwZw7ceBFCYsAw2nf4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="B37c/aQy";
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lrfD1xe7;
 	arc=none smtp.remote-ip=203.205.221.245
 Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3926F606A31A;
-	Sat, 12 Dec 2026 12:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3926F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEE0606A31D;
+	Sat, 12 Dec 2026 12:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEE0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=B37c/aQy
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lrfD1xe7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797078810; bh=me3g7MzKpvJTj51Ht+Rc5ojUpYZcFiYHgUEUYFbjbMg=;
+	t=1797078820; bh=eVQj18H+VSKqr/bj5E/9uC+SJIje9ppSrealRwe6/zA=;
 	h=From:To:Cc:Subject:Date;
-	b=B37c/aQyfvn11Mj2OI16fSw976pJAS+iw0SLbhBFlInXcjRYfkMfOajFRsLc2ScyA
-	 ZQL1tCMsM1Gg+z2tUg5bH85peLE+0Garoys2OfRKLqoaL6+uu19a2d8cbr3E7wvMBZ
-	 tRRZirH52cS9/EVXOOboFCC4zLozE+l6+zOFsZV8=
+	b=lrfD1xe7yNaaVCXtFfAkj5arFpPp6j2CAPkAtxuD3gXioW46hv0Zf/liDDiNRPNpv
+	 E0OEU+kgyHN0UHcGs/+ZhNPu34fXFMFIjvP5eFrlR1TricaIZwXrE9eLGF13TuvrPv
+	 wQAs9hXwuF+TRcVGZ63Y9XjPgL4oSmw9vlNjO43o=
 Received: from localhost.localdomain ([123.116.51.103])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 84A2767C; Sat, 12 Dec 2026 20:33:10 +0800
-X-QQ-mid: xmsmtpt1797078790tggqe0psl
-Message-ID: <tencent_1A5D4541DE4669F71DD2E857C57A15779A07@qq.com>
-X-QQ-XMAILINFO: MlsYLnHA0UVjBbg9FhD0kcyVwVK5liOEDIu79RbKOmaHVvTYvES1TdzFOC8hJn
-	 s4Vkkz8YIsMWepXDCCD4XmziEVpDm0flx/+4kIqaUIV/cxRmb7OON9JtR72QqHRkcJljkJl90VCE
-	 mq2dPniVn4PeJcgqoYdf6Y6uodtdBjJKXymK5bo1kzVY2HWMG5j8VG4e/lkbYqWivRMk8pt70xWf
-	 Pxz7rX2D4AUgGm2YQoSMveA37ia+dE4txLuT9IR1l6ILIte091T+HltoRAzqtyOSHXVbBSpffC1N
-	 bnDWC8eyrpqkz5POb48VtmH4hbCzN2as/c0EdVrmDQs0xLhF8L7hn8oi7DQzoHYygwyOy5DQDZoT
-	 a4bk30x7Q1/8iiQMOaypFHh6Ta01Uj+9tD3Q354x4AFfECt2D2HpKqsB0CyCnQjqo/2nAPEEp7fW
-	 UovC56mCybnRe3Vy7qo/BAhX8RksjvFQQ9/TKWzT+6sPL8KRhGMeGNeh5Uom8HEYE4pGtIJzqGwT
-	 bzg+Qdrjm4fudPVDmh94fxGJlPNawyWHMY/KrsHQHdnvN5AWHXr7AoZW7AwrXoIwX0Z2CLInmk1z
-	 pUyd5qKNqPyYJ8o8jpSK6By9zAAIF8PtwbTtYulPF7F7N2nPteHmQa+3Z+bdC+kN/w20QAFO6WXt
-	 fq6V9mCAhy4+hFvqphHDA7y6RVNXzW1gbFdOTN74lmZUdCcRcgQKKos5+fsBmcs32LP++xYymP4e
-	 XE2IJjusju93veJHKU+znLCBhIkfUr2fANoXd5XLpwPYMeixed4ss/ha2ihGYm69Ocl27x41pI8d
-	 fVJHUbeqLtf3y/IjP4NO6CVLYa/ukdcJvKpz6YkKXCyl31btshbsMXM/rJMzrwxQ9UuZgn937qPP
-	 afNEM+tm+Lodycy98pwvS/wPGeX3i+dx+IDFYFUarsuvz4eQll03EqoLcZay0/KQ5wc5uLWqBO9T
-	 OCly0rW9Li7ycwbjixEvJto+bgnocvHbjV0sjAfeDzcew57qkzIkL6NpBkZoftVuaEzRRwoJyHqm
-	 IOKI4k3ETbGTwXN5W5os2cy9OMeLDvKt6TZ/jRBeg/R472SxIkDG5mVTBowFWKxco/Nif63g==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 863AC0D1; Sat, 12 Dec 2026 20:33:35 +0800
+X-QQ-mid: xmsmtpt1797078815toa6c9x0l
+Message-ID: <tencent_E5D7A7FA7AF7B05D6FC183463F771E52BB07@qq.com>
+X-QQ-XMAILINFO: NX3IH4pixvQAkjcfVf+wIUQ8vcZhKAM6JdjGp9d25nr40D4DNtLnsTLSECDX+U
+	 cY0lNBvJKFXT6GREmJQXl1XXu/gRmPWDnSh/Dpkp5u/8SIqnae51Bni2KB0zb4ZKPammXeT0C+Ye
+	 rlA6eAKz143E+8kqXKWDe7btxbmrZDNIN0eM/+BManp2SyUCIANlqnWm2dLTozPwi6oTnilk/HLE
+	 LPIGsc7VfBIhoeU6pL5C9XBe6u1AaTNrWC+5mSjJeix7fUbweCAXlL1sNY/JsY1UvMl3AWN08ynX
+	 RlsRhvtJHSsXN13RDWrCGwcN/zhwD+6I7/gKdVNlXVPQ+eA7znU34RXsNhuxSJfkYPpt9VGx23kI
+	 nziIVck8immzRnbVQukFKmHP98ysbAHXZP/DQtNRTq5IjztOOyZNa696JYXv6d+JkJmVLgLXmuk5
+	 9Dla5V+stkXDYnm2ylbkMKnq9x6zTjhSq1C/XSevRAwsGCcB3aA3xSXSKDJxHbtwOOAUTkLNb6hI
+	 /VBoJWTgV2yoieXA0r/QY1AO6Kzoi/LImfxtDBgyv2H43f59bUsJre3XJtRnaW/8U4Lb4hGHuVQc
+	 +ASPVkZxXjvj1p+JER6AogwHzhlZAI3ydas6S9rhN5HTenyHEwa/lZYFriBTVfxBoMqjgGAbWHwk
+	 JBsS8ZMX0jRmYFUHSQNlzoLmRGIkWHQSS5qXwC9JQojgkXQAO65nwte4Yw4fjbRG8jqG0+hqje8/
+	 ORkmcw7mN7ZOHs8+cU1gIbAkm6FTEKz4dOg9m4OmdbQXeEXWKzDGIWl8VUKNZOD1y21LN1sDJwaR
+	 8kH4F4cg8mx0Fi/leOqMYfLga2+9A/VSheNAytMaEFcL9u1bkWCX9yVWHiTvTqpBKm0fmStcbgYW
+	 gF3kvzszWTAtbq6N+p4j5vygqSUTCn7LKqEX+Tef0ZkHzSSK69oFDU5eGRDIQ8zOr762N0PmTz2U
+	 mHcoclokJitWRN7Wk1EU4++26fTjlycGSVeKNNNfjLxSQGuoDl39h//0wFkwl733kij1VGZmOHDB
+	 7HOVuUadaS5lgMAneZH8opDiVjoX0awAcGxxDzXQ==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: liushuai <770722922@qq.com>
 To: nathan@kernel.org,
 	nsc@kernel.org
 Cc: linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts/config: move an existing option when using --*-after
-Date: Sat, 12 Dec 2026 20:33:08 +0800
-X-OQ-MSGID: <20261212123308.37053-1-770722922@qq.com>
+Subject: [PATCH] scripts: bloat-o-meter: read each input once in category mode
+Date: Sat, 12 Dec 2026 20:33:34 +0800
+X-OQ-MSGID: <20261212123334.37095-1-770722922@qq.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
@@ -80,72 +80,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_A=y followed by "# CONFIG_B is not set", running
-scripts/config -E A B inserts CONFIG_B=y but leaves the old setting
-in place. A subsequent --state B still reports n.
+With -c, each call to print_result() runs nm on both inputs. This
+repeats the same sort and parse for each of the three categories.
 
-Find the first anchor's input line and remove prior settings of the
-target in the same sed invocation that appends its new value. This
-also handles a target before the anchor and repeated invocations.
-For a missing anchor or a self-reference, use the normal setter.
+Map each requested symbol type to its destination dictionary before
+reading nm output. Keep the dictionaries separate so normalized names
+can occur in more than one category. Release them as each report is
+printed. Combined reports still accumulate all selected types together.
 
-Tested with GNU and BSD sed, including disabled anchors, multiple
-target entries, repeated operations and a custom prefix.
+Compared all four modes against the original on two arm64 vmlinux
+builds and synthetic symbol tables. Output matched byte for byte.
+The -c invocation count dropped from six to two. Across eight runs
+on the small kernel builds the median fell from 103 ms to 64 ms.
 
 OpenAI Codex assisted with identifying the issue, preparing the patch
 and testing it.
 
-Fixes: 8e54701ea85b ("kconfig: add script to manipulate .config files on the command line")
 Signed-off-by: liushuai <770722922@qq.com>
 ---
- scripts/config | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ scripts/bloat-o-meter | 37 ++++++++++++++++++++-----------------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
-diff --git a/scripts/config b/scripts/config
-index 32428ea90..317782067 100755
---- a/scripts/config
-+++ b/scripts/config
-@@ -68,9 +68,10 @@ checkarg() {
- }
+diff --git a/scripts/bloat-o-meter b/scripts/bloat-o-meter
+index 5868a8b11..bffd44780 100755
+--- a/scripts/bloat-o-meter
++++ b/scripts/bloat-o-meter
+@@ -25,8 +25,9 @@ args = parser.parse_args()
  
- txt_append() {
--	local anchor="$1"
-+	local lineno="$1"
- 	local insert="$2"
--	local infile="$3"
-+	local remove="$3"
-+	local infile="$4"
+ re_NUMBER = re.compile(r'\.[0-9]+')
  
- 	# sed append cmd: 'a\' + newline + text + newline
- 	cmd="$(printf "a\\%b$insert" "\n")"
-@@ -80,7 +81,8 @@ txt_append() {
- 	# arguments in incompatible manners.
- 	# Create a backup file anyway to ensure portability. The file will be
- 	# deleted on exit.
--	sed -E -i.swp -e "/$anchor/$cmd" "$infile"
-+	# sed counts input lines even when an earlier match is deleted.
-+	sed -E -i.swp -e "/$remove/d" -e "$lineno$cmd" "$infile"
- 	SED_EDITED=1
- }
+-def getsizes(file, format):
+-    sym = {}
++def getsizes(file, groups):
++    sizes = {label: {} for label, types in groups}
++    by_type = {t: sizes[label] for label, types in groups for t in types}
+     nm = "nm"
+     if args.prefix:
+         nm = "{}nm".format(args.prefix)
+@@ -36,7 +37,8 @@ def getsizes(file, format):
+             if line.startswith("\n") or ":" in line:
+                 continue
+             size, type, name = line.split()
+-            if type in format:
++            sym = by_type.get(type)
++            if sym is not None:
+                 # strip generated symbols
+                 if name.startswith("__mod_"): continue
+                 if name.startswith("__se_sys"): continue
+@@ -49,11 +51,9 @@ def getsizes(file, format):
+                 # statics and some other optimizations adds random .NUMBER
+                 name = re_NUMBER.sub('', name)
+                 sym[name] = sym.get(name, 0) + int(size, 16)
+-    return sym
++    return sizes
  
-@@ -103,11 +105,15 @@ txt_delete() {
+-def calc(oldfile, newfile, format):
+-    old = getsizes(oldfile, format)
+-    new = getsizes(newfile, format)
++def calc(old, new):
+     grow, shrink, add, remove, up, down = 0, 0, 0, 0, 0, 0
+     delta, common = [], {}
+     otot, ntot = 0, 0
+@@ -83,11 +83,11 @@ def calc(oldfile, newfile, format):
+         delta.append((d, name))
  
- set_var() {
- 	local name=$1 new=$2 before=$3
-+	local anchor
+     delta.sort(reverse=True)
+-    return grow, shrink, add, remove, up, down, delta, old, new, otot, ntot
++    return grow, shrink, add, remove, up, down, delta, otot, ntot
  
--	name_re="^($name=.*|# $name is not set)"
--	before_re="^($before=|# $before is not set)"
--	if test -n "$before" && grep -Eq "$before_re" "$FN"; then
--		txt_append "$before_re" "$new" "$FN"
-+	name_re="^($name=.*|# $name is not set$)"
-+	before_re="^($before=|# $before is not set$)"
-+	if [ -n "$before" ] && [ "$before" != "$name" ]; then
-+		anchor=$(sed -En "/$before_re/{=;q;}" "$FN")
-+	fi
-+	if [ -n "$anchor" ]; then
-+		txt_append "$anchor" "$new" "$name_re" "$FN"
- 	elif grep -Eq "$name_re" "$FN"; then
- 		txt_subst "$name_re" "$new" "$FN"
- 	else
+-def print_result(symboltype, symbolformat):
+-    grow, shrink, add, remove, up, down, delta, old, new, otot, ntot = \
+-    calc(args.file_old, args.file_new, symbolformat)
++def print_result(symboltype, old, new):
++    grow, shrink, add, remove, up, down, delta, otot, ntot = \
++        calc(old, new)
+ 
+     print("add/remove: %s/%s grow/shrink: %s/%s up/down: %s/%s (%s)" % \
+           (add, remove, grow, shrink, up, -down, up-down))
+@@ -102,12 +102,15 @@ def print_result(symboltype, symbolformat):
+     print("Total: Before=%d, After=%d, chg %+.2f%%" % (otot, ntot, percent))
+ 
+ if args.c:
+-    print_result("Function", "tTwW")
+-    print_result("Data", "dDbBvV")
+-    print_result("RO Data", "rR")
++    groups = [("Function", "tTwW"), ("Data", "dDbBvV"), ("RO Data", "rR")]
+ elif args.d:
+-    print_result("Data", "dDbBrRvV")
++    groups = [("Data", "dDbBrRvV")]
+ elif args.t:
+-    print_result("Function", "tTwW")
++    groups = [("Function", "tTwW")]
+ else:
+-    print_result("Function", "tTdDbBrRvVwW")
++    groups = [("Function", "tTdDbBrRvVwW")]
++
++old = getsizes(args.file_old, groups)
++new = getsizes(args.file_new, groups)
++for label, types in groups:
++    print_result(label, old.pop(label), new.pop(label))
 
