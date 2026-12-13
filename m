@@ -1,139 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127763;
-	b=AMFsT8zrnRey3gwlhjYVph4Lx5vtVQMe+vBDFlb0br+N1phMpQa9aeDqW2bnLTJJjH1B
-	 74UZDitUSYHH5BHwbWU43HdXZ7qkwcw9dYhPw6SN2NdV/BNfPMiMhfGN1c6b08jOMdXfw
-	 yYeRsY1GD7Z1wH+ZvfwmDsoVHj6YWLGgtlgokDjTo/rMcIm+H0CBjLwpxRVtBvNMeFsVf
-	 uiQ8+iVeQju9gDJ37/H7b3iAv+qLulHziqwqaVx8Hm0bzhP1POe3ABrr9PJU26DP7gIaZ
-	 amjFVefpKAIN98iRzzAkUJE6x4H9OF7eEDy4108Z+bDw2znGYPFnw/ydoC+gKgSmqHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127763;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DQ+pz0sS1es0x+UeLTJQazAroOJuQoccD60DFC1kgD8=;
-	b=rMzCp4RL5vuUNjKKQE4FE+xRh5/HS0fhUibejqqUWB7RY3Mimwq23UwMJFBL255uImvQ
-	 CcU1dVmSTEVvXad3lDBEng8d/s0e6gHpsFhoVRsA+gajlY4xjji0mLoPU3FctCTJjStIU
-	 xZZCjP/r+oEWEQKMdV9PdGsxFVsYFk9ETO0EF7D9HEy+sPnE/NrCWeLbfC2NbjVN2Gp5d
-	 2SAI2lRr/PPDP8M8jBCSd/BxFcS5jaCHUeiEE0LZx6foIF9T9DW1cNpP1uRW949sOVQP3
-	 f4bRgBbSjYqbQ8pl1yByLjKI0rO8iFPmrlWXPsgeyqYki80/GkO3sK8txCZWDzOAB3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=PpOSEFkY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ffz4uzOE;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797136554;
+	b=1guNnVYcg26iGGn2qksqO84rmokRaDkXL98g1gQ+IyA77Fr2WgyfSLZpm1UHg5+yL9SW
+	 jpmuCdTMcnwFjigmt1dbKBO6AWbv+Tw8Fi6Tl2ZwP8TrGpUAmOKWSA4Kdh+UpQKxQPr9i
+	 sudvnLpjjwLZPl3UErKvFLnWgBYj5y1sKRTAPPQFZF4pcnw53ddEBX79IBsbBvSmCVXdE
+	 cVQDX6Kn8h3hH6y2EWwQLFlxsszHBGX69DHkxyqq5g8E66M6O2js9BY2z2JvmZqFak/Og
+	 PimlP/Vmb4at3ZkbHejdyBaZmS73z1l2iGhU5h39EH4MPCyVFpZzsFE8V7DoqAJFReA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136554;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	b=12Sq9k8dQNziYVnoLuFendVmN+4xU695Xmh5YxdSx63uFj9/wT7eizCai0NdVfmaWuFe
+	 yuE+cuf3TCJ3zVdGpBvDMhEVeYmG6ULxEbttareoxMLMFlMZ/yS3E8jUdKZ6cZR2UeWXs
+	 CzmEMBCjoR1dqJPgI5zfyK0rRnf5qy20crqm9qmIGLxD/K60mMJrITAORZMlnZyErs00O
+	 aAhUGBi9hRQNg8ScU+xH/ZcgaarFpVvBepIhVp8rqxPelw/E7kNsjcGliSOO8+T7MYEXf
+	 v3cHuaS4+LVJPwByvGDDXKS5aJc84rm4Xu5HqoIWzSnz0dI8Kcc+ypQn1zf//ELZpsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRCzcm9K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1340B606A31D;
+	Sun, 13 Dec 2026 04:35:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRCzcm9K
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797136553;
+	b=RqLbpufy7H4uUHfo7CLNv3YPrBD/FhCHUie1nkfk2GZJ01hBGgfHwi0JBjVUb3ggnI5l
+	 W4hS49f87jzFq0H2agDChc1zil9yGxVAhdkXDbFRsQ5uJ9puOgsIzzSOISU6P0Id3lSRO
+	 vP/Yh0xPVkP7E+bMiTzdSr+kLHSM2GPQpz0cmqSf16w7VzQIPiklqk1V7np4KdDGdY5Jr
+	 vtkIP+a5hocYJrAqtq1feAuAPHIPQ15NczCAmY5v0wDJFEVlGo7k8WIxvfTdswZFRQ+kl
+	 MxOhlD1zun/PWj+QH06b0W1PBn5wMbW6P3Yg4GXaDVrmt7z2pH2wxGXTUq/1F+YeKeQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797136553;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	b=0RJ3NLiyPZfBhyeQ4ux4RYpI4x8/DtcZ/gPJS8TFXIRelTvDBh0aanXc7hAfx3Rv32H8
+	 ntrqY1sqCzG5SVoR5qz4NiwJjS7rxF5J0sVCHqLDRCiWiz5IctxFkKtCqndLwlMJEDJf0
+	 fgNOUUm8slbU9LrMOW6VIRPa4v3qi4G8XZRPct2y92qad7XzpJpjhbjYXdEiAbi/ixv8c
+	 OYffWsLCGOC0S0YL2vdeamVXhOqmKmaSLNxaNUrjbOg97OZhlnUVVYvghpzJ3G10TAPgY
+	 fofSAuUPkPgw3u/IcxOm1gq5O68vGHSP14ycWutlHhKoUq9kGIvpak0tNApi2Dlw3Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454B8606A31A
-	for <linux-kbuild@vger.kernel.org>; Sun, 13 Dec 2026 02:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=PpOSEFkY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ffz4uzOE
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 053571400195
-	for <linux-kbuild@vger.kernel.org>; Sat, 12 Dec 2026 21:09:21 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 21:09:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1797127760; x=1797214160; bh=DQ+pz0sS1es0x+UeLTJQa
-	zAroOJuQoccD60DFC1kgD8=; b=PpOSEFkYRkY1j000VK3DK+shy6P4atrHKkZgI
-	5XUWy+CsPC4xYnEIRqq1tUEgJ4prlRxKGrmN4wZpklBiBPVZQ7UrZzFLvEOZ5wdT
-	dBHJ1OUcahFkUvES3SaxTtvkho3cWS7Z4gTFR++KXQzNkMQ36bd5oZ9iAlcOLukl
-	Qcf8/NAjkX04bVYDXaSd9KHdRKZ9AhRnd5G1M7rlidU++3Rn/6+eWrk3cZHZ+UQ+
-	FCfzHEHouPp8SwCkiQkTBnEWhKUU3NT2ilsSsSXleY5Y4c5h7ooZtm28+XaakNCd
-	Cg2eQqinnZUKRZXxkdJq3QflpLUJFSKUkfvrvp4hz1Uwd+I6Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797127760; x=1797214160; bh=DQ+pz0sS1es0x+UeLTJQazAroOJuQoccD60
-	DFC1kgD8=; b=ffz4uzOEfap9yP17JTx5PHexA6jCdmO9Mxzf3LD5KUfEsTehM5j
-	0ga86jklME6MDGdxHq8xF6GWlyfjyvOIMaGaZ79iOGFY1SA2YMdkgx8NRcQt/C2C
-	o7w3fngEw/GJk1knt5Y49aforKFfCJ7dl6RwtEgwW7SiQ8L4OXNe8TZs3x8SNL/9
-	cVpABdNRsl1nwKELZK2PVGPO5Hu5CocrwLdR7fVZCyuevFkbdZFwk3S9cyhpDTqi
-	gFYgC4hU6il3X43m1al3q7RykzXCCsvt0mlVeAJuIFE+igk5/uArwPx+75/Cs9CL
-	PPFqoOEXj/AC8qK61YueUvhYk5UEBrHyRZg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797127760; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWtidWlsZEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:sDOOylf0de/8rAhASJQgD8bbSMH+/gHZQVyN0Cqk3TQnix9
-	yHB6wv7VYIp5Q68n4BUO0BKYpsTlMME/Ibn3uQScbJZCxX3xu1U0du8Es9iP25be
-	aKsr82Vly+M1/gl+XeDMWY5eG6vDP7TvGAUsj8u74WRgg812iGRLfy53dARi+phe
-	5vEffPPGnqKHrZUJEBqr4hXJas8sGOu/mtbLIVh1K9BxqSksBYLnLNV0FEgUDNS0
-	vGldcPO70ccIHWHPcNZIRqjC6CraJ0+5tV2HLE5yTpOfhe9RR/EpFSJ9nEys76r3
-	AVZm+F28zDXAcN0Bp+Is1OM6V4ku5LdKEykP3Ug==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:2VArxcuvLAmcpU9kPMYIgqeE5DKR395wVcc6n7/v6eE=:gFZLqcV3Cdo2qFCwOwXuYel5tQ0AOFBw8d5orzEni50=;
-X-ME-Sender: <xms:T_4da1UfpHBCJhYTFeTGvccBMomQnVxjBb9vkpj5a_An-X7JhWHsqg>
-    <xme:T_4daxvkBVsACzeAsLTpX9EZjiB90_W8g52qjebtFczJaipzk4dFErvnOuZgA-4Ap
-    X1rY5ULeTMm3YFLPFb0rTTgtF9IV-4qJ8HoRuco_id6bxcR1AMxzraZwA>
-X-ME-Received: <xmr:T_4da9OtoOeYk1kgTh5XkLtgNJGkgdPDT6kGgJeP3YlL9C_36QrA2fK5Mw5Tmj_JDGWCmE5yqQbnEnwsKPQ>
-X-ME-Proxy-Cause: dmFkZTGyQqHjAV2+FHyQDpbiyZzGu/WTDnu3lobUI2zOMy6lsl56Sot4WVcK3G01VPIf6t
-    /iXKDQ8p2L2QAL6HQ7+eBkfpgqja9O176ksK/5J+0h4FIlNrnBAcmgnjPFLymHACKK3Vcp
-    oP9d9zOywisBrpT5l7L2jD3J0/4iNSe8MEjVG+fI+OnG5iNCYuuHOfuOQ21GtQnGYrb3Br
-    O33Cjtammz17yZGqto3UEGSk9BUKzYEaSC/tW8zMfoQXvKr/e88GcKKHAbM0zLCYQ1eMc9
-    wzRdkWir1CadXVbHkBhkA/FLIcGbsSJf9zuxo8/3nuK2Qah13OH8JWobae1TW0pBqXwQPs
-    s5OjCY9pnk5ltIdlZjwi+NGpJK4E7GxMlRAS0l009JqjraJlbgHJV2jCyrPD/xnsqga2kp
-    cAfaiEJfoogaguIwtyqFhOL9aptsGaVrl3a2gestBZFKlrKmPVOsoEx5qy2YntRpDmMMi2
-    7T2KA6LWmKy3oaDvBuVHtguesExpXfxPZU6/qzdZu4iT9Z/q34Mv1h1bFxhwe4fLXBZcWq
-    KDaU3TX7l6rQGdnP23Z+Io4F75B7egyWO2Rr9aQ2pxz14GvzqKJi4UmGHvpTRdRq2sl79o
-    ONXd1bYimSP507dD7yoHbQUFfbuoAffBnMLxdgjd6UdMpKcdBexda8t5e/ow
-X-ME-Proxy: <xmx:T_4daxowdsdfTdXVj2S7mlCXOoLprF5rEDoYZwybhLNHObr4SAFPhw>
-    <xmx:T_4da_uHgP3ZIukBgBT_RipsQQuBP1l_0acLD0z6W4ErfstR4T7ccQ>
-    <xmx:T_4da5hduMitL56MlwqWW3uXF4lPbfsmX6pB1d7fpmyxHlcr1HI4iQ>
-    <xmx:T_4da73GIjctVqSdN9-zm8b0D6NKfZ86TDZT6pBTDw3CJJLEpdH0Nw>
-    <xmx:UP4da3ywjOlgXkqnaUKG6gOw7q1BB83SJW4BBkuf23rfoFnrupBXI71M>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 21:09:14 -0500 (EST)
-From: FUJITA Tomonori <tomo@flapping.org>
-To: ojeda@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	ardb@kernel.org,
-	arnd@arndb.de,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	chrisi.schrefl@gmail.com,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	guptarud@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux@armlinux.org.uk,
-	lossin@kernel.org,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev,
-	rust-for-linux@vger.kernel.org,
-	nathan@kernel.org,
-	nsc@kernel.org,
-	julianbraha@gmail.com,
-	linux-kbuild@vger.kernel.org,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Subject: [PATCH v3] rust: core_builtins: Implement __aeabi_uldivmod() for arm
-Date: Sun, 13 Dec 2026 11:08:49 +0900
-Message-ID: <20261213020849.311013-1-tomo@flapping.org>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id EF0471F00936;
+	Sun, 13 Dec 2026 04:35:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797136553;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IRCzcm9KWZ8DZQAGJ2ZFrSlbHi/7kohopIg/zv2w/FUEHWHbaSECarnKpYHO56aQx
+	 D9lzvadqqzNaoV2CFGQXZpdrfhxyMl3bBtfeEEoGlQsT8DZ5JAl4LRVMRGeWMPivvU
+	 uJkFF2N6EdVV7kyPrtFkjhc40px083XUNdfL10vZ5+60IVImqh5yBG9I8Xwi8FaBzu
+	 UHZ6O6ME1x3G8SwM8VGWfBzwhMOrDY9FDShOLbLnKfeB3RLlza6We59D5SMVEj00vQ
+	 erst4ZqGOLkDnd8q1+TKtkw7D5EdqTUy5L3DyBOjgik67n2x5+4SeUayOUmyQz0QsQ
+	 p6bV1SdhP6Ypg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F3CD531F7;
+	Sun, 13 Dec 2026 04:35:52 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules at
+ build time
+Date: Sat, 12 Dec 2026 22:35:43 -0600
+Message-Id: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -143,257 +84,128 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBQFf6XctReaUCq6FfwAt+IijxO9ah8ka
+ RVK/92oyxmYWSghChLtq4UiZkky9AXUpiJ3M/0VLL4w6Vq3SivNIUfjwN3g+QXzYDvJ02fpwFv
+ rQ1sbONXsqPRjRJD3732m0/FAl79Mk73D5e+V1vUD3CUU54IAAAA=
+X-Change-ID: 20261212-ftrace-mod-weak-buildtime-7bdf60aec149
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>, 
+ Nicolas Schier <nsc@kernel.org>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, Stanislaw Gruszka <stf_xl@wp.pl>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, 
+ Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kbuild@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797136551; l=4002;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=kmw1hP6+lrqjmLp16Zd56pjrO0A5m92pRctXImuoh1k=;
+ b=95sD/8SfO5Y5QVtIz/dxvtvJRIminXsWJO/96o/UlKfLoBSYYpQI9Tak09lxTpQRejbATcrQN
+ H8A9JSBhP2jBMH6vkcrtWCo6i0ZD9petppOnmyyxLzRjvdM6X05mAAA
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+This is the build-time prototype from the discussion of v3 of "ftrace:
+Drop weak function locations of modules when loading them" [1], which
+Steve asked to see [2]. It is not meant for merging as it is.
 
-On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
-example to format integers. The kernel does not provide it, so the
-calls from core are redirected to __rust__aeabi_uldivmod(), a stub
-that panics. As a result, printing a u64 value of 1000 or more, such
-as pr_info!("{}", 1000u64), crashes the kernel:
+Patch 1 adds a host tool that is run on each module after it is linked.
+It drops the __mcount_loc entries that are in no function symbol, which
+are those of weak functions that were overridden inside the module, as
+commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+mcount_loc table") does for vmlinux. Patch 2 then skips the check in
+ftrace_module_enable() that exists to find them.
 
-  rust_kernel: panicked at rust/core_builtins.rs:92:1:
-  __aeabi_uldivmod called: `u64` division/modulo should not be used
-  ------------[ cut here ]------------
-  kernel BUG at rust/helpers/bug.c:7!
-  Internal error: Oops - BUG: 0 [#1] SMP ARM
+Measured on x86_64, on top of ftrace/for-next at 976c208caaf2, in a
+virtme-ng guest on a Ryzen 7 8745HS, one .config for all kernels, median
+of 10 loads.
 
-Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
-from core are redirected, so u64 division in kernel code still fails
-to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
-and the remainder in {r2, r3}. A normal Rust function cannot return
-values this way, so the function is a naked function written in
-assembly.
+Time in ftrace_module_enable():
 
-Naked functions were stabilized in Rust 1.88, and the attribute changed
-from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
-version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
-attribute.
+            for-next    patch 1     patch 1+2
+  amdgpu    11.07 ms    10.73 ms    0.06 ms
+  xfs        4.58 ms     4.52 ms    0.02 ms
+  i915       3.82 ms     3.69 ms    0.02 ms
+  kvm        1.44 ms     1.44 ms    0.01 ms
 
-Add two KUnit tests on ARM. One formats a u64 value. The other calls
-__rust__aeabi_uldivmod() directly and checks the quotient, the
-remainder and that r4 is restored. The assembly has no branches, so two
-cases are enough. In the two cases, the high and the low halves of each
-register pair are all non-zero at least once.
+Time in ftrace_module_init() and ftrace_module_enable() together:
 
-Any 32-bit architecture has the same problem. Besides ARM, the only
-32-bit architecture that supports Rust is PPC32, where core calls
-__udivdi3(). It is not fixed here.
+  amdgpu    16.93 ms    16.44 ms    5.78 ms
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Time for insmod to return:
+
+  amdgpu    150.4 ms    148.9 ms    137.4 ms
+
+Of the 49899 __mcount_loc entries in the 52 modules of that build, 18 are
+dropped, all in kvm.ko. available_filter_functions has 88628 lines with
+for-next and 88610 with either patch applied: the 18
+__ftrace_invalid_address___ lines of kvm are gone and the other lines are
+the same. A module built with M= that has an overridden weak function
+loses its one such line too. The ftrace selftests give the same result
+for every test with for-next and with both patches (89 pass, 8
+unresolved, 82 unsupported in this config, none fail).
+
+What is not solved:
+
+- Patch 2 breaks modules whose local symbols were removed, as with
+  INSTALL_MOD_STRIP=--strip-unneeded. kvm.ko stripped that way has no
+  symbol for 629 of its functions. for-next and patch 1 disable those
+  records. With patch 2 they are no longer disabled, and reading
+  available_filter_functions hits the WARN_ON_ONCE() in t_show(). The
+  build step cannot help here, as the symbols are removed after it. If
+  ftrace_module_enable() has to keep a check for records without a
+  symbol, it is back to what it costs in for-next, and patch 1 only
+  removes the placeholder lines.
+
+- As in vmlinux, the call to __fentry__ in a dropped weak function is
+  no longer turned into a nop, as there is no record for it. Nothing can
+  reach that code [3].
+
+- x86_64 only. The tool reads ELF64 files of the byte order of the host
+  with RELA relocations, and does not handle entries that are in front
+  of the function, as on arm64 and riscv. Petr suggested to do this in
+  scripts/sorttable.c, next to the code for vmlinux [4]; this is a
+  separate tool only because that was the quickest way to try it.
+
+- Not tested: the livepatch selftests, other architectures, clang.
+
+The patches were written with an AI assistant.
+
+[1] https://lore.kernel.org/all/20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com/
+[2] https://lore.kernel.org/all/20261212210601.6f28eb62@robin/
+[3] https://lore.kernel.org/all/20261211213410.3283730-1-deduce@gmail.com/
+[4] https://lore.kernel.org/all/48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com/
+
 ---
-v3:
-- Do not build test_aeabi_uldivmod() for rusttest. With an ARM config,
-  it failed to compile on a non-ARM host (sashiko)
-v2: https://lore.kernel.org/rust-for-linux/20261211120006.199386-1-tomo@flapping.org/
-- Use a naked function instead of global_asm!, and use sym for
-  div64_u64_rem() (Gary)
-- Add a test that calls __rust__aeabi_uldivmod() directly (Miguel)
-- Say in the commit message that any 32-bit architecture has the
-  problem (Arnd)
-v1: https://lore.kernel.org/rust-for-linux/20261210115726.68522-1-tomo@flapping.org/
+Lawrence Lin (2):
+      ftrace: Drop weak function entries of modules at build time
+      ftrace: Skip the weak function check when enabling a module
 
- rust/core_builtins.rs     | 64 ++++++++++++++++++++++++++++++--
- rust/kernel/fmt.rs        | 77 +++++++++++++++++++++++++++++++++++++++
- scripts/Kconfig.toolchain |  3 ++
- 3 files changed, 141 insertions(+), 3 deletions(-)
+ kernel/trace/Kconfig      |   9 +++
+ kernel/trace/ftrace.c     |   6 +-
+ scripts/.gitignore        |   1 +
+ scripts/Makefile          |   1 +
+ scripts/Makefile.modfinal |   7 +-
+ scripts/mod-weak-mcount.c | 196 ++++++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 217 insertions(+), 3 deletions(-)
+---
+base-commit: 976c208caaf22187bb19c0efbccc73da86961584
+change-id: 20261212-ftrace-mod-weak-buildtime-7bdf60aec149
 
-diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
-index 5eaabff87601..2867228e6436 100644
---- a/rust/core_builtins.rs
-+++ b/rust/core_builtins.rs
-@@ -9,6 +9,10 @@
- //! runtime for simplicity to catch mistakes, instead of performing surgery
- //! on `core.o`.
- //!
-+//! Some builtins need to be implemented instead of panicking. For instance,
-+//! on ARM, `core` uses `u64` division to format integers, so
-+//! `__aeabi_uldivmod` is implemented here.
-+//!
- //! The stubs are here and not in `compiler_builtins`, because the compiler
- //! would otherwise decide to convert calls to [`panic!`] into
- //! `core::intrinsics::abort`, i.e. a trap that would print no message -- please
-@@ -21,6 +25,9 @@
- //! not do this check for weak functions.
- 
- #![no_std]
-+//
-+// Stable since Rust 1.88.0.
-+#![feature(naked_functions)]
- 
- macro_rules! define_panicking_intrinsics(
-     ($reason: tt, { $($ident: ident, )* }) => {
-@@ -88,10 +95,61 @@ extern "C" fn $ident() {
-     __aeabi_dcmpun,
- });
- 
-+// `core` uses `u64` division, for example to format integers, and the kernel
-+// does not provide `__aeabi_uldivmod`. Only calls from `core` are redirected
-+// here (see `redirect-intrinsics` in `rust/Makefile`), so other code that uses
-+// `u64` division still fails to link.
-+//
-+// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in r2:r3.
-+// A normal `extern "C"` function cannot return a value this way, so it is a
-+// naked function written in assembly. It calls `div64_u64_rem()`.
-+//
-+// The `extern "C"` signature does not describe the real arguments and return
-+// values. It is there because a naked function cannot use the Rust ABI. This
-+// function is not meant to be called from Rust.
-+//
-+// TODO: Use `extern "custom"` once the minimum Rust version supports it.
- #[cfg(target_arch = "arm")]
--define_panicking_intrinsics!("`u64` division/modulo should not be used", {
--    __aeabi_uldivmod,
--});
-+#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
-+#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
-+#[export_name = "__rust__aeabi_uldivmod"]
-+// `naked_asm!` needs an `unsafe` block before Rust 1.88.
-+#[allow(unused_unsafe)]
-+extern "C" fn __aeabi_uldivmod() {
-+    extern "C" {
-+        fn div64_u64_rem(dividend: u64, divisor: u64, remainder: *mut u64) -> u64;
-+    }
-+
-+    // SAFETY:
-+    // - The assembly follows the calling convention of `__aeabi_uldivmod`:
-+    //   the arguments are in r0-r3, and the quotient and the remainder are
-+    //   returned in r0:r1 and r2:r3.
-+    // - It only clobbers caller-saved registers. It saves and restores r4 and
-+    //   lr, and keeps sp 8-byte aligned.
-+    // - `div64_u64_rem()` gets a pointer to a valid stack slot for the
-+    //   remainder.
-+    unsafe {
-+        core::arch::naked_asm!(
-+            ".fnstart",
-+            ".save {{r4, lr}}",
-+            "push {{r4, lr}}",
-+            ".pad #16",
-+            // div64_u64_rem() takes the pointer to the remainder as the third
-+            // argument. r0-r3 hold the two u64 arguments, so it is passed on the
-+            // stack at [sp]. The remainder is stored at [sp, #8].
-+            "sub sp, sp, #16",
-+            "add r4, sp, #8",
-+            "str r4, [sp]",
-+            "bl {div64_u64_rem}",
-+            "ldr r2, [sp, #8]",
-+            "ldr r3, [sp, #12]",
-+            "add sp, sp, #16",
-+            "pop {{r4, pc}}",
-+            ".fnend",
-+            div64_u64_rem = sym div64_u64_rem,
-+        )
-+    }
-+}
- 
- #[cfg(target_arch = "powerpc")]
- define_panicking_intrinsics!("`u64` division/modulo should not be used", {
-diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
-index 29582b053ab1..2208228f281a 100644
---- a/rust/kernel/fmt.rs
-+++ b/rust/kernel/fmt.rs
-@@ -295,4 +295,81 @@ fn test_ptr_formatting() -> core::result::Result<(), crate::error::Error> {
- 
-         Ok(())
-     }
-+
-+    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, which is
-+    // implemented in `rust/core_builtins.rs`.
-+    //
-+    // TODO: Use `not(CONFIG_64BIT)` once PPC32 is fixed.
-+    #[cfg(CONFIG_ARM)]
-+    #[test]
-+    fn test_u64_formatting() -> core::result::Result<(), crate::error::Error> {
-+        let cstr = CString::try_from_fmt(fmt!("{}", u64::MAX))?;
-+        assert_eq!(cstr.to_str()?, "18446744073709551615");
-+
-+        Ok(())
-+    }
-+
-+    // Calls `__rust__aeabi_uldivmod()` directly to check that the assembly uses
-+    // the right registers. The assembly has no branches. In the two cases, the
-+    // high and the low halves of the dividend, the divisor, the quotient and
-+    // the remainder are all non-zero at least once. The test also checks that
-+    // r4, which the assembly uses, is restored.
-+    //
-+    // `rusttest` builds this crate for the host, so the test is skipped there.
-+    #[cfg(all(CONFIG_ARM, not(testlib)))]
-+    #[test]
-+    fn test_aeabi_uldivmod() {
-+        extern "C" {
-+            // Not the real signature. It is only called from the assembly
-+            // below.
-+            fn __rust__aeabi_uldivmod();
-+        }
-+
-+        const R4: u32 = 0x1357_9bdf;
-+
-+        // (dividend, divisor, quotient, remainder)
-+        const CASES: [(u64, u64, u64, u64); 2] = [
-+            // The divisor is less than 2^32, so the high half of the quotient
-+            // is non-zero.
-+            (
-+                0xfedc_ba98_7654_3210,
-+                0x0000_0000_1234_5678,
-+                0x0000_000e_0000_0077,
-+                0x0000_0000_0000_0048,
-+            ),
-+            // The divisor is 2^32 or more, so the high half of the remainder
-+            // is non-zero.
-+            (
-+                0xfedc_ba98_7654_3210,
-+                0x0000_00ab_cdef_0123,
-+                0x0000_0000_017b_c2f9,
-+                0x0000_0097_5b2e_9105,
-+            ),
-+        ];
-+
-+        for (dividend, divisor, quotient, remainder) in CASES {
-+            let (q_lo, q_hi, r_lo, r_hi, r4): (u32, u32, u32, u32, u32);
-+
-+            // SAFETY: `__rust__aeabi_uldivmod()` takes the dividend in r0:r1
-+            // and the divisor in r2:r3, and returns the quotient in r0:r1 and
-+            // the remainder in r2:r3. `clobber_abi("C")` covers the other
-+            // registers that the call can change.
-+            unsafe {
-+                core::arch::asm!(
-+                    "bl {f}",
-+                    f = sym __rust__aeabi_uldivmod,
-+                    inout("r0") dividend as u32 => q_lo,
-+                    inout("r1") (dividend >> 32) as u32 => q_hi,
-+                    inout("r2") divisor as u32 => r_lo,
-+                    inout("r3") (divisor >> 32) as u32 => r_hi,
-+                    inout("r4") R4 => r4,
-+                    clobber_abi("C"),
-+                );
-+            }
-+
-+            assert_eq!((u64::from(q_hi) << 32) | u64::from(q_lo), quotient);
-+            assert_eq!((u64::from(r_hi) << 32) | u64::from(r_lo), remainder);
-+            assert_eq!(r4, R4);
-+        }
-+    }
- }
-diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-index c25767b34e06..311344609413 100644
---- a/scripts/Kconfig.toolchain
-+++ b/scripts/Kconfig.toolchain
-@@ -281,6 +281,9 @@ config RUSTC_HAS_SPAN_FILE
- config RUSTC_HAS_UNNECESSARY_TRANSMUTES
- 	def_bool RUSTC_VERSION >= 108800
- 
-+config RUSTC_HAS_UNSAFE_NAKED
-+	def_bool RUSTC_VERSION >= 108800
-+
- config RUSTC_HAS_FILE_WITH_NUL
- 	def_bool RUSTC_VERSION >= 108900
- 
+Best regards,
+--  
+Lawrence Lin <deduce@gmail.com>
 
-base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
--- 
-2.43.0
 
