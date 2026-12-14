@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289003;
-	b=NPdCGv5bekBHDV3b8zdhTtUklowjW7VS68d4NTeXzhwMM9cYL+irDqRGj8a4r01Q0yFC
-	 MXx9GMUfuw4XDtPmnhfyFDQcKo6dPID1OZM+hNkUWskFtFBbRzxd1+Yc8sL99iELCN4w3
-	 wKIWmTR5+ARBD3QJ4d/G8C2RpgE+zRRBoicAZM+EN10OLkcHj0O+qZiSxah8/+gTDRTw3
-	 oWqoE8Vh14KaFyEizohCUsI6gDbwWumkbQm7nErb07n0LzVCaWIg+Rj48oysQpR7DR6RQ
-	 KCBYjst3kLb+ObxNX9o4TzHfr85kWgv8fTlIo2s7dhC7dzWUqlA94K4IHJyWeNY6WQQ==
+	t=1797289389;
+	b=o4x56v6jvrAL+tqOpbzP7+djE6XF3Q2UhHZTvevFegef/9Nv0yGpg+q8SLTb499U5bAU
+	 jX555G+8EhTjVYJckh7YCI9w7ecGTZ6DXQ1SfI1wdvkj4Cgg78KTXWiCC/IQ6xao1W02I
+	 V0z3vt+/eoUz6CzG3QwBHGl6Hw/eC91yuhELIL42gyEkRj1d4+bQyDi9FRPOFbV/M8kFY
+	 fpGtKb/xbx1KHnrZHvFv+bBAPyKYNZir2XRUNhTPOW3lglCmX33WcrdORALmPVwCJTgs7
+	 e9ToeTWak+fmNr3+HTei7AmgN8w26God71UPhK4fysYWnsl6dJNMATMv8l+8gm5RJ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289003;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
-	b=hDPM9sALvJMdzEwLbh8BE4bY1e7MWYIAmUDxI+wGZBWWWEoE/srCWE1X9fG7qEw6g2oG
-	 aRaR1le6tPKYB8mn4Y6MK3NxgCe53xpdE0JHL2mkyHKbWkbiM6nod4TwD+q8a10uRajeX
-	 qJ0ycbdcJ6+LoEfLK2AHXR+UiizJggHEPGDH3XFC8zB4D93xJQHAbYUbbaujVHabfcs5l
-	 EdRXf4VHxquMXrZ1weVJNiCOvb5WhFquetcDgLI1SH83kkiN+SgxHuUtmetuHQINPpZX0
-	 ixmV/q4nDe4xYKDxajWF18ttl7E5fzB98wq/N5D/nVq6UqPfGZBTwuyCMfGbCX8MfZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289389;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yw6D6XhGzsA52pIiQZ2hRGxxqczD8LEIReg75dZW8sg=;
+	b=zPCbdPhsKnBD3EgxWxSvQ2VeCy2/X86vfM+/53by/dlRL652lGyD7SkVCv7KPtbBBVEf
+	 zvmz5593d3t8XlFzQWxs0reLnYi7frTHNuVk3ht8Nj25iLddePUY42XrOInrmlZctv2We
+	 X4uwlJui98SmD17BoINWm/xZ89cuiaXO5SImUzDbOqgCwfxJLP+ktg5C/zD6+MjSUMBlo
+	 PIqWXgOvi+aT8+TzgyURiZwoKnkwocYH4YxuKrn1vAjhBii2f/UXAR4blJFmN4FGy8GrD
+	 4xOfph2FqGpDyANhTjWPHW4hGADdsXNl5iXYeNnjYBwKBz853PkPt6+cN0J7jOROGEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jrpOZz92;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4359F606A33C;
-	Mon, 14 Dec 2026 22:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78AF606A31D
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 23:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78AF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898F11F01564;
-	Mon, 14 Dec 2026 22:56:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289003;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UKNuZuKQ0m+4RfSTK5Q68cTZnneeEwnO2s8JH1Q0fdezEFt9pDpPPm2SU5tNYB1Ai
-	 x7y2LzpYc9TBRS3jqDNQyZ9kspiWEU9zYo3g5l0QCprG+VCj5xhTqoL7MxUm1mB6Ka
-	 PgRa2FrH5C63h/ABeeazAsyQ7ACzgV6FoJ+gmOtWrBYKp54HtKE+g6nrmjoNvTNiUq
-	 DpktH7GK++4bn0mtx5BlhasZ/lBuiD6g8/at3Qpe43trspl2kfzNdOAC9+0iiAxvjk
-	 txub7VrbnPDQZxXGR/rDEPmUH+s6oYbYlxBEFwWdCwm00RDOrMm1XudL80IO+BNjPc
-	 pOsrgqlVYiysw==
-Date: Mon, 14 Dec 2026 15:56:36 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Giuliano Procida <gprocida@google.com>, Nicolas Schier <nsc@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org,
-	Alice Ryhl <aliceryhl@google.com>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-modules@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>
-Subject: Re: [PATCH v5 1/4] kbuild: respect skip_gendwarfksyms in
- cmd_gensymtypes_S
-Message-ID: <20261214225636.GB1245957@ax162>
-References: <20261112121512.1670347-1-gprocida@google.com>
- <20261112121512.1670347-2-gprocida@google.com>
- <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jrpOZz92
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=Yw6D6XhGzsA52pIiQZ2hRGxxqczD8LEIReg75dZW8sg=; b=jrpOZz920C1SLc4/TdMOaEuMeS
+	+m8k+yhAL3Q8e/e42dCyXCv7l8LoB171DyLS7TXpS1Xt3RELB/EVDD2qRkTRZKM9KsvhVBfAr20Ww
+	FsyFugF+E4acNWb/lv6Okm8fD5faI9IFJiB+nOf4CmSHsoK2nYS7kP0oQHmY5NbU30TIsjmRP+Fa+
+	JVetrajvFD9Lg6u5WzEaccfRsSeezA2jKrVxWpt41iqe/5cj/0LYArjiPjeLQu+fjy8UHNw8WDzer
+	EAGan54mQvkAr7Wdgq30eqsDP1IEM+m2hJz2q0WByKMnlJCcA9JawlT+Nwe6ChJwXjTybvPPRJ9zm
+	ntsp2iBA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdF4W-000000096aX-0eoy;
+	Mon, 14 Dec 2026 23:03:08 +0000
+Message-ID: <9311ab53-6740-4d5a-8d43-84df1a47cda8@infradead.org>
+Date: Mon, 14 Dec 2026 15:03:07 -0800
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -77,36 +58,57 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: weird generated Makefile
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>
+References: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
+ <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
 
-On Mon, Dec 14, 2026 at 03:49:17PM +0100, Miguel Ojeda wrote:
-> On Thu, Nov 12, 2026 at 1:15 PM Giuliano Procida <gprocida@google.com> wrote:
-> >
-> > Commit 9c3681f9b9fd ("kbuild: Add gendwarfksyms as an alternative to
-> > genksyms") added `skip_gendwarfksyms` handling to `cmd_gensymtypes_c` so
-> > that `rust/exports.o` could skip symbol version generation, as CRCs are
-> > computed directly from the defining Rust and helper object files.
-> >
-> > `cmd_gensymtypes_S` is meant to mirror `cmd_gensymtypes_c`, as noted in
-> > the comments above both definitions, but omitted the
-> > `skip_gendwarfksyms` check. Respect `skip_gendwarfksyms` in
-> > `cmd_gensymtypes_S` as well so that `rust/exports.c` can be converted to
-> > assembly without `getasmexports` attempting to compile undeclared Rust
-> > and helper symbols against `<asm/asm-prototypes.h>` when
-> > `CONFIG_MODVERSIONS` is enabled.
-> >
-> > Signed-off-by: Giuliano Procida <gprocida@google.com>
+Hi Thomas,
+
+On 12/14/26 11:28 AM, Thomas Weißschuh wrote:
+> Hi Randy,
 > 
-> Cc'ing the Kbuild folks, since this one touches `scripts/Makefile.build`.
+> On 2026-12-14 09:16:05-0800, Randy Dunlap wrote:
+>> [This is a message for history, in case it happens to someone else.
+>> It's OK if no fixes are made for this until/unless I can describe it better.
+>> Also I realize that building tools/ is currently outside the scope of the
+>> Kbuild team.]
+>>
+>>
+>> Over the last few days I have been trying to do "make tools/all" as
+>> described in tools/Makefile, both without and with Sasha's series to
+>> build the tools in tools-build/.
+>>
+>> Somewhere along the way (sorry I can't be more detailed here) the top-level
+>> Makefile was replaced {by the top-level Makefile! around line 694 in the
+>> linux-next tree} with:
+>>
+>>  # Automatically generated by /work/lnx/next/linux-next-20261209/Makefile: don't edit
+>>  export KBUILD_OUTPUT = /work/lnx/next/linux-next-20261209
+>>  export KBUILD_EXTMOD = /work/lnx/next/linux-next-20261209
+>>  export KBUILD_EXTMOD_OUTPUT = /work/lnx/next/linux-next-20261209
+>>  include /work/lnx/next/linux-next-20261209/Makefile
+> 
+> This looks like fallout from commit c9bb03ac2c66 ("kbuild: reduce output
+> spam when building out of tree"). It was supposed to be fixed in commit
+> e77f165d26f7 ("kbuild: unset sub_make_done before calling kselftest
+> build system").
+> 
+> Maybe you built one of the broken commits in the middle, or some other
+> kbuild -> tools/ -> kbuild recursion forgot to 'unset sub_make_done'.
 
-Thanks, patch seems fine to me, so I assume it will go with the rest of
-the series.
+linux-next-20261209 appears to have both of those patches so I guess
+it's more likely your last paragraph above.
+I'll try to be on the lookout for it happening again.
 
-Acked-by: Nathan Chancellor <nathan@kernel.org>
-
+Thanks.
 -- 
-Cheers,
-Nathan
+~Randy
+
