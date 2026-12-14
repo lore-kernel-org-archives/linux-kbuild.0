@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259560;
-	b=t83mq7W3SOTsS9Yy+NmCakcOeP72sVeNs5QJ309gDH8qvQwCswjTV07uOtyGSL8AUZTa
-	 DUZHg1bcgQteXC2gc1vs7J1YrcVQXGl/xEa0ButhsN85fBjsQysOvamMtIMlixbrZts7P
-	 WA6Pyoa/0vZz5Ktp9E3W9E3SWtH9F/lNaPJVZfjX2tCMYOgIVT6GgS7hvQ59RHgN84EmR
-	 FZIeyCJ6JuBgKYsxOUWZTPEZnGdcychEiwkl1xrN1U6FOUz8ETQJYNTa6/+UCdxY1a1JH
-	 xKJz+n6ogj+SLSun2P6A+BPOCNpVsIu9jfijeLSg5dzR3M9cv77C1rSRGQ1Wc18QpUg==
+	t=1797259563;
+	b=j0KAWzVeP4u5aER1h1snt1Mx5+W7TIbPEfYIPycIOhpAJwp7A1NSBa9G9pbtpmFn04of
+	 KBMBfm2Qw9IsRvvBBWmlc3fMT3t+ilxK42W3EgT/9iGPEhD+/ClvbDirpu3zcc4w0eL+l
+	 kvV61QwzLxpY+mAMN3sHHy9Pmy6Dtsq3At5hxOCxm01x2vs2U+CL26Q+Rr35w9toCl62g
+	 ji6UKlhtxkErbdMPstzdHY807QkbNb8sQ2sJC5MYLAq2/vXJiqHyRUm2r4dbyl+NJ7tYB
+	 9lA5J4iUYXHi55j1+dHENhICPgZaBazWlJaXJnrPeSh9QDprU4enYv2QS2MpLMTCjKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259563;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 Mail-Followup-To:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=bDkvxZgdoHajnOOBDwM8W8LyGoC41ugGWZtVrrZfs0M=;
-	b=RKjwDWqogvQT3BvMO1Pb/BPkZnIi10fXEPrdqNrnnOE+as9Np/XxkqEKGt3CxV9bKuvZ
-	 i55xtsMNOvzv2Lzt40J8tc+sHlMoKzByUK0ljKPSErGLiiy1Q5BVeQ14PealWTmfEBHMf
-	 JyKCZK5HlFdP7qjf7QidgDa6dfeD/3FPsx7i5rNNqz69PAECYyibRNSBqs2jj7QwCzzzg
-	 gwINk8MQw8TFlJI9yyOGaHBYG2RvVpGMnVGp839UYnxIXGIIeE12Oqm24iXmXJGkCIw0d
-	 N/HB81Fneo/y+lL8STyNFBh4yUjQdQ1e38bGKZC1pSY1i+AHV4dz8sN1q8M+mFh/GhQ==
+	bh=vm+qwR+EhxRGh6dcfVqcsVEwA2tDPHnVjHAHnC4DUJw=;
+	b=YxuSp5329ugI2LOkJWLWyO1HoOuK7WKZrJU1NtG2aH7z0w/D+ds3Fx6mtgcl+WXyVhzY
+	 63SLdGnhVH2aoaU2s4wJE+9qcvLLvNgb6oqF2BBfASnoDd2XtpfqirzJAHC44LEPg4zVc
+	 8EEaUIEQjEV8Vp+XViNchun+ZlQubBU8QH5aTjwzC/O8Kzu/xWgczY3uqMSpbyiDGn/aK
+	 oHJoz7Z5CrBqfnvLfBUYleBt+QlRXidvwUKWi3fCNFYNSNculheKQyjeopaAEHqzJ5Jub
+	 gX6BlD0Y6QWgnI1Mjweo7u36O7CjgBz2xg8Et/Graw8k6TFZn04tYFXtei3OdqgTFNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP2+NXN8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQpF2qTu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B8F79606AD96;
-	Mon, 14 Dec 2026 14:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1CE07606ADB2;
+	Mon, 14 Dec 2026 14:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP2+NXN8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 20E501F00936;
-	Mon, 14 Dec 2026 14:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQpF2qTu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7843E1F00936;
+	Mon, 14 Dec 2026 14:46:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259560;
-	bh=bDkvxZgdoHajnOOBDwM8W8LyGoC41ugGWZtVrrZfs0M=;
+	s=k20260515; t=1797259563;
+	bh=vm+qwR+EhxRGh6dcfVqcsVEwA2tDPHnVjHAHnC4DUJw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QP2+NXN8ihiL7Ws0YKF0l+ORLG/rR3RVNbOEr+3+qttM2YbIluvxd5lzF40fccAek
-	 LZ94EI+Kx9tknzGy+4ARnCMxxdT6thgNmm2TfEhPPXrCD29lI6hXfc8qN9rw8s4z5k
-	 Vo7QraYhwEUr1GfcCul7eNlTf6Vx2QfXijjx9ZowfYsRalOQCA6bSJ6r/QVuUPh44r
-	 NqONLlcSsl1dCoxmcLHxMuqRyS0duDz2gXlBL+IIWVoY0btFcdJmACJfiCyCDbQBrY
-	 /WNMq4hbkYAwH759T8zAS018xCNubtUEEfuLxOz+GCiTMpTRnRqpy2/CKjfF9QY1ZL
-	 U4o0TpJSL+1aw==
-Date: Mon, 14 Dec 2026 15:32:10 +0100
+	b=gQpF2qTuB3n2L9ugwBz1vGtFMZHLEX4dFW2h9BPLgNFp5zrqP8kUuyXi3boW7MmuM
+	 79m/ugIeB3cNXu2331a1/x8GkQlgo+J1FDVe61T0nrSDXZ9liyYD9Lc43qccbGfTNS
+	 vXdEWRJ/QlTLKVCTtuZUu3mJa0GY9cWcKlGNJQB21E/8VgKKyRQo27S5v3iJMbOhjn
+	 Q1ZqQiQeOJLrwv78GKbn1e/OU6QFNSwDKFf3T+pIL8bozdNMhAC+UlcJRXxJ51pm2h
+	 q3mWgTC3ibSYsyYw33L8/QEpew1udoQn6yDDnBAFib58QRkwOHJuX8djusI6oldcjY
+	 T57kVvK1HoRSg==
+Date: Mon, 14 Dec 2026 15:41:55 +0100
 From: Nicolas Schier <nsc@kernel.org>
-To: liushuai <770722922@qq.com>
+To: Hamdy Abou El Anein <info@daylightlinux.ch>
 Cc: nathan@kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scripts: diffconfig: return failure on input and
- argument errors
-Message-ID: <ax_96rtjnxxuq8Tk@levanger>
+	linux-kernel@vger.kernel.org, rdunlap@infradead.org,
+	breno3011alves@gmail.com
+Subject: Re: [PATCH] scripts: checkversion: match complete version macro names
+Message-ID: <ayAAM2Do-9riQwYG@levanger>
 Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	liushuai <770722922@qq.com>, nathan@kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
+	Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	rdunlap@infradead.org, breno3011alves@gmail.com
+References: <20261201221029.16263-1-info@daylightlinux.ch>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -62,67 +63,85 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="JdkCqgNPPXOfEiJX"
+	protocol="application/pgp-signature"; boundary="yYLtWAOZl3fqnlYU"
 Content-Disposition: inline
-In-Reply-To: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
+In-Reply-To: <20261201221029.16263-1-info@daylightlinux.ch>
 
 
---JdkCqgNPPXOfEiJX
+--yYLtWAOZl3fqnlYU
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 06:44:18PM +0800, liushuai wrote:
-> When diffconfig cannot read a config file, it prints an error and
-> calls usage(), which exits with status 0. A caller checking the exit
-> status cannot tell whether the comparison ran. Passing the wrong
-> number of arguments has the same problem.
+On Tue, Dec 01, 2026 at 11:10:29PM +0100, Hamdy Abou El Anein wrote:
+> The version macro checks match substrings of unrelated identifiers.
+> For example, MY_LINUX_VERSION_CODE and KERNEL_VERSION_EXTRA are
+> mistaken for macros from linux/version.h. Also, the non-word
+> character required before KERNEL_VERSION prevents detection at the
+> start of a line.
 >=20
-> Report file errors on stderr and exit with status 1. Use status 2 for
-> an invalid argument count and send the usage text to stderr in that
-> case. Keep explicit help and successful comparisons at status 0.
+> Use word boundaries around the complete set of version macro names
+> to avoid these false positives and detect uses at the start of a line.
 >=20
-> OpenAI Codex identified the issue, drafted the change and commit
-> message, and ran the local tests.
+> Tested with all five version macros, longer unrelated identifiers,
+> a macro at the start of a line, unused and needed includes, and
+> existing comment and string handling.
+>=20
+> AI assistance: ChatGPT identified the issue, prepared the fix and
+> commit message, and ran local regression tests.
 
-Finding issues in non-build relevant kbuild-maintained tooling via AI is
-discoured.  Please not that we expect patches for any kbuild maintained
-file have be tested in a non-AI context.
+Is this a real issue right now?  Do we have 'MY_LINUX_VERSION_CODE' or
+'KERNEL_VERSION_EXTRA' in any Linux C or rust file?
 
-> Fixes: 6bf2e84b8ceb ("diffconfig: Gracefully exit if the default config f=
-iles are not present")
-> Signed-off-by: liushuai <770722922@qq.com>
+Please, do not run AI to find new issues that might hypothetically
+appear as this kills time for fixing known real issues.  Iff you touch
+checkversion.pl for some other reason, such fixes are very welcome as
+part of a small patch series.
 
-Please enforce your LLM to read and respect the documentation.
-In order to sign the Developer Certificate of Origin [1], you have to
-supply a valid human name.  AI agents must not sign any DCO.
+>=20
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+> ---
+>  scripts/checkversion.pl | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+>=20
+> diff --git a/scripts/checkversion.pl b/scripts/checkversion.pl
+> index 94cd49eff605..3685f080f69e 100755
+> --- a/scripts/checkversion.pl
+> +++ b/scripts/checkversion.pl
+> @@ -44,9 +44,7 @@ foreach my $file (@ARGV) {
+> =20
+>  	# Look for uses: LINUX_VERSION_CODE, KERNEL_VERSION,
+>  	# LINUX_VERSION_MAJOR, LINUX_VERSION_PATCHLEVEL, LINUX_VERSION_SUBLEVEL
+> -	if (($_ =3D~ /LINUX_VERSION_CODE/) || ($_ =3D~ /\WKERNEL_VERSION/) ||
+> -	    ($_ =3D~ /LINUX_VERSION_MAJOR/) || ($_ =3D~ /LINUX_VERSION_PATCHLEV=
+EL/) ||
+> -	    ($_ =3D~ /LINUX_VERSION_SUBLEVEL/)) {
+> +	if (m/\b(?:KERNEL_VERSION|LINUX_VERSION_(?:CODE|MAJOR|PATCHLEVEL|SUBLEV=
+EL))\b/) {
 
-If you verify within the next days that liushuai is your real name and
-not a nick or an AI agent, I'll try to take the patch.
-
-[1]: Documentation/process/submitting-patches.rst
+Reviewed-by: Nicolas Schier <nsc@kernel.org>
 
 --=20
 Nicolas
 
---JdkCqgNPPXOfEiJX
+--yYLtWAOZl3fqnlYU
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsf/ecACgkQB1IKcBYm
-Emn2nw//f6bZacmv0Mg1+AYe7iE8d2xGtAYIZ4QNv60CJYSPMVF45nUh2+h3xBqS
-pSWqsPOXTRmtF5CmM4071ZFPyhy3o29s6vTbi1KHPTwCEN44XNvUSqkJTqCgL+6g
-memQsRw2RWpak3wMNqT11ZMOrGfO8CQYovpMi8Im25kZiOBH0t9QmrpeIVuVRLTs
-6gCpHS6MTrmZTDzTE/+M3ebH3s6W1RnsZG/TGEHT+8McyNBSZ0iPoNfZVBuyUk7z
-+DwHjQf/CDJ2HK4PAMD/4QcQgysAtt0hQK1wK1m9Dm4KSftpPbtYpAtzSY+FPni5
-pVDXoG/VodpWhWF6rJ5Q3rPcwgHPUiHT1k/jMdtqNz3/2bcJpKj5uYqZ9hetCfRo
-N/8V/9wuPhlVXgTcTZj6dMCAvvkrCFwCVFttmVkXqACcSTop5ZIaBX7rox8avY/+
-k7jPtakRNOGQtmox4dSGEupsZFKcWBZAAUXEspoQD4lz1TeMlPQM0Cz/j1sCkO9z
-aqc1lmmLZ9TZWRH9k046QoYbc/hjREXIIzAS6dm9DKXAvfsxl4K0TRZw/EWIZ8tM
-m9wFpWrUBWIwu8jgUmkraBterIHR1plfGr6F2Pfx9ANCUe5WqRbwLrZiCRJjPShr
-NwIqo7qNuAABlAV68pPZj41ydYrQfP5md6tpBBqHe1mPZcQufKw=
-=uU9l
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsgADMACgkQB1IKcBYm
+Eml3eg/7BJXX5RqAEjkNk3Kbc4xXSvf3FLBbjGg/5OSf5KSGhzx44Vf4jdy2EIih
+o9e4/LVFxMGs/ciCb2Oru3+JtUYGlZwbmFYEOrsZ3uGzxp+LSG/u09AWHVr45/A1
+cIL8+0hoyJ1D+yFN04SLlXtOkrWGQURtaNVCsDtd2Zh2wz9zvz614K7IneQb0qEC
+U4NMaPK1TJzg+dwGZMtbnCAYGii5BDR6Bj1Hb1zExKEEKSTUDfKoGVfXsL1iJSA6
+3GqgFCT7r+hQQDCW17tmHH6qKSQI1nBZ11dsagCWOAT99XUGQnJzju8SpkOB+sYn
+hMeTl9RhwJL6ArKgzlJuP/Z6r6GIn4clOSaXcsbALc2SHpOHL+PDt1FFz6777gfH
+v4cbwTSjZZbYqwAWaP0rZP0+k6zjO+MpR2R05vAtuHW811XALqbE+uZFwuWVnUyy
+9NJbMMzhiqPrzNTpZak4p4JGwXy9XubdQP8cqdHUWFOGPAi8SPtxTgIFscl9FV/a
+C+fvsuUqoZcEJGc+rj6oScKYVrBJBJgSySX9lh75YjyTfMc9mxCpyqK3cght7VW5
+pdk2a6FCo1i9oPIcAL9XrwDt8WLAIPi2jEkBsGq8LvTZB774T6CxT6kCtEbFBAvG
+CGMeEZi7focjzmil5z6NiAE+1Wmp7gw/9ziHLxFXS4nP909GUSI=
+=ar4Y
 -----END PGP SIGNATURE-----
 
---JdkCqgNPPXOfEiJX--
+--yYLtWAOZl3fqnlYU--
