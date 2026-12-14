@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269371;
-	b=ZTAEjO1gZ8UVdRGHDNL3sHinSRjA2Yj7zK6fWtSR4Q63lsl5dXgfybxx0nELYZYVV2O4
-	 DfzNOLsLpDrl1WFPuRTkS5ejO5t2Y/VoTu0W6vKPNkKEE3ab8odxwy6IHBuo1JasLgwaN
-	 SExcGjzzJks52qMtMt/Yg10lwgk87mnm6wCKsm/S3HveFbEHKUHKZQflLxaSp4qhC/DQV
-	 Lptw+mx/6hzOHPhhtWGBsCqWqDqox274eiSW5Vh8Ez4Iaa/pn2cFyejIJ6/BesbUBapaR
-	 JgfIH3m2kSIvKtJWgsLgohPaQ5bKFEE6v5aW78q4q2F9eqT2jh+yfIgCm5XvJa+DtlQ==
+	t=1797273819;
+	b=sG4iMv7XFBrU8QAxj6vib08F+/x0EHL+KXtS0X7jkhaxZvUi6AmRSgcUMkfdOh14+iE+
+	 c5+IH2hq0tBkWI3oi0xDUYfmEHqiJ0L+JjRQ1UqEfOPcy59Wr/KYajmZjJ/NfRGlZ8cZm
+	 iqkMJzSj++th+aSYZ3VeupKjRQFiBwXpc+19ncX9RyySeYhF97Tz8jvvUN+PaAsPrRm3a
+	 afX5MfYNcNMyjPp7GlNOBaETfIsI2B8GeTc8rrnxVcPeLYpZ6xp+RaIdGhKuHdFR4mleT
+	 fyZqWnossxVlAG5B5fVEhUdvSKxLG23p8E+ny8F0kgqHrE5KWBdiWITyM/s7qaknPAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269371;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=wYLZ1Z5CbPsOMh2g+b/h3Rr52B4fQP3onO7Pis4MD9WLxHcx+92SnPqQ0rovHmHAgrWe
-	 wGS3cYhI7AmQgvbavFo2jdm7Mj6b0E+5sMx6bLeoVdjJiACxeY0STwwVjvT5e8V4q5kvc
-	 W17NUZUuzacpMI+hs1yr1QoHC3uFNWcgKXIXLOq6s5QFkFi5xsXoNkLUWWmQBATP9HLVm
-	 enVj/FK5W4WqhznTgg1ACHIXz+8Kgl5WgEspcQ2Nx5Lsf5Gfa+tzuEe4la2sEFY8z/Mtr
-	 YBAql1B6XmDV9dLqz3CbfPwcTKEY7SqN6eof8GvF/MeMePDUV7gqzukHDrXzUfpYWEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273819;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ONd8fdXNLMN0cJUnYqsE16cvXT8a0hEjTEjjp74ulRs=;
+	b=e56tZH+oHiX2vrjenepYKiHOkyYnbIpRRlgzN+PLkFpprlPvGEnPxSY4SpOWbFd4OSmE
+	 UH9nATA2NIv66GRGhpqaZtBS95fJmZAhKzpUHQVuwRJHzI++V1ZKyNVcCrDZApXP2Oe0W
+	 ojqNzAFR8e07Q1FvLiQinrKqpR25EXkJS0jpC69W4rs7iupM5fyECpgVp5YHoShy8tp4d
+	 c0E2Gys/os4I6/k9kvfeg4hnFIgPxhwsZUbXg4Aj2hH7mG8czFzGHZG6CfHg7qXZCvCgS
+	 NHYOhNtBKJJafkSPEuv4Y3kRghmd0ZILDX+Ng8IyhRs2vT2u0JB0GI/HkM+DQ4CMncQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ULakAvHN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xEwUPGfE;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDlu+Cbd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778B4606A31D;
-	Mon, 14 Dec 2026 17:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 778B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 57611606A31D;
+	Mon, 14 Dec 2026 18:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ULakAvHN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xEwUPGfE
-Date: Mon, 14 Dec 2026 18:29:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797269368;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=ULakAvHNlAs1s6vXK19aGtmNqTw7zlyvs9ajlLn2Ulqya9915IzvEUgWiy6ulWO8RN2aAv
-	hgHL/CKMvyVNZSzWJBNu2YYy81AWnGXDXEOAEOkqMMyMoJ9qIBeKT+xwdks8vBCvd1PJt7
-	T+R+I9FAfB/GQV0VopdVOItV8d7knzS/kuqw83F5dZR0VccFAt4FBwxx8qJdjB/oqBgkgZ
-	ma7ocOFoZcehnTdKzUMPPdSdkVajQNTKrPz3zKrckgVsQyo0MxOmn0VWdhUtJRIrtC+0RB
-	OqT2q+/SRDBLvA/9AyBunlCGshkfoOeevV/IVC3U1BmcqJcPtZphJts2tjtH9g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797269368;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=xEwUPGfEoSqv9Cm+Dqv9+MqJ9vT4mhrBPtTMZhRlOheuKEHDL8M/KQ6tsIidMMMDT6fdVu
-	sY/kyLmazYohA+BQ==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 02/11] kconfig-audit: Introduce a PREEMPT_RT
- configuration policy
-Message-ID: <ayAndg-6Zbfev4MI@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-3-darwi@linutronix.de>
- <sashiko-outbox-250774@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDlu+Cbd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 709981F01564;
+	Mon, 14 Dec 2026 18:43:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273818;
+	bh=ONd8fdXNLMN0cJUnYqsE16cvXT8a0hEjTEjjp74ulRs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fDlu+Cbdbged01Tr1QQlZkXl04Nj7mky4hhhn+goCYOe3MOArgguMfFl4MUkRCJSk
+	 ClWifFj0iyLw6kfPT334uITG/NUWhxd0pgZdnmWXx3A+gsPma7am1XAqVbms0hCT12
+	 D5+KudWnOsi+IWbN+uw003kmnhJtV7URHPXJtz1Jwwvo5f6XEjSgo+OaNqMntrLhp6
+	 TffpAX6+W08D+fBRTsLQEZkqKCI7LXIwK8KQgT7FtSYKTgCFdqxB9XlD3ZXTbc0fhW
+	 MBHdJgmOjv3KywXJni0e9yK18Qi6vJsYlk3PBZAvxEiExhBRPT7uG0f/FTlKUDCXrT
+	 7/S0qaNJmK3eg==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, 
+ Daniel Syauqi <syauqicode@gmail.com>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <cover.1796024119.git.syauqicode@gmail.com>
+References: <cover.1796024119.git.syauqicode@gmail.com>
+Subject: Re: [PATCH 0/2] scripts/config: fix string handling in --set-str
+ and --state
+Message-Id: <179726019788.1970986.10610384663477962994.b4-ty@b4>
+Date: Mon, 14 Dec 2026 15:56:37 +0100
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -87,47 +59,55 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250774@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=JpMxxB7QvGwefObGAmKmCZtRmmWnYsyivDOmTGJnpUY=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrIAOpYWXXxIgBFLGo7hQLUvlrEwReUf/oViJ8O
+ AJHmFtacyKJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayADqQAKCRAHUgpwFiYS
+ afyBD/9qiXPL3+vBR9Zz0kX/Hpoe3TmDO++/QOT8ONjp4opfCD48MBvSIDwAfD+Dy9P2aptcb7Q
+ i5bnL4CUMoPAl2gau2PDBRRNcEFUzrWX8QmxnP3XYvNfGXlCtCCtwWNek5WTTRksubAnsb/1qVE
+ 8Zy8KF9+5clRn32YAbO0DDodbtRFvslG3orQ1LT2UoeB/RVaeZtW06+q/ivtAGB0fHmlA8i6BA+
+ Y7P+qrCk7xHECitq0LLZO+SoN++cr2ok41340Zdyxvtk+PbZ8vPznLUSpwdeRGVPmk11WT6hnAD
+ O6oza8NeU6PrQZTMB3kcL/L1B3fXGZXKD/S23mKju7g9gzqR0FGs5ngNiJbzpPir6h4OWBzV5Gv
+ mbRwjIgfc8VAt2rDVBMbpjCRySRqztJWWq6wCMixz2kt9d8F6JbUI1ppITngLVgwBibwgvHt0SF
+ 0/nKueA5iaQtLb83hT7+CVkg2lvsqKMJ8+Gtm/SXiELHEUbLVSDPnj5vk8FK+idmT8KFcF5sp7G
+ 65UnJFafkKYldVP7m6o1A4JfZcrTI7NqwDPGPyzPoaZsdVConSK1HWEDCIq11rJnrZUdPj2MEtv
+ KysGB3ZsYcIXp5p12n7tcjD+nJ4IRTYYpQT5ll3Co0fJFfHPuYrDdESuhzfOvCnUcD1alab82Eb
+ zfiDgfXMvTHj1zg==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> - [Low] kconfig-audit: dead docs_hint anchor for CONFIG_RCU_NOCB_CPU
->
+On Mon, 30 Nov 2026 15:52:47 +0800, Daniel Syauqi wrote:
+> scripts/config: fix string handling in --set-str and --state
+> 
+> Two operations in scripts/config can silently change a string. When
+> --set-str updates an existing assignment, an ampersand in the new value
+> expands to the old config line. When --state reads a string such as
+> "-n", echo consumes it as an option and the query writes no output.
+> 
+> [...]
 
-There's a patch that will be merged mainline soon which defines a docs
-entry for CONFIG_RCU_NOCB_CPU:
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-    https://msgid.link/axbrtasNDcyFrK6G@lx-t490
+[1/2] scripts/config: preserve ampersands in string values
+      https://git.kernel.org/kbuild/c/6db2c1cd
+[2/2] scripts/config: print string values literally with --state
+      https://git.kernel.org/kbuild/c/14038ecd
 
-That patch will definitely hit mainline before this kconfig-audit patch
-queue.  So, the docs_hint marker is valid.
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
 
-> - [Low] kconfig-audit: SPDX-License-Identifier placed on line 3 instead
->   of line 1
-> - [Low] kconfig-audit: unanchored CONFIG_NO_HZ regex in preempt_rt.yml
->   over-matches
-> - [Low] kconfig-audit: preempt_rt policy flags CONFIG_SLUB_DEBUG at high
->   severity
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
-ACK.
+Best regards,
+-- 
+Nicolas
 
-> - [Low] kconfig-audit: preempt_rt requires CONFIG_EFI_DISABLE_RUNTIME
->   without EFI
 
-We'll need some conditional logic for this. i.e. something like:
-
-  - name: CONFIG_EFI_DISABLE_RUNTIME
-    expected: enabled
-    severity: medium
-    condition:
-      - enabled: CONFIG_EFI
-    docs_hint: config
-
-I'll think of something.
-
-> - [Low] kconfig-audit: preempt_rt flags DEBUG_ALIGN_RODATA and
->   DEBUG_MEMORY_INIT
-
-ACK.
