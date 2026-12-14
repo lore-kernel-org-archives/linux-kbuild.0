@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276156;
-	b=O/3/kPU1ck99PrgQKoqY/d/D0Q9roKaxrwHh7Z7OVYd/xh20QUXlkBDr7/NTmDz8qkRh
-	 Krupx4viRphNUrNLLjT2CTR8loczV3rmACuEG2pM6Vgpm51gtbGGx3fG5R2TVue2ZXrvb
-	 V+tyYYeacf1ZsHSLij5aGKeoaN1h0wLH7ZfPkkDaZ/igcG68qAlwW7/cihr3J3PsYCbMP
-	 xMf/xKvHiAweFMbASz+rJY6ODRHuJ1IbX5CHJRGAED1ZgXxnXVYfEOcNkOKMSpxmM6ENh
-	 zh5J2NYm5Mpt2zpNYQw27e44BUiyYfbOJ4n9PkUgRWwqNfI40NYSf7AjQaargWy3gvg==
+	t=1797276160;
+	b=RRqBB5VO99iqs729dIfTBwrlFVC8kqXt6/Rh2gRTZUhrOkwmn4ESWngupIbc5OpygfVu
+	 1mcpp1xFjH8wEHEnhPi6EiXeDgbWbuINYG8IzteQuFeqY/P3FPzDdpG7RSd8GDmvEKivx
+	 /vkTMI3EuVGhgU31xgdI3KolH4WJY6RPe9UsDxtag9C154/tFB5MfH6msKSysN4CQRzMI
+	 MuaIYrPw5zbWC30ozV41s5d7GI7fwF6qRA035RSLqC/qE02olzsu8fVUxuGiWXI6F28Rl
+	 s4nOZsvd8+1xh4Qm7L/cL7W9/W7PiHB0hUxckopjPFSxfMF4SzOMc74jsB5Jg5dSYHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276160;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
-	 Content-Transfer-Encoding;
-	bh=6rhN30HDA6HdkrDixFke6mnkoYhJzRIgzVcUJGC4PzM=;
-	b=AZ5MQ3lg/JSageX+x1pwdRO+gQG5zTH+i9gPdiYiCzOjcUj1iN5yf0EcrJLa+7dZ1NMp
-	 ZINMYC3gzfJXXIxg+IzKu9R9scSj9JcBNg3MVKg671ipcF4cmrqDXB5j3fJNY+/5x/JDv
-	 cNVNrH/kRt1rRlG5nDa0+tlZBdIV5jA5pVeknv1kgIgRO30WfukMbfGlmZsETpRVoEs+7
-	 1yKdjFn05MTb7wctfSXRti6JeJRv66+DBjHWrbtLEnCd2lxAZOc40NuORRncs0EqYi+bE
-	 VB4hXfuMRSjjDMyKB2tJdAMplmbeYaZibMeVanUtMv9KkXT4gipco2Il7HsTmTYOFdQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Organization:Content-Transfer-Encoding;
+	bh=dhOrVBfcjktLx1X8YsJPbu2aAMOiGClexmvqOK5h+Dg=;
+	b=K9Yy4G3PeSgyMrS9BxKfwzrsC1fBmgCUGhCsN0pJ/Rz4K/5Ltqu0bZXuBW+mS5WhlvFD
+	 KN3F+yMTOBQ2VpkQ4bGcgxEki0SOX5z7qGI8alrk41qY8azQnozW8cS1vbV+o+g0yvoYe
+	 lY3RFdzIK2iFOM7AGpLxLuMPM71XkS7wWUfjISE2jxbVrgIA0va+HBK1Av8PTu5Zb7oUB
+	 7TTawB3U3Tvud5cL2lgkdcn1jdc061eKIUwVdHuBKPcYSbY0qDqFJmDku5iC5jvB1VKrp
+	 Xh7s+JHk8zdACuOR6M6JoQppNMugjHdc6XbxvXD9or3uMxa1bqmIeH0zdnSvpmURbpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqFSNuN4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L+NOy5Kx;
 	arc=none smtp.remote-ip=198.175.65.19
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E19606A324
-	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E19606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3129606A31F
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3129606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqFSNuN4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L+NOy5Kx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276156; x=1828812156;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=6rhN30HDA6HdkrDixFke6mnkoYhJzRIgzVcUJGC4PzM=;
-  b=fqFSNuN4+4ENrG2MV+1esxkA/8vRlyVQlI5mcj8Ba+P1YkNLT+JMM7kH
-   uxLduQ7ymYvXfNgUIGbKJHt7rHm7Hfe4cHtVq1J2BMHCTmm0Ly4g+3Nha
-   oHYJZEilr0RkKuZsQ3+CEqxJFepPFIvdvwmoRvrDBnT+BOmAKnTTnrk7D
-   Nnw67JERMo/v34MGDROrb6bnkYo7y5v2F64KRBuSlnKpAOmNha6N/T9Uh
-   xP+37S+k1wLY6bwXtma9RlflwaX1n1ePq/fKKaLmnL/IGukkntQM9HnSx
-   IRhOiHX08ccGxjQIBOGnoPEDyHfGF2ctTjSM3lol8OeqUppnO2ge6gAA2
+  t=1797276160; x=1828812160;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=dhOrVBfcjktLx1X8YsJPbu2aAMOiGClexmvqOK5h+Dg=;
+  b=L+NOy5KxNe/qLiklK8FxyippP9W6LV6qj8Sb94bRIZfBHC2WmIMxuy+R
+   ilZKLp+k68X41B6Xxr0UFMY+uxOdEoT59idb94jaVNsf6i8Nuo39ChSpk
+   c/Eb9fAnCvpS/7qT3DNvfd71S4Lwn9+jgKGIGkUHqpSmclpbVWcMhzccl
+   vWvCqlJbjxWHQGqNYybIUFM07DG/kHukil3lQ4uZm8n+VFDHk43snJTmP
+   RKTuyeV/KHTupNXh9G5lOIzBP6fs8diyANLMRyXA22thw9iGWGMcOzoGS
+   dgcBy2/qeUj6uwj388FjMmLO8jb5VV6DC/zGWcyTMm+PK5R6jENabRH/W
    Q==;
-X-CSE-ConnectionGUID: rpukOvD6T02OR2y7iIAMpg==
-X-CSE-MsgGUID: pRyfd4fJSvuGQYgpLQxLGg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388679"
+X-CSE-ConnectionGUID: vd7D7Vt/SFCVEceIGJb0IQ==
+X-CSE-MsgGUID: 8o0g1uPOTgye+4RrMkOA9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388683"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6388679"
+   d="scan'208";a="6388683"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:35 -0800
-X-CSE-ConnectionGUID: AL8S92MvTaO8UEsse0vp9w==
-X-CSE-MsgGUID: dWeEfq4/SS6vHHMm9qL19g==
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:40 -0800
+X-CSE-ConnectionGUID: hUW34ADlTnm7D2xyXcy0Pg==
+X-CSE-MsgGUID: oSRk7x+VSV+ljmG0tQNnDg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="17189630"
+   d="scan'208";a="17189638"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:32 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:37 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org,
@@ -70,10 +70,12 @@ Cc: jani.nikula@intel.com,
 	Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
 	linux-kbuild@vger.kernel.org
-Subject: [PATCH 0/3] drm, i915 & xe: remove local Makefile header tests
-Date: Mon, 14 Dec 2026 21:22:22 +0200
-Message-ID: <cover.1797275828.git.jani.nikula@intel.com>
+Subject: [PATCH 1/3] drm/i915: remove local Makefile header test
+Date: Mon, 14 Dec 2026 21:22:23 +0200
+Message-ID: <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797275828.git.jani.nikula@intel.com>
+References: <cover.1797275828.git.jani.nikula@intel.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -86,49 +88,65 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 
-With commit 26d665bef44f ("kbuild: add header check facility as a
+Since commit 26d665bef44f ("kbuild: add header check facility as a
 manually run static analyzer"), there's no need to carry local Makefile
-hacks to run header checks. Remove them. Details in the commit messages.
+hacks to run header checks. Remove them.
 
-There are no functional dependencies in the patches; each should be
-merged via its own tree.
+For the same effect, run:
 
-For patches 1 and 2, we'd probably want to have a CI action in place to
-run the equivalent headercheck target before merging this. Cc: Ryszard.
+$ make HEADER_CHECK="$(find drivers/gpu/drm/i915/ -type f -name '*.h' -not -name 'intel_vbt_defs.h')" headercheck
 
-For patch 3, I guess it could be merged immediately since the facility
-depends on BROKEN anyway.
+With intel_vbt_defs.h fixed that could be just:
 
+$ make HEADER_CHECK=drivers/gpu/drm/i915 headercheck
 
-BR,
-Jani.
-
+The upside is that the above is generic and part of the kbuild
+Makefiles. The downside is that you have to run it separately, as it's
+not part of the regular build.
 
 Cc: Nathan Chancellor <nathan@kernel.org>
 Cc: Nicolas Schier <nsc@kernel.org>
 Cc: linux-kbuild@vger.kernel.org
-
-Jani Nikula (3):
-  drm/i915: remove local Makefile header test
-  drm/xe: remove local Makefile header test
-  drm: remove local Makefile header test and Kconfig
-
- Kbuild                          |  1 -
- drivers/gpu/drm/Kconfig.debug   | 11 -----------
- drivers/gpu/drm/Makefile        | 18 ------------------
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+---
  drivers/gpu/drm/i915/.gitignore |  2 --
  drivers/gpu/drm/i915/Makefile   | 17 -----------------
- drivers/gpu/drm/xe/.gitignore   |  1 -
- drivers/gpu/drm/xe/Makefile     | 19 -------------------
- include/Kbuild                  |  1 -
- include/drm/Makefile            | 18 ------------------
- 9 files changed, 88 deletions(-)
+ 2 files changed, 19 deletions(-)
  delete mode 100644 drivers/gpu/drm/i915/.gitignore
- delete mode 100644 include/Kbuild
- delete mode 100644 include/drm/Makefile
 
-
-base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
+diff --git a/drivers/gpu/drm/i915/.gitignore b/drivers/gpu/drm/i915/.gitignore
+deleted file mode 100644
+index 81972dce1aff..000000000000
+--- a/drivers/gpu/drm/i915/.gitignore
++++ /dev/null
+@@ -1,2 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0-only
+-*.hdrtest
+diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
+index ba7eecfffdca..5e84c27c711b 100644
+--- a/drivers/gpu/drm/i915/Makefile
++++ b/drivers/gpu/drm/i915/Makefile
+@@ -444,20 +444,3 @@ obj-$(CONFIG_DRM_I915_GVT_KVMGT) += gvt/
+ ifdef CONFIG_DRM_I915_WERROR
+     cmd_checkdoc = PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none -Werror $<
+ endif
+-
+-# header test
+-
+-# exclude some broken headers from the test coverage
+-no-header-test := \
+-	display/intel_vbt_defs.h
+-
+-always-$(CONFIG_DRM_I915_WERROR) += \
+-	$(patsubst %.h,%.hdrtest, $(filter-out $(no-header-test), \
+-		$(shell cd $(src) && find * -name '*.h')))
+-
+-quiet_cmd_hdrtest = HDRTEST $(patsubst %.hdrtest,%.h,$@)
+-      cmd_hdrtest = $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S -o /dev/null -x c /dev/null -include $<; \
+-		$(KERNELDOC) -none -Werror $<; touch $@
+-
+-$(obj)/%.hdrtest: $(src)/%.h FORCE
+-	$(call if_changed_dep,hdrtest)
 -- 
 2.47.3
 
