@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289389;
-	b=o4x56v6jvrAL+tqOpbzP7+djE6XF3Q2UhHZTvevFegef/9Nv0yGpg+q8SLTb499U5bAU
-	 jX555G+8EhTjVYJckh7YCI9w7ecGTZ6DXQ1SfI1wdvkj4Cgg78KTXWiCC/IQ6xao1W02I
-	 V0z3vt+/eoUz6CzG3QwBHGl6Hw/eC91yuhELIL42gyEkRj1d4+bQyDi9FRPOFbV/M8kFY
-	 fpGtKb/xbx1KHnrZHvFv+bBAPyKYNZir2XRUNhTPOW3lglCmX33WcrdORALmPVwCJTgs7
-	 e9ToeTWak+fmNr3+HTei7AmgN8w26God71UPhK4fysYWnsl6dJNMATMv8l+8gm5RJ1A==
+	t=1797290026;
+	b=hgUIUjbtt7Hpy3aKJbAs9ErI4BNJzlWRSuQVN3AWbPogSIPQHPyutIu4ob0haXKfBagG
+	 8mwq1fkJ9siZcG+Jk7vOa0Z+Q64vAYTuYmXZU5hx9LHolZ9KTI4FJp3dw1D7fxT0cC7K5
+	 MnCoBxLbjWqjhF1E7ME9xZwjF1srMw0qSnuqbu8aW2P5tGl7TrJx2T5Fs+0hNbFTgIFxQ
+	 eW3bjZ5Auhkmz6aNJGWwQ/ZC9l7TT6+V/FFFGcwGT+m2VOBqbwhWHI1F8tiF54ruNHlLj
+	 dwSubBiCpGWZmVn0Te+B2xUi6XnkiamwgFXs3hU/5BgTXyCxxPlDjMsOPCql8QLI7Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289389;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Yw6D6XhGzsA52pIiQZ2hRGxxqczD8LEIReg75dZW8sg=;
-	b=zPCbdPhsKnBD3EgxWxSvQ2VeCy2/X86vfM+/53by/dlRL652lGyD7SkVCv7KPtbBBVEf
-	 zvmz5593d3t8XlFzQWxs0reLnYi7frTHNuVk3ht8Nj25iLddePUY42XrOInrmlZctv2We
-	 X4uwlJui98SmD17BoINWm/xZ89cuiaXO5SImUzDbOqgCwfxJLP+ktg5C/zD6+MjSUMBlo
-	 PIqWXgOvi+aT8+TzgyURiZwoKnkwocYH4YxuKrn1vAjhBii2f/UXAR4blJFmN4FGy8GrD
-	 4xOfph2FqGpDyANhTjWPHW4hGADdsXNl5iXYeNnjYBwKBz853PkPt6+cN0J7jOROGEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=4yFt/Ygd6C7SwUdpIvG2aWQ92CewYbZt93Gg4PKU+aQ=;
+	b=mWGfFRQYh32YhWRKgu8A52ItD8YPMWeUghRuUj1qrzQwBqtqPqnhDD+9e08CdeX0skVu
+	 klwMAQLrUjX1wurnz+R5EyGNS3SXrNm37uQUv962K1FS7bu2Ltn/tTWwFk5XSHVxa6pdu
+	 S+fzpHRV7Ur45nomtxdty3uV9JjGtwDG0i9NRYSlsya0cU+FYm3VpMewjSuY/SzxHe049
+	 HrGpWAcdM1SkWziFPUeAOjaoCUws45O6joSN0IO4TpsvYcApZRzgMkaGeDylDX5ARBOLq
+	 lckeRfv96wpBGl4SJkWwHhg+zglrwe/DHU1yOmkFucZpaBPwiRJGDcJsTmkYbzqRM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jrpOZz92;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjqSfgaQ;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78AF606A31D
-	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 23:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2873F606A32D
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 23:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2873F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jrpOZz92
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=Yw6D6XhGzsA52pIiQZ2hRGxxqczD8LEIReg75dZW8sg=; b=jrpOZz920C1SLc4/TdMOaEuMeS
-	+m8k+yhAL3Q8e/e42dCyXCv7l8LoB171DyLS7TXpS1Xt3RELB/EVDD2qRkTRZKM9KsvhVBfAr20Ww
-	FsyFugF+E4acNWb/lv6Okm8fD5faI9IFJiB+nOf4CmSHsoK2nYS7kP0oQHmY5NbU30TIsjmRP+Fa+
-	JVetrajvFD9Lg6u5WzEaccfRsSeezA2jKrVxWpt41iqe/5cj/0LYArjiPjeLQu+fjy8UHNw8WDzer
-	EAGan54mQvkAr7Wdgq30eqsDP1IEM+m2hJz2q0WByKMnlJCcA9JawlT+Nwe6ChJwXjTybvPPRJ9zm
-	ntsp2iBA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdF4W-000000096aX-0eoy;
-	Mon, 14 Dec 2026 23:03:08 +0000
-Message-ID: <9311ab53-6740-4d5a-8d43-84df1a47cda8@infradead.org>
-Date: Mon, 14 Dec 2026 15:03:07 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjqSfgaQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797290024; x=1828826024;
+  h=from:to:cc:subject:in-reply-to:references:date:
+   message-id:mime-version;
+  bh=4yFt/Ygd6C7SwUdpIvG2aWQ92CewYbZt93Gg4PKU+aQ=;
+  b=XjqSfgaQGQA2N6SOQfrFYj1ik3Jx8g0b/LRioPOtJs+pPBIwLFg1OrGI
+   ImnPmUwdyZZyKVW+fPfAgEDHvz5vvon653FYlaMal5DFuc44ZNTSyB2gX
+   TufvZUaj7K0qERzOiX9RoxxwtBRpn/B6Cz/7wklvxUhpDArbaEvI3DXNC
+   Q5sapOdsTx4jwIwe5OGJmgcDVncUXrT+6ga8w4Dmv5cZ3n1Ag1xeszCct
+   s9RaYqIOg6vOj+EvCaiRkvAy+EQzCMfdIqwfwZz9/BXez1RO9V4x7mHxL
+   hzafzTHirj+h5V2yYoVlwdsumx7KWDiiexC2/nUIX1KQoOz3LISHo71NO
+   A==;
+X-CSE-ConnectionGUID: dxVNzb6lQpW0qMriAogYRA==
+X-CSE-MsgGUID: DhiWlSPIRWO1WBkOpE0cow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6206346"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6206346"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:13:44 -0800
+X-CSE-ConnectionGUID: BOMp0WV/Qv+sB7vQjips1w==
+X-CSE-MsgGUID: JijAwPoIRsiVBh5UQjN8Vw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="17404448"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:13:42 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: ryszard.knop@intel.com, Nathan Chancellor <nathan@kernel.org>, Nicolas
+ Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH 2/3] drm/xe: remove local Makefile header test
+In-Reply-To: <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <cover.1797275828.git.jani.nikula@intel.com>
+ <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
+Date: Tue, 15 Dec 2026 01:13:39 +0200
+Message-ID: <6ad15ed7ea37bfb7225ddd43dfe41b9b9021e0b5@intel.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -58,57 +83,13 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: weird generated Makefile
-To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>
-References: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
- <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hi Thomas,
+On Mon, 14 Dec 2026, Jani Nikula <jani.nikula@intel.com> wrote:
+> -uses_generated_oob := $(addprefix $(obj)/, $(xe-y))
+> -$(uses_generated_oob): $(obj)/generated/xe_wa_oob.h $(obj)/generated/xe_device_wa_oob.h
 
-On 12/14/26 11:28 AM, Thomas Weißschuh wrote:
-> Hi Randy,
-> 
-> On 2026-12-14 09:16:05-0800, Randy Dunlap wrote:
->> [This is a message for history, in case it happens to someone else.
->> It's OK if no fixes are made for this until/unless I can describe it better.
->> Also I realize that building tools/ is currently outside the scope of the
->> Kbuild team.]
->>
->>
->> Over the last few days I have been trying to do "make tools/all" as
->> described in tools/Makefile, both without and with Sasha's series to
->> build the tools in tools-build/.
->>
->> Somewhere along the way (sorry I can't be more detailed here) the top-level
->> Makefile was replaced {by the top-level Makefile! around line 694 in the
->> linux-next tree} with:
->>
->>  # Automatically generated by /work/lnx/next/linux-next-20261209/Makefile: don't edit
->>  export KBUILD_OUTPUT = /work/lnx/next/linux-next-20261209
->>  export KBUILD_EXTMOD = /work/lnx/next/linux-next-20261209
->>  export KBUILD_EXTMOD_OUTPUT = /work/lnx/next/linux-next-20261209
->>  include /work/lnx/next/linux-next-20261209/Makefile
-> 
-> This looks like fallout from commit c9bb03ac2c66 ("kbuild: reduce output
-> spam when building out of tree"). It was supposed to be fixed in commit
-> e77f165d26f7 ("kbuild: unset sub_make_done before calling kselftest
-> build system").
-> 
-> Maybe you built one of the broken commits in the middle, or some other
-> kbuild -> tools/ -> kbuild recursion forgot to 'unset sub_make_done'.
+D'oh! This was never supposed to be part of the patch.
 
-linux-next-20261209 appears to have both of those patches so I guess
-it's more likely your last paragraph above.
-I'll try to be on the lookout for it happening again.
-
-Thanks.
 -- 
-~Randy
-
+Jani Nikula, Intel
