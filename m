@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276530;
-	b=wdMcOK6hbK4Ec9oOfC1T+fDDVsKM0JUd+kxlwXj0UtnB4nko/sFrx5U8DkO3DjlyxxFd
-	 FL3ChC2jZkKayLW45kaS9nUdwv54BGiQy9iMlFNPD+dRsZ/KYQcWSLZBBUmgSklChNuyd
-	 4xz4m2ZlwcN6DLtj1nOmSWbIaP9xDhheabh4icEUP1NjI4R2M7YLVc+6A590CA9shJN4C
-	 pqUK1xOp1EOOIysH1d/g2FoGatAEtzMaB+SNqj9/USRNu5/8MJlQIe/jtzf3NyoPpiC3J
-	 xT4/VZ1rWzD8h3nJxY6+r4dPECgaiMDErAbJBKicB7F8kkZOKngj374USazfV520w6w==
+	t=1797276806;
+	b=KvNQxc96gJCjDmVMrbPl7FxYKmh/g4bC1h8O/uiB5kZ6GrUbyZfy/uXN3JJVT9rmM31z
+	 zy/+Ei8NBl3n72oTFKtsnV3iUfiL8zi/kbfQ15gMtsQVo1SK4BLony0l/VgOtlLU320Xs
+	 nEF7C/pKFIPj1tua/o1aLGrwNBGvPRc3bjRzsuwlhAHPx7q4YQ9QzOaep/bIsacDfWEpr
+	 2lW+pi5sVab+zfFKdFwRvUiCuOd2IexXB21BEut75VSSwRQhz1wdji/6uyH9bwSBu7BQP
+	 ZcdZQHpfFEAVMvU1RvSzB2RLUK16+CP9SdiWWlhD2DoKx3NGEYLOgaNIUclMbTt2pQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276806;
 	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XjDNJEpw2TQfohvhPTE/hT4j8shvX1+iOp+Ctq4e3bs=;
-	b=CEtB2UEgB3Yq6+z6zUB8gmZoXzRAdy8oflF5815wFXLT28GWMJzqupN5TD95BjjXHnSe
-	 +OrsxWVG3WRwojCKOsolEo/7DV2p+IHUGfZYLQEXEM5ScwxBzFdmUGN0rgaJZPR6tK4yj
-	 M+j+OWN4xcWYaZ2j1k3IxIkvDt24+gBHm0/InzqhQ6Cx02dsgX+s5a7/T+HpmuVotjIIz
-	 L1tu9YqMyT6NSE2nsaD/gW268i3q1bztrxeGXavzlYBzGMlpbuD0LPozJC+tmMVQfd8ka
-	 kbpeGKkjlvKdVifkzhDbltzDnbKJM6qcAEgyEUJwoJ8FL2KTH0uHFgcms9Qq0aCsmmg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=x0e0ismnIYKEkDZz5W5N8yb+vEYwPxdfT1i0/YjaJFw=;
+	b=jHLjTD/IfNQTSfzyJ2XJwt3efstLHjMjkInft/izPafZWCrj7IXhW5e1cgxwF0I511xW
+	 wuUFt8DADuwk+cHKEyyGc1MRdI9PqvjgpdBleNDVNVKCHuaHnONFHvMHIvdHLARqNaq+6
+	 7fHIlIPRfoCh9kWRx/qtaC9SoG9LbWoVQvCSeIPnaM5ko6xOYogFLVo+tqMsZq8cTVG+q
+	 QctZ2qvgCQpjMeKz510pn2cB+m1TenLzfFTGF2klNlarX31ra5bU7hBlueEntWHfkOCvB
+	 1reYZsDT8gf8phmOOjKfctlpwmnQZJV6IBexJq3UMcEeFMaNluKUvGZ9Gza4GltuKkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=weissschuh.net;
 	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Erfk3AlX;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=fi2FOblf;
 	arc=none smtp.remote-ip=159.69.126.157
 Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9786606A31D
-	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9786606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77DD606A31D
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A77DD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Erfk3AlX
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=fi2FOblf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1797276521;
-	bh=439f+7flO9rXXtPE2ZnRPRoPfmdvUYnuNxyMbH1/kcs=;
+	s=mail; t=1797276803;
+	bh=/5n64oux5mB7eDtTDPZ9cUdyv6pRF57eWQMmyvqIexQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Erfk3AlXTkkPWLeQGXYyd7fYbvDp3pc2zn8Fz+cvowu58X0bif0W9l/DTgYlzhw2G
-	 5H5sSBxxVXOAgDAuylfRA7WVCe+7Kjb1hY0lwHfpXwlHV3XyPtydeYrBlI0sbhNIGt
-	 jaA7OXFejXavNJ7d7DsUVkcDbEbBni/a0DygpwBU=
-Date: Mon, 14 Dec 2026 20:28:40 +0100
+	b=fi2FOblfrOdLcLou+GXmLvBZojuxoSITNBNuRb4lr3mGmHGvBrusmtMa7HJ6hHYTX
+	 xBZAEn9Qg+11rBxF7R/HJld1MUY1fO05LErYgPnKH3mBBK/L7Jsz8by7rj3ILB6DSr
+	 8mDvEEm+4dMKjIZwn9N3hFdzWPiOB42jT3YtiQdk=
+Date: Mon, 14 Dec 2026 20:33:22 +0100
 From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>
-Subject: Re: weird generated Makefile
-Message-ID: <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
-References: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: linux-kbuild@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>
+Subject: Re: [PATCH] kbuild: use -Werror unconditionally in the headercheck
+ static analyzer target
+Message-ID: <869cf6ae-83aa-4889-ba9b-4d20b5a345eb@message-id.t-8ch.de>
+References: <20261214191450.1456655-1-jani.nikula@intel.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -55,40 +58,60 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214191450.1456655-1-jani.nikula@intel.com>
 
-Hi Randy,
+On 2026-12-14 21:14:50+0200, Jani Nikula wrote:
+> Don't let the dependency tracking hide warnings for repeated runs in the
+> headercheck target. Use -Werror unconditionally for both the compiler
+> and kernel-doc to not generate the .header-check file if there are
+> warnings. Otherwise, you'd have to modify the header or remove the
+> .header-check file to reproduce the warnings on repeated runs. This is a
+> static analyzer target, not part of the build.
 
-On 2026-12-14 09:16:05-0800, Randy Dunlap wrote:
-> [This is a message for history, in case it happens to someone else.
-> It's OK if no fixes are made for this until/unless I can describe it better.
-> Also I realize that building tools/ is currently outside the scope of the
-> Kbuild team.]
+Maybe mention that the kbuild-integrated UAPI header tests also use
+-Werror unconditionally.
+
+> Fixes: 26d665bef44f ("kbuild: add header check facility as a manually run static analyzer")
+> Cc: Nathan Chancellor <nathan@kernel.org>
+> Cc: Nicolas Schier <nsc@kernel.org>
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+
+Reviewed-by: Thomas Weißschuh <linux@weissschuh.net>
+
+> ---
+>  scripts/Makefile.build | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 > 
-> 
-> Over the last few days I have been trying to do "make tools/all" as
-> described in tools/Makefile, both without and with Sasha's series to
-> build the tools in tools-build/.
-> 
-> Somewhere along the way (sorry I can't be more detailed here) the top-level
-> Makefile was replaced {by the top-level Makefile! around line 694 in the
-> linux-next tree} with:
-> 
->  # Automatically generated by /work/lnx/next/linux-next-20261209/Makefile: don't edit
->  export KBUILD_OUTPUT = /work/lnx/next/linux-next-20261209
->  export KBUILD_EXTMOD = /work/lnx/next/linux-next-20261209
->  export KBUILD_EXTMOD_OUTPUT = /work/lnx/next/linux-next-20261209
->  include /work/lnx/next/linux-next-20261209/Makefile
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index 6127feb970c6..6526b60b8d78 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -314,14 +314,16 @@ $(obj)/%.lst: $(obj)/%.c FORCE
+>  # This is for 'make HEADER_CHECK=(headers|dirs) headercheck'. Not to be confused
+>  # with CONFIG_UAPI_HEADER_TEST.
+>  #
+> +# Use -Werror unconditionally to keep producing warnings for repeated runs. This
+> +# is a static analyzer step, not part of the build.
+> +#
 
-This looks like fallout from commit c9bb03ac2c66 ("kbuild: reduce output
-spam when building out of tree"). It was supposed to be fixed in commit
-e77f165d26f7 ("kbuild: unset sub_make_done before calling kselftest
-build system").
+I don't think this comment is necessary.
 
-Maybe you built one of the broken commits in the middle, or some other
-kbuild -> tools/ -> kbuild recursion forgot to 'unset sub_make_done'.
+>  # Please do *not* plug %.header-check into any configurable targets, unless you
+>  # also figure out a way to completely hide the %.header-check artefacts.
+>  
+>  quiet_cmd_header_check = HDRCHK  $(patsubst %.header-check,%.h,$@)
+>        cmd_header_check = \
+> -		$(CC) $(c_flags) -fsyntax-only -x c /dev/null -include $< -include $<; \
+> -		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) \
+> -			$(if $(findstring e, $(KBUILD_EXTRA_WARN))$(CONFIG_WERROR),-Werror) $<; \
+> +		$(CC) $(c_flags) -Werror -fsyntax-only -x c /dev/null -include $< -include $<; \
+> +		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) -Werror $<; \
 
+PYTHONDONTWRITEBYTECODE should really be set globally in the toplevel Makefile.
 
-Thomas
+>  		touch $@
+>  
+>  $(obj)/%.header-check: $(obj)/%.h FORCE
