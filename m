@@ -1,81 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276171;
-	b=YuyxcxBklIyYnJgDFIERI70jfN7Bx/aXhf7U326rOIHeF6HczkOyZRCiOHpoyIu8fPbw
-	 fjcYAtBGK3yp390oPU3vxAT6XuKTdFNgd7ZGjCTxbYh0vP8LYh1llNbEPqaVEXPvjVl1+
-	 dC9aAeZDltCY4c1uemPDU/K/+rw9UoCLAs7u6inJ6CYMqHpPG+sPY9yxOF8JLiR4BiQHP
-	 yqkTqgKQWQREMY22L6OC4gwDBgnfS4GGi5ncaXz+Bx0p9gpfy8L8H2/RmiuyQIEqIjjDl
-	 AKdrtZ3LaaIQb4dfrnYCh+P4aszDWO88HYH0MyftXP2kf4ZLMp/NyrB0MkkoaHD/gWQ==
+	t=1797276530;
+	b=wdMcOK6hbK4Ec9oOfC1T+fDDVsKM0JUd+kxlwXj0UtnB4nko/sFrx5U8DkO3DjlyxxFd
+	 FL3ChC2jZkKayLW45kaS9nUdwv54BGiQy9iMlFNPD+dRsZ/KYQcWSLZBBUmgSklChNuyd
+	 4xz4m2ZlwcN6DLtj1nOmSWbIaP9xDhheabh4icEUP1NjI4R2M7YLVc+6A590CA9shJN4C
+	 pqUK1xOp1EOOIysH1d/g2FoGatAEtzMaB+SNqj9/USRNu5/8MJlQIe/jtzf3NyoPpiC3J
+	 xT4/VZ1rWzD8h3nJxY6+r4dPECgaiMDErAbJBKicB7F8kkZOKngj374USazfV520w6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276171;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=DR+hM0WBxe2MKjMs3lVKzhUFVV+W4+tPYj2tZAT5Oug=;
-	b=huTk11e6Ihkz9ytbrAbBqrBnEqn7Pf3TFP7a32DJHKsOWJ80XRqUepcqKfWrfop8jdxb
-	 vZo3q13VPsg5NINGyRPpcSusRRjcRF1ZElVvPzezw5NP+WUnNzcbKELGC8/SE75QSm/aS
-	 k4YIn4DiRYYnaw3W0RKEoXJLOjFhpoToI0PlR3vwT99+CQhwKjgRoHK0O7o4rHfx7t6vq
-	 yuuAMiJf8qCal7gpSeEA46eQvstn7QrdKKWNr7OEHaDtI7KD0dnLJYF4OZsRZxrOXUPHY
-	 U/oUjTJkcUNjAQaZ41hTZgZZoFH83PhdKYLyeLyTmTbwGt8EJoDNXEBDiFs6DmVABpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276530;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XjDNJEpw2TQfohvhPTE/hT4j8shvX1+iOp+Ctq4e3bs=;
+	b=CEtB2UEgB3Yq6+z6zUB8gmZoXzRAdy8oflF5815wFXLT28GWMJzqupN5TD95BjjXHnSe
+	 +OrsxWVG3WRwojCKOsolEo/7DV2p+IHUGfZYLQEXEM5ScwxBzFdmUGN0rgaJZPR6tK4yj
+	 M+j+OWN4xcWYaZ2j1k3IxIkvDt24+gBHm0/InzqhQ6Cx02dsgX+s5a7/T+HpmuVotjIIz
+	 L1tu9YqMyT6NSE2nsaD/gW268i3q1bztrxeGXavzlYBzGMlpbuD0LPozJC+tmMVQfd8ka
+	 kbpeGKkjlvKdVifkzhDbltzDnbKJM6qcAEgyEUJwoJ8FL2KTH0uHFgcms9Qq0aCsmmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4VZHoLO;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Erfk3AlX;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56A4606A32D
-	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56A4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9786606A31D
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9786606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4VZHoLO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276171; x=1828812171;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=DR+hM0WBxe2MKjMs3lVKzhUFVV+W4+tPYj2tZAT5Oug=;
-  b=k4VZHoLO/E0kt4hl0EwXlw1znIHK1YlIFG0ykb04Vp3GyvwqQ86v6iRj
-   fyF2Ggppu1qPiBRZlY2f2VLcOsYx+us6pHdTx5RkwRkj07mc5M+Uqv5pG
-   AFwPm5zqsvLrndZ9CcTFonvJd6t2zPIQlewXwYod2h334mPGKDXMlN8g4
-   cmV0aY+Jefl0Gi3NMrZ4azNu8SFv3u6n4obIORZXhg9Esq8mbp4JIAa+9
-   sXHMd5apfYeum589Vnpvt41qv9pTc4Br58wLEb0Ap+kNk8ACg1z3slim2
-   EuWizLyX2sb4dmxkXhIJu/bMQ1DSCOqqnrdD1E0dNNxTsYOcFGhSnEWfN
-   Q==;
-X-CSE-ConnectionGUID: QI0xn9+zRXavShEQL1+86Q==
-X-CSE-MsgGUID: NnzR4SyMRWWh1QskH5kHIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6168529"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6168529"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:50 -0800
-X-CSE-ConnectionGUID: 1J3QVj9bQ6mwVVllvESRhQ==
-X-CSE-MsgGUID: ufmJWQ4gTFGBx5qmMq16Mw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16541477"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:47 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: jani.nikula@intel.com,
-	ryszard.knop@intel.com,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	linux-kbuild@vger.kernel.org
-Subject: [PATCH 3/3] drm: remove local Makefile header test and Kconfig
-Date: Mon, 14 Dec 2026 21:22:25 +0200
-Message-ID: <1de626470f10fe7744321ec0c9b1a7ba3fa1665a.1797275828.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797275828.git.jani.nikula@intel.com>
-References: <cover.1797275828.git.jani.nikula@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Erfk3AlX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797276521;
+	bh=439f+7flO9rXXtPE2ZnRPRoPfmdvUYnuNxyMbH1/kcs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Erfk3AlXTkkPWLeQGXYyd7fYbvDp3pc2zn8Fz+cvowu58X0bif0W9l/DTgYlzhw2G
+	 5H5sSBxxVXOAgDAuylfRA7WVCe+7Kjb1hY0lwHfpXwlHV3XyPtydeYrBlI0sbhNIGt
+	 jaA7OXFejXavNJ7d7DsUVkcDbEbBni/a0DygpwBU=
+Date: Mon, 14 Dec 2026 20:28:40 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>
+Subject: Re: weird generated Makefile
+Message-ID: <c1ead498-ea48-4bd5-ae0b-84a3da8333b1@message-id.t-8ch.de>
+References: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -85,126 +55,40 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c69e2a7b-ad1f-44e2-9b33-cde7e8ea10ed@infradead.org>
 
-Since commit 26d665bef44f ("kbuild: add header check facility as a
-manually run static analyzer"), there's no need to carry local Makefile
-hacks to run header checks. Remove them, along with the DRM_HEADER_TEST
-kconfig option, and the recursion into include/drm/Makefile. Linus added
-the depends on BROKEN to the DRM_HEADER_TEST due to the generated
-dependency tracking files.
+Hi Randy,
 
-For the same effect, run:
+On 2026-12-14 09:16:05-0800, Randy Dunlap wrote:
+> [This is a message for history, in case it happens to someone else.
+> It's OK if no fixes are made for this until/unless I can describe it better.
+> Also I realize that building tools/ is currently outside the scope of the
+> Kbuild team.]
+> 
+> 
+> Over the last few days I have been trying to do "make tools/all" as
+> described in tools/Makefile, both without and with Sasha's series to
+> build the tools in tools-build/.
+> 
+> Somewhere along the way (sorry I can't be more detailed here) the top-level
+> Makefile was replaced {by the top-level Makefile! around line 694 in the
+> linux-next tree} with:
+> 
+>  # Automatically generated by /work/lnx/next/linux-next-20261209/Makefile: don't edit
+>  export KBUILD_OUTPUT = /work/lnx/next/linux-next-20261209
+>  export KBUILD_EXTMOD = /work/lnx/next/linux-next-20261209
+>  export KBUILD_EXTMOD_OUTPUT = /work/lnx/next/linux-next-20261209
+>  include /work/lnx/next/linux-next-20261209/Makefile
 
-$ make HEADER_CHECK="$(find drivers/gpu/drm -maxdepth 1 -type f -name '*.h') drivers/gpu/drm/display include/drm" headercheck
+This looks like fallout from commit c9bb03ac2c66 ("kbuild: reduce output
+spam when building out of tree"). It was supposed to be fixed in commit
+e77f165d26f7 ("kbuild: unset sub_make_done before calling kselftest
+build system").
 
-The upside is that the above is generic and part of the kbuild
-Makefiles. The downside is that you have to run it separately, as it's
-not part of the regular build.
+Maybe you built one of the broken commits in the middle, or some other
+kbuild -> tools/ -> kbuild recursion forgot to 'unset sub_make_done'.
 
-Cc: Nathan Chancellor <nathan@kernel.org>
-Cc: Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- Kbuild                        |  1 -
- drivers/gpu/drm/Kconfig.debug | 11 -----------
- drivers/gpu/drm/Makefile      | 18 ------------------
- include/Kbuild                |  1 -
- include/drm/Makefile          | 18 ------------------
- 5 files changed, 49 deletions(-)
- delete mode 100644 include/Kbuild
- delete mode 100644 include/drm/Makefile
 
-diff --git a/Kbuild b/Kbuild
-index a6a0192dea08..1f68c6571c9a 100644
---- a/Kbuild
-+++ b/Kbuild
-@@ -114,4 +114,3 @@ obj-$(CONFIG_SAMPLES)	+= samples/
- obj-$(CONFIG_NET)	+= net/
- obj-y			+= virt/
- obj-y			+= $(ARCH_DRIVERS)
--obj-$(CONFIG_DRM_HEADER_TEST)	+= include/
-diff --git a/drivers/gpu/drm/Kconfig.debug b/drivers/gpu/drm/Kconfig.debug
-index b909cd0a619f..591104f0af6a 100644
---- a/drivers/gpu/drm/Kconfig.debug
-+++ b/drivers/gpu/drm/Kconfig.debug
-@@ -25,17 +25,6 @@ config DRM_WERROR
- 
- 	  If in doubt, say N.
- 
--config DRM_HEADER_TEST
--	bool "Ensure DRM headers are self-contained and pass kernel-doc"
--	depends on DRM && EXPERT && BROKEN
--	default n
--	help
--	  Ensure the DRM subsystem headers both under drivers/gpu/drm and
--	  include/drm compile, are self-contained, have header guards, and have
--	  no kernel-doc warnings.
--
--	  If in doubt, say N.
--
- config DRM_DEBUG_MM
- 	bool "Insert extra checks and debug info into the DRM range managers"
- 	default n
-diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-index 2c6bc093a923..4a9b8ecb97ef 100644
---- a/drivers/gpu/drm/Makefile
-+++ b/drivers/gpu/drm/Makefile
-@@ -238,21 +238,3 @@ obj-$(CONFIG_DRM_SPRD) += sprd/
- obj-$(CONFIG_DRM_LOONGSON) += loongson/
- obj-$(CONFIG_DRM_POWERVR) += imagination/
- obj-$(CONFIG_DRM_VERISILICON_DC) += verisilicon/
--
--# Ensure drm headers are self-contained and pass kernel-doc
--hdrtest-files := \
--	$(shell cd $(src) && find . -maxdepth 1 -name 'drm_*.h') \
--	$(shell cd $(src) && find display -name '*.h')
--
--always-$(CONFIG_DRM_HEADER_TEST) += \
--	$(patsubst %.h,%.hdrtest, $(hdrtest-files))
--
--# Include the header twice to detect missing include guard.
--quiet_cmd_hdrtest = HDRTEST $(patsubst %.hdrtest,%.h,$@)
--      cmd_hdrtest = \
--		$(CC) $(c_flags) -fsyntax-only -x c /dev/null -include $< -include $<; \
--		 PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(if $(CONFIG_WERROR)$(CONFIG_DRM_WERROR),-Werror) $<; \
--		touch $@
--
--$(obj)/%.hdrtest: $(src)/%.h FORCE
--	$(call if_changed_dep,hdrtest)
-diff --git a/include/Kbuild b/include/Kbuild
-deleted file mode 100644
-index 5e76a599e2dd..000000000000
---- a/include/Kbuild
-+++ /dev/null
-@@ -1 +0,0 @@
--obj-$(CONFIG_DRM_HEADER_TEST)	+= drm/
-diff --git a/include/drm/Makefile b/include/drm/Makefile
-deleted file mode 100644
-index 48fae3f167c7..000000000000
---- a/include/drm/Makefile
-+++ /dev/null
-@@ -1,18 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0
--
--# Ensure drm headers are self-contained and pass kernel-doc
--hdrtest-files := \
--	$(shell cd $(src) && find * -name '*.h' 2>/dev/null)
--
--always-$(CONFIG_DRM_HEADER_TEST) += \
--	$(patsubst %.h,%.hdrtest, $(hdrtest-files))
--
--# Include the header twice to detect missing include guard.
--quiet_cmd_hdrtest = HDRTEST $(patsubst %.hdrtest,%.h,$@)
--      cmd_hdrtest = \
--		$(CC) $(c_flags) -fsyntax-only -x c /dev/null -include $< -include $<; \
--		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(if $(CONFIG_WERROR)$(CONFIG_DRM_WERROR),-Werror) $<; \
--		touch $@
--
--$(obj)/%.hdrtest: $(src)/%.h FORCE
--	$(call if_changed_dep,hdrtest)
--- 
-2.47.3
-
+Thomas
