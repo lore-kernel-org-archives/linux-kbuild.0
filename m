@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275699;
-	b=knEnXacnaCI1djhrWof4XWjzvuiO+JiKedtsbh0tc4VfGW6PBRfuDztlAfcjNB1dyXup
-	 07a5DExezY9rZFb5xwuBG81CPrWTJ7HUoAhKxBRTTXCGxukQFS6fjP77IWm1fzJvqIbHA
-	 Gkd1vZWI+0jikHHIzwusuBe4eg+QzGRAyhE5/tj/xcaXL5f0M/Dz0o8NuHF5/Xf+CB9xK
-	 BNsUFbCA24dmjjMOy/HDE64HVIvUcKGj3OvZPyXLayJNSOVE67UCZal3HvO+/C8eazVY0
-	 OdPvYcv15xDdczRtaC3G+RCt/5N5f41P5qRvdpAZddpu9O4fedmXuLntNRiPcmj26bQ==
+	t=1797276156;
+	b=O/3/kPU1ck99PrgQKoqY/d/D0Q9roKaxrwHh7Z7OVYd/xh20QUXlkBDr7/NTmDz8qkRh
+	 Krupx4viRphNUrNLLjT2CTR8loczV3rmACuEG2pM6Vgpm51gtbGGx3fG5R2TVue2ZXrvb
+	 V+tyYYeacf1ZsHSLij5aGKeoaN1h0wLH7ZfPkkDaZ/igcG68qAlwW7/cihr3J3PsYCbMP
+	 xMf/xKvHiAweFMbASz+rJY6ODRHuJ1IbX5CHJRGAED1ZgXxnXVYfEOcNkOKMSpxmM6ENh
+	 zh5J2NYm5Mpt2zpNYQw27e44BUiyYfbOJ4n9PkUgRWwqNfI40NYSf7AjQaargWy3gvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276156;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
 	 Content-Transfer-Encoding;
-	bh=2QfZZ4SWOG1zfmy/6xD1KtGRSjQuJ6PxDymwT0RotQ8=;
-	b=VGyJX1hUoypw5ECpKKww8tVPyRTNRPwvZ/hgYFr96nwNcfGWzTwfywq2qi+lHvEaLOf5
-	 pnY/On5piro7FI6ZAEsm9wP7rKAQLEjeZDRSg7ak4r+3N37DDCZBf6P88r42Z1LrWfyX+
-	 yfYWIACqmIPLzTl9bPnoQyZuDjNPN34+G+Yr1Eaes2s7z0yDnmXX35blHkjOFEHOPkVBb
-	 hKOiRilfkj+cR5NKCzrZadEFAj8fKZXZgvuCCfepy4wABYWU+AnDWbpqe3AiJ4TJB6EO3
-	 Wrgx4f68WRo/DGh9IwE65U+ZHUenRb/Dy4ri2Whd5ZmecxJgO1CyHZmEErfZ9skWGqg==
+	bh=6rhN30HDA6HdkrDixFke6mnkoYhJzRIgzVcUJGC4PzM=;
+	b=AZ5MQ3lg/JSageX+x1pwdRO+gQG5zTH+i9gPdiYiCzOjcUj1iN5yf0EcrJLa+7dZ1NMp
+	 ZINMYC3gzfJXXIxg+IzKu9R9scSj9JcBNg3MVKg671ipcF4cmrqDXB5j3fJNY+/5x/JDv
+	 cNVNrH/kRt1rRlG5nDa0+tlZBdIV5jA5pVeknv1kgIgRO30WfukMbfGlmZsETpRVoEs+7
+	 1yKdjFn05MTb7wctfSXRti6JeJRv66+DBjHWrbtLEnCd2lxAZOc40NuORRncs0EqYi+bE
+	 VB4hXfuMRSjjDMyKB2tJdAMplmbeYaZibMeVanUtMv9KkXT4gipco2Il7HsTmTYOFdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgDyMx1F;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqFSNuN4;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274A6606A327
-	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274A6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E19606A324
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E19606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgDyMx1F
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqFSNuN4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275700; x=1828811700;
+  t=1797276156; x=1828812156;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=2QfZZ4SWOG1zfmy/6xD1KtGRSjQuJ6PxDymwT0RotQ8=;
-  b=WgDyMx1FP0hIpxTPe7KBBE6yzORG2Iw5UQ/qaPj5r4QO4GrHTUh/GT9q
-   HxJFvQgZRraxjUMbr1D+3E74XQHq3qKDJ9j8nDasOBHU2futrJND4dIrZ
-   OrG+YvZQTXW7gKc/Q4PhykS4K+PGYP2jeO2bPWPuDKxbxb0AymremmMze
-   Qm7Upd6Pm1IndCXSRcqf3x45ytQcsnUdhnw9ixndIASDHjGFQZ7dp/Ejy
-   YjdkAI1yN6R81iPazQZhlEcLLRmXWTkbpiUIXzAzpw07ARdUulVErpL1z
-   ka3FK/Hia3oxbJL8nH230vRkjjG8ixwp0eo/106TDQYHWuy6NvtT1eV4z
-   w==;
-X-CSE-ConnectionGUID: Pyu4BF1PTm2CAHBmAiQ5dw==
-X-CSE-MsgGUID: Ssgno+IpQRmpszi8nfGUTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6217374"
+  bh=6rhN30HDA6HdkrDixFke6mnkoYhJzRIgzVcUJGC4PzM=;
+  b=fqFSNuN4+4ENrG2MV+1esxkA/8vRlyVQlI5mcj8Ba+P1YkNLT+JMM7kH
+   uxLduQ7ymYvXfNgUIGbKJHt7rHm7Hfe4cHtVq1J2BMHCTmm0Ly4g+3Nha
+   oHYJZEilr0RkKuZsQ3+CEqxJFepPFIvdvwmoRvrDBnT+BOmAKnTTnrk7D
+   Nnw67JERMo/v34MGDROrb6bnkYo7y5v2F64KRBuSlnKpAOmNha6N/T9Uh
+   xP+37S+k1wLY6bwXtma9RlflwaX1n1ePq/fKKaLmnL/IGukkntQM9HnSx
+   IRhOiHX08ccGxjQIBOGnoPEDyHfGF2ctTjSM3lol8OeqUppnO2ge6gAA2
+   Q==;
+X-CSE-ConnectionGUID: rpukOvD6T02OR2y7iIAMpg==
+X-CSE-MsgGUID: pRyfd4fJSvuGQYgpLQxLGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388679"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6217374"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:55 -0800
-X-CSE-ConnectionGUID: xpuDuWpsSSyUaAbI4ldvJA==
-X-CSE-MsgGUID: 9iVlX4PRQj66u4I1Y+/jrQ==
+   d="scan'208";a="6388679"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:35 -0800
+X-CSE-ConnectionGUID: AL8S92MvTaO8UEsse0vp9w==
+X-CSE-MsgGUID: dWeEfq4/SS6vHHMm9qL19g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18386970"
+   d="scan'208";a="17189630"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:53 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:22:32 -0800
 From: Jani Nikula <jani.nikula@intel.com>
-To: linux-kbuild@vger.kernel.org
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
 Cc: jani.nikula@intel.com,
+	ryszard.knop@intel.com,
 	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Subject: [PATCH] kbuild: use -Werror unconditionally in the headercheck static analyzer target
-Date: Mon, 14 Dec 2026 21:14:50 +0200
-Message-ID: <20261214191450.1456655-1-jani.nikula@intel.com>
+	Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org
+Subject: [PATCH 0/3] drm, i915 & xe: remove local Makefile header tests
+Date: Mon, 14 Dec 2026 21:22:22 +0200
+Message-ID: <cover.1797275828.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
@@ -82,45 +86,49 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 
-Don't let the dependency tracking hide warnings for repeated runs in the
-headercheck target. Use -Werror unconditionally for both the compiler
-and kernel-doc to not generate the .header-check file if there are
-warnings. Otherwise, you'd have to modify the header or remove the
-.header-check file to reproduce the warnings on repeated runs. This is a
-static analyzer target, not part of the build.
+With commit 26d665bef44f ("kbuild: add header check facility as a
+manually run static analyzer"), there's no need to carry local Makefile
+hacks to run header checks. Remove them. Details in the commit messages.
 
-Fixes: 26d665bef44f ("kbuild: add header check facility as a manually run static analyzer")
+There are no functional dependencies in the patches; each should be
+merged via its own tree.
+
+For patches 1 and 2, we'd probably want to have a CI action in place to
+run the equivalent headercheck target before merging this. Cc: Ryszard.
+
+For patch 3, I guess it could be merged immediately since the facility
+depends on BROKEN anyway.
+
+
+BR,
+Jani.
+
+
 Cc: Nathan Chancellor <nathan@kernel.org>
 Cc: Nicolas Schier <nsc@kernel.org>
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- scripts/Makefile.build | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Cc: linux-kbuild@vger.kernel.org
 
-diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-index 6127feb970c6..6526b60b8d78 100644
---- a/scripts/Makefile.build
-+++ b/scripts/Makefile.build
-@@ -314,14 +314,16 @@ $(obj)/%.lst: $(obj)/%.c FORCE
- # This is for 'make HEADER_CHECK=(headers|dirs) headercheck'. Not to be confused
- # with CONFIG_UAPI_HEADER_TEST.
- #
-+# Use -Werror unconditionally to keep producing warnings for repeated runs. This
-+# is a static analyzer step, not part of the build.
-+#
- # Please do *not* plug %.header-check into any configurable targets, unless you
- # also figure out a way to completely hide the %.header-check artefacts.
- 
- quiet_cmd_header_check = HDRCHK  $(patsubst %.header-check,%.h,$@)
-       cmd_header_check = \
--		$(CC) $(c_flags) -fsyntax-only -x c /dev/null -include $< -include $<; \
--		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) \
--			$(if $(findstring e, $(KBUILD_EXTRA_WARN))$(CONFIG_WERROR),-Werror) $<; \
-+		$(CC) $(c_flags) -Werror -fsyntax-only -x c /dev/null -include $< -include $<; \
-+		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) -Werror $<; \
- 		touch $@
- 
- $(obj)/%.header-check: $(obj)/%.h FORCE
+Jani Nikula (3):
+  drm/i915: remove local Makefile header test
+  drm/xe: remove local Makefile header test
+  drm: remove local Makefile header test and Kconfig
+
+ Kbuild                          |  1 -
+ drivers/gpu/drm/Kconfig.debug   | 11 -----------
+ drivers/gpu/drm/Makefile        | 18 ------------------
+ drivers/gpu/drm/i915/.gitignore |  2 --
+ drivers/gpu/drm/i915/Makefile   | 17 -----------------
+ drivers/gpu/drm/xe/.gitignore   |  1 -
+ drivers/gpu/drm/xe/Makefile     | 19 -------------------
+ include/Kbuild                  |  1 -
+ include/drm/Makefile            | 18 ------------------
+ 9 files changed, 88 deletions(-)
+ delete mode 100644 drivers/gpu/drm/i915/.gitignore
+ delete mode 100644 include/Kbuild
+ delete mode 100644 include/drm/Makefile
+
+
+base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
 -- 
 2.47.3
 
