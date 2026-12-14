@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275585;
-	b=xNPsk09CeKLBC/ydMgKMEHLsNZzUF+5F2Rmim4ZVKs3l9uaeyhA35x2XiRwvJJBJtKo2
-	 r/zX2kTpI237b9+9kWtDlaH+Dz+qIra0iHWKuyl/5LGGmLFce7SFgG3cdrhJFgeh1FMrC
-	 GnyfoIeQ+qqb78sLXHZZw82Ql01lkI2FWJpP+h3GQ+v9UKxO7mGrqsHypux/q2UtHciy6
-	 21VAfwgNA0qXmkOEK2jQjN+S8BM0i0fSIE0699TUWy0FzNkH3RYgL+RugJwb3xV8V1o2E
-	 b3qoOfa9NO4CpyiTVw+AJhOkeZ1ranZWtnFnt+kR3ExT5CLLj2AIkDEd9hzDwJRblag==
+	t=1797275699;
+	b=knEnXacnaCI1djhrWof4XWjzvuiO+JiKedtsbh0tc4VfGW6PBRfuDztlAfcjNB1dyXup
+	 07a5DExezY9rZFb5xwuBG81CPrWTJ7HUoAhKxBRTTXCGxukQFS6fjP77IWm1fzJvqIbHA
+	 Gkd1vZWI+0jikHHIzwusuBe4eg+QzGRAyhE5/tj/xcaXL5f0M/Dz0o8NuHF5/Xf+CB9xK
+	 BNsUFbCA24dmjjMOy/HDE64HVIvUcKGj3OvZPyXLayJNSOVE67UCZal3HvO+/C8eazVY0
+	 OdPvYcv15xDdczRtaC3G+RCt/5N5f41P5qRvdpAZddpu9O4fedmXuLntNRiPcmj26bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275585;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/z5gFG7zDDEqk6pg3DWWlUr0rl8/+I79cNa/1TzyIlo=;
-	b=v7fUZKyuk1LPYQ3D1Fdjamusb4AwNJL2jBFDeEIMiVNyTETTBfa3Nxy03ewH+zEVfA70
-	 2IfER10x6/X3DWuewI5Q1M3g95fpCgfUit5Hhn+MxYnJzZl55/dQ6hZ9IDYDLJPArRiER
-	 tJ9au2IOixC0iMLwWcTrxBahXHxi3WSDEi8ZrZQdMPIlX+Pz0sVu4gL7XLdlN0eLCnxiL
-	 HW24zc4Bwr0wrWLHveMoTmz7c2LS6ANRB55llsHj35lbSNz4SNyBJzO0FGQzNDUskLlpx
-	 /JavdBEF+FIkjqVOorpvYo0q7gDE10Xv2VmY1f4i6D1hLb147YsYCxwBHueawDZHMCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275699;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=2QfZZ4SWOG1zfmy/6xD1KtGRSjQuJ6PxDymwT0RotQ8=;
+	b=VGyJX1hUoypw5ECpKKww8tVPyRTNRPwvZ/hgYFr96nwNcfGWzTwfywq2qi+lHvEaLOf5
+	 pnY/On5piro7FI6ZAEsm9wP7rKAQLEjeZDRSg7ak4r+3N37DDCZBf6P88r42Z1LrWfyX+
+	 yfYWIACqmIPLzTl9bPnoQyZuDjNPN34+G+Yr1Eaes2s7z0yDnmXX35blHkjOFEHOPkVBb
+	 hKOiRilfkj+cR5NKCzrZadEFAj8fKZXZgvuCCfepy4wABYWU+AnDWbpqe3AiJ4TJB6EO3
+	 Wrgx4f68WRo/DGh9IwE65U+ZHUenRb/Dy4ri2Whd5ZmecxJgO1CyHZmEErfZ9skWGqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/svQdZf";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgDyMx1F;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 345A6606A31D;
-	Mon, 14 Dec 2026 19:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274A6606A327
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 19:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274A6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/svQdZf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8ED741F00936;
-	Mon, 14 Dec 2026 19:13:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275585;
-	bh=/z5gFG7zDDEqk6pg3DWWlUr0rl8/+I79cNa/1TzyIlo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=O/svQdZfJux7qf/EKXMZoG4zAZ/MdJU5KVl2yT5vDmtk/PqKC9AUwminpV1fMQPbt
-	 tb/fbfUcaaGRi2lwsVqUOoPi267n5MKXwX05i43H81oAFXKlpVRkUKf29NDRiTWtMt
-	 sjvawea4SG8BCMWqt22a1X1cop0PCAVytbpOnoM/gaKxxUAlXy4hs7trHcymAXMB2Q
-	 zSBMuqQC6F0FfWHFOh127XVKAT5A8nlB8CYoe22T7mTwodLansZ8dAV/MXAXu1uleg
-	 B/8vug7P3kPHx3FYbaw38U9eVY7GmWV+WL7X5Ec8H+tnsXDh51IGJUlR3NXu4u4GHX
-	 FVpGfd0XLtrag==
-From: Nicolas Schier <nsc@kernel.org>
-To: nathan@kernel.org, liushuai <770722922@qq.com>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
-References: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
-Subject: Re: [PATCH] scripts: diffconfig: return failure on input and
- argument errors
-Message-Id: <179727550552.1988161.1316339048142620518.b4-ty@b4>
-Date: Mon, 14 Dec 2026 20:11:45 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgDyMx1F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797275700; x=1828811700;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=2QfZZ4SWOG1zfmy/6xD1KtGRSjQuJ6PxDymwT0RotQ8=;
+  b=WgDyMx1FP0hIpxTPe7KBBE6yzORG2Iw5UQ/qaPj5r4QO4GrHTUh/GT9q
+   HxJFvQgZRraxjUMbr1D+3E74XQHq3qKDJ9j8nDasOBHU2futrJND4dIrZ
+   OrG+YvZQTXW7gKc/Q4PhykS4K+PGYP2jeO2bPWPuDKxbxb0AymremmMze
+   Qm7Upd6Pm1IndCXSRcqf3x45ytQcsnUdhnw9ixndIASDHjGFQZ7dp/Ejy
+   YjdkAI1yN6R81iPazQZhlEcLLRmXWTkbpiUIXzAzpw07ARdUulVErpL1z
+   ka3FK/Hia3oxbJL8nH230vRkjjG8ixwp0eo/106TDQYHWuy6NvtT1eV4z
+   w==;
+X-CSE-ConnectionGUID: Pyu4BF1PTm2CAHBmAiQ5dw==
+X-CSE-MsgGUID: Ssgno+IpQRmpszi8nfGUTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6217374"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6217374"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:55 -0800
+X-CSE-ConnectionGUID: xpuDuWpsSSyUaAbI4ldvJA==
+X-CSE-MsgGUID: 9iVlX4PRQj66u4I1Y+/jrQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18386970"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:53 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: linux-kbuild@vger.kernel.org
+Cc: jani.nikula@intel.com,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Subject: [PATCH] kbuild: use -Werror unconditionally in the headercheck static analyzer target
+Date: Mon, 14 Dec 2026 21:14:50 +0200
+Message-ID: <20261214191450.1456655-1-jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -58,46 +79,48 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=zZqDTEfiyj4xyDvNgV9d+0sIqUN1fiUAhjJv+8VZhoU=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrID94aroDeWAOu/gGrdyVApAi/XNF94FP3UPQH
- OMCBZ4HXhKJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayA/eAAKCRAHUgpwFiYS
- aW/dD/9kXs84VObmqRVOsPFq5H0UI0FcJuHoUe3BbAEyT+YfezVWnrTjv1krxKWxfFhjo4r1ebD
- 6sC9XtTHftCn6CJ7pg8kHLB70Zep7k3c8hPcJ+/NHPXECjbhtJ7degJWv9eBuvyGCWjlZjfO+1F
- Ui4307DhAkwU9snZcnYSq1njfZrrNub2/7Huw8F6VKOXxjdf8zgzFYlgBbebzuQ1QwpHEsdS9ZP
- ZKgQxUu5yy6TMJ+C9GxNUIjFSqIFOQTIoHHHEUAmTUUwPeRdH8AMinpQYs8jqAw1TsSY+yxgjXO
- 68SJMIs1Y44Kv2rmPYcOS0ci1BFuFu1ELnpdECIMsz4CKAgL3INh759EzCsySIwxwCcVpPCcYOL
- 6ZSecFKLBU4OOhmEh8vGuvZGTbG8Ql4V9YceCY/49SQuv9N7Siy1edvw48hQrWjIrVjetYbAAd6
- Op31X1HfldTiK0zeXZwK8a8WLXME3v1XdSYHRqvNdveCWsRGB7UuUfF/4elVyF6Q86haCEfoHdi
- ZGlx2/IleC7072ZgQffcEOy3oRVoMs/gV8s1924XX4Vge39eWDmvPZYE1nSxg85dTHXFaIVjXkI
- plg85Kt3PUfprlGozZhESohGSPnsoy2FmcOL2+K7sgXAlpFy/gtEH1ZExL+3BFCCt9pjQ5TBH5z
- jS21/dhX7IKd0EQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 18:44:18 +0800, liushuai wrote:
-> scripts: diffconfig: return failure on input and argument errors
+Don't let the dependency tracking hide warnings for repeated runs in the
+headercheck target. Use -Werror unconditionally for both the compiler
+and kernel-doc to not generate the .header-check file if there are
+warnings. Otherwise, you'd have to modify the header or remove the
+.header-check file to reproduce the warnings on repeated runs. This is a
+static analyzer target, not part of the build.
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+Fixes: 26d665bef44f ("kbuild: add header check facility as a manually run static analyzer")
+Cc: Nathan Chancellor <nathan@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+---
+ scripts/Makefile.build | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-[1/1] scripts: diffconfig: return failure on input and argument errors
-      https://git.kernel.org/kbuild/c/a39aa914
-
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
-
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
-
-Best regards,
+diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+index 6127feb970c6..6526b60b8d78 100644
+--- a/scripts/Makefile.build
++++ b/scripts/Makefile.build
+@@ -314,14 +314,16 @@ $(obj)/%.lst: $(obj)/%.c FORCE
+ # This is for 'make HEADER_CHECK=(headers|dirs) headercheck'. Not to be confused
+ # with CONFIG_UAPI_HEADER_TEST.
+ #
++# Use -Werror unconditionally to keep producing warnings for repeated runs. This
++# is a static analyzer step, not part of the build.
++#
+ # Please do *not* plug %.header-check into any configurable targets, unless you
+ # also figure out a way to completely hide the %.header-check artefacts.
+ 
+ quiet_cmd_header_check = HDRCHK  $(patsubst %.header-check,%.h,$@)
+       cmd_header_check = \
+-		$(CC) $(c_flags) -fsyntax-only -x c /dev/null -include $< -include $<; \
+-		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) \
+-			$(if $(findstring e, $(KBUILD_EXTRA_WARN))$(CONFIG_WERROR),-Werror) $<; \
++		$(CC) $(c_flags) -Werror -fsyntax-only -x c /dev/null -include $< -include $<; \
++		PYTHONDONTWRITEBYTECODE=1 $(PYTHON3) $(KERNELDOC) -none $(KDOCFLAGS) -Werror $<; \
+ 		touch $@
+ 
+ $(obj)/%.header-check: $(obj)/%.h FORCE
 -- 
-Nicolas
-
+2.47.3
 
