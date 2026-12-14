@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278675;
-	b=kg9ZTbOJHS8UDNc8DBGBKWVmTSZBURFekrr0RCJCQVhCJOMOydn8tisHHZtyCre2DK2D
-	 gXiQ+/Ge0WB8rZcbVGRBoel7WRfFQ6CxS3awiCVp/meV2wi2PAx3b/EQaebdVrv+yVyWV
-	 jOly/7bGubCwjbmMMCaIg298U5SBG5T403zWIx4LoKiCBvFSy7B+6JCK8dTD4DuaOx9dY
-	 fRPSWA0SEOvAF8wuiJJTF1jCnXe26o2fybMLNrr6rmmsQb3bB94DRmjNvFAKyTpQ2Q94m
-	 U7ucylg9dreK/VgziLBgtPGdvfMJo9dBWEcEM7tgIT8lqiYSRz7HIsubXGdrDRdFAaQ==
+	t=1797279140;
+	b=hHahvfInTeDt4dSpEv1dUMerfxN/PL1IWTe+V0A5x17UuvrOwfqUXIhyp6OMyM+wEOI/
+	 rM0aJ7cK8bH0rGHbYUj38mf1toH6IxXdzlQG9aojpoPA0s+gYCgtQlkrJWihUBLRp7kGW
+	 rkLDldWC/hC95yZ8LSNchcXJRx59OqUctqJroo5La/gmlqFhb9TGcdr+CHMNuqc8ntAwT
+	 GEL/Vlh8rihf6L4z01M3bSCu68hngi+9g5fmZZq2dR90U3xuJVmZo+6KgCw+vUJ799g1N
+	 xbcAxRpwndtDzEtPZI48iOq6VQLmgL0x9Nyao0HzAoZ6xWhLINkxGE7fzCTu9zP32MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278675;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=uIVEOIhRTvWFx+JhdCzBvWK1oIxbNXdlI7Sun9adZ1p1CxDF0RVm11dryWZdl5WZNzf0
-	 IgAlCa+7hxPDy/LM4eUXB7TP3sVQ2CSrRT1NbnW4+2vJYjWexwnq85QQ8kBAL3AjNlD/Q
-	 Tlb/9hzus1iS0kI8gt2c/SYK2YowFKiQ935ic1ZS62GCE8qIG9Pei4y04k5VtQP7zPFOi
-	 nr7ID1PFnElkBPkQLsCYJL53Ges6uFkDET3KOSjayvdFD1Neod7IFzHMQrs4pP7OHuV9w
-	 c8Dd64ujzQoqb+ximBSky78aELe28gDbwZ8Yh2/6Gibz4MfUfG1Iwm3IZq7sZ8vFMnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279140;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QBoPASSRrS0MTxrh9aH3t5jqJ2iVaS8tuMOQZ7b7oE8=;
+	b=hmqUfmWto3EaP00RCIt63ZrgQgrA/PldhaG3Ni9q5gq76gzR985AU8yt3aONd/XJ3v7T
+	 VJvQ9pXQj5H/ddgHjKCENJk2DIEkj03DCfTYXNutOvoRPqx/NdgEMkmSIkfUXwmEvzSoX
+	 n/MxokXs9+NBSjtRHILaVIE/NxhrQQAfriErZn9mksFRV5WoQVnUVwgPgXhpDVylRKKa1
+	 /YAeyBVoFmJ00A4Udg/bkz0Rm1xQLIbEQvqzoLzAyfON96VBmhAqh+WOqJbuQxcrSTBuW
+	 umfVoNxRlh2sHDv4UOPp+t1t9rjP7U+TziOxKOo2ZZ/U0rRpzbwYZEFO+iq9MdSc3oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuNMEngk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1140B606A31F;
-	Mon, 14 Dec 2026 20:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1140B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D8154606A31D
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 20:12:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O
-Date: Mon, 14 Dec 2026 21:04:30 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797278672;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=bdPNWjuSY/RTbs0/2guXsO+cMC2SLXrhHOq7TixnWG04JdCeSNOfJP4PPO9F1yfsJDd1+7
-	NMOwHZd3hFdIvoTuIZgpXKvFmUnzgMbXULv8dhGONh8C5bzPmYOp9uxMTmmFy89DCgsp6a
-	d6UUEAVuv/csbxUwcyv9LW1Vl9qr80I+Fpgqwb0TIDg5f5Ezoi2tBjrCu7St11RQ8jxrH6
-	y8fbpUnWGAQfM95+cat0UQZBvOkNrhC6+uvEuYl4QPw4gPkxs+ZTZoAZhr2DnB1uaVMkGH
-	23JmKhZVvdp+tdKuBlvh5whqL1GtGMgIOc2oiDHUriJmYcz17H7+4UWyfagwnw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797278672;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=BwvkSO7O1duwa+pVR1Y5JB+dYMPJrzJaTM+y+PRft1rTmuN41yN6FeEZAcq8gH335q+NRh
-	qfpwTpXqHtiGWoBg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 03/11] kconfig-audit: Add the configuration checker
- code
-Message-ID: <ayBLzl6zyYe1uLR6@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-4-darwi@linutronix.de>
- <sashiko-outbox-250775@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuNMEngk
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 01AF41F00936;
+	Mon, 14 Dec 2026 20:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279140;
+	bh=QBoPASSRrS0MTxrh9aH3t5jqJ2iVaS8tuMOQZ7b7oE8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VuNMEngkvPUPrZrS7t3SvnFlXLtZvBl3geIo4Qx35YqrjhkqKPe3raeIbLHky/l3I
+	 HW51HdB572b1gmR/ICTx1MhwJUe6cJIZbBzvfeN1XbBZUrRhnGTcTPJfCXQtlytVfx
+	 qQQH4ycbn26PV/PnjShF65vLacGyLqSjmXHwf6tT0Lu4C1C2W2elo2FW9X1Qdhc9j1
+	 mKPoNfNyWeOLOu6iTcOexPbces9G1aKnd86UKuh+atGjUgQWBp0eAUFf2Q5+LadaJR
+	 5ZaPtNHJnBKX1iTpNlHLnLTKTNGbrizfoifnRgy008zf7V9XMKQrawMfQr/rqK2MCu
+	 hdksqkshuoAIw==
+Date: Mon, 14 Dec 2026 21:01:57 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: linux-kbuild@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>
+Subject: Re: [PATCH] kbuild: use -Werror unconditionally in the headercheck
+ static analyzer target
+Message-ID: <ayBLNbx_B-5F9dpA@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Jani Nikula <jani.nikula@intel.com>, linux-kbuild@vger.kernel.org,
+	Nathan Chancellor <nathan@kernel.org>
+References: <20261214191450.1456655-1-jani.nikula@intel.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -87,78 +60,59 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="DAQzods1VFJ2y/Ov"
+Content-Disposition: inline
+In-Reply-To: <20261214191450.1456655-1-jani.nikula@intel.com>
+
+
+--DAQzods1VFJ2y/Ov
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250775@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> [Severity: Medium]
-> Does KernelConfigFile.parse() reject valid Kconfig hex values that omit the
-> 0x prefix?
->
-
-The kconfig-audit tool just cares about whether the symbol is boolean or
-not, so the current parsing code was doing more than needed.
-
-I've simplified the .config symbol parsing into either BooleanSymbol or
-OtherSymbol.  This avoids all the hex/int parsing landmines.
-
->
-> [Severity: Medium]
-> Should _map_pattern_rules() skip symbols that already have an exact
-> SymbolRule?
->
-
-You're correct here. For below policy:
-
-  rules:
-    - name_pattern: CONFIG_FOO.*
-      expected: disabled
-      severity: high
-
-    - name_pattern: CONFIG_FOO
-      expected: enabled
-      severity: low
-
-    - name: CONFIG_FOO
-      expected: neutral
-      severity: low
-
-with CONFIG_FOO=y, both pattern rules matches the symbol, and
-_map_pattern_rules() will report a conflict and exit with os.EX_DATAERR.
-
-That's the case even with the exact rule override above.
-
-I've modified _map_pattern_rules() to exit early if an exact rule exist for
-the symbol in question.  This fixes everything cleanly.
-
->
-> [Severity: Medium]
-> Can _find_pattern_rule_issues() silently pass an expected: enabled
-> PatternRule when zero matching symbols are enabled in .config?
->
-> matched_symbols is set to True before skipping symbols overridden by an
-> exact SymbolRule or a higher-priority PatternRule.
->
-
-That is by design, to let exact rules override patterns with expected
-enabled.
-
->
-> [Severity: Low]
-> Will args.config.resolve() break piped inputs such as /dev/stdin or shell
-> process substitution like <(zcat /proc/config.gz)?
->
-
-You're correct.
-
-I was using args.config.resolve() to show the _absolute_ .config file path
-in error messages. Thus, making the report clear from Yocto or Debian
-packaging scripts logs.
-
-I've now used args.config.absolute() instead, and it shows the absolute
-.config path without breking estoeric inputs like /dev/stdin or shell <().
+On Mon, Dec 14, 2026 at 09:14:50PM +0200, Jani Nikula wrote:
+> Don't let the dependency tracking hide warnings for repeated runs in the
+> headercheck target. Use -Werror unconditionally for both the compiler
+> and kernel-doc to not generate the .header-check file if there are
+> warnings. Otherwise, you'd have to modify the header or remove the
+> .header-check file to reproduce the warnings on repeated runs. This is a
+> static analyzer target, not part of the build.
+>=20
+> Fixes: 26d665bef44f ("kbuild: add header check facility as a manually run=
+ static analyzer")
+> Cc: Nathan Chancellor <nathan@kernel.org>
+> Cc: Nicolas Schier <nsc@kernel.org>
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+> ---
+>  scripts/Makefile.build | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>=20
 
 Thanks!
-Ahmed
+
+Reviewed-by: Nicolas Schier <nsc@kernel.org>
+--=20
+Nicolas
+
+--DAQzods1VFJ2y/Ov
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsgSzUACgkQB1IKcBYm
+Emn67BAA70r8S+loEZ4Dngws+jtGjZLnvAWH7o3aQ1am26n71dAHcKuBz+7d3akJ
+qixgfHE4hcnJe2JWfrKQPTPax3aiCICdT/Wpe3V3rWIFMPNqJc1rdHxlnLYGRlwd
+/4r6MMvX++yP2F4oxNqgLH518lIrJyLuNW5sd25VEDXc5gZ6QT627lo1Ftn6CE30
+OttF49NOcanuAjvDGFiMSSzuuMbirf4NNq5Qh6piSwVTxQwzdiKjlGdS3H3nW1js
+n7rCvO4NVpGZxPICrs1Xi8JoD3XX6GjdCpC19umoYvscvy+nwSYpocfFtFTPWHdC
+HPWV1AJGdIajUtuPv1wWH2NoCdlcT9sAsmjveiMbUNrM4JVivAYtaQ5eDziPIfuc
+BkxQ2IXNnmmOiV9+AVquypU9D5vqTfcMwIw4TAz79EhMo+t1qpq8edgnJcDTIxA7
+41gFwZPybwyRjbWl8xTI83U3ANxclymhuFzU7wj9VGF3fYttIN3RT6LMtykV+AWL
+V02BrUqDyHagiB28q1ijX0j2gJPeFqoK9+jPjEoj3Kq7Zt9QnyQZUrOo7ewJXhdu
+Pv6XQaXltRHpUzXLToazlQ4EvCDB9cTkk0SIa39ESpKzhnrXKDP76EaVS/YGM2Yu
+i1J2pXjuYM3vdtg503YzgBHK7nC9ekxaX3NsbG+JfojXbIZlODY=
+=IuOk
+-----END PGP SIGNATURE-----
+
+--DAQzods1VFJ2y/Ov--
