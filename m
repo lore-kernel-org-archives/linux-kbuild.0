@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.187.191.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263218;
-	b=NH5052DClbo1IeRdhaabro+JIaaenrv6iLpK1YFugFgCub9QIIzYQp/ekECKu+iVincm
-	 rpG9t/x7BGLMkaxoEeRCyxiWvSDsL065S93vKK4wUoj+v/6oVkfwU9ONqafYas+XGsjvL
-	 aogW9D1W9+Ayj4Nshb0/Kyk8X6yvYAFPZ6gx9BD2ErWmHXM9M/2UvDUh/Hrdhxk6uroNH
-	 vfYf29acI+IpF0yfbj3MzseBxVfiQwzYYYgahrbyK2RkP4gFQ8s/8jRw/F+bvzRZEti4C
-	 /inki5l3EieaP0nnVzi6ohCBtVoSlmJHPteC3Y77nKiugMI4I+r4qgWFsZCovsGd1xA==
+	t=1797264513;
+	b=KrzidWqcPtznKy53+cxAKNVw0fsZAigSSdBVcsoFdAGKOQbDdb6kmlyyte2ws6/Zvz2y
+	 Jo/apBOpxJ4Ys5jgltBgWOgPElc4a+UnQClckMu3lGf7LZpHMUBHhrwYccMVN0wRgNLxH
+	 gExc5pLpfIvpCGkoiLOccNDcGd4Ab3DGtbVelav7wAYFlgzG7yM4AtOlFJxmD0VAhuIUM
+	 Qw0xWxQt6ILXv1hNhw1ILSV6kZizJXtGzZpnKZbimK7KWRWqbp11CQBeF5bknm1RRKwXK
+	 EHLtXqrbFEAIaTOxC13/QkXtNbp1u9CCx7UfGdLmzC8GwLqqGg5uSWsrhGKxPOB5nLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
-	b=zs9P9h6lJ2ONGl4FOv5y7I1n1okv9AI+vVTo1YkEKSHJN1LYaWF9lAdKoIqdb/R800hV
-	 H6BqDHKzSCPfmleCPASMURxDSgm6YshHtC/RfQVjS2dJbEpn01dQAn6ue5H3TxW5upQCo
-	 Y7WqeNzz/fXI5pVKZRseuxZLZaQlHJoiwn0nnWTzrXC4Al/AnAW309cf05sMyuu4Tj/uJ
-	 QhrIfEr4EFc7KPez3eD7np8FXP0Y0zOI1rEfnbtLekfKEBr1WtAh9SquEgRFmJRAwgKDp
-	 Kg0Ec1MA2kvrosKOygbgJMs7/ypIc64+XTyRSsBxRYM+aSET6UsWkS0UO5EoSOeaWoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264513;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
+	 Emacs:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-DCC--Metrics;
+	bh=LhP36PSUrehLX8FJXFMURkNz+2uZIahAYnBHpqLHO0U=;
+	b=3G5vf60Cd1DZ8EWlciCjn6iaQsojN4J4wnvuSfqe8SA43Q6iERNU9rQUN4izCcC+qSfJ
+	 0LegmvHjss+7oORGxgNoLL8N/brYJQbOqM1mMvWW3okSpmV8YawIZNxbZcWixUL6Hj1Y0
+	 pp9T4hxM4vesKdMFjVyAMOQhVr9syZTaR2FnjB/XJdiUqycNhj7lSQqZQd22Z7rgMejda
+	 97nCmxXk2Mh+V2Md8xLMki+ONOG3j3ncC4PYeE1ElyMt3UOMzrQ6D0HOWfd4Z7UkSft4F
+	 GN5jyizwQdf2xZ4WzPHvv7x6a69xRm195Amc1M/VNkssGvg/sPXgvsbEvkgwq+X8cSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=esperi.org.uk;
+	spf=pass smtp.mailfrom=esperi.org.uk;
+	arc=none smtp.remote-ip=81.187.191.129
+Received: from mail.esperi.org.uk (icebox.esperi.org.uk [81.187.191.129])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52503606A31D;
-	Mon, 14 Dec 2026 15:46:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABA91F00936;
-	Mon, 14 Dec 2026 15:46:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263218;
-	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RsH378Oor/xn7ONbn+m5IY5P9oL0+L1N+Plumg9n9v8qftR5jxOOirxkqvzQ5RmDQ
-	 qY4Bnx3QJ2VKQB/0KP7g5tb22TjP8N3R4TJSVn4Lx4IwnLvTp5ZsUd9R73aMF20GHE
-	 9fJ35hMT+zsl6Cht50V4v6y8vN9PacDEFIeFaTtPIVJTpoQum6xFozAuDz/d7gwjQO
-	 C5Gh129+FVfSZzonJK/XALyaeN5A++Y1XHxpJIqMg5NeraO4AgFwbCdU576PFmyKBT
-	 0uiJ8Mm+fGiQMPGZxSuWzKxwbd0pDutYnglujz3QDfUNugAHrY2xE4bWLDNtdL+TKy
-	 d2kdZ05qkvLew==
-Date: Mon, 14 Dec 2026 15:46:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
-	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
-	"John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
-Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
-Message-ID: <ayAOvkPr6bOMI4iA@gremlin>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9DE606A69E
+	for <linux-kbuild@vger.kernel.org>; Mon, 14 Dec 2026 16:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9DE606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=esperi.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=esperi.org.uk
+Received: from loom (nix@sidle.srvr.nix [192.168.14.8])
+	by mail.esperi.org.uk (8.17.2/8.17.2) with ESMTPS id 6BEG8KKg004315
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 14 Dec 2026 16:08:21 GMT
+From: Nick Alcock <nix@esperi.org.uk>
+To: "Can H. Tartanoglu" <can@tartanoglu.com>
+Cc: <bpf@vger.kernel.org>, "Jose E. Marchesi" <jemarch@gnu.org>,
+        "David
+ Faust" <david.faust@oss.qualcomm.com>,
+        "Bruce McCulloch"
+ <bruce.mcculloch64@gmail.com>,
+        "Alexei Starovoitov" <ast@kernel.org>, <daniel@iogearbox.net>,
+        <andrii@kernel.org>, <eddyz87@gmail.com>, <memxor@gmail.com>,
+        <martin.lau@linux.dev>, <song@kernel.org>, <yonghong.song@linux.dev>,
+        <jolsa@kernel.org>, <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
+        <alan.maguire@oracle.com>, <acme@kernel.org>, <nathan@kernel.org>,
+        <nsc@kernel.org>, <linux-kbuild@vger.kernel.org>,
+        <dwarves@vger.kernel.org>, <llvm@lists.linux.dev>
+Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
+In-Reply-To: <20261213085513.64b2f4e61a8e@tartanoglu.com>
+References: <20261121205803.b46d9bd1a88c@tartanoglu.com>
+	<87fqwmspyg.fsf@gnu.org> <87ecc6fjvy.fsf@esperi.org.uk>
+	<20261213085513.64b2f4e61a8e@tartanoglu.com>
+Emacs: ed  ::  20-megaton hydrogen bomb : firecracker
+Date: Mon, 14 Dec 2026 16:08:20 +0000
+Message-ID: <87h5gfq1zf.fsf@esperi.org.uk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -73,91 +66,53 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+Content-Type: text/plain
+X-DCC--Metrics: loom 1102; Body=23 Fuz1=23 Fuz2=23 rep=100%
 
-On Mon, Dec 14, 2026 at 04:35:53PM +0100, Geert Uytterhoeven wrote:
-> Hi Lorenzo,
->
-> Thanks for the update!
+On 13 Dec 2026, Can H. Tartanoglu said:
 
-No worries!
+> On Fri, Nov 27, 2026 at 02:07:13PM +0000, Nick Alcock wrote:
+>> the deduplicator also
+>> avoids emitting forwards unless no concrate definition is visible, and
+>> by the time it emits anything it's already seen everything there is to
+>> see.)
+>
+> Nick, the e1000 case shows why it helps to keep the definition before
+> we get to dedup. The old compiler emitted only a forward declaration for
+> e1000_shadow_ram in e1000_hw.o, even though the definition was available
+> in that translation unit. After dedup the pointer referred to e1000e's
+> different struct of the same name.
 
->
-> On Mon, Dec 14, 2026, at 15:43, Lorenzo Stoakes (ARM) wrote:
-> > A typical kernel build consists of a frustratingly large amount of time
-> > spent stuck in single-threaded bottlenecks.
-> >
-> > It turns out that there's a lot we can do about this and doing so
-> > significantly impacts kernel build times.
-> >
-> > This series makes allmodconfig builds up to 36% faster, incremental builds
-> > up to ~70% faster, and noop builds up to ~90% faster.
-> >
-> > Builds are faster across the board on every device I tested.
-> >
-> > Machines used for perf testing:
-> >
-> > * Threadripper -   x86, AMD Threadripper 9980X, 64 cores, 128 threads
-> > * EPYC         -   x86, 2 socket EPYC 9754, 256 cores, 512 threads
-> > * M2           - arm64, 2022 M2 macbook pro, 8 cores, 8 threads
-> >                         (4 perf, 4 efficiency)
-> >
-> > Cutting to the chase:
-> >
-> > 		== IMPORTANT NOTE on dependencies/build configuration ==
-> >
-> > Performance numbers are based on a build which:
-> >
-> > * Is based on v7.4-rc1, which contains the first 11 patches of v4 (see
-> >   the Patches section).
->
-> This is getting hard to apply, as some patches of your v6 have
-> been applied already:
+Yeah -- that's not a problem the libctf deduplicator has, since it
+always uses full structural equivalence when deduplicating: in the case
+above, each TU had a distinct struct, and libctf's deduplicator would
+not have unified them. (It only unifies a forward with some name with
+same-named structs found in other TUs if all structs with that name
+across the entire link have the same transitive definition, or are
+forwards.)
 
-Yeah sorry, there's a mismatch I think maybe in how mm typically does series
-(respins resend everything) vs. perhaps what other subsystems do where a respin
-might subtract already applied patches, + I'm rather used to the former.
+> I've changed Clang [1] to retain pointee definitions by default on
+> non-BPF ELF targets. BPF keeps its pruning default. On separate kernel
+> compiles I now get full definitions for e1000_shadow_ram, ahci_cmd_hdr
+> and vring_used. I haven't checked all 132 forward-only types from the
+> original comparison [2] or rerun the kernel with this change.
+> 
+> When a translation unit really has only a forward declaration and two
+> other units supply conflicting definitions, would you keep the forward
+> unresolved or diagnose the ambiguity at merge time?
 
-In general I wanted to keep all of the 'not yet upstream' stuff in one series so
-somebody without it could apply all of it in one go.
+This is where the BTF concatenated-archive thing comes in handy. The
+libctf deduplicator emits a forward in the shared parent and structs
+with suitable definitions in each child TU (-> module) in which they are
+in scope. (The kernel-side wrapper that calls it would scan for such
+child dicts and complain about all types found in any of them, since all
+such types are necessarily ambiguously defined, and the kernel doesn't
+know what to do with them.)
 
-If it makes people's lives easier, future revisions can just do the incremental
-bits + I can say that in the cover letter? Nathan - what do you think?
+> I'm keeping the compiler work separate from the kernel questions about
+> post-optimization function signatures and final DATASEC offsets.
 
->
-> > Lorenzo Stoakes (ARM) (7):
-> >       kbuild: calculate list, composite object state per object
->
-> commit d3c49492f644acdc ("kbuild: calculate list, composite object state per object") in kbuild/kbuild-for-next?
->
-> >       kbuild: implement and use depcheck to check dependency timestamps
-> >       modpost: cache section relocation mismatch state
->
-> commit db57178ff6ff4c4c ("modpost: cache section relocation mismatch state") in kbuild/kbuild-for-next?
->
-> >       modpost: emit module descriptors as assembly
->
-> commit 4894ced3e513ef5d ("modpost: emit module descriptors as assembly") in kbuild/kbuild-for-next?
->
-> >       kbuild: batch module finalisation
->
-> commit 81593e2e2eb2dd0e ("kbuild: batch module finalisation") in kbuild/kbuild-for-next?
->
-> >       rust: make exports.o depend on the headers generated for it
-> >       kbuild: build rust crates in parallel with the rest of the build
->
-> Gr{oetje,eeting}s,
->
->                                                 Geert
->
-> --
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
->
-> In personal conversations with technical people, I call myself a hacker. But
-> when I'm talking to journalists I just say "programmer" or something like that.
->                                                             -- Linus Torvalds
-
---
-Cheers, Lorenzo
+Sensible! Among other things, it's entirely plausible that some users
+might want only the former, since the function signature stuff
+(particularly if combined with Alan's inline stuff) might hugely expand
+the BTF volume, so not everyone might want it.
