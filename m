@@ -1,66 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368408;
-	b=dl8yM4/Jwsm+o7j6iAuCbHH2JLG1W3F5kn0lI9fat4bdQrMgMOp9dvAtYFfJDJezSQb1
-	 QCURV50G23dvboCw2N7L/QekR1tm5y0/KR8GBZJgnZATqLjAHGUWqhSsAtvRe1uh38aTX
-	 NBnHffY4CDPvyXmToDAlUlDXSbXA7TyIxC9XVxuXQd0aoLi97UFC/YlwBd8cn70bQ2u8e
-	 795tnPQDIwCDqBN1lCi1tjTS3c0UmiVlPd2VypHAbzAIfRq9mcmjSq6pibL9K0/uZfX+b
-	 2zG5MTSSreJQqvEHWZNro2tGMIcjvmmEHw4L8Cq3F9q23MyCwxwtxtpJouLrKyw+ung==
+	t=1797370108;
+	b=bjFNz1KpUn9nWeimsYzari+p1n8RIuban5xGcRyZs97B4613rPYVaP3HqsrjiJ6T8Qb7
+	 M5sb880zUW7mHr+8j59gyVv9ULhRWASIAT2yr2vdd/IftbND2MMaEWrfoolBKrMwDcEsn
+	 Xwl3YSXJhV9Dz+YmJHe0i2W+sIZDS08U8XrYdMKHuoiE3Lrcb6dPVRUrrP6XZxt/CM939
+	 LgQEIdFT6Fwnp0rh82+Zlfapmlk8/NYATjH/zayzxgTUT2TcUMi5VNlCL0Ti2dKaCEC7q
+	 pQ01gglAuNJMzHnpUNNiGl11kQvUCl/1MxzW5NPHunwi20bQBMHQ4GlWhRQTntUjMZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368408;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=AX3IlBZ8gIbqJcbvoWRD72trkYGs0Z2C3CE7oNPX/Xk=;
-	b=ws/XPszZBUzZk2U+zepBMo1IVkVGr8vP7peeajQsaNAr0cbQBUkjqDOsGqoL9NB76Vii
-	 9Vbgou3MZKRRJjNEwyt51yTOVeRkz7DUtDfaGukDjIPDP07q7wK7TKevV5z613BsfyInr
-	 MIc+uBkMLPFFucu5PSqN9yo2c0JK3g8W2X4Hwo4grOyKIyTlIfT46p6WOkcOOqQQxLixW
-	 KBmlpgEX5yJZj1YMYQ2QZN5syefiDcJLRpQfL1h1d6f5+kpiqlmbhrlOrK3VFEUm3T8VS
-	 fAaYU+bsRDqacRBG2GWF0L/MVYonxrndyk2RJ8/QQ3/74CoCHTd8KwAuP6xYp/D/TUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370108;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=lQGxpMb9WVaFA1+11CneiNcDVHEoxfNw23HzPApF0AY=;
+	b=QPlwnn0OXySg22Agr8mSYwo5AbbuZoDjytqwLoZfCWN6O5JxBCbuFeZqQUXia7iqYX6c
+	 lw2zZIzpX0RH+rPHGwtjzlcAseYDSOqQr7m2FP/pzR8BvFU3D+D6uZj1liD3aSSjF6arP
+	 qGtQURHKjYil86uJoIbIPI4hSU4PMB9YO/QUC5C6tln1FERW4ME3n56oGEhocvbn0E6hZ
+	 gJ4OdKnU/OG0cUzq3fkwyWUqLZHuYQbz4hBKaC6F61p9J8W0RLqPwsU6qcf0guThn8B3K
+	 pA2zNrP8iWCmG1XTSg3X69g2KwpRkDpHcy4YLE60kr07l55tz+hrNavieIxh28VcgfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6DGzVFC4;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=S1LB4Y+s;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="NPbVApr/";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CC2606A31D;
-	Tue, 15 Dec 2026 21:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CC2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83080606A31F;
+	Tue, 15 Dec 2026 21:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83080606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6DGzVFC4
-Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4AD4D40823;
-	Tue, 15 Dec 2026 20:59:58 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id DCC142002C;
-	Tue, 15 Dec 2026 20:59:53 +0000 (UTC)
-Date: Tue, 15 Dec 2026 15:59:52 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
-Cc: deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
- Gruszka <stf_xl@wp.pl>, David Laight <david.laight.linux@gmail.com>,
- Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong
- Tian <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch
- Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
- at build time
-Message-ID: <20261215155952.40471032@gandalf.local.home>
-In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
-References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=S1LB4Y+s;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NPbVApr/
+Date: Tue, 15 Dec 2026 22:28:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797370104;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lQGxpMb9WVaFA1+11CneiNcDVHEoxfNw23HzPApF0AY=;
+	b=S1LB4Y+sKiUhvUM2YVl35+XiCrXbvc0gA3/KZpVNp4ir76Z6nXK7Sx2bGJF2CXBHyC+6IM
+	4EeCdU6ZouzgkjY0nXupo0sdoWF1OXSRhAoJnVEbAWkJBWvl9B7EIYJEB/07lnm9w1D6LS
+	Jo95ea80MEW6NBmRAlbUuz6K44tGgH9LosZMKyDXcOUFYBzb0ikRVQPDRskmDXz+kO5m/0
+	HqqA4AJ4187SeT5PFQMdSfqusTZXIUDvQdXZwsz2Lxuomdj5qvmZVneJKaMP93raDqFAnp
+	kD0UGjcORvipBHCJycOzWU2S6WurjZnMItbxXgcrfcmtuAsiTvup05vqyqnywg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797370104;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lQGxpMb9WVaFA1+11CneiNcDVHEoxfNw23HzPApF0AY=;
+	b=NPbVApr/UBQPG3zgO2y+Z/OufjbcpWVmJcaSzTmzmzJv9w/DPZCBrw/Tg18swtkhgpGCBU
+	+34IZp+hyKKfmGAA==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 06/11] kconfig-audit: Introduce policy overlays schema
+Message-ID: <ayGw9iyvM6zzGYEa@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-7-darwi@linutronix.de>
+ <sashiko-outbox-250778@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -70,50 +86,18 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 6motjxs9g3yowy4qit3zihzohiwr47xc
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: DCC142002C
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/e8AJREgYgVh2baixN48MLQkVP3S+fxy8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=AX3IlBZ8gIbqJcbvoWRD72trkYGs0Z2C3CE7oNPX/Xk=; b=6DGzVFC4GpI3dg8kpbeFpVVgLh+XY9CUT69xcXnJ18ODm60u/+b9avw3HUuiJtLWgGgSXwTVf3z2J0rHhz3U9/+i3yXd67k0zEgxbZW8FG7Ve8ipLRBQ1vDRnle7R396qT0lzEG1org6St6ZOXkBl8nf7vAxhvbC1a8P7WMsib8=
-X-HE-Tag: 1797368393-86193
-X-HE-Meta: U2FsdGVkX188dEp9pSxXPCaM1pKtjGuRnjVR+KC5UxbLiTe/fPIf1Ih0wcLuTd6jQzRgoTNKXoyjAD9+8dlZtv+AhoyI1i+qkfoNpOXdGJer3RHqqLvqfRCMR3slznxU2KR1ZO2++97Sjorkd9oxoXmLT6KWSVePtGX+cLfnzgWiOLRJm0/4GSBJ4T9Pr9VKu/o/ooHczykFnheyDG01a54xys9ENxyXE0ghd222061M0E0oZAn6p8P1q/nAq6of5xz6hEGZsNTl9qYTMiZV181vjH9nzUOf3C+w+eaOlRcqY3dyOMTCgDIHDlFMiMd5klSjr2AXnhoxn1G/j2fvMAhFlCoEf3U+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250778@kernel.org>
 
-On Sat, 12 Dec 2026 22:35:43 -0600
-Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org> wrote:
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> - [Low] kconfig-audit: overlay schema accepts selector-only no-op rule
+>   entries
+> - [Low] kconfig-audit: policy-overlay-v1.yml title omits overlay
+>
 
-> What is not solved:
-> 
-> - Patch 2 breaks modules whose local symbols were removed, as with
->   INSTALL_MOD_STRIP=--strip-unneeded. kvm.ko stripped that way has no
->   symbol for 629 of its functions. for-next and patch 1 disable those
->   records. With patch 2 they are no longer disabled, and reading
->   available_filter_functions hits the WARN_ON_ONCE() in t_show(). The
->   build step cannot help here, as the symbols are removed after it. If
->   ftrace_module_enable() has to keep a check for records without a
->   symbol, it is back to what it costs in for-next, and patch 1 only
->   removes the placeholder lines.
-> 
-> - As in vmlinux, the call to __fentry__ in a dropped weak function is
->   no longer turned into a nop, as there is no record for it. Nothing can
->   reach that code [3].
-> 
-> - x86_64 only. The tool reads ELF64 files of the byte order of the host
->   with RELA relocations, and does not handle entries that are in front
->   of the function, as on arm64 and riscv. Petr suggested to do this in
->   scripts/sorttable.c, next to the code for vmlinux [4]; this is a
->   separate tool only because that was the quickest way to try it.
-> 
+Good points Sashiko; now fixed in v3.
 
-What I am thinking is to not zero them out at build time but instead make a
-new section of ones that we would drop (in sorted order). Then change the
-ftrace_mod_rec_is_valid() to simply search the list of functions in this
-new section. If it's found, then do the full search of kallsyms. If not,
-consider it valid.
-
-This would keep the same updates as exists today but would make the search
-(and module load) much faster.
-
--- Steve
+Thanks,
+Ahmed
