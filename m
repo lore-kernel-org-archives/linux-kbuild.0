@@ -1,71 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345922;
-	b=Gn/Nq/k4wJk1MMADb7hvnjBK4u5mmw5wCdOcSTsjxH5hvGw91+SHaxciaapSjVpHBgxV
-	 prMMqA/rBsoA0bmlfiaDqsRg6MbjDR3Htgr0IERElgr4ha/u5OO4o8LErDvQV/00VArNt
-	 tP7P/S8d6MVQTdSD4wXl2KOoCz6xuBVv8MNElW3xBQQL/ZmLJ7sO1b0l9pumw7iIfShep
-	 NfLrFOzqW1W1mKmd/1nJRAn1Tl8jKigcHX09IrvkicLMZrgPmiZL1zdMxCE7jIty0onAC
-	 lr2UdD8Nwd6TwbkkDXEzNDp222OL1QAd7c9f9leFDDoDwYubFOw6Mtz1309UedT+bBQ==
+	t=1797345927;
+	b=TosmEDzBUWB76lYH0MMAPI/WaLHUDmdQ4jnTV+jlzh7ynPCfeduj50ccHxlijIMCLVbH
+	 HoGh2fhTTTx9EpFlhR7MUVg6FiNVHkqSRnq0j+X2LUzO1pho4jJd/HZL309YRxIOUO+QM
+	 Jb/PTrCChWIIfyv6oFs7WSVDLzEspbfGZiEDek3It5TyUiCfmNVz9UUQk2AvLzjKttlsX
+	 HSJyB+H8EL1s2BMlJ2dDxDwP6Sy69dLSDeQ/w+bxpakaGc8q8Y32UKLRPmPDRirtLlvjL
+	 yScVcQMwF+jWjzkMsMklif33s297Sktsuu6r+8mlCWA6Eo1JFxOvUPxvxj4seoKLv0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345927;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
-	b=3WD8nQkCu/nmPeC7oIASnjz7h4UzmC2zDWbqXL9dOfZtYXS1owFoyId73oKc3zah6ZeU
-	 w1Go5BDDmtLlJfxHg2IjuCsAUnXY+R0qTxToSWrzLnFTY6XcDm9Cier7QreTRASm2LF/P
-	 Tt7p/kUhQMAJg0BUaiTNw0vaanaL+fQUq0W6p3f6imL0j0afx3Ry39p6IXpQVc+wSGTc2
-	 GyqmUTNLElZwrom5rHaV7rZKpMWdpOmyBSeddlBSktIzDU8r2pi9PibwZ13z9TCKBXJZI
-	 DjQg8UKSu0X6UF63ZIC8PQ1RvawdmQx+DK1+PDSyBK7UYD6V174OGTVHzinu2vfdYUw==
+	bh=me4VCSHE2Nj8CTsxVhc8i+yUOtD4mXRMNigMNbIKSrY=;
+	b=aPgrNotlBgUPxN4uRzYeiJH1dnLJVxXLt1lEuQOJ1t6/qI70YK+QsFSKhKfO6IKnfcwF
+	 kJ3lP6UagXWEeaMCiqLBCI1WGvW8eILgdO3DRV9eOGDG3ieKpjY6nzEwzSV2R1Kv3z7Ub
+	 9l+PQFnXYolgr5AHUlOeCqZv4iXVa2FXhyxweapEHyub7ExGKmbWt9i1Y40+rq5+08eRG
+	 /KoYPC3GMBo17KqsiXYpkkma0csMU7TP3VJc/ltNnpcrD4DWCbKBAdlZXm3FqlcY7qSw6
+	 S76CMqbT1I7uUGcQdFySSzDV7sk4hYmuA2Xpv+6EaMVi5uawBo0D650VR4xkO+SSUyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+eeDRX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A862606A31F;
-	Tue, 15 Dec 2026 14:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E3B606A32C
+	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 14:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFDD1F01564;
-	Tue, 15 Dec 2026 14:45:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+eeDRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595541F0156B;
+	Tue, 15 Dec 2026 14:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345921;
-	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
+	s=k20260515; t=1797345927;
+	bh=me4VCSHE2Nj8CTsxVhc8i+yUOtD4mXRMNigMNbIKSrY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vq476VxdrC1Y+cBwFXfUAzSUGqSOe9RYFMAi+Zeq9gm+mo33NbHgnLSuEfODPjM5g
-	 cvL/1TaovK04dslpp/+QhXbG8jN36gHDNRRK1ojDnSa+zvUCuNgylv6WfGDnFPgQYl
-	 8FJrlKkMrnXWc9oHzL5r2XxOF8I5HfV4RLJZmKH51ddnJZMCbgjG8v7D//m48fnPaf
-	 UN3vQdO7Weh7ywznZ7Q22QWK0kkejVglD6JxA9arPMO3xVyUGLADpz3Eu9cPeT53QR
-	 cU7dcLlmS1z8YH4g8tFjwkNRa93IKVv3Z//BGgQt9u1XmJjuduiekregQbPPhjDjM0
-	 JR+16j/vSJ4KQ==
-Message-ID: <sashiko-outbox-270868@kernel.org>
+	b=Sa+eeDRXVAe5W3HewtSGoK9IDU9JiXdwayEhY/+D+kodZGWwIfYGpj1NfuAku7dMw
+	 hVF5momBcTkNqLegrjjn3glNDm3Yjc3d/rTrorh2gtjL4mGeIoyjYvHX1UA22/Nhy3
+	 bkG+eN/LXAy7kndOfp2cXYGsRRprggkYlo3P+mhEs9dvLMLPyIpqq9YufppEq4gdZh
+	 WO0JXLJUPYBOguvl5zN1kp9DtlsJho4zMkFlpXOU9iPZ3qCVm8aH3llXNw7JyWqc35
+	 bJckE6nNyLYlKs0yiZ543acjHA16o9ZYzhn6CDCHfYb91OFRrf5JLBWdBba6F2W6XJ
+	 tg01EptAL7Zig==
+Message-ID: <sashiko-outbox-270869@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 7/7] kbuild: build rust crates in parallel with the
- rest of the build
+Subject: Re: [PATCH] kbuild: build scripts/mod from prepare again
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
- Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
- Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
- Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
- Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
- Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
- B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
-Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261214-build-speedup-v8-7-166975741d62@kernel.org>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <20261214-build-speedup-v8-7-166975741d62@kernel.org>
+To: "A. Sverdlin" <alexander.sverdlin@siemens.com>, linux-kbuild@vger.kernel.org, "Vincent
+ Mailhol" <mailhol@kernel.org>
+Cc: "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>
+In-Reply-To: <20261214144455.4035934-1-alexander.sverdlin@siemens.com>
+References: <20261214144455.4035934-1-alexander.sverdlin@siemens.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
@@ -77,105 +60,57 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:20 +0000
+Date: Tue, 15 Dec 2026 14:45:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] kbuild: KBUILD_RUST_DIRS dependency serializes on rust
-  built-in targets
-- [Low] kbuild: rust-dir-ok first-component match breaks multi-component
-  subdirs
-- [Low] kbuild: KBUILD_RUST_DIRS check missing from .rsi, .s, and .ll
-  Rust rules
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kbuild: unordered modpost_prepare and stack_protector_prepare
+  siblings
 --
 
-commit 39f680694b229cddda4527362df34f775a71fb52
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+commit f15eaee3b6794775a3609d7e8fb50d3bdce23241
+Author: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-kbuild: build rust crates in parallel with the rest of the build
+kbuild: build scripts/mod from prepare again
 
-This commit removes the rust/ build from the prepare target so rust crates
-can be built in parallel with C code, adds an order-only dependency from
-KBUILD_RUST_DIRS to rust in Kbuild, and checks in scripts/Makefile.build
-that in-tree Rust sources reside in listed directories.
+This commit makes prepare depend on modpost_prepare again for non-single
+builds, changes modpost_prepare to depend on prepare0, and adds prepare as
+an explicit prerequisite of modules_prepare.
 
-> diff --git a/Kbuild b/Kbuild
-> index a6a0192dea08a..9670556059dd1 100644
-> --- a/Kbuild
-> +++ b/Kbuild
-> @@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+=3D net/
->  obj-y			+=3D virt/
->  obj-y			+=3D $(ARCH_DRIVERS)
->  obj-$(CONFIG_DRM_HEADER_TEST)	+=3D include/
-> +
-> +# Rust code elsewhere in the tree depends upon rust/.
-> +ifdef CONFIG_RUST
-> +$(KBUILD_RUST_DIRS): | rust
-> +endif
-
-[Severity: Medium]
-Does ordering KBUILD_RUST_DIRS behind the rust subdir-ym target now seriali=
-ze
-drivers/, lib/, mm/, and samples/ on rust/built-in.a and its obj-y targets?
-
-Previously, prepare ran $(MAKE) $(build)=3Drust without need-builtin=3D1, b=
-uilding
-only always-y targets first.  Descending via Kbuild passes need-builtin=3D1=
-, so
-rust/exports.o, rust/doctests_kernel_generated.o, and rust/built-in.a must
-finish before entering KBUILD_RUST_DIRS, even though nothing else needs the=
-m.
-
-With CONFIG_RUST_KERNEL_DOCTESTS=3Dy, an incremental rebuild after editing
-rust/kernel/ now stalls waiting for rust/doctests_kernel_generated.o before
-traversing drivers/, and single-target builds under KBUILD_RUST_DIRS now
-build those obj-y targets unnecessarily.
-
-[ ... ]
-
-> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-> index 696b86d764a25..626dee6862071 100644
-> --- a/scripts/Makefile.build
-> +++ b/scripts/Makefile.build
-> @@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs =3D $(RUSTC_OR_CLIPPY_QUIET) $(=
-quiet_modtag) $@
->  		$(cmd_ld_single)) \
->  	$(cmd_objtool)
+> diff --git a/Makefile b/Makefile
+> index 0f7431afd6f72..357b0e2c57dd6 100644
+> --- a/Makefile
+> +++ b/Makefile
+> @@ -1410,11 +1410,11 @@ archprepare: outputmakefile archheaders archscrip=
+ts scripts include/config/kerne
+>  prepare0: archprepare
+>  	$(Q)$(MAKE) $(build)=3D. prepare $(if $(single-build),,prepare_checks)
 > =20
-> +rust-dir-ok =3D $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),=
-$(firstword $(subst /, ,$@))))
+> -modpost_prepare: prepare
+> +modpost_prepare: prepare0
+>  	$(Q)$(MAKE) $(build)=3Dscripts/mod
+> =20
+>  # All the preparing..
+> -prepare: prepare0
+> +prepare: prepare0 $(if $(single-build),,modpost_prepare)
 
 [Severity: Low]
-Will extracting only the first path component break if Rust code is added
-under a multi-component Kbuild subdirectory such as arch/$(SRCARCH)?
+Does this leave modpost_prepare unordered with respect to
+stack_protector_prepare?
 
-Kbuild's subdir-ym entries use multi-component names like arch/$(SRCARCH),
-so listing arch/$(SRCARCH) in KBUILD_RUST_DIRS for the order-only dependency
-fails rust-dir-ok (firstword yields arch), while listing arch passes the
-check without ordering arch/$(SRCARCH) after rust.
+On arm, arm64, powerpc, and riscv with stack protector enabled,
+stack_protector_prepare is also a prerequisite of prepare that depends on
+prepare0, and its recipe appends -mstack-protector-guard=3D* flags to the
+exported KBUILD_CFLAGS.
 
-Matching full directory prefixes with
-$(filter $(addsuffix /%,rust $(KBUILD_RUST_DIRS)),$@) would align
-rust-dir-ok with Kbuild's subdir-ym target names.
+With both targets depending only on prepare0, make all runs
+stack_protector_prepare before modpost_prepare, whereas make modpost runs
+modpost_prepare first without those flags.
 
-> +
-> +# Ensure that any rust code located elsewhere from rust/ is listed in KB=
-UILD_RUST_DIRS.
->  define rule_rustc_o_rs
-> -	$(call cmd_and_fixdep,rustc_o_rs)
-> +	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in=
- KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
->  	$(call cmd,gen_objtooldep)
->  endef
-
-[Severity: Low]
-Should the rust-dir-ok check also cover the .rsi, .s, and .ll Rust rules?
-
-Those single-target rules also invoke rust_common_cmd and depend on the
-crates in rust/, so placing the check only in rule_rustc_o_rs lets them
-bypass KBUILD_RUST_DIRS validation.  Moving the check into rust_common_cmd
-would enforce it across all four rules.
+Because scripts/mod/empty.o is compiled with KBUILD_CFLAGS and elfconfig.h
+uses if_changed rather than filechk, toggling those flags rebuilds
+scripts/mod/modpost and invalidates Module.symvers and vmlinux.symvers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
-dup-v8-0-166975741d62@kernel.org?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214144455.4035=
+934-1-alexander.sverdlin@siemens.com?part=3D1
