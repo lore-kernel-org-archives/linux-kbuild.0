@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364736;
-	b=IodHvjflav9Rs6F4nIHUQsKGSp16AtL2DZPpPLZTVYPzKB5AxI4bGjqfdKGpeE8fjWYt
-	 ZC6sBkIyQnIwVTOUKKITz2n6HTJPy7bZWDuLbRCmNAq8adgtWdYyGNzgBfFbBHHKdcIy1
-	 RpVLGCWNlI6Dx6USm9vdzMG0+eQ6VkJxR9th/21HKnr+YsvlmD3WAdC4VevxvrD5+GVkl
-	 cL5SqhlNnepBIbUKhx8+p0onVZ3TPUaoN/KVYOPNt2wbo5bxp2WpovtxeVkQoy0zuHYKK
-	 r1By8AadAs9C80sGBjkwm9uVmEJnAsjUaNOzGUqb1DBg6a4tKY7f6hzhQBd0K8u7CpQ==
+	t=1797366520;
+	b=pbl74Vdiywc01olH3tjywDyU1wPAEYXgSgBucz14/xqsrzvuXIi6BA5WaosFtre83317
+	 NNZpJ1pinoT7Om3VYOMrlx9ZDnT9KUZJ+rlyForX3GgB5D2Pv1E2GrmpbwoVwnAJgBGx5
+	 HWepXnJ8/5YW0g2ZDuQCjeSV2Y3nilkSITJTm68EGvrPtd1a0Sqb5Pp5st7JVkfvfrycM
+	 5QiYGAM+b6uxedyXte9/YE/JxYhTaLlcTk2f/TsmX0mWjWXQPvhZGOjLT2jvg4iev+4LV
+	 vWFzmjhNpC+Iywj+1gRyyBB7MSpO0288ZwwYdttS5cuKBVJcwQjzdwRQjJljkCvuVzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366520;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=2KgK2UNxfRDET9/0B1rc8fFFu38WSU+eI6185l1d/qFJs1h6lqVhMFNRrsYEWsDVDHv3
-	 1VmPTLawa6F8chmTa4bz7gZJG7ceTP8OkzUaI4IMyOyoaIP6f5omF9F0EsZ6fPJF4da6f
-	 0Jrnd9ZXkw7FyFouxKgXsGc9/v2EGKAUDk1oul7plhmNPthFxxyGUHdIgsgPrrreTcV8Q
-	 sETLwQ08pcLqZ/6Jm5xs1EhNcwcoOpwQmipa5gCcu/8k7sz5fO9+qsf4X5aJyHqfztm8N
-	 EVo7nttVR3LH8iUx8k0RSp+Su4crG4d2UPGn0yEgROqBffVF0FtmkaPWpnTdmC9fMQg==
+	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
+	b=EiMFE4q75ExmSg7B7o93ecM97QBMq5WVjhNekkHxL7dE32vWKVYje8hlC+cRMg0m2ztl
+	 KtEYmAgkaiZsbQHmVPuh6OMhdD08ifn/ptrzGLPs6I2s7SrTCF4mQVVQjhLXZUMD5l6x2
+	 6ikCVvXj9liVoJnrOZd2SaYOftxAM2FaUiM+3+HCljVO1e0CxypJS/2pr+vLne3Hon0PM
+	 tR9s1Svo/Oq3kPmu2qltHEVySoD1Fru8yP1AYFvNOAhT16DBETPIVCSBwT9BtG5kiSvnr
+	 4BtFniYjMHXcSDvZkvIaOenZInk9atBwOH0WLbm7FnO4Bez68qAFftij9tisqOJXi6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC051606A31D;
-	Tue, 15 Dec 2026 19:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC051606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC5606A31F;
+	Tue, 15 Dec 2026 20:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBC5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6
-Date: Tue, 15 Dec 2026 20:58:51 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq
+Date: Tue, 15 Dec 2026 21:28:35 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797364733;
+	s=2020; t=1797366517;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=iZnn58LswyewfUuJpwilTEKXzIqW9dwGwyMAjqosUYNEbdj+jeqTrCo74PVg0UDeKtpTrM
-	uvVrn1ShJxQEUVC7/JvKgGs3EyTruOiuZreloRPWcPz7MOTRwxnnyARXucnOmfF8YgmaI/
-	Tit5l6Fvy9TAf/0zOLJU/5d2Crw5JWhtcGjywtfRDNJWVmCrwBQEjgrDSvMquS4VKGA6Qn
-	kyZuAa11x63lGRL/gJbGxtwybgoUqDy3Ly5BNxASvCOeIABVgrC3hNUH78Wt5MwhVBCnML
-	N/3TGQMU8sEBcv4E43vPwao+/scFrqSMASvbFFWf4QxFBMTy7dl/9nWUcPx49Q==
+	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
+	b=zpeJuq4kEvkn8a9xwm2FR+6FcAnX/9wFdnzI0+nyman5JiHSmiNLkvriA1hlWcDtCeYYtO
+	XtEuNz9ROIgB0KrC60FkJaUze1Uxhw23flMFePS1YFN7AulrQG0q3nHtOQORPUF52NlOJ2
+	Ql/wxHoUYTaMsbtXGbIPK2jPxzGAsZCKwbU73HyaGX1El+PPCPwOvfeRqfTIngpaIy4gr8
+	AJbKuvCCQhczJC651SIAj1TNPJy5GS1SQQm9sFhWzEg2fvxziDm/uTlFdTBkVnxFTkII/0
+	epWbbS1agyRMiKntuXL2gtx69N49/393rXYaqr5A/z4NcUxDRto9VFZDQMFTzg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797364733;
+	s=2020e; t=1797366517;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=OmRN6Gs6XBf/xGAusnGvp4KiMTJVWTgobjg9+GITdcIxQR2vkGa16Ty2EwujmL7hKHVwVc
-	t0GpBpKcaAj3qvCg==
+	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
+	b=NMe440QqacLALZk4+isrtXhy4ygdfQYFt6PGhShEcHsNvryrzCYzGiTSY+OgRYTh4waaEw
+	YCcmmetQEFBdKtDg==
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 To: sashiko-reviews@lists.linux.dev
 Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
@@ -72,12 +72,12 @@ Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
 	Luca Boccassi <luca.boccassi@gmail.com>,
 	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
 	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/11] Documentation: Describe kconfig-audit usage and
- design
-Message-ID: <ayGb-9riIZ-gNrzj@lx-t490>
+Subject: Re: [PATCH v2 05/11] kconfig-audit: Split policy schema for
+ component reuse
+Message-ID: <ayGi80k39ghtnqxV@lx-t490>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-5-darwi@linutronix.de>
- <sashiko-outbox-250776@kernel.org>
+ <20261203224916.118064-6-darwi@linutronix.de>
+ <sashiko-outbox-250777@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -89,39 +89,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250776@kernel.org>
+In-Reply-To: <sashiko-outbox-250777@kernel.org>
 
 On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+
 >
-> - [Low] docs: kconfig-audit exact-rule precedence contradicts
->   _map_pattern_rules()
+> [Severity: Low]
+> Should validate_yaml() also catch jsonschema.exceptions.RefResolutionError?
+>
+> Draft7Validator.check_schema() only validates metaschema grammar, so $ref
+> targets are resolved lazily during schema.validator.validate().  Because
+> RefResolutionError does not inherit from ValidationError, a broken $ref
+> escapes with a traceback and exit status 1 instead of os.EX_DATAERR.
+>
 
-In draft v3, for correctness, _map_pattern_rules() skips symbols covered by
-exact rules.  Thus, the documentation is OK as is.
+Now fixed in v3.
 
-> - [Low] docs: kconfig-audit enabled pattern rule misses zero-match
->   failure
+>
+> [Severity: Low]
+> Can resolving rule_schema_f and self.schema_f independently break $ref
+> lookup when schema files are symlinked?
+>
+> If policy-v1.yml or rule.yml is individually symlinked to a different
+> directory or basename (as in Nix or symlink-farm packaging), resolving
+> rule.yml relative to base_uri in _create_validator() will miss the
+> preloaded store key and fall back to remote loading, failing validation.
+>
+> Resolving self.schema_f.parent once and deriving both URIs from that
+> directory would keep base_uri and the store keys aligned.
+>
 
-Nice catch. The docs in v3 now mention that an enabled pattern rule also
-fails if it matches no symbols, unless an exact rule in the policy matches
-the pattern.
+No, this will just lead to useless code complexity.  That is, it's not a
+supported use-case.
 
-> - [Low] docs: kconfig-audit Invocation section omits -P / --policy-file
->   option
+>
+> [Severity: Low]
+> Will jsonschema.RefResolver and the resolver= argument emit deprecation
+> warnings on jsonschema >= 4.18.0?
+>
 
-The -P / --policy-file allows passing an explicit file system path for
-policy.  This is mostly for tests rather than everyday usage by users.
-Thus, it's omitted on purpose from the document.
+Duh, jsonschema 3 has different APIs from jsonscheme 4 here :(
 
-Interested users can stil find this option through --help.
+Debian Bullseye and the like ships jsonschema 3, while newer distros ship
+jsonschema 4.  I'm researching a clean solution.
 
-> - [Low] docs: kconfig-audit omits duplicate name_pattern rule rejection
-> --
-
-That's on purpose as well.  If a kconfig symbol matches multiple pattern
-rules with the same priority, the tool will generate an error.  That's also
-documented elsewhere, so there's no need to make the manual unnecessarily
-verbose.
-
-Thanks!
+Thanks,
 Ahmed
