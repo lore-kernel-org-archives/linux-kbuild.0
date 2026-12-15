@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362582;
-	b=2SW7nVMRzuPyZiAY87gYuAT3tjtpMC16upEvnRq7fWkTcjeW9vNm3TCL7Iu2bh8UwBHA
-	 lGVsMxFbsNvXE7YiFav+/aCj7xXhLzfX5zWZvDUhxxIclMEonELvBRclss4idlCy7dLLa
-	 J+FBWotIRQP5J6Ti5ET4+hSt0fgelWFjHguxO/8w8nzI77ydFnYQeBBn7UnsG4Fw7OQmQ
-	 xz/7rkCDDIS/iBcNrrNJLTXASpPB5BuimTWuxUFQsGZMBbpXdwtiW4btAvLgq0bGqvNYu
-	 HTG3zsZVtZImiuJTkP1s7c/L+ZYaTzgsiC9o+u28RW7uV+ADmZcf6ijrWY6dhhdHzUA==
+	t=1797362583;
+	b=gF2zxIwruprrBTjZpzAyfUBUmiNiOO07u+mFun+VoTZeAad/mePMlVJVNrjGpqDR4SvH
+	 +SrvmcnvHjoKOQ7el0FmxAykg3sjo5G4kc8odcg/bcDaMcN2xULtfU9Pqyhzqo400Ohxa
+	 iPsxOOKl85JSbOVvEkjEaY2SY+0ZHL9rydRxIfNcliFxhOWoMID4UAcF+JBffsfOwSbD3
+	 fbyE+cgjKWTnxvIdpeA8j8DugaLD2iICDxvDT9FBL7d6CThoSxOaiDlvUcFfPeDQV65B+
+	 lHIu78fviV91IuEdePaN5hWjQJ/rquMnylUn7s+a6yOuKO+SpOA75vxjqH0X3NNLhsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362583;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WDuOPG/AOGZozZU66/phrUA45KZLlPHojs4dO/Ttbhg=;
-	b=CiAXgUs6VethwXxqT9xVI7bfEyjhtnRlsCUDfL1hdfkunWaZJWFE/EXpvR4P9jOH9+0O
-	 qh5ArA+IHtx3l6Ky67yxfh3/sJFr/KqV4/ZFkXSn8sEkN/Jau7EPSkM0+bwgIrB7+Wa7W
-	 b0GVwvRCs1R+FDyOcoiqQHE/4vF+DMjMnV1Vzr3QheK0oy/O/TnAd3NXM7tf+d7fHdPzJ
-	 dzQ0SvtUsQ4yciUHOANaimSyTQhhK2AEMDkvTHjjSOm8lZAafohIZiooRP1QlMxHf/L/d
-	 2kuREtzJMn+ccMBZrwT6bhKqPSdOqHh+lEBGJnTq0k9El7X51vC80VSCPx5tp050wWw==
+	bh=JV5o9KMdJ/xrvuVBcrUds29pXrWRt7/60djadFbK0jw=;
+	b=MDqYHDo7vh6HOwr6DiTahZgHdFx5WPOSSel/DTIgVo8YQM2/8A1XQmMTU+cb+U5aObYP
+	 Cuyb1t0QkJ+EjkUzl/19qG1G7HkFXZ3jA8tEFAslAajkiTCYJOaFye82ZfHNcNxgC73pN
+	 FI15fOmBQeGfKdeMT1c8eA9yp6tzkgdnUgCJdW0o9QGLk019iNoYHj8vztqLhViNJlHPa
+	 Hlbexv9E6ZD6y2qLNiUe5NmMmWRJEOBFz0gjzVsDYYW1ZjBYEl0s3YV/Tzx+tQnsFdwfi
+	 b8Vw8b8Zmrgs3+SGhfUvJYYE3KBotHw/VvqFaIIIMFG0LGbHG3CXgCHV8oOl9No84cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Di/2OemS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apAD+ROu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7329606A31D
-	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 19:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D81606A31D
+	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 19:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di/2OemS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0025A1F00936;
-	Tue, 15 Dec 2026 19:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apAD+ROu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25FD1F01565;
+	Tue, 15 Dec 2026 19:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362582;
-	bh=WDuOPG/AOGZozZU66/phrUA45KZLlPHojs4dO/Ttbhg=;
+	s=k20260515; t=1797362583;
+	bh=JV5o9KMdJ/xrvuVBcrUds29pXrWRt7/60djadFbK0jw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Di/2OemSJ44QUvEB0/p209jE0Inn5yz6SAFjtrTwoJprDoCOXRCeysGphzfSjTK93
-	 Zeq+hzC5MvDPTKfHHgm6tVaLXDxuV0lg6cEVMWNhffX0T3seTZ/Lx11d19rSvLW+I6
-	 BptxRE4rKlpjPr8k1OuoBvg8bByLTelSSAvZo6st6TJyKE0jxCAJeBHgZFaLe3uC2P
-	 Jmov+tGF6jLOwjRBqcQT2gYvZqzmjLZ91vNQzjcDB0jAPrjiMPCUGDAtDGTdM59hRh
-	 bDdxHAeeyvLf6g9ZnDYHc6aVu+9XyacDp8tfnVsNo3NRul2Mgry83OrpF4/Qd5L4eX
-	 0EuSiB04ynlwg==
-Message-ID: <sashiko-outbox-271325@kernel.org>
+	b=apAD+ROuFOgxYHAdB798+bKT+i4JGPb7GFXHZIXY0XQeVM+0efEXOeWReTNO/dXMs
+	 Q8NM6G1vgjK+HcUBcyvFDkIn3yXPk1h/h9Hobp+1Djxt1nY032OHcP6MwW7N0ZG9k/
+	 Zq57CSuD0+E1lfIS2nS0FOddrFtV6ZOX9T549b3zAgc3zoQt4YqGUibNvVU8gHL/LM
+	 F4VpE0pVbzMVULa9rbQ0nh/NZeup6RkC4xYb9fcc+s+jlBuZx07dlgVRP7GD1ixa36
+	 uf4cHmea0btax34f2BZDoOJII1JGe++QX7PIfg+058KUcL8FtmIG8ULowsW2hqvqcg
+	 igRn5tmJ5L98g==
+Message-ID: <sashiko-outbox-271326@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] drm/i915: remove local Makefile header test
+Subject: Re: [PATCH 2/3] drm/xe: remove local Makefile header test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
 Cc: ryszard.knop@intel.com, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, linux-kbuild@vger.kernel.org
-In-Reply-To: <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+In-Reply-To: <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
 References: <cover.1797275828.git.jani.nikula@intel.com>
- <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+ <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
@@ -61,68 +61,42 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:23:01 +0000
+Date: Tue, 15 Dec 2026 19:23:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/i915: headercheck drops kernel-doc -Werror under
-  CONFIG_DRM_I915_WERROR
+- [High] drm/xe: deleting uses_generated_oob breaks clean driver builds
 --
 
-commit 692567a1590e8d0a82746e819194cb59aa7150b1
+commit 2bfc8601c7de86e721c0db716314de94258cdec7
 Author: Jani Nikula <jani.nikula@intel.com>
 
-drm/i915: remove local Makefile header test
+drm/xe: remove local Makefile header test
 
-This commit removes the local Makefile header test rule and its .gitignore
-entry from i915 in favor of the generic kbuild headercheck target.
+This commit removes the local header test rules from
+drivers/gpu/drm/xe/Makefile and drops *.hdrtest from
+drivers/gpu/drm/xe/.gitignore in favor of kbuild's headercheck target.
 
-> diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
-> index ba7eecfffdca1..5e84c27c711b9 100644
-> --- a/drivers/gpu/drm/i915/Makefile
-> +++ b/drivers/gpu/drm/i915/Makefile
-> @@ -444,20 +444,3 @@ obj-$(CONFIG_DRM_I915_GVT_KVMGT) +=3D gvt/
->  ifdef CONFIG_DRM_I915_WERROR
->      cmd_checkdoc =3D PYTHONDONTWRITEBYTECODE=3D1 $(PYTHON3) $(KERNELDOC)=
- -none -Werror $<
->  endif
-> -
-> -# header test
-> -
-> -# exclude some broken headers from the test coverage
-> -no-header-test :=3D \
-> -	display/intel_vbt_defs.h
-> -
-> -always-$(CONFIG_DRM_I915_WERROR) +=3D \
-> -	$(patsubst %.h,%.hdrtest, $(filter-out $(no-header-test), \
-> -		$(shell cd $(src) && find * -name '*.h')))
-> -
-> -quiet_cmd_hdrtest =3D HDRTEST $(patsubst %.hdrtest,%.h,$@)
-> -      cmd_hdrtest =3D $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S =
--o /dev/null -x c /dev/null -include $<; \
-> -		$(KERNELDOC) -none -Werror $<; touch $@
-> -
-> -$(obj)/%.hdrtest: $(src)/%.h FORCE
-> -	$(call if_changed_dep,hdrtest)
+> diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+> index 3bfffdf5cbf62..59612b703e857 100644
+> --- a/drivers/gpu/drm/xe/Makefile
+> +++ b/drivers/gpu/drm/xe/Makefile
+> @@ -386,22 +386,3 @@ obj-$(CONFIG_DRM_XE_KUNIT_TEST) +=3D tests/
 
-[Severity: Low]
-Does removing cmd_hdrtest drop kernel-doc -Werror enforcement on i915 heade=
-rs
-under CONFIG_DRM_I915_WERROR=3Dy?
+[ ... ]
 
-In scripts/Makefile.build, cmd_header_check only passes -Werror to kernel-d=
-oc
-when W=3De, CONFIG_WERROR=3Dy, or KDOCFLAGS sets it, ignoring cmd_checkdoc.
-Since DRM_I915_WERROR depends on !COMPILE_TEST while WERROR defaults to
-COMPILE_TEST, CONFIG_WERROR=3Dn is the default with CONFIG_DRM_I915_WERROR=
-=3Dy.
+> -uses_generated_oob :=3D $(addprefix $(obj)/, $(xe-y))
+> -$(uses_generated_oob): $(obj)/generated/xe_wa_oob.h $(obj)/generated/xe_=
+device_wa_oob.h
 
-Without -Werror, kernel-doc exits 0 on markup warnings, so the command in t=
-he
-commit message succeeds, creates the .header-check stamp, and skips those
-headers on later runs.  Adding -Werror to KDOCFLAGS under
-CONFIG_DRM_I915_WERROR would preserve the old behavior.
+[Severity: High]
+Does removing uses_generated_oob break clean builds of xe?
+
+These two lines are the only dependency rules connecting xe-y objects to
+generated/xe_wa_oob.h and generated/xe_device_wa_oob.h.  Without them, a
+clean build never runs xe_gen_wa_oob before compiling xe_device.c, failing
+with a missing header error.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797275828.gi=
-t.jani.nikula@intel.com?part=3D1
+t.jani.nikula@intel.com?part=3D2
