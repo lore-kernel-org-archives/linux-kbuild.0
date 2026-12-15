@@ -1,104 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.80
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797335319;
-	b=0QqGx9CHMrJi0LIWsHPGs+Vm75m5/gHMl6rri+QwR4VROOz2enVVoB2s42W+f/Iw6bxF
-	 nbcSTzsuCTKo1QEmG2qnBB7OfbBxD0kyWwrR0DMlR1si6r4s9Y3IL9iBP4N37aAi7QKvb
-	 T4CxXyoBPef6XbZ0D137H/RJTCsZhb5PihzPHoVYFjbWaUJKRVgtnyWbXY0fDMBGtkVAf
-	 i3djROZkSBF7HiGlEJmjkPxos6UfYTQBkSutLXfPj6FdYgDkP0qEOHuT/Cx9/YC8QYWzJ
-	 WilVUTZ9e2lMVqFL3v41lLwDvV18HEeQlk+rOe+z58PAYEhYQk3XLX/brtfInZsxPIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335319;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RLmEEnV89ZOc9Jy2ogvdQsAL7Q2YNSSWAQwu3c1zRHY=;
-	b=cNtUfaq5/FGvRFTq8y2r5RRMv/p5xJTmx5h2cxS2MKe5mqvwhzveyRmfBfSgQfBkU9B7
-	 3yOZu7sWgr5k/MJO+CPBfe1kJl2p/qoz4BZ6pa9khRZvzvWYugJmKeZg7TCyWuyhYA6jQ
-	 yAQ2EC9tpO44CtuC7220bG4GZTyXyBSnaDFZmABaXF07eWwZfRGioJ+omqVvoh0X/CTd8
-	 M14Q0Fc2wASxuRQpNCUGr3CTmtSvluFBVn+oNDwCZIOHLcH2V0ubWAmO3Y4IQArDqP7eF
-	 BoK/BzWXS5LAukRhXLbPn3tznoUhpcGUd3wiBCelGcnP9os3DEk9fLH0PuQbdIkq4yg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=KTkvogq3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.80
-Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020080.outbound.protection.outlook.com [52.101.196.80])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345916;
+	b=i/JBEeAD6K6jZdSm5x/xL06DfA+fr+qH+7yrbmfPUF3nXAx89CsapVNjHlRvrLxJptm+
+	 vRk27s7ThMsW3MMTKT3JVzlgo023bV6Z9fCWQdU1GDcdLbUCC7M/cqr0mLBegUopftvTS
+	 x2djrq6ezX6z/N10mOceYIsrt2nNuPZFwUcEbvtB7uEuKuC28OQKurjWPSGOA5eYyZQRD
+	 PH5rV261Dk8WxVpAQ+fspWR4AQ9P/ec9lNQFbqllWgM2V34IVhnoBO5y6plaGUPLIaL5b
+	 ImeYRHz8dX06TpTVW6jjxBamTRqwLdZbbyirbXr3pnvro6GBEljsgcCwN65OWOF+pKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345916;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
+	b=HHQtoKLaCPHXiZGZBkTy3cNC+4QvjxMwQiSkWcS0KrjHyR+oJUrWQhEDuoHyCy7xe5Jk
+	 9Uob/c2BDMWMabxkw0gsu8WMBhja2dt+Z/alCRwnCxgidjX7uNBQT9lmvwyRNi5UlYhyx
+	 kPsQ15zsYcUIpwD6nEg8MGFocwOOGNefWecEtOBBRvONYEBTCG22MKH7Mp3iC2bLykO5L
+	 C7262dfY3hZ4WMj8ZucNbL+B3LcUW7He2CsvNROsxdFZHgcoYbfGXVSCaty0XVMzCac+n
+	 jj6t6voMz8MWMXlfrHQ3GbivS0FHAurLozpkwjn3jnsTqQBIlUfzbMxLRL1dgD9ct3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93372606A33E;
-	Tue, 15 Dec 2026 11:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93372606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B492606A321;
+	Tue, 15 Dec 2026 14:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=KTkvogq3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TfNgo/sa0UwqejZJsRWJ+btcODRt+L1jh8JKzPYKuu4/QLZQYIfYnBoONwhP6IxSkbHsGVBidVhynJySQ5QW39QAGbbKOgHwWtEJ5JfK/F+Py6Dw/uMjUzSgqYPH4JuoIeKnKf1/xndy+D13TuBOfPyZI6VMF3vZbiCvNp4PpWXnp/ljB6/BF9rvJIc5FwyJNEFp1ipExcbgDprsp5O9A4nQ4ZQhY4CuG8KplN9J+JAsAu1vVEjWQZyQeQyxPGGDZ2D5I6zluweYAJvULOf7u+Ur/O2DiTOniq3u1Vm9gRk9yt4NRWEioNnoO1aDWb57nt8VO7bxFw/x/mvAztUAhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RLmEEnV89ZOc9Jy2ogvdQsAL7Q2YNSSWAQwu3c1zRHY=;
- b=j9U/96b6jcEq9c1UcIP/YSYcdIfUIfMyXdsHTuv0rtr8+SQj+/4IDkYt0XiLcJITXHPSSppSdatqgtzrfMHkIWVJNkKOlcFcHwHOzUApAwV9RCVcab//9ly8qkZu/J4u0N96tI/GHp86+9zMvj7+h8PBA8MJavD7jUmXrZcnCRTr2ESuM2cLABt7JPs626OBxmV0f58wAUSl/HBw37/m0ulqapRVLkcQfiAWdyBxdishDW3Jj1WhCnmu3uDHMaJ10UMB1Y82XTOIVHc2LS1XevUAEeZ1RgZ32d2tnCuMSC3vh8nYphL6hw3MIJGEYbR8gZPfbZz9VCZy21Km1W8tgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RLmEEnV89ZOc9Jy2ogvdQsAL7Q2YNSSWAQwu3c1zRHY=;
- b=KTkvogq3u/u4QrImZdxwMR33+fT74MOqbI9zTSLFMiAFgCsWQvu9rjtGOz3kxNbZ6gOAXhgOuF6tvNL2xbrkdBvRkpPrJZem1Yp66S97n7vUOarcoCXmlh1vX0b0gvhjsVZfqEct4Uw+NYEMZXMTVMHkGccaIUThBL/Bmq/qGxA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB3672.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:fa::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 11:48:34 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:48:34 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnPLi+hj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AE11F01564;
+	Tue, 15 Dec 2026 14:45:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345916;
+	bh=a/2sXBz7hF8+ddam5MQZxkvicNSKbfzENx/jKeB9cyc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MnPLi+hjCSryBmFM6Kn4umjVF+s8XiodzC4JnNdJaQn9FatnE8GbfhM0fworXHN2K
+	 HJEf+dpmNmwK4ZwD1IK244nKr4aiSIAk8lX0hhG7vD1I2t7nkHltAER91Jn8wr5M/8
+	 H4wzTtbn0EvM1AmrKBbhOPIrvroQUkc0nEfOn6joDCvKuVez4IQvsa6o1DcDnu+Z0I
+	 6xVm+FSjbNGjHOJO2iP/84LJCnUgI1qqQyi7pXKgLJWJJh4NDUlA6CWLjf7kkewZRX
+	 baGLpu9Td+3ofx9eSzWhRAfPjqwgTM3pVIupPoeC001fpCfGohFnrsLIdru1o36ifb
+	 bixegNJSVo0jQ==
+Message-ID: <sashiko-outbox-270863@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/7] kbuild: implement and use depcheck to check
+ dependency timestamps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
+ Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
+ Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, "Geert
+ Uytterhoeven" <geert@linux-m68k.org>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
+ Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Josh
+ Poimboeuf" <jpoimboe@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Nicolas Schier" <n.schier@fritz.com>, "Kees
+ Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
+ B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
+Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
+In-Reply-To: <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 11:48:33 +0000
-Message-Id: <DNLA707G6RXH.2BKU4QQ7JFFDG@garyguo.net>
-Cc: <ojeda@kernel.org>, <a.hindborg@kernel.org>, <acourbot@nvidia.com>,
- <aliceryhl@google.com>, <arnd@arndb.de>, <bjorn3_gh@protonmail.com>,
- <boqun@kernel.org>, <dakr@kernel.org>, <daniel.almeida@collabora.com>,
- <gary@garyguo.net>, <guptarud@gmail.com>, <julianbraha@gmail.com>,
- <lossin@kernel.org>, <nathan@kernel.org>, <nsc@kernel.org>,
- <tamird@kernel.org>, <tmgross@umich.edu>, <work@onurozkan.dev>,
- <linux-kbuild@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "FUJITA
- Tomonori" <fujita.tomonori@gmail.com>, "Linux ARM"
- <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH v4] rust: core_builtins: Implement __aeabi_uldivmod()
- for arm
-From: "Gary Guo" <gary@garyguo.net>
-To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>, "FUJITA Tomonori"
- <tomo@flapping.org>, "Russell King" <linux@armlinux.org.uk>, "Ard
- Biesheuvel" <ardb@kernel.org>, "Christian Schrefl"
- <chrisi.schrefl@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261214021223.716905-1-tomo@flapping.org>
- <CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com>
-In-Reply-To: <CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com>
-X-ClientProxiedBy: LO6P123CA0004.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:338::11) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -108,131 +77,201 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB3672:EE_
-X-MS-Office365-Filtering-Correlation-Id: fa3b5c12-85ba-4f97-5383-08df5aa15942
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|366016|7416014|376014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261021135927099003|261026140227099003|261102123227099003|261028144727099003|261009223027099003|6133799003|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Me0JJZ1DQMVCgvEtkU3ZWBm0sVq6OuyYvB5JkgiFrmABBAiIst7/AlllvddbhpwFUYbJ4zR5fzwlWnbimcvxtdkP54OxQ4/f8qrNObfyl2SdWmMwbLhiHeydalBZNwSP312uPxja6p4AjfXPXw3qSrext0p6IlfBIzAa2O4HGT8FU/0pS8PdyPj6OMAMpZhsT0jj7Nxu+90u6N9mz0Z5Tb+GDv4b+YLWZLh8rbu2jAAyxx+j6l9EuwV3eDbOUrsINaaz6oBtuJYCBGAwPO6ERF6ubV8S/etC5JORrFQMRO2LRCfoBXuLLCgo+uLtAlu3mHXnV0mHS2lPbcaq3gxXPW9ddimOyC3Jfl5SMAmdH8XzjU0dBfmWgw1NLuz1eu0ZP1wTSjIA4pOohdVHXZRdGtbgrpva2BKpEUujqJY6X4CH9ZL/coEwGgZSI1yNF01KeS2UqhqxZK5oPdOSTdCT1NvHiHwgh36HjrSvaRzHhv0bHops57UiHcrlf2AAFyzxqrXND6y1ZlU7i6mSHftWKcAkI4430PrztQqVbyNAWl/4cDe03jdQFiAr1ofPjgoWZciliHJ1QZLkIWT783ELIRrE4YTylBhTUcJ9zbw1Ay481bV9VL2vcjfQ/PZlCE+AEYhzVwTs84mbNoJWVN9Mr0TbTKhlJhEU0kNRol1OuoY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261021135927099003)(261026140227099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aVVEMnFrdG1HSTJmQ1NhNTZyc2Yrb2N1dGZIQktsYVV0Vmk4T0RoMDVCTzFB?=
- =?utf-8?B?dTE5ekRjVzJUSVh2UHdnMFhnY0pLV1U0TmVXbi9oQWM5SkhONTgxT1dGQXQ1?=
- =?utf-8?B?VEx4U0J5T2N0S3h4NGt3UVlYK2dlM0ZUMmd0VnJmOU4zVEwzY2FjcTEwVGt4?=
- =?utf-8?B?cThGdkpJQWNjblRGVWhDeVNGRGYxVE56RklBTnRseWs3aUpMVjdoYU1wQVc0?=
- =?utf-8?B?U2RUN20zRzZjbVhWN0p6OHd5ellOMzhqN3pTVTUwN0o3TmdhMTdCZy95c0VH?=
- =?utf-8?B?dENsb0UxdW9FQUc0dHRqbTNwTGh6L1RhVUt6c25xZHRXZ1VMd0JhUXdxOVAz?=
- =?utf-8?B?enVlQjBWcGphSzQzMEhocHpubWlwWU9DN1czOVBPTGhDb25sNGVCZncySExs?=
- =?utf-8?B?Y1gzTDhMZ3R2d0dzbTRBbG94SmlVUWNyZEV0aTc4d0NNb0daNkNaQ041RU5F?=
- =?utf-8?B?a21xZnNCUU5oZDNTaUJRM25VMTdVdW5NdEVYc2xYL3pyZVNxQlRXMjdMR1Bz?=
- =?utf-8?B?cUtlSndlMC9NeWRQUDIrYUdiNHh2OHErTFVLaElJU1VxanNCOGl6TVhJc2Rk?=
- =?utf-8?B?VjIzZmtVS0JTOCs5UlRJbWFteUFsbkVmWWE3NjdXZWFuMDc3dngyTkZKVHcz?=
- =?utf-8?B?NGZBMG42eTVEeFNWT1BhWUhXa1dYODJReUdJYnEwWTZWRnd0KzlHOEFQZ2hQ?=
- =?utf-8?B?Sm9qczV0TTM2eU5yanhvZzYzZlVxbTJFeWJFQnVkaVlZc2tmck5CcTBJR21C?=
- =?utf-8?B?SHFIamc4dytmVFNYeUtoSWViVkdOR21PZXZCK0t6c2FraWV5aDhkYjNFRWxO?=
- =?utf-8?B?M2QvTEltTDQyWE5seVFqOGlNZWVod3lYVXlMNmlzYUpvYnd1dUtkcGVpaVdy?=
- =?utf-8?B?UXlxM0FvZ1RhZXByTnBXam5QSTVpUjkwRjV4dTVRQnNXYksyQXJUZWxxb1Zp?=
- =?utf-8?B?eWt3eVd1b2Q3S2xzNkF4OFZhS3RVUVZnaWoveGFGd0hCUXhjWW1aV3Z6SmV0?=
- =?utf-8?B?aGZ3UDhQd0FHMTBDUGRYUnBxVEJNOVZVWGZuLytjMDd0TEZyUy9iVHVsM2lP?=
- =?utf-8?B?RExLbTBXaTJwT2FWYUdWSDlvVFVFMjFQQXhxazZDcmRiQ0poZEo3WjZ4SVdQ?=
- =?utf-8?B?UzhTbUhCUmNSeHZUM2kvN1RkK2hMVksweld2YXpXVUwvYy9qeXFFMU1qNVNV?=
- =?utf-8?B?bWFNVEZIY3k5QXAvcTJpM3pOREc5QVFyYW8zd0I1alZTdHZZRTBCYWJsS0Rw?=
- =?utf-8?B?V05xRVAwYm92QkFXN01zRGoxdElha1pIalp2cUVwSERyOHVuOFh6ZDFXZE5t?=
- =?utf-8?B?ODRTS2dheFdhR01IbnQ2RG54UG1ZZkI5WEdQQnFqeDRYNm53eFRudUVjTHly?=
- =?utf-8?B?M2lkdDU0eW9yQmZXV05ha3RqaERlMy9NWUx4RmJjOEk5eEk2V21CNHRsREt5?=
- =?utf-8?B?ZTdaZUR5djA5SDFnOG9KRmNka3Y2Nm5YaTdMaTFTSEVtUTU5M05EdXREWHZq?=
- =?utf-8?B?MHM5eFlIb1d4VDNoVnNEd0h1L0tiRlBIaWhTOWRXOWE3UmxiVVMxbll6SURs?=
- =?utf-8?B?T292NEk0emJSOHZZYzdWMVhGT0NjWHdNRFZCT0xYZy9Zcm5aQmFaV3Y0QVUw?=
- =?utf-8?B?Sm83THNmWjRuNWJkc2o2R2pDQVBKdmZXbUtLVm83SXQ1WVhwUHFmdkdna3B3?=
- =?utf-8?B?NHVITURlN0JwMnFyQmRPS2d3SXJwVllJWTIyUlpEdUhmUTVsS0ZuNFpnZDM0?=
- =?utf-8?B?UGdrLzNFdUhMK0Q1UUFlMjNRVkJGWFQxSVZUQ00xdmVpZWpZTTFnTDk3eUV3?=
- =?utf-8?B?YUdGUlBUMzRaN2srQytMbERueEowUlRSV215L1owUmdCa3Zra1NIbEw0SEVs?=
- =?utf-8?B?MStaM29uUlhFMG1VYlI3YVVvcnNIN0hJR2xoaUV6K2ozNndWL3drZU5QYTRP?=
- =?utf-8?B?T3RnVXhsbmV6M1ZHWEtDL1RZZWkreW5aRTMvdHlkbHdUWS94V3o1bXJlaFdY?=
- =?utf-8?B?WGdvTlc1N01jbU90MTNiZDRjK29zUnVzNXc2dGhFTjQwaCsyalk4SGFTOGRX?=
- =?utf-8?B?WW44YlJUK000cGUyK0tQMXRJUGp2anRsVlViQ1YyRnNLTFM0TngrdUxYN2Rw?=
- =?utf-8?B?RWVydmpuUDdDV0FmcWFvS3JaUElvRGhIYkE1bjd4UWlPUTVVbTI4SWlzTjBT?=
- =?utf-8?B?UjZoUUY4TkNKMEJRbFhTSUdGcGpTMjBwQzB2TEZBdGNUY0g2MFRDVklwMnZx?=
- =?utf-8?B?TjY1T09qcnNySldJb3lJMnZCNVI2SUxVQU04RWtaMTNYSitLV1dYQytBQmhE?=
- =?utf-8?B?L0ZFZzg3R1RnT3ZnRGx4WUlFb2xLbXp3ODMvazk0N2szZ3EzWDNpZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: fa3b5c12-85ba-4f97-5383-08df5aa15942
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:48:34.5449
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AAjbKtLV9EdExIlPyO2A+eB3cGtgrYQn9IAG/pHKynYGBHE5IDc9KOrm6Mtkeftspw+r137hUdkZqu36Z+Wl/Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB3672
+Date: Tue, 15 Dec 2026 14:45:14 +0000
 
-On Mon Dec 14, 2026 at 1:23 PM GMT, Miguel Ojeda wrote:
-> On Mon, Dec 14, 2026 at 3:12=E2=80=AFAM FUJITA Tomonori <tomo@flapping.or=
-g> wrote:
->>
->> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
->>
->> On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
->> example to format integers. The kernel does not provide it, so the
->> calls from core are redirected to __rust__aeabi_uldivmod(), a stub
->> that panics. As a result, printing a u64 value of 1000 or more, such
->> as pr_info!("{}", 1000u64), crashes the kernel:
->>
->>   rust_kernel: panicked at rust/core_builtins.rs:92:1:
->>   __aeabi_uldivmod called: `u64` division/modulo should not be used
->>   ------------[ cut here ]------------
->>   kernel BUG at rust/helpers/bug.c:7!
->>   Internal error: Oops - BUG: 0 [#1] SMP ARM
->>
->> Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
->> from core are redirected, so u64 division in kernel code still fails
->> to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
->> and the remainder in {r2, r3}. A normal Rust function cannot return
->> values this way, so the function is a naked function written in
->> assembly.
->>
->> Naked functions were stabilized in Rust 1.88, and the attribute changed
->> from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
->> version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
->> attribute.
->>
->> Add two KUnit tests on ARM. One formats a u64 value. The other calls
->> __rust__aeabi_uldivmod() directly and checks the quotient, the
->> remainder and that r4 is restored. The assembly has no branches, so two
->> cases are enough. In the two cases, the high and the low halves of each
->> register pair are all non-zero at least once.
->>
->> Any 32-bit architecture has the same problem. Besides ARM, the only
->> 32-bit architecture that supports Rust is PPC32, where core calls
->> __udivdi3(). It is not fixed here.
->>
->> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
->> Acked-by: Arnd Bergmann <arnd@arndb.de>
->> Reviewed-by: Gary Guo <gary@garyguo.net>
->> Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
->> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
->
-> Applied to `rust-next` -- thanks everyone!
->
-> I have added Cc: stable since we would normally backport a thing like
-> this, but it doesn't apply cleanly of course, and I am not sure how
-> many "real users" we have for arm32 in LTS -- up to the arch
-> maintainers and interested parties (Russell, Ard, Christian...)
-> whether they would want such a backport.
->
-> By the way, with recent Rust versions (e.g. 1.100.1),
-> `test_u64_formatting` passes even with the old panicking way. `{:.3e}`
-> seems to work.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] kbuild: depcheck-skip ignores make -W / --what-if flags
+- [Low] kbuild: depcheck accepts empty or partial .cmd files mid-write
+- [Low] kbuild: dt_binding_schemas races with scripts_basic rebuilding
+  depcheck
+- [Low] kbuild: depcheck runs and writes .depcheck.mk even when nothing
+  is stripped
+- [Low] kbuild: depcheck leaks temporary .depcheck.mk file on OOM exit
+- [Low] kbuild: depcheck main() prints stale errno via perror() after
+  ferror(out)
+--
 
-Likely due to improved LLVM optimization which gets rid of constant divisio=
-n
-https://github.com/llvm/llvm-project/pull/154968
+commit 1e7b7fda9e613d11e7a791b9741863690e7446bc
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Best,
-Gary
+kbuild: implement and use depcheck to check dependency timestamps
+
+This commit adds scripts/basic/depcheck to check .cmd dependency timestamps
+in C and write a .depcheck.mk fragment with dependency lists omitted for
+up-to-date targets.  scripts/Makefile.build includes that fragment instead
+of the full .cmd files when depcheck succeeds.
+
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index bbe9555c47a8b..696b86d764a25 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -613,7 +613,27 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-built=
+in)) \
+> =20
+>  existing-targets :=3D $(wildcard $(sort $(targets)))
+> =20
+> --include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
+> +cmd-files :=3D $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(=
+notdir $(f)).cmd))
+> +
+> +# depcheck checks timestamps first and outputs only saved command lines =
+of
+> +# up-to-date targets, falling back to .cmd files if it fails. A directory
+> +# whose targets all lie elsewhere may not exist in the output tree.
+> +depcheck :=3D $(wildcard $(objtree)/scripts/basic/depcheck)
+
+[Severity: Low]
+Can dt_binding_schemas race with scripts_basic rebuilding depcheck?
+
+During parallel make -j dtbs_check or make -j dt_binding_check,
+dt_binding_schemas runs scripts/Makefile.build (with empty MAKECMDGOALS) in
+parallel with scripts_dtc -> scripts_basic, without declaring scripts_basic
+as a prerequisite:
+
+Job 1 (scripts_dtc)                 Job 2 (dt_binding_schemas)
+scripts_basic
+  rebuild scripts/basic/depcheck
+                                    scripts/Makefile.build
+                                      $(wildcard .../depcheck) -> exists
+                                      $(shell .../depcheck ...) <-- ETXTBSY
+
+On an incremental build where depcheck is being relinked, this can fail
+with ETXTBSY or ENOENT during exec or link.  Adding scripts_basic as a
+prerequisite of dt_binding_schemas in Makefile would serialize them.
+
+> +
+> +# A single target such as foo.s may depend on a header depcheck cannot s=
+ee
+> +# being remade, a dry run (-n, -q) must not write files and -L compares =
+the
+> +# timestamps of symlinks themselves, so leave all of those to make.
+> +make-flags :=3D $(firstword -$(MAKEFLAGS))
+> +depcheck-skip :=3D $(MAKECMDGOALS) $(foreach f, n q L, $(findstring $f,$=
+(make-flags)))
+> +ifeq ($(strip $(depcheck-skip)),)
+
+[Severity: Medium]
+Does depcheck-skip miss GNU Make's -W (--what-if, --new-file, --assume-new)
+option?
+
+Because -W takes a filename argument, Make places it after the first word
+of MAKEFLAGS rather than folding it into the leading short-option cluster.
+During make -W include/linux/mm.h, depcheck-skip is empty, so depcheck runs
+and checks on-disk timestamps via stat(), sees the unchanged mtime, and
+strips the dependency list in write_without_deps().  Make then never sees
+the -W header as a prerequisite and silently skips rebuilding dependent
+targets.
+
+> +ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
+> +ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files)),ok)
+> +cmd-files :=3D $(obj)/.depcheck.mk
+> +endif
+> +endif
+
+[Severity: Low]
+Should depcheck be avoided when no dependency blocks can be stripped?
+
+cmd-files includes if_changed-only targets such as built-in.a and
+modules.order that never contain deps_ blocks, so container and
+empty-object directories still spawn depcheck and rewrite .depcheck.mk on
+every no-op build.  When a common header changes and every target in a
+directory is stale (CMD_WHOLE), depcheck also copies all .cmd files
+verbatim into .depcheck.mk for no reduction in Make parsing.  Filtering
+if_changed-only .cmd files here and skipping output creation in depcheck
+when no file is CMD_NO_DEPS would avoid the extra spawns and disk writes.
+
+[ ... ]
+
+> diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
+> new file mode 100644
+> index 0000000000000..0e66c4a870fd7
+> --- /dev/null
+> +++ b/scripts/basic/depcheck.c
+> @@ -0,0 +1,542 @@
+
+[ ... ]
+
+> +static enum cmd_fate check_cmd(const char *cmd_path, const char *buf,
+> +			       size_t len, size_t *deps_off, size_t *tail_off)
+> +{
+> +	char target[PATH_MAX];
+> +	struct stat st;
+> +	const char *list, *list_end;
+> +
+> +	/* A partial last line means the file is still being written. */
+> +	if (len && buf[len - 1] !=3D '\n')
+> +		return CMD_MALFORMED;
+> +	if (!find_deps(buf, len, deps_off))
+> +		return CMD_WHOLE;
+
+[ ... ]
+
+> +	buf =3D xmalloc(st.st_size + 1);
+> +	while (nr_read < (size_t)st.st_size) {
+> +		const size_t chunk =3D fread(buf + nr_read, 1, st.st_size - nr_read, f=
+ile);
+> +
+> +		if (!chunk)
+> +			break;
+> +		nr_read +=3D chunk;
+> +	}
+
+[Severity: Low]
+Can check_cmd() and read_file() accept a .cmd file that is still being
+written?
+
+Kbuild rewrites .cmd files in place via shell redirection, truncating the
+file to 0 bytes before fixdep flushes its output.  When len is 0,
+check_cmd() skips the trailing-newline check, find_deps() returns false,
+and check_cmd() returns CMD_WHOLE instead of CMD_MALFORMED, emitting an
+empty entry into .depcheck.mk and printing "ok" rather than falling back to
+Make.  The same happens if savedcmd_ has been flushed with a newline before
+deps_ is written.
+
+read_file() also stops at the initial fstat() size without rejecting short
+reads (nr_read < (size_t)st.st_size) after truncation or checking whether
+the file grew past st.st_size, silently dropping trailing lines.  This can
+be hit in a parallel make -j with CONFIG_HEADERS_INSTALL=3Dy, where prepare
+runs scripts (reading scripts/.unifdef.cmd) concurrently with headers ->
+scripts_unifdef (rewriting it).
+
+[ ... ]
+
+> +	fd =3D mkstemp(tmp_path);
+> +	if (fd < 0) {
+> +		perror(argv[1]);
+> +		return 1;
+> +	}
+
+[Severity: Low]
+Can tmp_path be leaked on disk if a later allocation fails?
+
+After mkstemp() creates .depcheck.mk.XXXXXX, add_target(), lookup_dep(),
+and read_file() call xmalloc() and xcalloc(), which call exit(1) on OOM
+without returning to main() to unlink tmp_path.  Registering an atexit()
+cleanup handler for tmp_path would keep temporary-file cleanup consistent.
+
+[ ... ]
+
+> +	/* Write errors are latched in the stream, so one check at the end cove=
+rs them all. */
+> +	if (ferror(out) || fclose(out) || rename(tmp_path, argv[1])) {
+> +		perror(argv[1]);
+> +		unlink(tmp_path);
+> +		return 1;
+> +	}
+
+[Severity: Low]
+Can perror(argv[1]) print a stale errno when ferror(out) is true?
+
+process() does not check for write errors, so after an earlier fwrite()
+fails (for example with ENOSPC), the loop keeps running and lookup_dep()
+calls stat() on unset optional wildcard config files, overwriting errno
+with ENOENT.  Because ferror(out) does not set errno and short-circuits
+before fclose(out), perror(argv[1]) then reports "No such file or
+directory" instead of the write error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
+dup-v8-0-166975741d62@kernel.org?part=3D2
