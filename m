@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345927;
-	b=TosmEDzBUWB76lYH0MMAPI/WaLHUDmdQ4jnTV+jlzh7ynPCfeduj50ccHxlijIMCLVbH
-	 HoGh2fhTTTx9EpFlhR7MUVg6FiNVHkqSRnq0j+X2LUzO1pho4jJd/HZL309YRxIOUO+QM
-	 Jb/PTrCChWIIfyv6oFs7WSVDLzEspbfGZiEDek3It5TyUiCfmNVz9UUQk2AvLzjKttlsX
-	 HSJyB+H8EL1s2BMlJ2dDxDwP6Sy69dLSDeQ/w+bxpakaGc8q8Y32UKLRPmPDRirtLlvjL
-	 yScVcQMwF+jWjzkMsMklif33s297Sktsuu6r+8mlCWA6Eo1JFxOvUPxvxj4seoKLv0Q==
+	t=1797362582;
+	b=2SW7nVMRzuPyZiAY87gYuAT3tjtpMC16upEvnRq7fWkTcjeW9vNm3TCL7Iu2bh8UwBHA
+	 lGVsMxFbsNvXE7YiFav+/aCj7xXhLzfX5zWZvDUhxxIclMEonELvBRclss4idlCy7dLLa
+	 J+FBWotIRQP5J6Ti5ET4+hSt0fgelWFjHguxO/8w8nzI77ydFnYQeBBn7UnsG4Fw7OQmQ
+	 xz/7rkCDDIS/iBcNrrNJLTXASpPB5BuimTWuxUFQsGZMBbpXdwtiW4btAvLgq0bGqvNYu
+	 HTG3zsZVtZImiuJTkP1s7c/L+ZYaTzgsiC9o+u28RW7uV+ADmZcf6ijrWY6dhhdHzUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362582;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=me4VCSHE2Nj8CTsxVhc8i+yUOtD4mXRMNigMNbIKSrY=;
-	b=aPgrNotlBgUPxN4uRzYeiJH1dnLJVxXLt1lEuQOJ1t6/qI70YK+QsFSKhKfO6IKnfcwF
-	 kJ3lP6UagXWEeaMCiqLBCI1WGvW8eILgdO3DRV9eOGDG3ieKpjY6nzEwzSV2R1Kv3z7Ub
-	 9l+PQFnXYolgr5AHUlOeCqZv4iXVa2FXhyxweapEHyub7ExGKmbWt9i1Y40+rq5+08eRG
-	 /KoYPC3GMBo17KqsiXYpkkma0csMU7TP3VJc/ltNnpcrD4DWCbKBAdlZXm3FqlcY7qSw6
-	 S76CMqbT1I7uUGcQdFySSzDV7sk4hYmuA2Xpv+6EaMVi5uawBo0D650VR4xkO+SSUyw==
+	bh=WDuOPG/AOGZozZU66/phrUA45KZLlPHojs4dO/Ttbhg=;
+	b=CiAXgUs6VethwXxqT9xVI7bfEyjhtnRlsCUDfL1hdfkunWaZJWFE/EXpvR4P9jOH9+0O
+	 qh5ArA+IHtx3l6Ky67yxfh3/sJFr/KqV4/ZFkXSn8sEkN/Jau7EPSkM0+bwgIrB7+Wa7W
+	 b0GVwvRCs1R+FDyOcoiqQHE/4vF+DMjMnV1Vzr3QheK0oy/O/TnAd3NXM7tf+d7fHdPzJ
+	 dzQ0SvtUsQ4yciUHOANaimSyTQhhK2AEMDkvTHjjSOm8lZAafohIZiooRP1QlMxHf/L/d
+	 2kuREtzJMn+ccMBZrwT6bhKqPSdOqHh+lEBGJnTq0k9El7X51vC80VSCPx5tp050wWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+eeDRX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Di/2OemS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E3B606A32C
-	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 14:45:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7329606A31D
+	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 19:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sa+eeDRX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595541F0156B;
-	Tue, 15 Dec 2026 14:45:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di/2OemS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0025A1F00936;
+	Tue, 15 Dec 2026 19:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345927;
-	bh=me4VCSHE2Nj8CTsxVhc8i+yUOtD4mXRMNigMNbIKSrY=;
+	s=k20260515; t=1797362582;
+	bh=WDuOPG/AOGZozZU66/phrUA45KZLlPHojs4dO/Ttbhg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sa+eeDRXVAe5W3HewtSGoK9IDU9JiXdwayEhY/+D+kodZGWwIfYGpj1NfuAku7dMw
-	 hVF5momBcTkNqLegrjjn3glNDm3Yjc3d/rTrorh2gtjL4mGeIoyjYvHX1UA22/Nhy3
-	 bkG+eN/LXAy7kndOfp2cXYGsRRprggkYlo3P+mhEs9dvLMLPyIpqq9YufppEq4gdZh
-	 WO0JXLJUPYBOguvl5zN1kp9DtlsJho4zMkFlpXOU9iPZ3qCVm8aH3llXNw7JyWqc35
-	 bJckE6nNyLYlKs0yiZ543acjHA16o9ZYzhn6CDCHfYb91OFRrf5JLBWdBba6F2W6XJ
-	 tg01EptAL7Zig==
-Message-ID: <sashiko-outbox-270869@kernel.org>
+	b=Di/2OemSJ44QUvEB0/p209jE0Inn5yz6SAFjtrTwoJprDoCOXRCeysGphzfSjTK93
+	 Zeq+hzC5MvDPTKfHHgm6tVaLXDxuV0lg6cEVMWNhffX0T3seTZ/Lx11d19rSvLW+I6
+	 BptxRE4rKlpjPr8k1OuoBvg8bByLTelSSAvZo6st6TJyKE0jxCAJeBHgZFaLe3uC2P
+	 Jmov+tGF6jLOwjRBqcQT2gYvZqzmjLZ91vNQzjcDB0jAPrjiMPCUGDAtDGTdM59hRh
+	 bDdxHAeeyvLf6g9ZnDYHc6aVu+9XyacDp8tfnVsNo3NRul2Mgry83OrpF4/Qd5L4eX
+	 0EuSiB04ynlwg==
+Message-ID: <sashiko-outbox-271325@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] kbuild: build scripts/mod from prepare again
+Subject: Re: [PATCH 1/3] drm/i915: remove local Makefile header test
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>, linux-kbuild@vger.kernel.org, "Vincent
- Mailhol" <mailhol@kernel.org>
-Cc: "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>
-In-Reply-To: <20261214144455.4035934-1-alexander.sverdlin@siemens.com>
-References: <20261214144455.4035934-1-alexander.sverdlin@siemens.com>
+To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Cc: ryszard.knop@intel.com, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+In-Reply-To: <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+References: <cover.1797275828.git.jani.nikula@intel.com>
+ <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
@@ -60,57 +61,68 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:26 +0000
+Date: Tue, 15 Dec 2026 19:23:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] kbuild: unordered modpost_prepare and stack_protector_prepare
-  siblings
+- [Low] drm/i915: headercheck drops kernel-doc -Werror under
+  CONFIG_DRM_I915_WERROR
 --
 
-commit f15eaee3b6794775a3609d7e8fb50d3bdce23241
-Author: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+commit 692567a1590e8d0a82746e819194cb59aa7150b1
+Author: Jani Nikula <jani.nikula@intel.com>
 
-kbuild: build scripts/mod from prepare again
+drm/i915: remove local Makefile header test
 
-This commit makes prepare depend on modpost_prepare again for non-single
-builds, changes modpost_prepare to depend on prepare0, and adds prepare as
-an explicit prerequisite of modules_prepare.
+This commit removes the local Makefile header test rule and its .gitignore
+entry from i915 in favor of the generic kbuild headercheck target.
 
-> diff --git a/Makefile b/Makefile
-> index 0f7431afd6f72..357b0e2c57dd6 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1410,11 +1410,11 @@ archprepare: outputmakefile archheaders archscrip=
-ts scripts include/config/kerne
->  prepare0: archprepare
->  	$(Q)$(MAKE) $(build)=3D. prepare $(if $(single-build),,prepare_checks)
-> =20
-> -modpost_prepare: prepare
-> +modpost_prepare: prepare0
->  	$(Q)$(MAKE) $(build)=3Dscripts/mod
-> =20
->  # All the preparing..
-> -prepare: prepare0
-> +prepare: prepare0 $(if $(single-build),,modpost_prepare)
+> diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
+> index ba7eecfffdca1..5e84c27c711b9 100644
+> --- a/drivers/gpu/drm/i915/Makefile
+> +++ b/drivers/gpu/drm/i915/Makefile
+> @@ -444,20 +444,3 @@ obj-$(CONFIG_DRM_I915_GVT_KVMGT) +=3D gvt/
+>  ifdef CONFIG_DRM_I915_WERROR
+>      cmd_checkdoc =3D PYTHONDONTWRITEBYTECODE=3D1 $(PYTHON3) $(KERNELDOC)=
+ -none -Werror $<
+>  endif
+> -
+> -# header test
+> -
+> -# exclude some broken headers from the test coverage
+> -no-header-test :=3D \
+> -	display/intel_vbt_defs.h
+> -
+> -always-$(CONFIG_DRM_I915_WERROR) +=3D \
+> -	$(patsubst %.h,%.hdrtest, $(filter-out $(no-header-test), \
+> -		$(shell cd $(src) && find * -name '*.h')))
+> -
+> -quiet_cmd_hdrtest =3D HDRTEST $(patsubst %.hdrtest,%.h,$@)
+> -      cmd_hdrtest =3D $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S =
+-o /dev/null -x c /dev/null -include $<; \
+> -		$(KERNELDOC) -none -Werror $<; touch $@
+> -
+> -$(obj)/%.hdrtest: $(src)/%.h FORCE
+> -	$(call if_changed_dep,hdrtest)
 
 [Severity: Low]
-Does this leave modpost_prepare unordered with respect to
-stack_protector_prepare?
+Does removing cmd_hdrtest drop kernel-doc -Werror enforcement on i915 heade=
+rs
+under CONFIG_DRM_I915_WERROR=3Dy?
 
-On arm, arm64, powerpc, and riscv with stack protector enabled,
-stack_protector_prepare is also a prerequisite of prepare that depends on
-prepare0, and its recipe appends -mstack-protector-guard=3D* flags to the
-exported KBUILD_CFLAGS.
+In scripts/Makefile.build, cmd_header_check only passes -Werror to kernel-d=
+oc
+when W=3De, CONFIG_WERROR=3Dy, or KDOCFLAGS sets it, ignoring cmd_checkdoc.
+Since DRM_I915_WERROR depends on !COMPILE_TEST while WERROR defaults to
+COMPILE_TEST, CONFIG_WERROR=3Dn is the default with CONFIG_DRM_I915_WERROR=
+=3Dy.
 
-With both targets depending only on prepare0, make all runs
-stack_protector_prepare before modpost_prepare, whereas make modpost runs
-modpost_prepare first without those flags.
-
-Because scripts/mod/empty.o is compiled with KBUILD_CFLAGS and elfconfig.h
-uses if_changed rather than filechk, toggling those flags rebuilds
-scripts/mod/modpost and invalidates Module.symvers and vmlinux.symvers.
+Without -Werror, kernel-doc exits 0 on markup warnings, so the command in t=
+he
+commit message succeeds, creates the .header-check stamp, and skips those
+headers on later runs.  Adding -Werror to KDOCFLAGS under
+CONFIG_DRM_I915_WERROR would preserve the old behavior.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214144455.4035=
-934-1-alexander.sverdlin@siemens.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797275828.gi=
+t.jani.nikula@intel.com?part=3D1
