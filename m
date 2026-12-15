@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376589;
-	b=BcJCRCNXMXzsJKLBDFPER5NfwnFnZjiStSdVN996rpoW+rfYqRzAUQcHvnbHhpccUQGh
-	 asyY8X+/utHKmhOCALIISVVO1Pci7VKFWRT2IaaqXcgUC9PUrrZQlijkIiGOY0VCzh2YV
-	 Fed0LVdBC0Efm/t9bOay++F/g9JOfQi+LrdTZ4YKXnXcif0QNjVMuNswy2wTZRK4JY52Y
-	 JutiJkxLUSotNwydg8IzK6gSd5yM1TPbgl0/aCHlJGD1/MTEb0mQ+6TStCLZmPCjHhpwU
-	 Dohw2m70m7PrCPkLXKlRRX1u7mM6FBFstBfhNdVEP1J1Tp+tFVwgOA54YrJfDE7eZHg==
+	t=1797376592;
+	b=4pSnAC+DN5cXoBrpbOkcbaFecIeP5q9n/TvBdl/R6o1Ugh98DrflazzxuZVGffckXvpx
+	 nNc+R2tnVOLB5C1Mq3MQvpEApTrZSeF4jUkmFIriEWrLhpC4CNTcGaA1rLMsm15VRzsnx
+	 bpUOsDdqbRSBruWoNsoQiZM5bt5u55PmnTXfOI68u1CozImsw87vvJGObRP3PYg+DOPED
+	 Cko27GAL9jYqhHO1uN4UY+aYjpM9mX5fQmQ34RKbQC3foz0dFzThDHXEadxNz0CQrmbbs
+	 +Xc8CtAS3qcWBQpj9FH34svabNJESq/MqxUBbrq45XDk78GWDuNyNr1arD1MrnPhIMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gil5viSK00wODZfo3FlkiCscegXziUBzAEK9vKN5CY0=;
-	b=DDemRNhnEayJ9dGEuOkSaco8/pDgMtx3uiWB5MJp8IIYZ7Uh2vjyHXvxuBhhfAJz1mzO
-	 wvqj3CTGz9IAqus2e/p1UU19EL6Fcks8g4UeFVXIidosyQbkap7AlekSuY5E32Tjq77OV
-	 LTcYBAgNnqLhLCctQH7ZiB3/zOqCR2HFdQv8pkgL+ZqbuY9zbcyLOh7DkXhEeb0om+Cb3
-	 lQyH/74JHMc28fIJYRrArOs90PxB6pyLY2ore7JNdqoZhTWxtG6/KbffLVoQXhtPWXDDE
-	 +GLSIbUMmhx21DHLdsWsie/FJnVVsr/c8sos+RqpYpoMVLL5L4BU0ylcDd1E17gWdRw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
+	b=3IUP4b9JB1DVifzm81cWamy+60VQkZc9LMNHJsQunSnrzMmXzk8MmBJQmOglk2CWn2wL
+	 1s9MeASdz5w0x4v9lnRgR0ozsPvklkYGxMGhXjg9OPnIqyy21QBvn0dqvsNqgOh+Zktog
+	 PhvNLl0jHrwmjAZY0duv7VkRUYSIMuEPuMLQ6FmHmuK0DVUEO9PA83ls/LSkCMRUBltDG
+	 lBiq8DMT6W6ZM0RwjLdhLMm3HhZTySGtizWA1I5yh6raG08aIc7GuqpeXjPQI/sOvcoBr
+	 DPCL+u9MyQradc7hfqMK4ki5HUw+AJtai4x+kodgw+T7ReJXeYHA30mDkWsoLgGYDMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFQCqMdp;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb2q3v+C;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05A9606A329
-	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 23:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A05A9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7CC606A687
+	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 23:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD7CC606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFQCqMdp
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so867757a91.0
-        for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 15:16:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb2q3v+C
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f07a960666so10243955ad.1
+        for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 15:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376588; x=1797981388; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gil5viSK00wODZfo3FlkiCscegXziUBzAEK9vKN5CY0=;
-        b=hFQCqMdp3Frg63biDRrjnGG34o7g3bhW2VswU14dHzYlZo5sR7MMINHDqnPO+xoaMv
-         BT2F01RNtfIdRvMyQtqWPp4oSC4XnW2KxJXqqXxKtwCikcL/oIdeQGcKoruT/LuqbMSB
-         5r9AqY5fI6w7ju7YibPqZQNkZ7wTWYXoF8f+tA908dHsukEURBKa5Xy/qr53bkVyg9Ic
-         vMMnHt61rwAXZuxwHwXlcWnH5DFTdl4/we2uCSTOuimh+cUEdMqgFneoaqsMRS8VTcGI
-         rdABlG1rGg6IV7+oJMSjmzKCc2GqKg2Xd1hkt+TSGohLVtf6En8fynk5krBOrEhs9OgT
-         m4Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376588; x=1797981388;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797376591; x=1797981391; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gil5viSK00wODZfo3FlkiCscegXziUBzAEK9vKN5CY0=;
-        b=KEcySXQgPsLOJOLWywS/w4q3JxQnjc/YeXJsALD2vyo54PmHyMbsOqXgNUqabA0GF8
-         SNXH4RTiymHuc9+ZzQ48gQ018vISnkwWHlKejU8Vic/BCnXeXKPNIR44Jn3dwHsi7Aye
-         6CcON6CU5tnoytO382ubvrgEao8uqjXYJphyyUIqd27ErvadhNYfh7aeEE2j4U8PaO0/
-         gQfOLIXPN/5m0wfBM/Uu7hLrUZ+AqCCT0z/O27iwES6DxGth21jsnUTE20EJtXaVbKjY
-         CXU5GhfNIu0syYAE0uwyn3r/tpRQT66pKNCC9fKOzP89xxXwTBqF8crKF/tL/Ut49BGP
-         Yrfg==
-X-Forwarded-Encrypted: i=1; AL+hErFChmARggg0Tb9c9nCdvRfwz7kQdpmkFXlqBeONvbdpmEGM4NU1GV/yy2T6ZGYTkwFM/FXhd0GfNq558Yk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAowSAh/SS+wzGqdU+TWkwzCCJh9RQkaS6CXRqdllJzw94l+Ew
-	80CQi6oW92og/agPY3kjNhdI/R+jR8r9aXQZVqeZPVhIhGEvzh3xlqaz
-X-Gm-Gg: AZFdTZeSNidvwbD6qNP4u2iy+/eHxdzHZACsmkhFxIFXSk11HBN1UsYA1hYjf1yP8LN
-	nFvKzg4v5Lvb5rD3/+/6kE1x5HCEiSkjmKCFyruj1zBdRSUOIdKch/TaA3w9bzkhW89tJ3Tzy50
-	lNGsAoNwkdxv2po9XvgmhFm8iv9Grrip9+6itukbIbXDXorCogo7pAV2b0T1hKgN97IVI4c7hHt
-	wBQiDPtaUNFSZAfzPTKg1FQbBAfFOHoqoPlFYk9YQvuFjgEJPmuRi82EANHXRLI0Vh8bwmzpdhh
-	GkuN6PcfaqG+VwC397CJCMpGS3xtLmDxdqrOx5s8C8lI6zjSKJJGXvU9pJTc3gSGuweTD+EqfSl
-	uLJtNiiKRVutA0rRaxefKaGCS5rjVEYXsgc9GIbdqv4bjtOyhQvDZhqut8Gj9oRXkoECL3Ap4sa
-	x21N2z8h5tjWimSl1YIbC+8FxWXAzXiKrauhMeU0Ze+izytdN907TgOlp9eNGij104AuS+DIskj
-	mzCYvt7QXsj60wyTWfLD96mo5FlIiVQ//0bDau+zVRcPNUs67WSeh7hDEcgYsfX/udcroTLcDOu
-	lZGpUqO071GpmFf9n8YBvzoa93W+2UzUZGqg07Jts+qRc6f1kk1IZlxiBfm7NDHaw1d0sjVhz7P
-	VD2q5jFKuiiHLss6NPsoXmOwPe02G2LPTeSffBEPeDUJM7HaC6eKhEZM=
-X-Received: by 2002:a17:90b:2e46:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b94619dff5mr835953a91.55.1797376587750;
-        Tue, 15 Dec 2026 15:16:27 -0800 (PST)
+        bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
+        b=jb2q3v+C6ZZF5mnfIhf4Tu6rUWc61akJW/xPuIeR3teFDNBxOTs9+cDkLJD3M6XGU5
+         gqcyrPn5HG0EdILy2MiXbPdBN3wToj54an4gY5p/vkwPfDxt0yJ5Ta/noHFGv5hZpX57
+         JTWVSOpyljZnu8NSZ3yjdbuVHABLYlwl6neexFZR/2FT5E5CWy6p5XAGRf32PloObOpS
+         DIRUPAcBt9aQXQGC1FTGBOrt8XfUs47dESz2R95uX/3LKDdwyTjmZ3ey9uLuGdqzBMyE
+         ZajBaKf2xv2jjYb/O+SR18QJwTPPPnoJvvMLNjHrGikpG6SO7t6XNLnoKrtNRyzQzvYw
+         BSDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376591; x=1797981391;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
+        b=HsheE0ZfObztlojvJqn2lQig1kDVsTzOWsrOLRkZTcNIv8Q8bvrYajA1M4YtzpUBOf
+         zCTAMeLVbL1myIMsWBnXjY6Fdw9cl46xLZL/7ca7IIjMhvKqyFzQmCFLlF4XuhOOngEb
+         h1laSKdYYK59f50KroHr3ZoGDjYafMvSqlkP7ryAWgJyQhmH/EksjX3F8rbod27tMU4b
+         /6bh+4Q3WorR4j7XyDsFsycEcBWLAgOnp4826S6+a19iOUMUfZW1p5QvSDIBXsAjfKOi
+         smMz/CnpkZE8Id9AOp1D9jT62hHQBzo2NyHbr3H3+jm0gBi0rhMl0joN4/1WUF0AnbuS
+         PC6A==
+X-Forwarded-Encrypted: i=1; AL+hErFUsOhB/5fH5isFiybwDptLGA/t+iH7h4argTivTATUm9b8ekv0cwokMPhF2bFt0uSjeUtbzLlfcT/JV5Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQxenW5q/z+kBa8EfznejTjUtwLm6ZF7h5yrB75YfRWYD/DF/h
+	tO7BH8QgTPNCAuV9YRF2UVdUACibfNmqf/Vkfzw5FBRCIFtFrimnNuhUG3+Pi8+yu0Tp1g==
+X-Gm-Gg: AZFdTZe+453vmTw9H3/1YFVFZ1Aa7EsknK+cjpYBzhx6VG5p13RLrtd/mm8VW+cDtxN
+	LV0lOCK855dHkf4Zb6qG+3BQ7s2Jg5Y5SmScENQZAvppdz0EW4eT4Ah6BBMS4x69HT3sR9sy1+w
+	kyRlVn6GJSsE5JDPmO77UEwmI2RJuFmq5wiTq+tEGcQjGU7Au47jtRPgYy+xQoHeb/mT6iqz0Ly
+	IurYFcESfyRZ1fg7CAWM4jda0C05AZ2GANDZuqNAk9YBBGPCSmrEd1peU4N+1dUhNC7vk+xW7Pl
+	OtnQ4YNOUuqtj7sWy/RdUzMyZ5fT2cAnUhaM5lhc+vKYgnzNUFTz0zAMVGByQgCFZh+hfms0jRR
+	qyCAkxf07/H++QwHXGSylklb3x/LPCditSvHAHbdMrMWVUVC6BYTIV1FRW6sz12rzP8rgNL8t8L
+	qrIyUmZyxZNrxpP5R5AFJrEmki98l0UpNYia149S+RfkOLUbhzdpMjeGl+5edaB28CQVy4jchf6
+	BxpNnZCwfDFvSuqzLdIGGa+CLf3UZVe5nt7MLpWkXgdax0ijKSNnMB+BC7LmtjvBs1v+hbenA3k
+	zmqR4L86qT/xninbZuTWLZ9cbL5Rn4q7mjWEJ8X1VSsUwmhTPuLinWAG9lGNddgyR1iBCw3ARza
+	Q56/hKg7YBzlW+rvfF6qqO9z1D0e2hjGcn6HHkzaPFGyWRGhEbF1iQXwbuNiKWKHq2y+P45SMhh
+	jh
+X-Received: by 2002:a17:903:41c5:b0:2ed:118e:7fa3 with SMTP id d9443c01a7336-2f521264f9dmr5062915ad.39.1797376590956;
+        Tue, 15 Dec 2026 15:16:30 -0800 (PST)
 Received: from lenoq.localdomain ([49.43.113.204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm28889065ad.16.2026.12.15.15.16.24
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm28889065ad.16.2026.12.15.15.16.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:16:27 -0800 (PST)
+        Tue, 15 Dec 2026 15:16:30 -0800 (PST)
 From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>
@@ -86,10 +88,12 @@ Cc: Julian Braha <julianbraha@gmail.com>,
 	linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Subject: [PATCH v4 0/2] kconfig: randconfig: fix 32-bit KCONFIG_SEED replay and add validation
-Date: Tue, 15 Dec 2026 23:16:13 +0000
-Message-ID: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
+Subject: [PATCH v4 1/2] kconfig: randconfig: parse KCONFIG_SEED with strtoull()
+Date: Tue, 15 Dec 2026 23:16:14 +0000
+Message-ID: <20261215231615.11165-2-singhpriyanshu9838@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
+References: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -101,58 +105,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This v4 series addresses review feedback from Julian Braha on v3:
+set_randconfig_seed() parses KCONFIG_SEED with signed strtol(). On 32-bit
+hosts where long is 32 bits, valid unsigned 32-bit seeds in
+[0x80000000, 0xFFFFFFFF] exceed LONG_MAX (0x7FFFFFFF), so strtol() clamps
+them to 0x7FFFFFFF. Since randconfig itself prints seeds via
+"KCONFIG_SEED=0x%X\n", roughly half of all generated seeds fail to replay
+accurately on 32-bit hosts.
 
-1. Patch 1/2 is a minimal bugfix switching strtol() to strtoull() so
-   32-bit hosts stop clamping seeds >= 0x80000000 to LONG_MAX
-   (0x7FFFFFFF).
-2. Patch 2/2 adds malformed-format warnings, KCONFIG_WERROR enforcement,
-   clock-seed fallback for negative, unparseable, and ERANGE inputs,
-   backward-compatible trailing whitespace and non-negative modulo 2^32
-   preservation when KCONFIG_WERROR is unset, and regression tests under
-   scripts/kconfig/tests/randconfig_seed/.
+Switch to strtoull() so the full 32-bit unsigned seed range parses
+identically across 32-bit and 64-bit hosts.
 
-Changes in v4:
-- Patch 1/2 is unchanged from v3.
-- Replaced `bool erange;` in patch 2/2 with `if (errno == ERANGE)
-  endp = p;` and dropped `const` from `p`, as suggested by Julian Braha,
-  and removed the corresponding `erange` paragraph from patch 2/2's
-  commit message.
+Fixes: 0d8024c6ebad ("kconfig: allow specifying the seed for randconfig")
+Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
+Tested-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Julian Braha <julianbraha@gmail.com>
+---
+ scripts/kconfig/conf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v3:
-- Patch 1/2 was unchanged from v2 (added Julian's Tested-by and
-  Reviewed-by tags).
-- Documented why `erange` was cached in patch 2/2 (replaced in v4).
-- Shortened `scripts/kconfig/tests/randconfig_seed/__init__.py` from 112
-  lines down to 98 lines by dropping redundant `conf.config is None` /
-  `is not None` assertions, removing the `KCONFIG_WERROR` loop from
-  `test_unset_and_empty()` (since `conftest.py` clears `KCONFIG_*`), and
-  trimming overlapping test vectors.
-
-Changes in v2:
-- Split into a 2-patch series.
-- Dropped 0b/0B binary prefix rejection and C23 notes.
-- Dropped the (unsigned int) cast in `seed = val;`.
-- Listed negative values in the malformed input bullet list in
-  patch 2/2's commit message, and fell back to the clock seed for
-  negative values when KCONFIG_WERROR is unset.
-- Trimmed scripts/kconfig/tests/randconfig_seed/__init__.py from 222
-  lines down to 112 lines.
-
-Both patches pass `make testconfig` (34/34 after patch 1/2, 39/39 after
-patch 2/2).
-
-Priyanshu Singh (2):
-  kconfig: randconfig: parse KCONFIG_SEED with strtoull()
-  kconfig: randconfig: validate KCONFIG_SEED and add tests
-
- scripts/kconfig/conf.c                        | 33 ++++++-
- scripts/kconfig/tests/randconfig_seed/Kconfig | 44 +++++++++
- .../kconfig/tests/randconfig_seed/__init__.py | 98 +++++++++++++++++++
- 3 files changed, 172 insertions(+), 3 deletions(-)
- create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
- create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
-
+diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
+index 31c6fd25e6ec..11cf158c8b4e 100644
+--- a/scripts/kconfig/conf.c
++++ b/scripts/kconfig/conf.c
+@@ -94,7 +94,7 @@ static void set_randconfig_seed(void)
+ 	if (env && *env) {
+ 		char *endp;
+ 
+-		seed = strtol(env, &endp, 0);
++		seed = strtoull(env, &endp, 0);
+ 		if (*endp == '\0')
+ 			seed_set = true;
+ 	}
 -- 
 2.53.0
 
