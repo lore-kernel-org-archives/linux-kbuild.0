@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376595;
-	b=J342qJ3kKEKwesXeofJ9Oh3dOvJcRuaQ0TeDncmADN92msA0LRxq9e3kX1k9YrnMLzjo
-	 kh2Cz9u3suWFyGWNckEI3n3du8x71rtML9mud46hSRP+/gXZTQ07qoh2eHTOneVCh7vKI
-	 dAbN3iUeRQ3FNoMYTnZ8fuRIs9EHj7CFWh6DN6LE6IY2yR73kE9tcVSogdtXG1yr1USAL
-	 dWgJ1qZ3rI86mwvU7TmhS9hDmNsp19G/0o+T4dHXu7vg8p2s//rXz3oQvaTAjRvMj1n/Q
-	 9+tiS/RgCjDe3UT5FfnensWUcza/sHLVfi4yleqogu0agYKq2hgpl5cwjiaM7mNGcqg==
+	t=1797382140;
+	b=sxJY93Fw6HdwKGnjIkTHnwy9T+l43pcYMxh7GqioepaVc8FLTWQjxs3vd6VGpo+qrNlO
+	 5+9us4wCkj44gK98BfUA5BAoGnv4sunbkOtfFwhXeTxTR4fi8607vGQdBgjI5ZqTkITeo
+	 usTS1mFskfOO7r4zCaBB5ztnJVDtXHZ1uww2X08+61GXTsTzaxckq+sIHhx8TO9hMPQwt
+	 7ul/WsxrkgzvWEA0tedEGUCnmtGNopNI23njOByARV6I54hqIzDg2kO0QZBEZAaqJvR43
+	 ct4hYYI9yRY18SRp3BswDVefOGTxqO7NjTKg1ZLCyKSyZFO124u5DeJaTUOrtYXGYEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382140;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Sv3+8vY9Tyk3BJyIpHO3PWoLq7Vpc015PVOAPcB82EE=;
-	b=ZAGwpfKXx2gQejh1b5xX5y3Gkpo8XT9KpCVl3xoMgJamrHx05E9Esb3TfxxtIuKfGVEj
-	 jQVhjCpUvI4VsgcM/09kgSMQMEsasXoBv/WSTUlXRoTdETWl2mh0qf/4qw5HY0npaEHMS
-	 ZJ2NpAHWNxEiwl1/C0DSQIbvqOy6x4mtdAQzTMWMq7o5ANC58da63Wu6VgvU0fYsxBV9S
-	 tXjTJIFKSSJ9QBWenAQye9PEzfTmbT/B7ZskdTNZojxY1R50EP4SKeCeznnU6nBeMfzw6
-	 m+WqsZDVckB+Z5pQEdMu+e3gkfXr36HxnWrXh1aJZQZDogkQWzCBio1CBrKYaXQURyQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nI9E3qxvbPSqrVDYqQeecPsPVzS3EmchYYEHAXEPHh0=;
+	b=EelP9fC5Kiw3F6E52/16a5Ewj6prIIkjw9HBSYchX2L+hCMYOk1rOBSmjFexql3cgBQo
+	 DveqzHSaHdmlg+dRBd0QVkXEPP6zG6D/PrF1HWS0/wycWynSBJShQvsOkJqor2boawG+V
+	 2UeE7AHQ2hFkp46BYcYWEFR4+ayQH3ZlXszbdAsnIAlViIJc73RLfuMOPfTzaa8lqWgmR
+	 O5jdY+K37KYjXOmnLC2O0ymteQJGX8mAeH7jlefPMIqjplx21cj+XpGXsdxLmUlelfz2m
+	 OOaHAJV0A8jrZWOCKcX5yjPP16AzoP6fKf6JvEfPXJepzmRGs3IaAhLIBYgYs0XKi7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVY+xeDQ;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK8VyacB;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E2B606A687
-	for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 23:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E2B606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CE6606A31D
+	for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 00:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CE6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVY+xeDQ
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f47a86637fso7754755ad.1
-        for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 15:16:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK8VyacB
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so10319745e9.3
+        for <linux-kbuild@vger.kernel.org>; Tue, 15 Dec 2026 16:48:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376594; x=1797981394; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Sv3+8vY9Tyk3BJyIpHO3PWoLq7Vpc015PVOAPcB82EE=;
-        b=oVY+xeDQKPiuEdwKrh9BaN3Iby91FiWeZK3zlcpjwcmjEfn6NxyJoqwQzhm/WNyVRD
-         mY4j7Chz3lGJyH7uiRMYLpno0Sy9Omn+ANoEQMCSzngUkwCrOap640pDr5rakcmKK35+
-         6+tJiZq8tyPuzxViuPCHp23BErX+zI5fszBEWf4F7k8+8hU9FpigXEeSUKcCORRr4Lqu
-         7ms4v9TuqDpZ7MUysWCnzVSNK6M9iRcVAVSzfyDUwTmX0PjNoRSRaeSCNsjqkvtr9zG1
-         y+a3Wg6f8iMdWegimu2OYR+wAYrW7OXtk/45rc+3mO9VWniQ12ica8TiqutNIQuTQBaA
-         gWhA==
+        d=gmail.com; s=20260707; t=1797382138; x=1797986938; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nI9E3qxvbPSqrVDYqQeecPsPVzS3EmchYYEHAXEPHh0=;
+        b=vK8VyacBwnCXaMNHRKcP4P5ZSv+ymRjJ+uizaAZyUHdm/lcocMET0geWFsMB7oNK4l
+         bGmWqOTyzoyEjE84F8sA1lFU4aStsQLmtwXNw6UvsCoPphdZ4QZjDP95gkcmh0/rDvC/
+         5DqsRnmNqZ6mX35yX84yVC7kcmn6yv1qH7Ktw+XWvo59m0pFA6R9myKlSbZ8CC172CJs
+         62nn69eWtgsURqaiyqvJpOZ72t8lcdnRSI1dYrm9HzJS1pPUK2HLIpbhOBm36mH5q6O0
+         tqfiQhaCsBNw/zidCCF2UPC9pAn56yv6bY80PthW5zeidHaUVteXJ++QB7v4gqiR4gQ4
+         t4ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376594; x=1797981394;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sv3+8vY9Tyk3BJyIpHO3PWoLq7Vpc015PVOAPcB82EE=;
-        b=eS2BMLjhd55/PU+7yMP4IgfsnIvM5bGmJUR7iIDfPTorQyI+VUXoS1Jlrz5CAbNOW1
-         pd4FWRlC39Z+v+4j2nBclV7OTyyS9f7dEznnN5w7XzrXFqoJF/g6gYk/wlu0rcswTvvL
-         IRcuZqHigPtnf5PStvMa2EItE6Nq83yHxkBCE5V/MLg94pipiASpuRtlBXKVvuA1JuyJ
-         Zz+t3UBEnXmfanaTObmk5WNFiCP5L1NTd1AFYwJ5tv2dxFaleYVsEAJa1R74/5ZICWeL
-         NDthqBVO1OCnFUgDJAGsUxYHNGxPjIYhY4NHh5pYcrazMkfsZ9O8di3Jo7fx8odClTj0
-         tb7w==
-X-Forwarded-Encrypted: i=1; AL+hErGcncMNBRw/UpTLqs8ZXCK4xFT4zcj/vGYZK7rS1nPV6jX00fZKQuwovamrg5I2iiumob6XzlhgaQoDrpc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOPdgSzpJi3/qQSH+4X3zwLd/O+Y9uP72n5cPLl6GZtrkMR6vj
-	+L6Jua0mtJqzv3e4wh0z0CH2RzWhLMU396C4ioKO/RS9Ysd+ozDgHQcg
-X-Gm-Gg: AZFdTZdTCfPbv4kTV0zTjqjat9pKqS5ryAF7xIsZPlMEkd8IrnBaOqYJJPn3uqcDFwP
-	4mkiorLX0apSOatmSu0n3mNtr+Otz10wElE37CvSQR9u8rW2/ugRfD3o+ZHVvwLaD/wY0RtV83s
-	nAU/SrAzltBPuFXJo9HcE4J/+XiPfri7fKSCfBD94a4I4eaJqf6fOf52+lppoHRJRe/5KackVyh
-	z84lt/B8Roo5ucfqbfL3lFzxP90Y1YLrtLZFVC2qztGdI1va8BC5EGR5NWWRf0mk3xz9fHYuDrx
-	BK7LKTlxFoDN4Kt/ET1log8h60OASwToyHpiIAqUwsyqSNMLMfj0ExB3yXFSGprOJitnx8HyxwP
-	tXJPjIr/b08ZjO6ww2TEiGV02S0YLageZ+wqn0F1Ewnn44e8IfZxsSniVGuBZlOjAoROl7qPaCK
-	xaVNhGWUDFzv8RWhAUPfbR7IzotTgGimTtkvCYHRx5A3+Oxs1VFRUrNF56Lg80LFtSfNbS5QhTP
-	IwgmGspKCDxW+3ycRtrhNiSGFBlXXGwBYebLN77io5+v0RcThJ3jen/AF98VpM1GWjcsfyfG41m
-	aa+ieXWf/NzYYCfGabW/eeQsxluOZKskP+vZF7iLBX2PEHGNjMzDQagTG12l8kPsuOHLo7lyd13
-	8RDGxXs8p9mueiIIR6eQvA+EF1lutx6s2zrfhfg5wHHUvdrrDhxHbE7fO6sujV9o0GNP4+PaQQw
-	s5
-X-Received: by 2002:a17:902:e542:b0:2f0:2361:6da1 with SMTP id d9443c01a7336-2f51f217afbmr6527965ad.0.1797376594138;
-        Tue, 15 Dec 2026 15:16:34 -0800 (PST)
-Received: from lenoq.localdomain ([49.43.113.204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm28889065ad.16.2026.12.15.15.16.31
+        d=1e100.net; s=20260707; t=1797382138; x=1797986938;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nI9E3qxvbPSqrVDYqQeecPsPVzS3EmchYYEHAXEPHh0=;
+        b=NtSVAEldxiJ9aN7PHISPGAxIFzwHHk+TnF+/ThrNZOjrtkA+C8Xiwmpk9O3Cbz1qgT
+         XU/5ZrNh/p3Bnv7O9JP7V+ikkOje8EwZaAREeA+w8bZ0YdAxjhKHNLORh7htjR1YXYxL
+         +gYcs9asb7Sbm9IFd7wShKc/A5OZ3Tc6hsf/5EezJb/gbf7iI8gXpWGxKgoOlD42UDYS
+         FLx9OstabZN6Znuo02h/IVvc/FT5hUz2rGEdaTEtU50VqKEQxnHAxbYO4yPLZEy+H1Ym
+         OeXVIjoB3BAs0XnK+IJb+6k6QcrysIoG9yCg6XJPJpzJhLlK878OywFuPYVjjQeMt/eI
+         5Fuw==
+X-Forwarded-Encrypted: i=1; AL+hErFesAWX/wLIqGlJuoIhKkCoV8YBH0QTznhUvZhBHQG5DHv6r/O4GUXoSl9KxU2j8ivLECaeiPLuaSK7rsQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+YzGe9frpVqif4vlmlBLfw0mcJttsyi9VL/lP8/Hr3+8bXrq2
+	igoDkeeYfH/SjgTANgxfDHEG0uU+x12dn279VG/nXIJfqAe3FhYbLn9g
+X-Gm-Gg: AZFdTZdW47tXhILTIHwUpC9LWryVssrlkS/cWCu88lRP3ctDRu7DC0h/W2gaoviAKv6
+	R/lqPHLevtJVFrnfS94euAhJZNg9uLrbFWCY+pemqCAPy2MwsiPNLCzUy2QdPMZVMarfwcEWnb3
+	5/2byIST0YvAAqFXzlcAMN9dJi9Pri85gbXn8XcMVe5b3G69JEZSK3YlAW2pkpOcLwch3KFRXU8
+	biKryVZwMyz7mggMO1kwPNsX6ogKYfZWe7salFYhuz+IEPI1VEhnfra79KblpfgRyBVziRn+7Gn
+	uJV9U2r3g+7Um7evLAtTZcU+AM8/8Gg36v29EM8oIq0Oz0kD69EhQabmuej+O5jMNHYzr6Hdq8W
+	+l6jyEtEaweFI/GMVb00gWPt4RK1lqgvrS4nv44P9EwmPVqxjf3yiMQ8RxBshUeskNQ95VTcBJy
+	rnnOyVVfji6xdU+5NYJA+IZJv6WJbbMLAElIH+LITXccHqf0HD/Q4orrEEYRPgAJeXNz2sNcc2H
+	RiOlGDJq9zW5sVMEec189mGMyjNK0eRbB9pNeWX0sZTLnrOCi8Aideadbd+ukzXjPEbr+mQPrs1
+	dtM6uJP04CLR+V7cEzqHrn4YB66ZhuaV
+X-Received: by 2002:a05:600c:4685:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bd92d0cdecmr16726705e9.11.1797382138430;
+        Tue, 15 Dec 2026 16:48:58 -0800 (PST)
+Received: from talel-fedora ([197.14.137.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92876c72sm22415875e9.2.2026.12.15.16.48.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:16:33 -0800 (PST)
-From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>,
-	"Yann E . MORIN" <yann.morin.1998@free.fr>,
+        Tue, 15 Dec 2026 16:48:58 -0800 (PST)
+From: Talel Zighni <talelzigni24@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: julianbraha@gmail.com,
 	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Subject: [PATCH v4 2/2] kconfig: randconfig: validate KCONFIG_SEED and add tests
-Date: Tue, 15 Dec 2026 23:16:15 +0000
-Message-ID: <20261215231615.11165-3-singhpriyanshu9838@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
-References: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
+	Talel Zighni <talelzigni24@gmail.com>
+Subject: [PATCH] kconfig: menuconfig: add search history
+Date: Wed, 16 Dec 2026 01:48:37 +0100
+Message-ID: <20261216004837.148342-1-talelzigni24@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -105,237 +98,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-set_randconfig_seed() uses strtoull() without validating where parsing
-stops or checking errno, so non-canonical or invalid inputs such as
-trailing whitespace or garbage strings silently fall back to a
-time-based seed with exit status 0, bypassing KCONFIG_WERROR, while
-leading whitespace, signs, and > UINT_MAX values pass silently.
+Add the ability to navigate query (/) history in menuconfig.
+Keep a small static history of 32 entries, allowing the use of Up
+and Down arrow keys in the search prompt to cycle through previous
+searches while preserving any partially typed input. TAB continues
+to navigate to the Ok and Help buttons.
 
-Emit "warning: KCONFIG_SEED has malformed format" when KCONFIG_SEED
-deviates from a canonical unsigned 32-bit integer:
-- leading or trailing whitespace
-- negative values or an explicit '+' sign
-- values exceeding UINT_MAX or overflowing unsigned long long (ERANGE)
-- unparseable input or trailing non-whitespace characters
-
-When KCONFIG_WERROR is set, exit with status 1 before writing .config.
-When KCONFIG_WERROR is unset, consume trailing whitespace and preserve
-modulo 2^32 conversion for non-negative parseable 64-bit integers
-(including leading/trailing whitespace, explicit '+', and values
-exceeding UINT_MAX), while falling back to gettimeofday() on negative
-values, unparseable input, or ERANGE overflow.
-
-Add regression tests under scripts/kconfig/tests/randconfig_seed/.
-
-Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
+Signed-off-by: Talel Zighni <talelzigni24@gmail.com>
 ---
- scripts/kconfig/conf.c                        | 33 ++++++-
- scripts/kconfig/tests/randconfig_seed/Kconfig | 44 +++++++++
- .../kconfig/tests/randconfig_seed/__init__.py | 98 +++++++++++++++++++
- 3 files changed, 172 insertions(+), 3 deletions(-)
- create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
- create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
+ scripts/kconfig/lxdialog/dialog.h   |  9 ++++
+ scripts/kconfig/lxdialog/inputbox.c | 78 +++++++++++++++++++++++++++--
+ scripts/kconfig/mconf.c             | 24 +++++++--
+ 3 files changed, 105 insertions(+), 6 deletions(-)
 
-diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-index 11cf158c8b4e..f68a12b44d28 100644
---- a/scripts/kconfig/conf.c
-+++ b/scripts/kconfig/conf.c
-@@ -92,11 +92,38 @@ static void set_randconfig_seed(void)
+diff --git a/scripts/kconfig/lxdialog/dialog.h b/scripts/kconfig/lxdialog/dialog.h
+index f6c2ebe6d..f71a012ff 100644
+--- a/scripts/kconfig/lxdialog/dialog.h
++++ b/scripts/kconfig/lxdialog/dialog.h
+@@ -24,6 +24,7 @@
+ #define TAB 9
+ #define MAX_LEN 2048
+ #define BUF_SIZE (10*1024)
++#define INPUT_HISTORY_MAX 32
+ #define MIN(x,y) (x < y ? x : y)
+ #define MAX(x,y) (x > y ? x : y)
  
- 	env = getenv("KCONFIG_SEED");
- 	if (env && *env) {
-+		char *p = env;
- 		char *endp;
-+		unsigned long long val;
-+		bool warned = false;
-+
-+		while (isspace((unsigned char)*p))
-+			p++;
-+
-+		errno = 0;
-+		val = strtoull(p, &endp, 0);
-+		if (errno == ERANGE)
-+			endp = p;
-+
-+		if (p != env || !isdigit((unsigned char)*p) || *endp != '\0' ||
-+		    val > UINT_MAX) {
-+			fprintf(stderr,
-+				"warning: KCONFIG_SEED has malformed format\n");
-+			warned = true;
-+		}
+@@ -143,6 +144,11 @@ struct dialog_list {
+ 	struct dialog_list *next;
+ };
  
--		seed = strtoull(env, &endp, 0);
--		if (*endp == '\0')
--			seed_set = true;
-+		if (*p != '-' && endp != p) {
-+			while (isspace((unsigned char)*endp))
-+				endp++;
++struct input_history {
++	char *entries[INPUT_HISTORY_MAX];
++	int len; /* the number of used entries */
++};
 +
-+			if (*endp == '\0') {
-+				seed = val;
-+				seed_set = true;
-+			}
-+		}
+ extern struct dialog_list *item_cur;
+ extern struct dialog_list item_nil;
+ extern struct dialog_list *item_head;
+@@ -201,3 +207,6 @@ int dialog_checklist(const char *title, const char *prompt, int height,
+ 		     int width, int list_height);
+ int dialog_inputbox(const char *title, const char *prompt, int height,
+ 		    int width, const char *init);
++int dialog_inputbox_hist(const char *title, const char *prompt, int height,
++			 int width, const char *init,
++			 const struct input_history *history);
+diff --git a/scripts/kconfig/lxdialog/inputbox.c b/scripts/kconfig/lxdialog/inputbox.c
+index 5e4a13172..b8cb84828 100644
+--- a/scripts/kconfig/lxdialog/inputbox.c
++++ b/scripts/kconfig/lxdialog/inputbox.c
+@@ -25,15 +25,54 @@ static void print_buttons(WINDOW * dialog, int height, int width, int selected)
+ 	wrefresh(dialog);
+ }
+ 
++static void inputbox_set_text(WINDOW *dialog, int box_y, int box_x,
++			      int box_width, char *instr, const char *text,
++			      int *len, int *pos, int *show_x, int *input_x)
++{
++	int i;
 +
-+		if (warned && getenv("KCONFIG_WERROR"))
-+			exit(1);
++	snprintf(instr, MAX_LEN + 1, "%s", text ? text : "");
++	*len = strlen(instr);
++	*pos = *len;
++
++	if (*len >= box_width) {
++		*show_x = *len - box_width + 1;
++		*input_x = box_width - 1;
++	} else {
++		*show_x = 0;
++		*input_x = *len;
++	}
++
++	wattrset(dialog, dlg.inputbox.atr);
++	wmove(dialog, box_y, box_x);
++	for (i = 0; i < box_width; i++) {
++		if (i < *len - *show_x)
++			waddch(dialog, instr[*show_x + i]);
++		else
++			waddch(dialog, ' ');
++	}
++	wmove(dialog, box_y, box_x + *input_x);
++	wrefresh(dialog);
++}
++
++int dialog_inputbox(const char *title, const char *prompt, int height, int width,
++		    const char *init)
++{
++	return dialog_inputbox_hist(title, prompt, height, width, init, NULL);
++}
++
+ /*
+  * Display a dialog box for inputing a string
+  */
+-int dialog_inputbox(const char *title, const char *prompt, int height, int width,
+-		    const char *init)
++int dialog_inputbox_hist(const char *title, const char *prompt, int height,
++			 int width, const char *init,
++			 const struct input_history *history)
+ {
+ 	int i, x, y, box_y, box_x, box_width;
+ 	int input_x = 0, key = 0, button = -1;
+ 	int show_x, len, pos;
++	int hist_idx = history ? history->len : 0;
++	char saved_input[MAX_LEN + 1] = "";
+ 	char *instr = dialog_input_result;
+ 	WINDOW *dialog;
+ 
+@@ -110,9 +149,42 @@ int dialog_inputbox(const char *title, const char *prompt, int height, int width
+ 
+ 		if (button == -1) {	/* Input box selected */
+ 			switch (key) {
+-			case TAB:
+ 			case KEY_UP:
++				if (!history || !history->len)
++					break;
++				if (hist_idx == history->len)
++					snprintf(saved_input,
++						 sizeof(saved_input), "%s",
++						 instr);
++				if (hist_idx > 0) {
++					hist_idx--;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  history->entries[hist_idx],
++							  &len, &pos, &show_x,
++							  &input_x);
++				}
++				continue;
+ 			case KEY_DOWN:
++				if (!history || !history->len)
++					break;
++				if (hist_idx < history->len - 1) {
++					hist_idx++;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  history->entries[hist_idx],
++							  &len, &pos, &show_x,
++							  &input_x);
++				} else if (hist_idx == history->len - 1) {
++					hist_idx = history->len;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  saved_input,
++							  &len, &pos, &show_x,
++							  &input_x);
++				}
++				continue;
++			case TAB:
+ 				break;
+ 			case KEY_BACKSPACE:
+ 			case 8:   /* ^H */
+diff --git a/scripts/kconfig/mconf.c b/scripts/kconfig/mconf.c
+index b8b7bba84..3759d202a 100644
+--- a/scripts/kconfig/mconf.c
++++ b/scripts/kconfig/mconf.c
+@@ -310,6 +310,7 @@ struct subtitle_part {
+ 	const char *text;
+ };
+ static LIST_HEAD(trail);
++static struct input_history hist;
+ 
+ static struct subtitle_list *subtitles;
+ static void set_subtitle(void)
+@@ -381,6 +382,21 @@ static void show_help(struct menu *menu)
+ 	str_free(&help);
+ }
+ 
++static void search_history_add(struct input_history *h, const char *str)
++{
++	if (!str || !*str)
++		return;
++
++	if (h->len == INPUT_HISTORY_MAX) {
++		free(h->entries[0]);
++		memmove(&h->entries[0], &h->entries[1],
++			(INPUT_HISTORY_MAX - 1) * sizeof(h->entries[0]));
++		h->len--;
++	}
++
++	h->entries[h->len++] = xstrdup(str);
++}
++
+ static void search_conf(void)
+ {
+ 	struct symbol **sym_arr;
+@@ -398,9 +414,9 @@ static void search_conf(void)
+ 
+ again:
+ 	dialog_clear();
+-	dres = dialog_inputbox("Search Configuration Parameter",
+-			      str_get(&title),
+-			      10, 75, "");
++	dres = dialog_inputbox_hist("Search Configuration Parameter",
++				    str_get(&title),
++				    10, 75, "", &hist);
+ 	switch (dres) {
+ 	case 0:
+ 		break;
+@@ -412,6 +428,8 @@ static void search_conf(void)
+ 		return;
  	}
  
- 	if (!seed_set) {
-diff --git a/scripts/kconfig/tests/randconfig_seed/Kconfig b/scripts/kconfig/tests/randconfig_seed/Kconfig
-new file mode 100644
-index 000000000000..28d5cb225b04
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/Kconfig
-@@ -0,0 +1,44 @@
-+# SPDX-License-Identifier: GPL-2.0-only
++	search_history_add(&hist, dialog_input_result);
 +
-+config MODULES
-+	bool
-+	default y
-+	modules
-+
-+config BOOL1
-+	bool "Bool 1"
-+
-+config BOOL2
-+	bool "Bool 2"
-+
-+config BOOL3
-+	bool "Bool 3"
-+
-+config BOOL4
-+	bool "Bool 4"
-+
-+config TRI1
-+	tristate "Tristate 1"
-+
-+config TRI2
-+	tristate "Tristate 2"
-+
-+config TRI3
-+	tristate "Tristate 3"
-+
-+config TRI4
-+	tristate "Tristate 4"
-+
-+choice
-+	prompt "Choice"
-+
-+config CHOICE_A
-+	bool "Choice A"
-+
-+config CHOICE_B
-+	bool "Choice B"
-+
-+config CHOICE_C
-+	bool "Choice C"
-+
-+endchoice
-diff --git a/scripts/kconfig/tests/randconfig_seed/__init__.py b/scripts/kconfig/tests/randconfig_seed/__init__.py
-new file mode 100644
-index 000000000000..0ac59ead8bde
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/__init__.py
-@@ -0,0 +1,98 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+"""Validate KCONFIG_SEED handling in randconfig."""
-+
-+import time
-+
-+
-+def test_valid(conf):
-+    groups = [
-+        ('0x0', ['0', '00', '0x0']),
-+        ('0x2A', ['42', '052', '0x2a', '0X2A']),
-+        ('0x80000000', ['2147483648', '020000000000', '0x80000000']),
-+        ('0xFFFFFFFF', ['4294967295', '037777777777', '0xffffffff']),
-+    ]
-+    for expected_hex, seeds in groups:
-+        expected_cfg = None
-+        for seed in seeds:
-+            ctx = 'seed={!r}'.format(seed)
-+            assert conf._run_conf('--randconfig',
-+                                  extra_env={'KCONFIG_SEED': seed}) == 0, ctx
-+            assert conf.stderr == '', ctx
-+            assert 'KCONFIG_SEED={}\n'.format(expected_hex) in conf.stdout, ctx
-+            if expected_cfg is None:
-+                expected_cfg = conf.config
-+            else:
-+                assert conf.config == expected_cfg, ctx
-+
-+
-+def test_malformed_preserves_config(conf):
-+    pairs = [
-+        (' 42', '42'), ('42 ', '42'), (' \t0x2a ', '0x2a'),
-+        ('+0', '0'), ('+42', '42'),
-+        ('4294967296', '0x0'), ('0x10000002a', '0x2a'),
-+        ('18446744073709551615', '0xffffffff'),
-+    ]
-+    for bad, good in pairs:
-+        ctx = 'bad={!r}, good={!r}'.format(bad, good)
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': bad}) == 0, ctx
-+        assert 'warning: KCONFIG_SEED has malformed format' in conf.stderr, ctx
-+        assert conf.stderr.count('warning:') == 1, ctx
-+        bad_out, bad_cfg = conf.stdout, conf.config
-+
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': good}) == 0, ctx
-+        assert 'warning:' not in conf.stderr, ctx
-+        assert conf.stdout == bad_out, ctx
-+        assert conf.config == bad_cfg, ctx
-+
-+
-+def test_malformed_falls_back_to_clock(conf):
-+    targets = [
-+        ('-0', '0x0'), ('-1', '0xFFFFFFFF'), (' -1 ', '0xFFFFFFFF'),
-+        ('-4294967296', '0x0'), ('invalid', '0x0'), (' ', '0x0'),
-+        ('+', '0x0'), ('0x', '0x0'), ('08', '0x0'), ('42foo', '0x2A'),
-+        ('10 20', '0xA'), ('18446744073709551616', '0xFFFFFFFF'),
-+    ]
-+    for seed, forbidden in targets:
-+        forbidden_line = 'KCONFIG_SEED={}\n'.format(forbidden)
-+        ctx = 'seed={!r}'.format(seed)
-+        for _ in range(3):
-+            assert conf._run_conf('--randconfig',
-+                                  extra_env={'KCONFIG_SEED': seed}) == 0, ctx
-+            assert ('warning: KCONFIG_SEED has malformed format' in
-+                    conf.stderr), ctx
-+            assert conf.stderr.count('warning:') == 1, ctx
-+            assert 'KCONFIG_SEED=0x' in conf.stdout, ctx
-+            if forbidden_line not in conf.stdout:
-+                break
-+            time.sleep(0.002)
-+        else:
-+            assert False, 'seed={!r} stuck at {!r}'.format(seed, forbidden)
-+
-+
-+def test_werror(conf):
-+    seeds = [
-+        ('', 0), ('42', 0), ('invalid', 1), ('42 ', 1),
-+        ('+42', 1), ('-1', 1), ('4294967296', 1), ('18446744073709551616', 1),
-+    ]
-+    for seed, status in seeds:
-+        for werror in ['', '0', '1']:
-+            ctx = 'seed={!r}, werror={!r}'.format(seed, werror)
-+            assert conf._run_conf('--randconfig', extra_env={
-+                'KCONFIG_SEED': seed,
-+                'KCONFIG_WERROR': werror,
-+            }) == status, ctx
-+            if status:
-+                assert ('warning: KCONFIG_SEED has malformed format' in
-+                        conf.stderr), ctx
-+                assert conf.stderr.count('warning:') == 1, ctx
-+            else:
-+                assert 'warning:' not in conf.stderr, ctx
-+
-+
-+def test_unset_and_empty(conf):
-+    for env in [{}, {'KCONFIG_SEED': ''}]:
-+        assert conf._run_conf('--randconfig', extra_env=env) == 0, repr(env)
-+        assert 'warning:' not in conf.stderr, repr(env)
-+        assert 'KCONFIG_SEED=0x' in conf.stdout, repr(env)
+ 	/* strip the prefix if necessary */
+ 	dialog_input = dialog_input_result;
+ 	if (strncasecmp(dialog_input_result, CONFIG_, strlen(CONFIG_)) == 0)
 -- 
-2.53.0
+2.56.1
 
