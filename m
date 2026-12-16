@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430900;
-	b=viVIw4DDWK4ZQubyFPzYkhFLxG5T3GGzHCTjRseDUgcf3sUyXikWYz1xvsgkVqcdvhfS
-	 O2G+BzNWg8+LSD1sC88HFYtkufXfMp9LpNtOMps7FxGFzay2Kxak1kXe19LQUU9MnIG11
-	 MaEmUucQpF9MzShNfg4TIi6J575/stmPDxyu7FqOypQQWnj+6PhCdzIZO8TUkjVUJr/x/
-	 Foks/wpS8aR8JOV+zuI8+NlclHv/TefgVDhyfykLjFopvasgq0ycBC4hEWXyBvd+8TaBY
-	 s7wB+P2sTxkBnwX0UmGthpEnEujxs/VKTRwjcJd7WijhZEHIS4wivNS7dxh91SLnfYA==
+	t=1797432220;
+	b=ZTZcLN6OC5p1E7u7zsYnLWZ67RrnGBTMKNjpGnHOIh1x91/bqnuOs0goqHQ0G6CG3QTq
+	 vVj64vWDdWQUm6aqu9BhoXdvvEsoBtuFeSRH9hvS/hq7tL6L53W1QmVh09ML7N5w0FoSl
+	 Lh65LZaqTOfThwvH9oFZIcTN8u8CiEoaaq9r8En5IfCMNVIemLEycdbVVS6NWJ+Sgez5w
+	 A3cNgHxluewWVdAJmYt2weJ8eSRTEp8LCQY/QTx8kdWpN3zCs0zkSlxqBSUDDo76I9eJq
+	 MQdkjONDdYazHVa68SKfeDyMmwFhtwg1x0WUgp6flzEzBIAWCI3kA9jOaG51OdQlLEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430900;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=;
-	b=nfpvoijWAHFvlGEM4TFiPdWdr6Y/uZwUMrGtBU18R8tc917WKOvzJJXVBzk4X7K8WZmb
-	 dmviufWq2BWvohy9om7Q5Sf1si/tzTD7AJhaJJym0OUmm1UO4BJ+45kxg5viaB0qtqd2R
-	 PW+p/qao110VT90OMme6VKuV4mmC+VVQSf8zmMR4ZJseDjGgxFsLatWfUccvGppRY3L2m
-	 tVp1gu51IEq7v+SBQDG34f2vzJd6OstRVVsKFK2F49DQZuDupl5QmQ8+Io2UDFNhYWG4f
-	 1arcKHS/3n0DPoAY3Eq7T5ZnvRlquvOh0GvwJXFeB27sZ5bNEcSNqOznxdVV9UMdZtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432220;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eRMyH2lShqSGDwiV9CxP5mxY2KqYrJkkbHpPsE9CKjU=;
+	b=xa1Fg+SMcxi2pZJi5QblTsF/2hWRuCm/HoPyuFeyD+c7vDgOG3jiw77rgbUqFIg+BOwk
+	 zQWnMN5To6pvgKwFy2j2trphbgsSoRl1WYceReJF95Afjj9z+FNlGR4a7jq81glWiSC28
+	 wEcUwTMKLw0/RJzF3JPfAfDnTyxQzPegaM78sOA7JBfN6/CGjHL7BhqQqhrcyfaqVzYWb
+	 w4u9Jy8qpnlRQ+EHfQZr3ZvTLsJOv9ECAsh97nbcVNuYg/vJLlMAQMzmZ4tif2AjXmS1I
+	 BDcR6/rclrJK0yHjs6qKU8Jrl7YmrBybeYaKnXHYM3Hp9BY9bXedHJkueG/tdZlnT9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Nq0QUKp2;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B135606A31D;
-	Wed, 16 Dec 2026 14:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B135606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780CB606A31D
+	for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 14:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3D91F14057D;
-	Wed, 16 Dec 2026 14:21:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 10A6D2000F;
-	Wed, 16 Dec 2026 14:21:31 +0000 (UTC)
-Date: Wed, 16 Dec 2026 09:21:30 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
- deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
- Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
- at build time
-Message-ID: <20261216092130.58e4b857@gandalf.local.home>
-In-Reply-To: <20261215222547.2715a8a8@pumpkin>
-References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
-	<20261215155952.40471032@gandalf.local.home>
-	<20261215222547.2715a8a8@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Nq0QUKp2
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 7B2374065D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797432218; bh=eRMyH2lShqSGDwiV9CxP5mxY2KqYrJkkbHpPsE9CKjU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=Nq0QUKp287/fohzxiyCRKlNYlaSlLabXbrS3sC/Oc+J/XQ7G2TGtSXfDEy56Imh0d
+	 y8ztb2JRBI5JvvLrNjhksnkbPccTkPpA17qEZsN8bJhUQyjMTScrM7IU9UNWnoVMQ7
+	 /Hk8yEIWJKP569ttbLCpfaTqwSOh1PzfYR9ECxjVkLc+dAJgf6Ukhd5RAJ2OZWO2t5
+	 JWsCjUiNV0lP3POczEyNsbHBsH6moR4jSj/FmbLg4ChdZd8B0QMoPpNSddzMgsNeRv
+	 N9GrJvMexljK4amuLsiZE29ua6qwitFNaL+stJEGdKquFwLZTb6tl3OvlwO09+mMg+
+	 PTVjoHz1GDr3A==
+Received: from localhost (unknown [67.162.132.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 7B2374065D;
+	Wed, 16 Dec 2026 14:43:38 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Aditya Merchant <adityamerchant08@gmail.com>, Thomas =?utf-8?Q?Wei?=
+ =?utf-8?Q?=C3=9Fschuh?=
+ <linux@weissschuh.net>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner
+ <manuelebnerli@mailbox.org>, Sami Tolvanen <samitolvanen@google.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] kbuild: inhibit all Python bytecode writing
+In-Reply-To: <20261216123410.51775-1-adityamerchant08@gmail.com>
+References: <20261216-kbuild-python-bytecode-v1-1-60130d696e6b@weissschuh.net>
+ <20261216123410.51775-1-adityamerchant08@gmail.com>
+Date: Wed, 16 Dec 2026 07:43:37 -0700
+Message-ID: <8733rxtheu.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -72,28 +72,38 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 10A6D2000F
-X-Stat-Signature: f55pad4gfsmjp3cabbup7rpj55omjmxb
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19NmrCwehhbxvBjPMgpCR9LTBpF+8VDzLU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=; b=WaNmfgaXPwXg7oA8E3yI6n/tjUEET6E3id5q5oonZL15EDBrVWPfx2IaF1/Oz5AGqzVyN7oqFmtIskGRRg2rpZ/QtTw4/K3KF2A9j3jxZH+T7+Ox279AEoi0+rvIvqcOinBX9ZiM/18OOEMVYJk/ApU2fdCxQi7hrb3w1IrjWcc=
-X-HE-Tag: 1797430891-514822
-X-HE-Meta: U2FsdGVkX197cc7obMmUSyA/cmiqSl14uHR+vqHiZuYCldDLVpk4DATR++0FBrdhpsq+yWgxfuEjujxhozIOmc9psMGNnT1+kPkphKGC1T+zv4hs2RGs0Ss1kZnbNycTjxkvqtq/1LI2cq5h9Olkb6/Z+aZlQQ62e/YPSAPGwH7fAuae9bnEI2Ef4EUpYpE8eA2pF0HEsfNCbJoZZyXIONeI+Qt8AtTi12MjJUwaWiqNjt4Unj7giWZqGucU7DI2eDAG/oGPjeLNBnUQ2afY6Eir7k2Y3d1K48RzaFPd11zacA1Yubu2On3Q1XbGckzoqS39fLGeaSVPOxQ6naKf2rSxOcSreDi0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 22:25:47 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
+Aditya Merchant <adityamerchant08@gmail.com> writes:
 
-> Is it worth putting that code into the module loader?
-> It processes the symbol table, elf sections and relocation information
-> while the module code is still writeable.
-> It could probably use the relocation info from the mcount section to
-> directly patch out the calls as well as determining which symbols
-> (if any) they apply to.
+> Hi Thomas,
+>
+> On Wed, Dec 16, 2026 at 01:04:13PM +0100, Thomas Wei=C3=9Fschuh wrote:
+>> -PYTHON3		=3D python3
+>> +PYTHON3		=3D python3 -B
+>
+> This breaks "make htmldocs". tools/docs/sphinx-build-wrapper takes
+> PYTHON3 from the environment and, if it is not exactly "python3",
+> passes it to subprocess.call() as one program name. On v7.4-rc7 with
+> this patch, "make O=3D... SPHINXDIRS=3Dkbuild htmldocs" fails with:
+>
+>   Build failed: FileNotFoundError(2, 'No such file or directory')
+>
+> Exporting PYTHONDONTWRITEBYTECODE=3D1 from the top Makefile instead
+> worked for me in both cases: htmldocs builds, and an O=3D build that
+> compresses the kernel with pigz leaves the source tree clean.
+>
+> Either way, I'm happy for a fix here to replace my jobserver-exec
+> patch [1].
 
-You mean on the user space side of the module loader?
+So the Sphinx build wrapper can be fixed, of course, if it gets in the
+way.  In this case, perhaps the envvar approach is just as good, though.
 
--- Steve
+I'd be curious to see what the difference in repeated docs build times
+is with bytecode generation disabled, though.  Some of us care about
+that :)
 
+Thanks,
+
+jon
