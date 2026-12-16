@@ -1,73 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427884;
-	b=lXjZ0BvPE68DwUgzB8Z3+8PldedEwRQculufoVVbrB2so5VNPe0picxX5B5qU+v/1bIZ
-	 WAw8++N3KFQH+ehbv5XBR33x5skcunpHHzJX20rkSA0PP5L8YviInMcZANyYufF8jvU2c
-	 8Mu8Fp/145JAAMv3KewYVKQh+PkKIyK0nxFqS9q0GqXIgv+eM+QkMsr4xegIGGj4pjmT1
-	 XzbHS8jxv0I/cs8kAqPlXeRuE09Z/17ITbg9LgCuPUUuJzfZOf7uDO7py5mh64Ts1jfMx
-	 1+rNVsI3rfdNAV13+eAQouUiDbZrXk1X1tu2v03t1Wip3IjWm0bwipE3A1Ibk9PFbqw==
+	t=1797430900;
+	b=viVIw4DDWK4ZQubyFPzYkhFLxG5T3GGzHCTjRseDUgcf3sUyXikWYz1xvsgkVqcdvhfS
+	 O2G+BzNWg8+LSD1sC88HFYtkufXfMp9LpNtOMps7FxGFzay2Kxak1kXe19LQUU9MnIG11
+	 MaEmUucQpF9MzShNfg4TIi6J575/stmPDxyu7FqOypQQWnj+6PhCdzIZO8TUkjVUJr/x/
+	 Foks/wpS8aR8JOV+zuI8+NlclHv/TefgVDhyfykLjFopvasgq0ycBC4hEWXyBvd+8TaBY
+	 s7wB+P2sTxkBnwX0UmGthpEnEujxs/VKTRwjcJd7WijhZEHIS4wivNS7dxh91SLnfYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427884;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=X9GVI8pjdVhtrp6yPqkFNa/4BRY78XbVzU86vP+EWJA=;
-	b=a6RnNjeIzoPAQaHWHqdDdO8k76+oAbXvtLadXIWzc7OCxsN9r22gDSXo5tyBmLAoZ0AP
-	 +4Ph+eU6GzBrRvDbVAwYdq0gVhoSSwHsElTyD6BhudHIn1Hch80qicP2wovq7aobKC4Ab
-	 skxz6jzj3TQ299B5eaIc3QfK6B48JiEp/LDvACP/3YwCZJaL41yoQeC42pCIrp3QeM4fc
-	 GAkIt6XfQ3JxxuIcyUVvqLLUjwtOuVVqfd5+wgHF1yKjL7wySSMincJ/Fzqm+Ccy+9c5j
-	 NGqjNapevrToJWo0JLX61lj5TLvfobWubTbWqfIm7Eh+7RmoqPPUNeEfboqc8zUX5Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430900;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=;
+	b=nfpvoijWAHFvlGEM4TFiPdWdr6Y/uZwUMrGtBU18R8tc917WKOvzJJXVBzk4X7K8WZmb
+	 dmviufWq2BWvohy9om7Q5Sf1si/tzTD7AJhaJJym0OUmm1UO4BJ+45kxg5viaB0qtqd2R
+	 PW+p/qao110VT90OMme6VKuV4mmC+VVQSf8zmMR4ZJseDjGgxFsLatWfUccvGppRY3L2m
+	 tVp1gu51IEq7v+SBQDG34f2vzJd6OstRVVsKFK2F49DQZuDupl5QmQ8+Io2UDFNhYWG4f
+	 1arcKHS/3n0DPoAY3Eq7T5ZnvRlquvOh0GvwJXFeB27sZ5bNEcSNqOznxdVV9UMdZtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PpV1lI7a;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA70606A33A
-	for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 13:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA70606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B135606A31D;
+	Wed, 16 Dec 2026 14:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B135606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PpV1lI7a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797427881;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=X9GVI8pjdVhtrp6yPqkFNa/4BRY78XbVzU86vP+EWJA=;
-	b=PpV1lI7aZrShz/oQpmrlAlaFHZP8B9bcaKtrJ66ZSXltxtCOOeYLw9YKI6Wx+73VrOs1Bx
-	pePKHpcj1sNlmixzSOI+m/U+Ip5QyeUPwfAiBrN1SaOn2PuA0OuJi48r8tGebu42Hn0e1r
-	ZTSVbvGcRpdJj867J/Zv4VZfdmjwld4=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-400-zZ0t4AaYOx-HGAqqVhwUZA-1; Wed,
- 16 Dec 2026 13:31:16 +0000
-X-MC-Unique: zZ0t4AaYOx-HGAqqVhwUZA-1
-X-Mimecast-MFC-AGG-ID: zZ0t4AaYOx-HGAqqVhwUZA_1797427875
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 85589195609F;
-	Wed, 16 Dec 2026 13:31:15 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9FE081956086;
-	Wed, 16 Dec 2026 13:31:13 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Masahiro Yamada <masahiroy@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	linux-kbuild@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Gabriele Monaco <gmonaco@redhat.com>
-Subject: [PATCH] kbuild: fix bash-completion for make on newer versions
-Date: Wed, 16 Dec 2026 14:30:54 +0100
-Message-ID: <20261216133055.294981-1-gmonaco@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3D91F14057D;
+	Wed, 16 Dec 2026 14:21:36 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 10A6D2000F;
+	Wed, 16 Dec 2026 14:21:31 +0000 (UTC)
+Date: Wed, 16 Dec 2026 09:21:30 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
+ deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
+ Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
+ at build time
+Message-ID: <20261216092130.58e4b857@gandalf.local.home>
+In-Reply-To: <20261215222547.2715a8a8@pumpkin>
+References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+	<20261215155952.40471032@gandalf.local.home>
+	<20261215222547.2715a8a8@pumpkin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -77,35 +72,28 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 10A6D2000F
+X-Stat-Signature: f55pad4gfsmjp3cabbup7rpj55omjmxb
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19NmrCwehhbxvBjPMgpCR9LTBpF+8VDzLU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=; b=WaNmfgaXPwXg7oA8E3yI6n/tjUEET6E3id5q5oonZL15EDBrVWPfx2IaF1/Oz5AGqzVyN7oqFmtIskGRRg2rpZ/QtTw4/K3KF2A9j3jxZH+T7+Ox279AEoi0+rvIvqcOinBX9ZiM/18OOEMVYJk/ApU2fdCxQi7hrb3w1IrjWcc=
+X-HE-Tag: 1797430891-514822
+X-HE-Meta: U2FsdGVkX197cc7obMmUSyA/cmiqSl14uHR+vqHiZuYCldDLVpk4DATR++0FBrdhpsq+yWgxfuEjujxhozIOmc9psMGNnT1+kPkphKGC1T+zv4hs2RGs0Ss1kZnbNycTjxkvqtq/1LI2cq5h9Olkb6/Z+aZlQQ62e/YPSAPGwH7fAuae9bnEI2Ef4EUpYpE8eA2pF0HEsfNCbJoZZyXIONeI+Qt8AtTi12MjJUwaWiqNjt4Unj7giWZqGucU7DI2eDAG/oGPjeLNBnUQ2afY6Eir7k2Y3d1K48RzaFPd11zacA1Yubu2On3Q1XbGckzoqS39fLGeaSVPOxQ6naKf2rSxOcSreDi0
 
-Newer versions of bash-completion, like the one shipping on Fedora 45,
-moved some core completion scripts, including make's from the completion
-to the completion-core folder. As a result, the make completion script
-breaks on these systems.
+On Tue, 15 Dec 2026 22:25:47 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-Add the $dir/bash-completion/completions-core to the searched dirs.
+> Is it worth putting that code into the module loader?
+> It processes the symbol table, elf sections and relocation information
+> while the module code is still writeable.
+> It could probably use the relocation info from the mcount section to
+> directly patch out the calls as well as determining which symbols
+> (if any) they apply to.
 
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
----
- scripts/bash-completion/make | 1 +
- 1 file changed, 1 insertion(+)
+You mean on the user space side of the module loader?
 
-diff --git a/scripts/bash-completion/make b/scripts/bash-completion/make
-index 42e8dcead25a..0dcc6991a7ac 100644
---- a/scripts/bash-completion/make
-+++ b/scripts/bash-completion/make
-@@ -10,6 +10,7 @@ __kbuild_load_default_make_completion()
- 
- 	for dir in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
- 	        dirs+=("$dir"/bash-completion/completions)
-+	        dirs+=("$dir"/bash-completion/completions-core)
- 	done
- 	IFS=$ifs
- 
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
--- 
-2.56.1
+-- Steve
 
