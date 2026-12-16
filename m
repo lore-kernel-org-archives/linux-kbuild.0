@@ -1,96 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418945;
-	b=egpOHitXcc6hCbb0//C2XSadCTG8JS95wNMF9/cIzGHb7vMkBX5wlxn4CD+3YXkKSc/B
-	 +Ea5eV9z+gE2OqOugBJN8PomsQuIqlOHMbOyj+riAFQ7g+55Re8o6ognF9ajywQw8yfo/
-	 zkCFf6GMKKCDoi5WtHic7HlrNHScAfTEc1sf2aIvtkW63QX6vCUhgl/OkLQJVPBvQdVMK
-	 DU54M6khZQNybN2IajJMJJHpJUy6wwi6sw8TofTUmF34JDBk3i8O6IlpG8xyM4mqw4AAB
-	 j20W54bLc02krVm6YL7Yurol9jn9Drk1h7rcKgMSIXI/dSa5c/l4gQBznSZkYnHHu0w==
+	t=1797422663;
+	b=Z/GF7klPPWe/cYjqZmcO7prR9JwXI9hLbZjAJ9Vg/YB6lls5zZZx/+KVM1med1pv3wrk
+	 81CQeNeyjwvp6vsuELGHf+OsjOT+63OIHLmWsdyO0gSAfy7BXRIgGzM2s12a2nY9g35No
+	 KVS1rg0ASwDLCn2ZvhPXFj1ov5pER4h0jcJ8GbTdU1uRcy38B5wR6aBFT+Xku8momn44Q
+	 ANSEdQuFRtqbWPD+AgC1fgk7VKanwOnOCuMXqSw/pAjWfbMm8LZb+XwpfkdymNYMqurjc
+	 K3Q2c8/supfnnG0BbiZ0jWDgH6CTQVWdOtmE3JvL/r3vuOil9O4KCDOwXTYhf2xOsmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
-	b=vUJ671gkrBXLm0/vSMlqcab2qjytAZm8VotyD2AHk064isrZHsxufI2AE+CgQcQhHcvX
-	 o1+DX/H2EG2ES+jU1GURWMR1+HEL3SQmE6JtYV2DRHwx0eaezDxjDfDqbhZJOpNUOeJzn
-	 aDMdoHrp2kgaTA6UbqSYQJryv2AfOEPclBH+SAoxHTgFRQgQvlMM/36eliCp1ogz6Ymgp
-	 TCwixHX/bKsQRRjFpeg+RqlfghvhxN8YrwlJVMpSN9bfdGyAf3BIVktpNKWH8GFOX3mMl
-	 c1q5LCcnhjT7Rap+Gz+MUSpys21+uHVjxyjWIJffOuWGzdziQtnRJdc/2OEFllB35sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422663;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=l0DUcB+KrAkMW79gWodDkoa4CWA9U6OgVxwIFNR+CHM=;
+	b=oUEF0kAgNlVvI7rVZ6K9a/8ci7jldb6nAe2xAV0JQXIMB/F0hxuPb75m6RKIvwF+H2qs
+	 h6Rc8F3IUZC0D7UENT9pKONjn6juSzdQfJKDBcNqHIVM8x9AREL1V7+z5MVJuoRzXthGX
+	 /vBHPY90Se0iKchWCFzYQwyu2Q9O6B0jmhruH3axn3j5ggvOSCuSR0WvidYkzNbiEOiq/
+	 SopsFJjdh0EIege21D45JHgOqHDCHCv4lf8HCqrgDNr/TLsz5dngTSVZQNf5AwW9n+D/u
+	 CJZsRCBjjjQmK+SR6CT8jz6BTeIpiSaBCaupaTwYxcQYHeAXMZba+4Rc/e+w/kYpQKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqfLfOw;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=IuEyKpXJ;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE1E606A320
-	for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 11:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE1E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161B1606A326
+	for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 12:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161B1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqfLfOw
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso1066275a12.1
-        for <linux-kbuild@vger.kernel.org>; Wed, 16 Dec 2026 03:02:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797418945; x=1798023745; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
-        b=QIqfLfOw180our3zdMIWJg/Fb18xtwViyKqh5cmX3YWmRAure/BZVPkJdkvK7eCAbj
-         FDqaxcadWSmeMikmNoUemHhc/MxqWqiRUN+vL46ltLUeqp0apdxkgpCRhlpgf7P1R+pZ
-         aXpkTmEtGlR+oG3owvqWhsRHjEvyfaFIBiWax29rZK1Zyu2QqZjzwHA85ReMKiX29W1z
-         2XwJLQVMD3Dh20wk+tfzeuSD/YoQlbD/sV33bJw+82IgS44B8aAHQ1Qiych8o659ywn1
-         8QOhRd+ZOSyA6q/Ejc0Lreq2SQewY6M6/mw4GoxjGuSqUCIRku8HXc1UffgX7LTRhLIN
-         +vgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418945; x=1798023745;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
-        b=earYgHMX6axOEXc1eTqz6facUkLvsPRlTtumnGzLn5AA8ZXsd/7zyjM6buBch5dg9/
-         Mcm1j3M9j7HXF17ZSf/MfLVBhgAETHfwy+mG6NWVrMSb01L6iGZBVffg7QeVYEaJm5qd
-         zHEeAYfrL3bb10Qb/fykxWFOHGMmWPvHYuqTl6dA1mEHb8fQRZTk8c7rinQfKqiUh3Aa
-         KZ2AAczxefzPdXSARiM31xTrvlG9OEylx/1WgVb6LV3DhQLs5qMINjzdPx5mq3fGeVRP
-         Y041othFNIplHMzwkifQ452TyLjoVYUEMau+P/sG86aDbKMAt3YVsM8jlefm7tamcuxI
-         MsBQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0+HYILKzZ87D4+XKR8SDtBFj+BP6cO21XHjmbAEBMOTdiUKx2456+jv+6EcuUBz9YeFm0PiZ4KXz+hnQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0RM3CikKpgi3cwhoRbwlMsZzA6elBFrhAtkb2DYkl/pNuyZE4
-	gBKrGwClyGBW5OioTHRWAwaSKhW0eCOBUO7xw2TRu3eiHZ42cGFdvNoq
-X-Gm-Gg: AZFdTZe6YunzuXyUKJsTREJRl4oENuvR8f8FBNm+9FYeALaT2fx5c948PXkzzVGHBE8
-	TpJzGtrei+qm04wldZVeUB1sAhzF+WioqmLZ/v/+D1g9yWPXhHoZuu/sEP7t01EboUyOcLm9PNz
-	Wj5x8k7YFixxouWi55d1nulUKmFoFOsBzakW9TnsWriqN2uvKk2+K5JHV3VqzO4ES5ivqLz3guy
-	r84tFBU1wr4c9gXkf3rUDlmBd8s5ajjHdldYCSdLsFluPebRXH/+/oy8x5jP0xOh6Hk71RmfaBc
-	ZIW+AtduyTeMJhFUgjMDASIHnt+h4UKKqfwsUnni2CVNWIUH/eOYe655XmzmMNVKDC0iQrkWlqy
-	QBVYiIBOoQTGdaekIfBJ5F+aEMpQLkYZY+10v0xIgllg3Znhzn8vkWB87fwiSzbJvhnLM4+xYi7
-	B8pqiKMZ8mZ5pwVISCzpo1+phgRS6ooKCD5Q+miU+a4j8FnS8Dcmab2s4MKx4Z/i+/WVA/yBfvM
-	N47JB6rMM6QC6oJPLM7ve+ZtzdblwxRIuxz6SWb7BIFMtCaDGOJykVvm2+SN5hy81F6NnEO+LfX
-	arrSZfFWy1OoR9xiLChrLEp/ivWMq9a+GqNbGbpju4hH6aCwspaaDeqgSgY953W3MO46UUEuZ1J
-	mrg/DmNxTY5U1qq6b9BxwM5CbLpmIASKiGKW18BHiOi/sHWXUnSwBBlpjF6zF08/krWlzFlVdmA
-	pclS4T8q/JKDrp8tylLws=
-X-Received: by 2002:a05:6a20:7f93:b0:41d:3694:c45e with SMTP id adf61e73a8af0-42863fd2870mr1339600637.22.1797418944419;
-        Wed, 16 Dec 2026 03:02:24 -0800 (PST)
-Received: from localhost ([2401:4900:c42f:4226:7024:185d:b2ef:c148])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80e873sm2517458a12.2.2026.12.16.03.02.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 03:02:23 -0800 (PST)
-From: Aditya Merchant <adityamerchant08@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts/jobserver-exec: don't write bytecode into the source tree
-Date: Wed, 16 Dec 2026 16:32:16 +0530
-Message-ID: <20261216110216.30177-1-adityamerchant08@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=IuEyKpXJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797422659;
+	bh=JP+4eADD7xGVdNlEf4iBevuq5OxY1Fv0kt+9wYrIbrI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=IuEyKpXJkie6QFQSO6DwBSnhCE5tqOBLbYjMilsgy7wgfSAEwLQfAt+KeWEQStCFz
+	 Mc9EORM59pVNZ2iUWgHK3Ru83AOoN4Pga7njB9hql4oPMTXxY5igvJM2a7DRUDeQM8
+	 fwXCwkAsOyIXvc+D+JOBykOc3FhYNe97f0KyKaio=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Wed, 16 Dec 2026 13:04:13 +0100
+Subject: [PATCH] kbuild: inhibit all Python bytecode writing
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -100,52 +52,74 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-kbuild-python-bytecode-v1-1-60130d696e6b@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBG4as0s3YSwIaoVzEuBP7aUQMNUGPT9
+ O6iLr/FeysVZEGhU7dSxkuKpNigdx358RpvYAnNZJSx2mjLDzfLM/C01DFFdkuFTwFs/V71vTo
+ iHAZq8ZQxyPs3Pl/+LrO7w9fvjbbtAyK2JYV6AAAA
+X-Change-ID: 20261216-kbuild-python-bytecode-6c304409ed8f
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Manuel Ebner <manuelebnerli@mailbox.org>, 
+ Sami Tolvanen <samitolvanen@google.com>
+Cc: linux-kbuild@vger.kernel.org, 
+ Aditya Merchant <adityamerchant08@gmail.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797422659; l=1603;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=JP+4eADD7xGVdNlEf4iBevuq5OxY1Fv0kt+9wYrIbrI=;
+ b=XFcqi0cZe9JaFALquHNw+j458SdwjmMF3J2qMd0L/QfG1AVfEl2Fdb67+GJawHOl1iA5V1E4S
+ k0QqKLtjNp1Derl7fa2W0k/ZB59/Sn7OnjNcZ+Z1fxZboIZjRtFL5kb
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-jobserver-exec imports its JobserverExec class from tools/lib/python,
-so each run makes Python write tools/lib/python/__pycache__/ into the
-source tree, also for out-of-tree (O=) builds.
+By default Python will write bytecode of imported modules next to its
+source file. This is undesirable in kbuild in general and specifically
+it modifies the source directory in out of tree builds.
 
-Since commit 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if
-available"), that happens in every build that compresses the kernel
-image with gzip on a machine with pigz installed. The Clang LTO
-initcall rule and the devicetree binding style check run the script
-as well.
+Currently the problem is solved on an ad-hoc bases by prefixing a few
+commands with PYTHONDONTWRITEBYTECODE=1. This is a lot of work, ugly
+to look at and still many places are missed.
 
-Kbuild already runs kernel-doc with PYTHONDONTWRITEBYTECODE=1. Set
-sys.dont_write_bytecode in the script before the import instead, so
-that one line covers all of its callers.
+Solve the problem by passing '-B' to the Python interpreter centrally.
 
-Fixes: fce6df7e7384 ("scripts/jobserver-exec: move its class to the lib directory")
-Signed-off-by: Aditya Merchant <adityamerchant08@gmail.com>
+Use '-B' instead of exporting PYTHONDONTWRITEBYTECODE=1 from Makefile
+as it is shorter and also obvious where to place the change in Makefile.
+
+Fixes: 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if available")
+Fixes: a8cccdd95473 ("init: lto: ensure initcall ordering")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
-Found while running a clean-tree check in a kbuild benchmark on GitHub's
-runners, which have pigz installed. The benchmark is an experiment with
-precompiled headers (https://github.com/adios-404/linux-prelude); I plan
-to send it as an RFC after the merge window.
+I did not yet clean up the existing PYTHONDONTWRITEBYTECODE=1 in the
+tree, as I actually have a better solution for KERNELDOC in mind.
+Also this patch should go in as a fix.
 
-Tested on v7.4-rc7 with GCC 15.2: an x86_64 allnoconfig O= build with a
-pigz stand-in (a wrapper around gzip) in PATH leaves
-tools/lib/python/__pycache__/ in the source tree without this patch, and
-a clean tree with it. jobserver-exec still sets PARALLELISM under
-make -j4 and still passes on the child's exit status.
+The Fixes list could probably be extended arbitrarily...
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- scripts/jobserver-exec | 2 ++
- 1 file changed, 2 insertions(+)
+diff --git a/Makefile b/Makefile
+index f60562fdd64b..d53b2565d46b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -561,7 +561,7 @@ YACC		= bison
+ AWK		= awk
+ INSTALLKERNEL  := installkernel
+ PERL		= perl
+-PYTHON3		= python3
++PYTHON3		= python3 -B
+ CHECK		= sparse
+ BASH		= bash
+ KGZIP		= gzip
 
-diff --git a/scripts/jobserver-exec b/scripts/jobserver-exec
-index 89119acb1..96e02b258 100755
---- a/scripts/jobserver-exec
-+++ b/scripts/jobserver-exec
-@@ -18,6 +18,8 @@ LIB_DIR = "../tools/lib/python"
- SRC_DIR = os.path.dirname(os.path.realpath(__file__))
- 
- sys.path.insert(0, os.path.join(SRC_DIR, LIB_DIR))
-+# Keep the import below from writing __pycache__ into the source tree
-+sys.dont_write_bytecode = True
- 
- from jobserver import JobserverExec                  # pylint: disable=C0415
- 
--- 
-2.53.0
+---
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+change-id: 20261216-kbuild-python-bytecode-6c304409ed8f
+
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
 
