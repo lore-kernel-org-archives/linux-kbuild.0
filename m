@@ -1,102 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797549892;
-	b=OrzbJiKgw6XBIAeTFgBqe16uwIVA1LiWDN9wMq0t17TXJvvunfMrVZtAKbL0V2NbgD9p
-	 seK91tDAmRMvMVi1EY020Gdr3n3uORZSzrhgstygZn8QG9EpvcPnrg/CB/u/pCpL5crel
-	 3aOl0bx1fqk1Z4o1DEx1S2K4euKXUvn3Mt7PjMRtscP5F2Si1NmrPPauY8HevsmEEC2nz
-	 cbWQJgcG97bd4QgYHUBAfbZJNrPevB51rMgp1guphDgO/erZXGyAMbXLMCah2SUDX5i2r
-	 rk310r335xc0OXMcL3f68RDWs6WZeQyX7pZ+LjqQb1xInsap2G3+o2sR2bh/L3VdYPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549892;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5AWd83NXl1YKzf3e3RaoXdOdVHuFRrBN9M8oA+TDTyo=;
-	b=Ukxiuve64QQFBF+jZYXdaKwW5bDdK1eQgFipW6L43/FEVpImPFsKmxnNC5YzFyB9GeDq
-	 QANe9q+QKTVqdxUEtqDImy48QDBoqcRVfAF6p/mw2oSJ6tqQCFwYPADsYiRuq2utIljmY
-	 c+v5cDD1I5QRhMAcsPfxOGmRDan+hZizcMi8gNHxvhcLDJ+D+p+GSN7rRJlmt+69MdLMd
-	 YLCWbpTNPMSQeBaigDfw/axGggv0jWYoR/9qpsw70uVcNXnq1rmqhksmB5b8JkXGg/y4E
-	 RKhr71aT7HsbNQfr+72Cum/BVTKR9uNSeOp7zj4twVG3qIyQuVNKL0uDs0+qBXu8CDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gto4tkPk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797550565;
+	b=ld5KK4XKpbz15/6jtkAZA1EGOR4XNbIVEiSDK42lNMI3WPWD/ro55blho/V3UW8Nfo5f
+	 ueu6YTd9GyNkj/JkunUe+M3WvDwH3MDJgroSQE3MUSdxiPH/7Ed6jZF4TiE1yBv5qxBBH
+	 sa/0YFgdZV/rBCZz710EUlT//bLX2L2Qa+iZcVD87ZmlXqnR/G32OWwjRTy3EYvNFsNvl
+	 TQe3JxTbM0eDlwBcIdkWwu10ofCeeaQz3GFjyzNOE7MrYebZ+8FbyefeqkVyx6Il1uvWV
+	 +JI6ZyIBG2XkQL8/AFva1v9xikg6O4GDa8pkptCBBAdTkYzcYs2tmr7yvUGHEfUKoqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550565;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=4Q9pocTpdEE4XcCbN/BpLtjAKaZBlvUzhNjxvwlXSoM=;
+	b=rDPxotYaGID39Daj3gVb5P7igKeWon06UCx+GrVvkbbLuMvPuYv3Cqc1w+6R6vDlnq06
+	 fh6Kflce/77lVQQ+ZLZBZsuZtDkg3/S8SQ3zOoC5MeINuoPa728dku/qIoZafis3sRb6n
+	 anF8960GXWIHhnAlIvTGEuzOTsWypxT5L7AxctIfNH58YLpi/H5ipUjYU5Fqu/CqePdUq
+	 xywbnaPGz+IqrDwhjXIR1Bbwq5/K++/TNtR2DWpm+eXO+zG5dxCLZpbNthaHZQ5S0oOOH
+	 Q2ib2pbckjvSFMj6X+BoEq9T7RBhuiMlnmfiRP/d1SWwxGXnYy54P10T+6b79nIPrLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIGr6XDg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9AA606A31D
-	for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 23:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADFD606A31D;
+	Thu, 17 Dec 2026 23:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gto4tkPk
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so38936f8f.0
-        for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 15:24:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797549890; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rmcdjb+i2KBjHysCs0YjgSmPVzlspnrbT78IJuRiLrFgefq9VYOS3XMwnme5JtRT/0
-         Eqe4SYdg6nNPgWTh1yR8s7q6lxT+KeYuLubLEXn0ttXVIv6rqg2co65lhM9iDE616NQY
-         mTwzbsErd8dtYMmc43ZPSjmqdASSVx0dolT0zjVoa5BhKfo/tFBlT01OLI7EyMeTr61p
-         GXou6VyuwlhuC9d6Z+9KWeTCQLF+2KO+RZFRyG/Q+XpnFZ3pZ9QYgl8Ohnlcw16GtvG5
-         38cbSBaOjitEj5jAl8Kk3kj5dzTzCLvjzmNOxtFIxArYTkZbDo2kXabtyCsfV8tV+bmD
-         QGxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5AWd83NXl1YKzf3e3RaoXdOdVHuFRrBN9M8oA+TDTyo=;
-        fh=hOEWgZ7A1d6fVeN92JxaHS5I3YV4LNtmh59o/b8+rAI=;
-        b=oiQ7Zx9r7OIs0Q1BFIY7Q85p6rX3XxkGaTYavsBShbPbuUj7dGkZNWUvqbw9PuBbMR
-         q+7A0pD8K07VAsZ1I58rgqfa+wpF6CNRfAXQ5ngdhx4R/QC/G8+aBsmkM8vKZwz0QUpD
-         RKMnyWevKUWdZljpPnoebdVKC9Rg/LGos5c4NxBmsYIrWPW3/2KQ+T60l7xh6rpJB/TH
-         XTNcSpDGnIk7ANmmDdQjm4JO/+lDEG48hd8QxpVA2QeNyiO04/Or+TTNVIjav2vd4V79
-         gixs+YrrsmV5fUHX+cep3n5/Yp3dAR1wrazmV9FGTpCH63XhmKWjRr1WGJ1nFXyZzowi
-         V4Rg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797549890; x=1798154690; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5AWd83NXl1YKzf3e3RaoXdOdVHuFRrBN9M8oA+TDTyo=;
-        b=Gto4tkPkN9OU9HycZns0FAXMs0cuV9kV0BmMNmPTPaKWcju1ZnpNBnam0x+wPjXI+7
-         18g0Abvsg5uhTmJBduL7Z0V3P7FsndNG7fVdTzhQFllWATi5IvQDBfZ70HmrWkT8FIMn
-         z0TOtWw6jKdjf/AIXvYHEC+Dr6uXphzmVkxEUuJCBP7C7IukGd0AGaG34DpGBjHggfVw
-         /t2ZpcwMsyWQ5fQ3lvohU6aMFTTRhF86x0CVaIUjS+7fzMiMHXYwA5xJ9ULnSoQ/ihDN
-         PQ1e6CUHQdBqLAmnwKpH6xQV5Cgd0Jv6uhej7MM2Meh+gzxzkyK9sYb73uqDlm/EkmlV
-         MfWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797549890; x=1798154690;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5AWd83NXl1YKzf3e3RaoXdOdVHuFRrBN9M8oA+TDTyo=;
-        b=pB1fQQLfbYaF4VavbM1Z9V03Mbcx3g9roaNoGRWD+n1M3aYJLh3cl/lrQxtHsQnP2l
-         5e53M5lc63aOo1Hw7WTCejOIEeATL93wU7Qle6jTU/TldIbkLW++MgbU7+izAS5GDq4O
-         w4EvAiO/MtMcW1r8cxUQnHZodBdcKDwNlg/OFaK4c2AOxUukGS6jdy/AnrAtOwsh6jdb
-         scov3o6awMv56J3iUzlpR5XW7pofbAPULXguL2hv9GWxOwgWzR92hmyP+/U4jRiy8jgX
-         4GbRF/ONmdmNaptOLalFgE6YV6DWrBmxq9owhXiWbFNhh5pQoWKqdfsqnuKsGpqVHFXE
-         /BnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWbHo72bpA2CU5rxOfsZCDNSWk4x6GYreS9dJICk8KAfVH8t54V4y+eHHwVGC+L+fthRurwpE6r55lQgg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEApfI2GTru7gcxdB1wmLicg94ZMKoDi8WPjmL63GqTgZGXvloS
-	QC28zf+dcHmeGV2jNqedEwGbLK4hWvjCWTwM/0cily+tPips3b+iyrk9Ocw+i8bs7M6timlwidM
-	rSwAB8lfnt1lfIYqWB4zKjsluBkJR4+52HsZxEGvS
-X-Gm-Gg: AZFdTZcTvorqH9ePeobb/h3xLszHmzkT/ufUBdWJ3ZVS8sEkJs9T8PIPzSZ3RHkjynL
-	hWE7i1c0EAGqfqLqXT5DsQZrl0X7YQrsUvmn021ITNMCGqGiUVLEYNJ262ZqCJIRQpeA7WmsBCN
-	r0lQjKg/bLKLWeaEAHGusNBuyODWpqmTQ2nxJy/fmwFsEMEWsiXJLC9hDf4aQGaxYbVdRY82z8D
-	f2A8jut54D1qCbnmiGhJXfeTiO3OXxr0/FVf4jPvrBwwJG6o2NziCP8SFsM31BKN6+yMNMm4dzf
-	FZ3HzIO+AiY4EL3duzQpLmi0cdmdC/P//5q2x/ia5mf9FS6cw7JCBJCLbelgUdyr+KL4vy+bQaY
-	9kmU6U1qXIoEsPFQsmx43jwJ1aTxUYRkSrzEYDlXYFir6ya2qTWC29+DVMdNRS3GBIobctwdLf8
-	YYrcYy/VEWD9m2w43IjofVqpLaE/pyO+n8MGybMvrBEP41Sl4N9AZA8Y2HTQevdY2syy8csngt6
-	EWTVqAd5Io/gny4db1sOeNFHEjglDol7ymkTMIDKH8WWtDiDrt9hPwMFpc=
-X-Received: by 2002:adf:ef8f:0:b0:4e1:419c:c1c0 with SMTP id
- ffacd0b85a97d-4ec1e2380fcmr4872899f8f.22.1797549889530; Thu, 17 Dec 2026
- 15:24:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIGr6XDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772DA1F000D9;
+	Thu, 17 Dec 2026 23:36:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797550565;
+	bh=4Q9pocTpdEE4XcCbN/BpLtjAKaZBlvUzhNjxvwlXSoM=;
+	h=From:Date:Subject:To:Cc;
+	b=GIGr6XDgsHIFn/VxE6AXPQ0IDJrKnSaQ9dgSR14OxWukt725wAwqC1nPeVDamTGWL
+	 HEFb/0HV58aZwe2nH6ReoLz+/eIx8qm6kd56ggCf8+1bVgxL5jzWv0AyMAaQQdZJP6
+	 jYfOie5fFhysHol3UKsSxDqAPZ6HPGz5YaAaQvNLYOEXi5hoF//kQLLjJmzwT1NJF+
+	 PdUBuUf4bNkNUjVvWvxNOB30HE4j3Qxl9ECuqHB+efhNbDqksgS/CCxt/+Or6wcG3a
+	 gwrZCZS/d1UnKxh4hNeUpkPynrIEPdQ4Db9hVwqKT5aspGi1gHqJJ/ncO6rqDBYuGb
+	 zFe+xUP7OlPWg==
+From: Nathan Chancellor <nathan@kernel.org>
+Date: Thu, 17 Dec 2026 16:35:46 -0700
+Subject: [PATCH] kbuild: Move clang's -Wunsequenced-volatile to W=2
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -106,35 +52,115 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201230228.579036-1-yabinc@google.com> <CAF1bQ=S6BH9ZaK+v22Hw-Kq553PrCt8QTqS3X9mbty8TFcmn=g@mail.gmail.com>
-In-Reply-To: <CAF1bQ=S6BH9ZaK+v22Hw-Kq553PrCt8QTqS3X9mbty8TFcmn=g@mail.gmail.com>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Thu, 17 Dec 2026 15:24:37 -0800
-X-Gm-Features: Aa3M54oLMbiVxW0kuqx9FOXQylGczUeXLdHK30ElWB_7M_Ilv1rUoR61PHdg4Kg
-Message-ID: <CAKwvOdncdyVCtObxgSLr9wgr4pec6Zv1TskTmC5ecUicc_QvpA@mail.gmail.com>
-Subject: Re: [PATCH] kbuild: modinst: Strip .llvm_bb_addr_map on INSTALL_MOD_STRIP=1
-To: Rong Xu <xur@google.com>
-Cc: Yabin Cui <yabinc@google.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Han Shen <shenhan@google.com>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQrCMBAG0KuUWRswgdbiVcRFfr7oaEg10xSh9
+ O6munybt5KgMITO3UoFCwtPuUEfOvJ3m29QHJrJHM2gjT6pp6ucgqpZ8K7IHkEtU7IzJygHjL6
+ PdjQuUhteBZE/v/1y/Vuqe8DPe0nb9gXrQ9e+fwAAAA==
+X-Change-ID: 20261217-kbuild-unsequenced-volatile-bee8c5fa82bf
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ linux-kbuild@vger.kernel.org, llvm@lists.linux.dev, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3923; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=U6xDvf4PEDeQyzWHqwqWajFimK6ziWRVv5958vcrPtU=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqhdfDg/tMsj80z7ycU/KXTe+jfpuqJCdn/+NtHJlKF
+ 65HP1jXUcrCIMbFICumyFL9WPW4oeGcs4w3Tk2CmcPKBDKEgYtTACbyZg7D/2LdtCs2umsN116c
+ UF//YGaMrdBl7bvZpQ+KyqeLcpZfK2D4H7p2/6/MkIW90h/iIk/kKLb/PN2ksUBakkdJpV9QI4K
+ bBQA=
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-On Thu, Dec 17, 2026 at 3:08=E2=80=AFPM Rong Xu <xur@google.com> wrote:
->
-> On Tue, Dec 1, 2026 at 3:02=E2=80=AFPM Yabin Cui <yabinc@google.com> wrot=
-e:
-> >
-> >
-> > Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel bu=
-ild")
->
-> Do we need this? This is a size optimization rather a bug fix.
+Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
+-Wunsequenced, to warn when accessing a volatile object multiple times
+unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
 
-If you want it picked up by the stable maintainers (we do) via their
-automation, then this is the correct way to do it. It's nothing
-personal, and not a critique or issue in the cited commit.
+The side effects in an initializer list are indeterminately sequenced
+relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
+bogus warning in kernel/sched/topology.c.
 
---=20
-Thanks,
-~Nick Desaulniers
+  In file included from kernel/sched/build_utility.c:86:
+  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+   1998 |                 .last_balance           = jiffies,
+        |                                           ~~~~~~~
+   1999 |                 .balance_interval       = sd_weight,
+   2000 |
+   2001 |                 /* 50% success rate */
+   2002 |                 .newidle_call           = 512,
+   2003 |                 .newidle_success        = 256,
+   2004 |                 .newidle_ratio          = 512,
+   2005 |                 .newidle_stamp          = now,
+   2006 |
+   2007 |                 .max_newidle_lb_cost    = 0,
+   2008 |                 .last_decay_max_lb_cost = jiffies,
+        |                                           ^
+
+There is a proposed fix on the LLVM side [3] but there is no guarantee
+it is accepted or applied in a timely manner. This warning appears in
+every clang build because build_utility.c always includes topology.c and
+is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
+(such as with x86_64_defconfig).
+
+Most of the other instances of -Wunsequenced-volatile found in tree
+involve jiffies, which is marked volatile merely to avoid coalescing
+loads, not because it has other side effects. Those instances were
+generally in old code, so while they may be pointing out undefined
+behavior on paper, they do not appear to be problems in practice.
+
+Move -Wunsequenced-volatile to W=2. While it does not happen all that
+often, many developers and maintainers uses W=1, so they'd continue to
+see this bogus warning. If this warning is fixed not to warn like above,
+this could be re-enabled to see how frequently these warnings happen in
+new development.
+
+Cc: stable@vger.kernel.org
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
+Link: https://github.com/llvm/llvm-project/pull/248346 [3]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+---
+I plan to pick this up via kbuild-fixes.
+---
+ scripts/Kconfig.toolchain | 3 +++
+ scripts/Makefile.warn     | 1 +
+ 2 files changed, 4 insertions(+)
+
+diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
+index 1d68075f0469..dfd76b05b6bb 100644
+--- a/scripts/Kconfig.toolchain
++++ b/scripts/Kconfig.toolchain
+@@ -236,6 +236,9 @@ config CC_OPT_WNO_STRINGOP_TRUNCATION
+ config CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND
+ 	def_string "$(cc-option-str,-Wno-constant-logical-operand)"
+ 
++config CC_OPT_WNO_UNSEQUENCED_VOLATILE
++	def_string "$(cc-option-str,-Wno-unsequenced-volatile)"
++
+ config CC_HAS_COUNTED_BY
+ 	bool
+ 	# clang needs to be at least 20.1.0 to avoid potential crashes
+diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
+index 03b677bdbb0a..9eb18983c7fb 100644
+--- a/scripts/Makefile.warn
++++ b/scripts/Makefile.warn
+@@ -163,6 +163,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
+ 
+ ifdef CONFIG_CC_IS_CLANG
+ KBUILD_CFLAGS += -Wno-enum-enum-conversion
++KBUILD_CFLAGS += $(CONFIG_CC_OPT_WNO_UNSEQUENCED_VOLATILE)
+ endif
+ 
+ ifdef CONFIG_CC_IS_GCC
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261217-kbuild-unsequenced-volatile-bee8c5fa82bf
+
+Best regards,
+--  
+Cheers,
+Nathan
+
