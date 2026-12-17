@@ -1,58 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509076;
-	b=AORkBZYQDkx2s2flKweGkuzJcvD7Y0xH90Nw9yfONn+niQRmD29IVgSkiokTVB0WWcgz
-	 CtdSn715+Kkeq79cgRiSK56o0wMXhcvKS9PwI66rsKmrFCi0smbvW7EjvWNRIbN+UuPrV
-	 fz+DSTt6vhiB6HG1+DbS0kdRy7xxmR/uYVfM1/HKF7DgpcP710cglaDOJQRgFsJ9PX44p
-	 ujPG8Lh4U1GYfJiuCy431sih0ERkIYjKKavp2ssUK5BjbrzIJ6EIoK3TBR9CXI8n3Wk8N
-	 TqTXZtO4Z2i80GmYHlukkoLOoZRXtU4u6M85JIQ7xeBeMUhfgmE76KRFRZTlJeel+NA==
+	t=1797509762;
+	b=FeiwsYlN0WT0gCsSIYRkTOhKlEULLeJ/erRZ7bp9/MmyXyp51VIwKIWH0Vm1s3BcxuzN
+	 EaANdMxPywn0dyUzuO9bbB3vvWk2td5xJ5cXxlMKZsetSVpWjTtw8nex2+SXxh2xc36yR
+	 eOQH4RLzQWhKIslP9b1g2L3M1jC1BZAw5VpOYkj8ZskLpe7+c7JuP/6zHDw21bkCMArCQ
+	 9DFKwqlLg0RUD4FT9FWUOPZA5YVoh2/w+dU18AcroKGMBuhLHz9Ay16eK8afswGPpCDkY
+	 WKdo87J0yS2o4IkTsBZDX8xhgx7+xAiVxOO6rq0qnhTtoiTrRAESyUyjaOYbkbvjlwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509076;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2s/OwWhmKr8LZ0/OGgG/9oy3KImZDA9rwpIct9R2lyE=;
-	b=QvdelX80rvIvhtS8g5mZH20MejQTq/rJLCgG2i9uQ5RSqBPvxOE3y4Kms5UYqboy5lIP
-	 F4cWYPzjklLHkkIY7Jtvkt5TcZU3YmOExoJ6j5lAnYTY2vUijcBT+Kgc/lYBkFtZCSQIZ
-	 QaGMOOHTw7orrYHq/GyFFdT40tmWu1OzpNIlJF8zngYs0GNCI4aeiJUyq9XLoL0qybIjk
-	 MnzuVFfblXuilaE6jjgH9GZDz/tqmoceO4N0ciL0Fh8eJWBPCoyvgB6Uj7LuX0PQEp1dC
-	 rSszpoZZQcDmPlsUH4grfoT/FOgWxPVPJ1VzODHJhkrX4HzsteLleUeTXAk9Dyodm8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509762;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EttMi2Fth7JC5im3zeM4aIIPCIP0NrGTfJs9O6bYHww=;
+	b=5tzidAVFXpaWIt9165DM1gHeG9bpcl3+O036QD64YCvKInQY1ctfFqYXP5W22Wtdek5X
+	 U79dRhR7nluJZYMoSt6xXbzBTsp0keKPzXByZhgENJXMT/pLl+CTeeqdZKPQUTBtAJf2N
+	 wb5rCP75ddRBJlFXzB1Px7DVzZ9wzKeLFPshU96AZZDDSK+wFA4N+6eiDoj1q1h2zvgYk
+	 ZjhQZxrstTBrCk6mlGtj7Cu850SXcAUqlGDnyNvpPRVTwwcPnYqfpfIjIM1IkiFVx06Yu
+	 QXC6EbyfUMeOHNWdhhLHxyad0+Aaaq+0abqj+17zRvO3SDvZl9b/mSNUV4pqrLo4esg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqKDgCqz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJogud4q;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55261606A32C
-	for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 12:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26610606A31D
+	for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 12:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26610606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqKDgCqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990BF1F01564;
-	Thu, 17 Dec 2026 12:04:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509075;
-	bh=2s/OwWhmKr8LZ0/OGgG/9oy3KImZDA9rwpIct9R2lyE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cqKDgCqz6OTIcZKQ6wFPI1g6g3hCwOQcJw2pNq0hOY9vrJEQWmxKSHSE3/GWLfuoR
-	 g2w1suzWEeHnUhzI9IM5V+Kg7icMzYBZpZOwvX3/BmPu51iMMwSY4vLcyABmwLwucD
-	 Zjwkk6W9fgaNm9CVJV3T8bKkdVGe/RtMOSBd5UpvwL8RqyLP3G1hMTAwDjH0jfgvSU
-	 JmHSAjE0P7ZDTFkaAS0LCMcFZkEs/sXz9Lb8quaaeYYiCnE9IWLphgXcY92ReN0Yaw
-	 O6sqbez9q1vuVYK+mBXs3XcymiQupvMePoa/9zcg30t1/NQgIY1k9IrO51WKP2o/S/
-	 6qEOs3dHHgs0A==
-Message-ID: <sashiko-outbox-275186@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] kbuild: inhibit all Python bytecode writing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <linux@weissschuh.net>, "Nathan
- Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
- =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Manuel Ebner" <manuelebnerli@mailbox.org>, "Sami
- Tolvanen" <samitolvanen@google.com>
-Cc: linux-kbuild@vger.kernel.org, "Aditya Merchant" <adityamerchant08@gmail.com>
-In-Reply-To: <20261216-kbuild-python-bytecode-v1-1-60130d696e6b@weissschuh.net>
-References: <20261216-kbuild-python-bytecode-v1-1-60130d696e6b@weissschuh.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJogud4q
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so4779805e9.2
+        for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 04:16:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797509760; x=1798114560; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EttMi2Fth7JC5im3zeM4aIIPCIP0NrGTfJs9O6bYHww=;
+        b=DJogud4qdRPQAtjDmXEJS2WLEpV+0Sy1FEI2a5UT7HnQSSvtaxB59SDq1WOgzwy/rw
+         hPoEvHCDmLmLom26Fs16BeZ4SBlwfeuN7b5SW23pknQwXuh1wOhciVmaTqwysvnKsBr5
+         5ylNHlE7GnetwVxHNgKa9/mHN6LtEczfwUt0zUZ+M7f17Nc938gJentYDnZxlwGtFrms
+         taPBpxVkKy/jTz3tEKaZr4RiO5Bm3b/9oXDWLz+0omg9zKE2cXqMaA/DTmkeloqnXUWE
+         4/wCeuAgcceCJobZdGph/xLYTmxVTrTMw4j/HfqtDdE+DRnhFUBagY/vSPyf3nnhccDS
+         1viQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509760; x=1798114560;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EttMi2Fth7JC5im3zeM4aIIPCIP0NrGTfJs9O6bYHww=;
+        b=THu0U60suwxkLjFy5q2OV7obU2/knrMoPirbp7QeZd12ztRxoUC8bFpXfnSjiRMg+F
+         ZgS5uqk9NkI97Vk5w1nR7UjOMGM4+yjbaIAz5rzsdgm28zha2z0mf/Usfii7CK7uUXKo
+         fg2F6UOvkPovm2wdTK8Ky0NRBXuto09/FYZYzu3uu3u672I0hdGWaLgb3SUzMILtF8H/
+         xuhGAgXc22gjEK999JtwiNs1EJnZGPfEnMcUlqmi4LepROUfs1ZwmEC6BqDpw3q77M0t
+         HKK+U5GBqy671fLFJ/x15gt9LjdAeh9/KyML/w/ofkWxnwcKoTnqfNo+coL2z5bGJmm3
+         N40Q==
+X-Forwarded-Encrypted: i=1; AL+hErESPMghtqAY8kqGUOVdm95skSbUNeKFJ/vbsyMAcYKUw13dtWRRnaIb5tGAtoxoqi8390C/pZNaNS2GWJA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHD+CbgfZcEe/jcJTDA6oDZb85CWuplGCWpXrn5tXCELlsOHfUx
+	oC0iILSbhuzw6gaNcGIDIIfVR5bfm4qzSOzldKqFl3KHBZkCj4b8ttbf
+X-Gm-Gg: AZFdTZeyh0EbkqgH6dSNhy1ZGJ9DJP44k0KCVNlFQF8lgH6F7Yb2E8psGM38k89vQvQ
+	scNcESxNcTKu+1JD+AJ4DNEtn5GluxL1v/J7p30jDcmIqadiavy1AoYR7utMk/9+v2f5EijMZs4
+	03EvhGh3vkBEUF/jxAajaVy3JBSLRVRpdhtBzLRLNQ4N8ndSd6EGS8xRVPIGKEnMVXGTAdLbK17
+	z9lCVds1NrhOdPLOq2DrQJbgM+z2ZIBuV8eFTRzFaeNirSY80x3wVI8aTYev1n1fzRtFWMzdfrv
+	EzQHSudVyiGIrLDcQf/YbMz2c13dmIImNi7kkN4UJmhwpnNKqWFg8c3Ua/cIaMrd5gH3j1pAgbc
+	w+wiuUSpwOQRWdjr10kpzkjLbAQMJqx4FVtIW03SuX5pgaV3O3CUfjRIy7T7bIBnvpXdJ9XCe4n
+	WcR70Jqm1Aw2gSo//T/Awhohote4DxW3ySorj5pcxJvTVBnvgD8ppFPJLvIex3QyrUxKJFIxZ1F
+	dz1X/QYJXXeH9IkCLN7NX5NTqrZqDoVddAViLTkhP8dyYcJSzgt9lbnV62m4ZEu1lZqqFVnhzq2
+	A3RlgpOFakDi/bW2FSiAhD2jpE8EQ8WhUWDPOjOmHtcJ/RSWZTdV8g==
+X-Received: by 2002:a05:600c:3e8c:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bd9df4b883mr29322595e9.1.1797509760348;
+        Thu, 17 Dec 2026 04:16:00 -0800 (PST)
+Received: from talel-fedora ([197.14.137.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93498e43sm101634545e9.4.2026.12.17.04.15.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:15:59 -0800 (PST)
+From: Talel Zighni <talelzigni24@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: julianbraha@gmail.com,
+	linux-kbuild@vger.kernel.org,
+	Talel Zighni <talelzigni24@gmail.com>
+Subject: [PATCH v2] kconfig: menuconfig: add search history
+Date: Thu, 17 Dec 2026 13:15:27 +0100
+Message-ID: <20261217121527.17096-1-talelzigni24@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -62,100 +96,220 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:04:35 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] kbuild: adding -B to PYTHON3 breaks Sphinx doc builds in
-  sphinx-build-wrapper
-- [Low] kbuild: PYTHON3 -B leaves shebang scripts, children, and
-  overrides uncovered
-- [Low] kbuild: Fixes tag a8cccdd95473 misattributes jobserver-exec
-  bytecode writing
---
+Add the ability to navigate query (/) history in menuconfig.
+Keep a small static history of 32 entries, allowing the use of Up
+and Down arrow keys in the search prompt to cycle through previous
+searches while preserving any partially typed input. TAB continues
+to navigate to the Ok and Help buttons.
+Empty and duplicate searched are not added
 
-commit f9fb6a4aa26ff83c36178679d524e445c9b2f4e0
-Author: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+Signed-off-by: Talel Zighni <talelzigni24@gmail.com>
+---
+ scripts/kconfig/lxdialog/dialog.h   |  9 ++++
+ scripts/kconfig/lxdialog/inputbox.c | 82 +++++++++++++++++++++++++++--
+ scripts/kconfig/mconf.c             | 26 +++++++--
+ 3 files changed, 111 insertions(+), 6 deletions(-)
 
-> kbuild: inhibit all Python bytecode writing
->
-> By default Python will write bytecode of imported modules next to its
-> source file. This is undesirable in kbuild in general and specifically
-> it modifies the source directory in out of tree builds.
->
-> Currently the problem is solved on an ad-hoc bases by prefixing a few
-> commands with PYTHONDONTWRITEBYTECODE=3D1. This is a lot of work, ugly
-> to look at and still many places are missed.
->
-> Solve the problem by passing '-B' to the Python interpreter centrally.
->
-> Use '-B' instead of exporting PYTHONDONTWRITEBYTECODE=3D1 from Makefile
-> as it is shorter and also obvious where to place the change in Makefile.
->
-> Fixes: 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if available")
-> Fixes: a8cccdd95473 ("init: lto: ensure initcall ordering")
-> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+diff --git a/scripts/kconfig/lxdialog/dialog.h b/scripts/kconfig/lxdialog/dialog.h
+index f6c2ebe6d..f71a012ff 100644
+--- a/scripts/kconfig/lxdialog/dialog.h
++++ b/scripts/kconfig/lxdialog/dialog.h
+@@ -24,6 +24,7 @@
+ #define TAB 9
+ #define MAX_LEN 2048
+ #define BUF_SIZE (10*1024)
++#define INPUT_HISTORY_MAX 32
+ #define MIN(x,y) (x < y ? x : y)
+ #define MAX(x,y) (x > y ? x : y)
+ 
+@@ -143,6 +144,11 @@ struct dialog_list {
+ 	struct dialog_list *next;
+ };
+ 
++struct input_history {
++	char *entries[INPUT_HISTORY_MAX];
++	int len; /* the number of used entries */
++};
++
+ extern struct dialog_list *item_cur;
+ extern struct dialog_list item_nil;
+ extern struct dialog_list *item_head;
+@@ -201,3 +207,6 @@ int dialog_checklist(const char *title, const char *prompt, int height,
+ 		     int width, int list_height);
+ int dialog_inputbox(const char *title, const char *prompt, int height,
+ 		    int width, const char *init);
++int dialog_inputbox_hist(const char *title, const char *prompt, int height,
++			 int width, const char *init,
++			 const struct input_history *history);
+diff --git a/scripts/kconfig/lxdialog/inputbox.c b/scripts/kconfig/lxdialog/inputbox.c
+index 5e4a13172..e05b16bef 100644
+--- a/scripts/kconfig/lxdialog/inputbox.c
++++ b/scripts/kconfig/lxdialog/inputbox.c
+@@ -25,15 +25,54 @@ static void print_buttons(WINDOW * dialog, int height, int width, int selected)
+ 	wrefresh(dialog);
+ }
+ 
++static void inputbox_set_text(WINDOW *dialog, int box_y, int box_x,
++			      int box_width, char *instr, const char *text,
++			      int *len, int *pos, int *show_x, int *input_x)
++{
++	int i;
++
++	snprintf(instr, MAX_LEN + 1, "%s", text ? text : "");
++	*len = strlen(instr);
++	*pos = *len;
++
++	if (*len >= box_width) {
++		*show_x = *len - box_width + 1;
++		*input_x = box_width - 1;
++	} else {
++		*show_x = 0;
++		*input_x = *len;
++	}
++
++	wattrset(dialog, dlg.inputbox.atr);
++	wmove(dialog, box_y, box_x);
++	for (i = 0; i < box_width; i++) {
++		if (i < *len - *show_x)
++			waddch(dialog, instr[*show_x + i]);
++		else
++			waddch(dialog, ' ');
++	}
++	wmove(dialog, box_y, box_x + *input_x);
++	wrefresh(dialog);
++}
++
++int dialog_inputbox(const char *title, const char *prompt, int height, int width,
++		    const char *init)
++{
++	return dialog_inputbox_hist(title, prompt, height, width, init, NULL);
++}
++
+ /*
+  * Display a dialog box for inputing a string
+  */
+-int dialog_inputbox(const char *title, const char *prompt, int height, int width,
+-		    const char *init)
++int dialog_inputbox_hist(const char *title, const char *prompt, int height,
++			 int width, const char *init,
++			 const struct input_history *history)
+ {
+ 	int i, x, y, box_y, box_x, box_width;
+ 	int input_x = 0, key = 0, button = -1;
+ 	int show_x, len, pos;
++	int hist_idx = history ? history->len : 0;
++	char saved_input[MAX_LEN + 1] = "";
+ 	char *instr = dialog_input_result;
+ 	WINDOW *dialog;
+ 
+@@ -110,9 +149,46 @@ int dialog_inputbox(const char *title, const char *prompt, int height, int width
+ 
+ 		if (button == -1) {	/* Input box selected */
+ 			switch (key) {
+-			case TAB:
+ 			case KEY_UP:
++				if (!history)
++					break;
++				if (!history->len)
++					continue;
++				if (hist_idx == history->len)
++					snprintf(saved_input,
++						 sizeof(saved_input), "%s",
++						 instr);
++				if (hist_idx > 0) {
++					hist_idx--;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  history->entries[hist_idx],
++							  &len, &pos, &show_x,
++							  &input_x);
++				}
++				continue;
+ 			case KEY_DOWN:
++				if (!history)
++					break;
++				if (!history->len)
++					continue;
++				if (hist_idx < history->len - 1) {
++					hist_idx++;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  history->entries[hist_idx],
++							  &len, &pos, &show_x,
++							  &input_x);
++				} else if (hist_idx == history->len - 1) {
++					hist_idx = history->len;
++					inputbox_set_text(dialog, box_y, box_x,
++							  box_width, instr,
++							  saved_input,
++							  &len, &pos, &show_x,
++							  &input_x);
++				}
++				continue;
++			case TAB:
+ 				break;
+ 			case KEY_BACKSPACE:
+ 			case 8:   /* ^H */
+diff --git a/scripts/kconfig/mconf.c b/scripts/kconfig/mconf.c
+index b8b7bba84..b2b9721e8 100644
+--- a/scripts/kconfig/mconf.c
++++ b/scripts/kconfig/mconf.c
+@@ -310,6 +310,7 @@ struct subtitle_part {
+ 	const char *text;
+ };
+ static LIST_HEAD(trail);
++static struct input_history hist;
+ 
+ static struct subtitle_list *subtitles;
+ static void set_subtitle(void)
+@@ -381,6 +382,23 @@ static void show_help(struct menu *menu)
+ 	str_free(&help);
+ }
+ 
++static void search_history_add(struct input_history *h, const char *str)
++{
++	if (!str || !*str)
++		return;
++	if (h->len > 0 && strcmp(str, h->entries[(h->len)-1]) == 0)
++		return;
++
++	if (h->len == INPUT_HISTORY_MAX) {
++		free(h->entries[0]);
++		memmove(&h->entries[0], &h->entries[1],
++			(INPUT_HISTORY_MAX - 1) * sizeof(h->entries[0]));
++		h->len--;
++	}
++
++	h->entries[h->len++] = xstrdup(str);
++}
++
+ static void search_conf(void)
+ {
+ 	struct symbol **sym_arr;
+@@ -398,9 +416,9 @@ static void search_conf(void)
+ 
+ again:
+ 	dialog_clear();
+-	dres = dialog_inputbox("Search Configuration Parameter",
+-			      str_get(&title),
+-			      10, 75, "");
++	dres = dialog_inputbox_hist("Search Configuration Parameter",
++				    str_get(&title),
++				    10, 75, "", &hist);
+ 	switch (dres) {
+ 	case 0:
+ 		break;
+@@ -412,6 +430,8 @@ static void search_conf(void)
+ 		return;
+ 	}
+ 
++	search_history_add(&hist, dialog_input_result);
++
+ 	/* strip the prefix if necessary */
+ 	dialog_input = dialog_input_result;
+ 	if (strncasecmp(dialog_input_result, CONFIG_, strlen(CONFIG_)) == 0)
+-- 
+2.56.1
 
-[Severity: Low]
-Should the second Fixes: tag point to fce6df7e7384 ("scripts/jobserver-exec:
-move its class to the lib directory") instead of a8cccdd95473 ("init: lto:
-ensure initcall ordering")?
-
-At that earlier commit, scripts/jobserver-exec only imported standard libra=
-ry
-modules and wrote no bytecode into the source tree.  In-tree bytecode writi=
-ng
-from scripts/jobserver-exec began when JobserverExec was moved into a local
-library module.
-
-> diff --git a/Makefile b/Makefile
-> index f60562fdd64b3..d53b2565d46b6 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -561,7 +561,7 @@ YACC		=3D bison
->  AWK		=3D awk
->  INSTALLKERNEL  :=3D installkernel
->  PERL		=3D perl
-> -PYTHON3		=3D python3
-> +PYTHON3		=3D python3 -B
->  CHECK		=3D sparse
->  BASH		=3D bash
->  KGZIP		=3D gzip
-
-[Severity: Medium]
-Does embedding -B in PYTHON3 break Sphinx documentation builds in
-tools/docs/sphinx-build-wrapper?
-
-Makefile exports PYTHON3, and SphinxBuilder.__init__() only treats PYTHON3 =
-as
-the default when it equals "python3".  With PYTHON3 set to "python3 -B",
-SphinxBuilder.run_sphinx() passes ["python3 -B", sphinx_build, ...] to
-subprocess.call() without shell word-splitting, causing every Sphinx doc
-target to fail with FileNotFoundError.
-
-Even if sphinx-build-wrapper split the value, prepending python3 to
-sphinx-build would break distributions where sphinx-build is a binary wrapp=
-er
-such as /usr/bin/alts.  Exporting PYTHONDONTWRITEBYTECODE=3D1 in Makefile
-instead would avoid this.
-
-[Severity: Low]
-Does passing -B via PYTHON3 still leave bytecode written into the source tr=
-ee
-in several kbuild paths?
-
-Direct shebang invocations bypass $(PYTHON3) altogether; for example,
-Documentation/Makefile invokes $(srctree)/tools/docs/get_abi.py directly wh=
-en
-CONFIG_WARN_ABI_ERRORS is enabled, which imports local modules from
-tools/lib/python/abi.
-
-Python's -B flag is also not inherited by child Python processes spawned via
-subprocess, and a command-line override such as make PYTHON3=3Dpython3.12 d=
-rops
-the flag.  Exporting PYTHONDONTWRITEBYTECODE=3D1 from the top-level Makefile
-would cover all three.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-kbuild-pyt=
-hon-bytecode-v1-1-60130d696e6b@weissschuh.net?part=3D1
