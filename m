@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539622;
-	b=X1LGrT9pAfe1pS7Yg09fARMAd+Pa554W5jf8pX458iAYVfdD00/inPlKynPqo+4bZq0I
-	 FEZuwo9AQHPBNkGPShWK/7aNJ8JuLApsu1TBQuGAs+uFlGodK0xSHg/5Z6UVdxqE6/aff
-	 GXfpG58hu5cxFOKQfO+lwDb8m7vey1M4MwVKH6HFUkdTKy/rYCoCbKujvmvDYVB8M69RW
-	 T3CGuMu0q7C4nueagaKy4yOGocUprZ4Lcbfw/uib1GgrOJvTzpKhBaZ6ipTmhRhGOa0eR
-	 aoBNzhv0C2+b4t+227qyqpNVWgjq5hzPBVPEm7fh3M60Klg1zyTXGdKwBUPYKXqVzmA==
+	t=1797540505;
+	b=JkoGUIWpjWeMMVbcWh/P+hkCeokSMnGdXniXTqNnuC9/I8CuOK7pA6AlH+m5JCVIwr2m
+	 1G4Bt6bIanCW1ZkDU4DmM5V34BQAr190TpqjbFNNu0z+T0+5yuGpi8IbKvhSDxc7m2PVH
+	 bOnjCXHckJ7+TxEu8rJedSjfJxSxmYo2PeMAIfNi4ksIgXih6FkpScPOW0UguSdfKEhRy
+	 VoegaqW9mil+C/ENGJazFsjUaa0/Pm4gTA9FVYcvr3VasabUjZi0qypLtORgtigx3B6yv
+	 wJipwDkIVA8pMBTSzKC/6j0XBgYeQd71WHvDkT+xI9RbRVzjF+8+tAglCH9L1ZDfkzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539622;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MNO5yTEYJhmKSoEUrmicXBxCvgxgwsN74K8lFbRIvqw=;
-	b=Es2eu62I3orS53h/56tK1jLAe0JSi2d45d5fsYJ/xO1lP/xyV07X2xbYgpfCtPx2Wrjk
-	 haThqPPVTTWG1RHkm3GzovBCPZ2h1WQyA6BMc0hLAS71vvcUNQMGI7Vl/0SlaOkn4iIue
-	 m8GOhSfTIdWOjUiI7ZA8sTf28cuCXB9kVAIBbYH6zPm3RAvg3tdXOORiQrBrZQDYc4h9Y
-	 yZ2DSDSUTwxPK11nUz94L9wmw2kVP0psbq5iO6xAft+86YuWPHpJ6VjdFVNGi0huibtip
-	 hTT3KauBuvBeup5gg+EL2gtrSxNeJjmH++gxE8XwCjeOTUfKHgnSUnaSEw3KnsJr71A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nVU8l0AlwnlUy0g6N9Nhg1u1ZxO6BfzXBGQtAfFNQPc=;
+	b=LSeaiKXwkQfdA7ksVfCt4YCDnn7vp083NAIEladEeubkJrpX+fvHWbVerk0F4JI9f6P1
+	 yxjpq/0KOcVDz3H9XeY8F5RO3tix0EoOnL0UTGtVp8qS0i/X07+TRz7R4IpNPjNMebgga
+	 ZAh1Q+yF8C+aknn7TQEzv+QJT+6ptNSROQW94w2JMzG9C0+unBxrTqOxOBApSazV2/+Bq
+	 mdifHom3Y9WZQVYMity8zM7G+7TL8r4vwHR+1yN5yyYQoq3kQVWkwqN7w3c1fNcfl8v10
+	 WT417bTqr2ywRzoxaEBlzEYph9JD227PWzcAPgSfzvHOSonKIlDSmySqZSVDIMYqSpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/ZymzML";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YJeWYtQT;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE23606A31D;
-	Thu, 17 Dec 2026 20:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6624D606A338
+	for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 20:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6624D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/ZymzML
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755901F000DA;
-	Thu, 17 Dec 2026 20:33:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539621;
-	bh=MNO5yTEYJhmKSoEUrmicXBxCvgxgwsN74K8lFbRIvqw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C/ZymzML5DIzdTyn3rQNx1l9TrTaDQhS50On1VqwDJwCn8NRN0r6+qIPRb46x6wDo
-	 +stc0v5v/bm57m0TxFWVZKnHgLMqh9SAUAunp0j8OFPhWpL/POdjOEodN6WwH9hHZU
-	 o7OK5RTyJ/LTH7Huc2Ev7wtVqFkaC2tcNvuI/NespXnKT2LI/iYAXJ9anqCC3uaDjj
-	 l97+C32Nkx/rHU76uZIgNeNjaOGUkI6dzKR76ynZQEQkZwxu1kRJFr+y5it6r7rZpH
-	 QyH8zaJmRIZIv2671vgUkPWxIs8jhtfInWyyv1FhtXwxugDUWaNaKWdS57JFUz7j/f
-	 h5/iipFdzAXow==
-Date: Thu, 17 Dec 2026 13:33:36 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Nicolas Schier <nsc@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
-Message-ID: <20261217203336.GA4178260@ax162>
-References: <20261217071545.2135165-1-kees@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YJeWYtQT
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-58047a75c63so353111b6e.0
+        for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 12:48:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797540504; x=1798145304; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nVU8l0AlwnlUy0g6N9Nhg1u1ZxO6BfzXBGQtAfFNQPc=;
+        b=YJeWYtQToNpYEgB7Oeo5i2dV28RgkiHDQBhecEDaMDDYOd9YgZn4k5OygdHwmeF9y+
+         xCcYT99BnI1DRNJNyy3wH/jBS5uhA1gIGsH/4qMLrP9+CyLJ1BzeGNT7ojVgfDaPN+qq
+         LAybFTpDKCY6OFy6AI3m9FxHtPRC1N1Ltl0vV/8fF90/xpqoqkyzfpKuChIKXCOl/Z7h
+         qpHZSDxraBbRC60p+cvUagmotqIEogxLIlrzqclIW0Q3q0zKyFtyZXux7JI4V1aUZX9Y
+         Ire5v9LmkVDV4TxaVNRHoA5StOX/kSH1QIkF0fqoqb3lDUqy2EM2iWGJRT2ZloNSTPkC
+         rvBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540504; x=1798145304;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nVU8l0AlwnlUy0g6N9Nhg1u1ZxO6BfzXBGQtAfFNQPc=;
+        b=iOLYiDB3vB89Wrq0NcwBcjVzXiWgSkE+WGwHYPak365l43xB68vEYwWq+xdmAPwZ8O
+         aQggxoYDM37/s8u5HWY1CYGATm0BmQ2ruuqKETIFUNIBmdmhqvN+rD7xDkYTPce+QNJx
+         NjBbrreRoLTlzP03zJCBCisBesSeuSttjpdWGUEJis3yL8z0J4dC5VK5eImMNCzEZa0B
+         rJQYLOaUE6BiW4SkxyWJ53L+CanrLr9B/xMAddi0MK6uC7sKFgs8zarOOVnmlCmdRsCu
+         9A6svsyXloXPLInAbl9GCYhIlWVTa5QgH67le/foabYJbow8f6Dwhg0nrC1diSI3Pe54
+         kx8w==
+X-Forwarded-Encrypted: i=1; AL+hErHjAKbsMzzvrV1R/vflEPR/JVk66Q4fHaWanVwwkEvIGAfQakYA+rGLLtC3I4+Qk5evZE0qzCrhuK4Jdow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE//1Mu2RGWzd1rL2zZOw4ZGdHgYDlRnieC9FTpsnQIJlno5NCE
+	Js3qYhn2y6crpaDwyA/8xSDtWJWmjAdSfXX1ymDjgua91hmc9e4JB4j1
+X-Gm-Gg: AZFdTZfrOud74XnZX5VdvbAlgWfZM9odYkWzoihdFz4S3sDAbAMDpT8hfJnWefHzOyO
+	5s03XdpqQqcc4C91kIam7vrT29VQtmQp4ADK1J0h6doePuyKrmKvDxjU6ccNkzoocDNi9C1V5LL
+	ruV341dCDkP5OLiT/kPIzu2qiFctu2MhQUI6/84Gn6nV4iZLP2+CB4uB8H7ki8wgtFBMHeN4ZmP
+	c9EGQ0tOMEmVMsW3rFuC4AiHx1JyPXOpneg1eqQhj3ZO4DC/lba6cBa33PaioDZANc38RhRafje
+	kQrC6vr39DjCNtezSD65h03cWdfujorJgi+m4fH1rVFPY5pBvdR9vsLwN/skvFyeuRDT0C5uu+O
+	6eRRI4lqmz2l87rTeNGPep47Jks3FQIDfqW9FTk3UESH9VZXQTAsxEWXdcLX0GyvBW8EX8zvS+c
+	rjtpk6FZSRoluHvRQeLefUNATmcwMetrUJwHY4mxP+O6YQRXsnkSpAqPQicbv4ZMRBzXZRhuvyC
+	IupyYnPNvSdwEyRhImElUfby8GP1Fm+4Cf8S07NSvNGWd5ez9ey7Eo5WbNiSev8HbBgXlZhZLd+
+	+QDhcZkMLVMpjnTEDT+mratsG+iA2+0yeg2BnGxViA8mwoQqSfP5o2iCz3ndy8UOPH4ppC7g0DR
+	cYA9QtTo5WX+dwhqbHjaFVNbTT6ucjTKX40V2TTKBZ39JRIgJb2uy4mG2LQ==
+X-Received: by 2002:a05:6809:757:20b0:583:71b6:a238 with SMTP id 5614622812f47-58371b6a570mr564294b6e.63.1797540504397;
+        Thu, 17 Dec 2026 12:48:24 -0800 (PST)
+Received: from seth-starch.home.local ([199.244.54.128])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5827b8c0b86sm1890180b6e.4.2026.12.17.12.48.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 12:48:24 -0800 (PST)
+From: Seth Langer <langerseth15@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: julianbraha@gmail.com,
+	mikko.rapeli@linaro.org,
+	linux-kbuild@vger.kernel.org,
+	Seth Langer <langerseth15@gmail.com>
+Subject: [PATCH] kconfig: merge_config.sh: preserve mismatch warnings with -r
+Date: Thu, 17 Dec 2026 14:47:52 -0600
+Message-ID: <20261217204752.52581-1-langerseth15@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -63,114 +98,59 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217071545.2135165-1-kees@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:23:16PM -0800, Kees Cook wrote:
-> The flex allocators, such as kzalloc_flex(), set the __counted_by()
-> counter with __builtin_counted_by_ref(). That can crash Clang before
-> version 22.1.0[1], so commit d39a1d7486d98 ("compiler_types: Disable
-> __builtin_counted_by_ref for Clang") turned it off there, but
-> __counted_by() itself is enabled from Clang 20.1.0 on. With Clang 20 and
-> 21, the counter is still zero after the allocation, and a driver that
-> fills its array before it sets the counter hits CONFIG_UBSAN_BOUNDS, or
-> traps with CONFIG_UBSAN_TRAP=y. Ten clk drivers did that in v7.4-rc5[2].
-> GCC and newer Clang versions do not report them, as the allocation has
-> already set the counter there, so new instances are easy to miss.
-> 
-> Require Clang 22.1.0 for __counted_by() too, so that it is only enabled
-> where the allocators can set the counter too. This means builds with
-> Clang 20 and 21 lose __counted_by() coverage of CONFIG_UBSAN_BOUNDS
-> and CONFIG_FORTIFY_SOURCE.
-> 
-> With that, __flex_counter() can depend on CC_HAS_COUNTED_BY, so drop
-> CC_HAS_BROKEN_COUNTED_BY_REF. It cannot just use the builtin wherever
-> there is one, because with -fstrict-flex-arrays=3, Clang 20 and 21
-> reject it for zero-length arrays, such as the one that
-> sound/soc/qcom/qdsp6/topology.c allocates.
-> 
-> Tested under QEMU: on ARCH=arm64 with Clang 20 and 21, 11 clk, PHY, and
-> DMA drivers hit CONFIG_UBSAN_BOUNDS without this change, and none of
-> them do with it. The overflow, fortify, memcpy, string, and fdtable
-> KUnit tests pass with Clang 20, 21, and 22 on ARCH=arm64 and
-> ARCH=x86_64, and with GCC 15 on ARCH=arm64.
-> 
-> Written with an LLM's help.
-> 
-> Fixes: d39a1d7486d98 ("compiler_types: Disable __builtin_counted_by_ref for Clang")
-> Link: https://github.com/llvm/llvm-project/issues/182575 [1]
-> Link: https://lore.kernel.org/all/20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev/ [2]
-> Signed-off-by: Kees Cook <kees@kernel.org>
+The -r option enables reporting of redundant configuration entries.
+However, the AWK-based configuration verification introduced an early
+return in warn_mismatch() when this option is enabled, suppressing
+warnings about requested configuration values that did not take effect.
 
-Yeah, I think this is the right call from a long term maintenance
-perspective.
+When -r and -s are used together, the script still exits with an error
+but fails to identify the configuration symbols responsible.
 
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Remove the early return and the unused warnredun argument from the
+second AWK invocation, restoring mismatch diagnostics independently
+of redundant entry reporting.
 
-I do think it is unfortunate that this means that only 2026 versions of
-clang are supported now but it is what it is :)
+Tested with valid and nonexistent configuration symbols using all
+four combinations of -r and -s. All 16 original and patched test
+cases produced the expected results. All eight configuration pairs
+were byte-for-byte identical, and exit statuses were preserved.
 
-> ---
-> In linux-next, perf's copy of compiler_types.h names
-> CC_HAS_BROKEN_COUNTED_BY_REF as well. It's never set there, so that can
-> go with the next sync.
-> 
-> LKDTM's FAM_BOUNDS selftest now fails with Clang 20 and 21, as it already
-> does with earlier versions.
-> 
->  include/linux/compiler_types.h |  2 +-
->  scripts/Kconfig.toolchain      | 14 ++++----------
->  2 files changed, 5 insertions(+), 11 deletions(-)
-> 
-> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-> index c5921f1390079..8b6bbbe712f29 100644
-> --- a/include/linux/compiler_types.h
-> +++ b/include/linux/compiler_types.h
-> @@ -546,7 +546,7 @@ struct ftrace_likely_data {
->   * clang: https://clang.llvm.org/docs/LanguageExtensions.html#builtin-counted-by-ref
->   */
->  #if __has_builtin(__builtin_counted_by_ref) && \
-> -    !defined(CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF)
-> +    defined(CONFIG_CC_HAS_COUNTED_BY)
->  /**
->   * __flex_counter() - Get pointer to counter member for the given
->   *                    flexible array, if it was annotated with __counted_by()
-> diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-> index 1d68075f04691..791c95b9824ed 100644
-> --- a/scripts/Kconfig.toolchain
-> +++ b/scripts/Kconfig.toolchain
-> @@ -238,11 +238,10 @@ config CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND
->  
->  config CC_HAS_COUNTED_BY
->  	bool
-> -	# clang needs to be at least 20.1.0 to avoid potential crashes
-> -	# when building structures that contain __counted_by
-> -	# https://github.com/ClangBuiltLinux/linux/issues/2114
-> -	# https://github.com/llvm/llvm-project/commit/160fb1121cdf703c3ef5e61fb26c5659eb581489
-> -	default y if CC_IS_CLANG && CLANG_VERSION >= 200100
-> +	# clang needs to be at least 22.1.0 to avoid crashes when
-> +	# __builtin_counted_by_ref() is used on an annotated array
-> +	# https://github.com/llvm/llvm-project/issues/182575
-> +	default y if CC_IS_CLANG && CLANG_VERSION >= 220100
->  	# supported since gcc 15.1.0
->  	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=108896
->  	default y if CC_IS_GCC && GCC_VERSION >= 150100
-> @@ -254,11 +253,6 @@ config CC_HAS_COUNTED_BY_PTR
->  	# supported since gcc 16.0.0
->  	default y if CC_IS_GCC && GCC_VERSION >= 160000
->  
-> -config CC_HAS_BROKEN_COUNTED_BY_REF
-> -	bool
-> -	# https://github.com/llvm/llvm-project/issues/182575
-> -	default y if CC_IS_CLANG && CLANG_VERSION < 220100
-> -
->  config CC_HAS_ALLOC_TOKEN
->  	def_bool $(cc-option,-falloc-token-max=123)
->  
-> 
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+ChatGPT assisted in identifying the regression. Codex assisted
+with implementation and automated regression testing.
 
+Fixes: dfc97e1c5da5 ("scripts: kconfig: merge_config.sh: use awk in checks too")
+
+Signed-off-by: Seth Langer <langerseth15@gmail.com>
+---
+ scripts/kconfig/merge_config.sh | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/scripts/kconfig/merge_config.sh b/scripts/kconfig/merge_config.sh
+index ec242e03f509..d2afc72f3319 100755
+--- a/scripts/kconfig/merge_config.sh
++++ b/scripts/kconfig/merge_config.sh
+@@ -296,8 +296,7 @@ make KCONFIG_ALLCONFIG=$TMP_FILE $OUTPUT_ARG $ALLTARGET
+ # Check all specified config values took effect (might have missed-dependency issues)
+ if ! "$AWK" -v prefix="$CONFIG_PREFIX" \
+ 	-v warnoverride="$WARNOVERRIDE" \
+-	-v strict="$STRICT" \
+-	-v warnredun="$WARNREDUN" '
++	-v strict="$STRICT" '
+ BEGIN {
+ 	strict_violated = 0
+ 	cfg_regex = "^" prefix "[a-zA-Z0-9_]+"
+@@ -318,7 +317,6 @@ function get_cfg(line) {
+ }
+ 
+ function warn_mismatch(cfg, merged, final) {
+-	if (warnredun == "true") return
+ 	if (final == "" && !(merged ~ / is not set$/ || merged ~ /=n$/)) {
+ 		print "WARNING: Value requested for " cfg " not in final .config"
+ 		print "Requested value: " merged
+
+base-commit: c562ba94045a68f8f6040d86f37c1a86e956df89
 -- 
-Cheers,
-Nathan
+2.56.1
+
