@@ -1,45 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499091;
-	b=hKnRID3zg9PMLZ9ZSTSo2wLYZoz2m0QhFkhppyce7u6uz1GIqEOzHFCwrQ0UWWXlrqUQ
-	 usad9PEbB75f5fDgmVz+wX8m7ElmjfBwGAtrE5IrqvbKNUoLtXG+9VSINBR0pZyhpkBEK
-	 DxDzT2T2mbv7+LQFYPrUEuHfMhxObxAIu44pBf0pxyJOBZDc0lyIEEt+s/dJRjdEZui5P
-	 0rybyv3kP034J6DGzxKwC8IZxtgYtKmiXR1nVtmOGilWRDiSY9DePWViRmqc0ilHvKqX5
-	 LTIRq+Sh0UHkVGQT7qPZwhAKErIpYtXGeHUNvYQIjlHmW9qJtDss/Nx++uyvQ6YyzlA==
+	t=1797505053;
+	b=B9LATfMYKgGcNL4Sbqy7ntoqlesLLkrFB1oatJQAHplZaQR89UuByY9twRO+GdwG0nhQ
+	 Q2hWwrjz1Vz5MWGPGbzrGSyyP/Mpjnf6pKeLfQOYKg7TFKHN2xlbOq0FODXOCRN2qidpk
+	 B78ah3S/F7SENwfaWLeSb0WFDhrn5825SZLWBbHL8e84lej7JWqZtJ1d0Pc5EU7hNRWI9
+	 fkcINri+HmhY2vFZqlcUmSjSYoLN/PGNmMPSsQ73AKHlHjAY1JiQ1XOdS29WMIqsDpa66
+	 AANmaE4PaQuU13KcLuPyjljGxKrMGSMHpYvaluQd+s54/QLY5Nz680JzSk0MTfbOuKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499091;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=ieoKByLbmt64RD9jhr580wJykQNESPu+ZMcecrkXsHk=;
-	b=VTHIz0pSh+8mDx6x0AAiXZ1YNAN48EYbHv31epLzp55M3xwiiSV28FNtJfRIEC6F8710
-	 WKg5Sf72eBnk4bGSDXSyKC7hGjA4w7XmO/NeutmdxoW4gsJVyU0Y22plvjowsPcoARf5D
-	 fgWqLYpBwHwIn1CnqWCPkQdxWSDEdcChhELjshXjPIr5zK7fUL2MAg5SD7j4JUG9O8SbX
-	 9siKO6uhdNcZjmfBuZ090FwAsSgZq5PTTk8effEW5Ym2+S5wv8Hl+Hg8B5pRRm0TkWr6G
-	 4KTNWMYABWktqTBUshbHsl3erIi975hV2pMFq+VA4dgT7eOLEdr823nlM22ORmuWD7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505053;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UtZjMUuI7g6+ds17nVn7cuxkjmiUapcpn6cmbnbqO8I=;
+	b=xKbavDSIArsy4+RqzUrUaMcb/wmOhQu34ZPU/gqgvFbnmb2aUBuYxXC1Y6kKuLyTvCjA
+	 l2bsr8+WIjCAiqtvNmbCBe88NKABYyxevA6lN+LEuLZa/HbqJyZ8wZruZDQfLVizlQiJH
+	 0dkAwV6BdbT62PCi+gExe+GbVR52QQv5/hxQUW8kWA7GI9Ih621KDmpEZq6M8lUUqdzuO
+	 ArC2NJp2Ox1DlwnLhAM8f4D9ReTLTamNYFpgQTf+vera1U8jMimm4W2gv5m+/h9L3Ijmn
+	 9nuCfHNm4q69GjaTae+ZTKqddIJr57jYVG1P6yi8sDFEcz+QA5dOAhUSU30rDljRmXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by0PV4v+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=p8FI4uSC;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF92C606A31D;
-	Thu, 17 Dec 2026 09:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B980606A31D
+	for <linux-kbuild@vger.kernel.org>; Thu, 17 Dec 2026 10:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B980606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by0PV4v+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7ACB1F00936;
-	Thu, 17 Dec 2026 09:18:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499091;
-	bh=ieoKByLbmt64RD9jhr580wJykQNESPu+ZMcecrkXsHk=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=by0PV4v+LkF37UDH7kLLNu/1Dk2y5HdH/29k3w5HV1JMTUpA6saSkztF8w35N6WqX
-	 MH5ySCjxQ04nFynHdVeZZmsymnnQzOUFpgEIFcUBaPWCyrwxfEqtNhVUt76NN3HF+P
-	 hmsrUL/rlI8uzFePaqWKqsYzjJbi8w528zReWlVnt353gT6dgBUovu85UgIRO+9Uf3
-	 XzeqK5E3L/cdzCx/jAI+QuKohISiv3UJyAqUFHouU62A2lUMMk44VBu7Y94PMtDezT
-	 XVJalFxcfCk7fiFNfl165wT8NViGKO4EEMn1scHBmbqEjQnUahYibRAfUUiETv0Jqi
-	 yBwBfIwOztXcQ==
-Content-Type: multipart/mixed; boundary="===============2767032311138307811=="
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=p8FI4uSC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797505050;
+	bh=4a4YZna1GFERjyripBskUYDnDqYZTTWjpyqyN0AhlfE=;
+	h=From:Date:Subject:To:Cc:From;
+	b=p8FI4uSCpcTJP9UlKt1mbvqBYEu2OjbT2NVGN/rGSQ7bWF6dW/n1WUHwBO2NhsLb/
+	 SxwS6rQlhbDmLNShlZQfgUEG50LgEzwG14YwZteR9R66pFUvGN6+5kG3iBbbBQvq1E
+	 CvkQufLKvbsOJnIRSPCQw0mwt/jUC2fD2T/N/ehM=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Thu, 17 Dec 2026 11:57:25 +0100
+Subject: [PATCH] kbuild: inhibit all Python bytecode writing
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -49,46 +52,77 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <2e78f24e12533dde421c6083e353e3a28e97ced3fc7210c7f0afd518dde1d57a@mail.kernel.org>
-In-Reply-To: <20261217083203.680771-4-stephen.s.brennan@oracle.com>
-References: <20261217083203.680771-4-stephen.s.brennan@oracle.com>
-Subject: Re: [PATCH bpf-next v2 3/3] bpf: Add CONFIG_DEBUG_INFO_BTF_GLOBAL
-From: bot+bpf-ci@kernel.org
-To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
-Cc: atomlin@atomlin.com,almagui@kernel.org,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,osandov@osandov.com,petr.pavlu@suse.com,samitolvanen@google.com,shuah@kernel.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 17 Dec 2026 09:18:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-kbuild-python-bytecode-v1-1-0649c7388288@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBG4as0s3YSwIaoVzEuBP7aUQMNUGPT9
+ O6iLr/FeysVZEGhU7dSxkuKpNigdx358RpvYAnNZJSx2mjLDzfLM/C01DFFdkuFTwFs/V71vTo
+ iHAZq8ZQxyPs3Pl/+LrO7w9fvjbbtAyK2JYV6AAAA
+X-Change-ID: 20261216-kbuild-python-bytecode-6c304409ed8f
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Manuel Ebner <manuelebnerli@mailbox.org>, 
+ Sami Tolvanen <samitolvanen@google.com>
+Cc: linux-kbuild@vger.kernel.org, 
+ Aditya Merchant <adityamerchant08@gmail.com>, 
+ Miguel Ojeda <ojeda@kernel.org>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797505050; l=1857;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=4a4YZna1GFERjyripBskUYDnDqYZTTWjpyqyN0AhlfE=;
+ b=0dGU7JODc9TJ5evtxKm8VjBW+BOxXhBoU3Gkhi+5yy+8y7HIKZO+fmh73QdIYN3Hw6pQ3Pkd+
+ osyrmnwn6RtD1JRytnE676UsSRtzB3bKl0y7N+qAnJkcnXYzeEnTJFT
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
---===============2767032311138307811==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+By default Python will write bytecode of imported modules next to its
+source file. This is undesirable in kbuild in general and specifically
+it modifies the source directory in out of tree builds.
 
-> bpf: Add CONFIG_DEBUG_INFO_BTF_GLOBAL
+Currently the problem is solved on an ad-hoc bases by prefixing a few
+commands with PYTHONDONTWRITEBYTECODE=1. This is a lot of work, ugly
+to look at and still many places are missed.
 
-TL;DR: Commit message only: it should explain what the global-variable BTF
-VARs are for, and why Makefile.vmlinux and Makefile.modfinal now depend on the
-new config option.
+Solve the problem by exporting the environment variable globally.
 
-> bpf: Add CONFIG_DEBUG_INFO_BTF_GLOBAL
->
-> When enabled, main BTF will additionally contain VARs for global
-> variables, in the kernel and modules. Non-percpu DATASECs are filtered
-> from the main BTF for now.
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+Fixes: 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if available")
+Fixes: a8cccdd95473 ("init: lto: ensure initcall ordering")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+Changes in v2:
+- Switch to PYTHONDONTWRITEBYTECODE=1.
+- Link to v1: https://lore.kernel.org/r/20261216-kbuild-python-bytecode-v1-1-60130d696e6b@weissschuh.net
+---
+I did not yet clean up the existing PYTHONDONTWRITEBYTECODE=1 in the
+tree, as I actually have a better solution for KERNELDOC in mind.
+Also this patch should go in as a fix.
 
-This isn't a bug, but could the changelog say what the global VARs are
-for?
+The Fixes list is not exhaustive.
+---
+ Makefile | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Could it also explain why Makefile.vmlinux and Makefile.modfinal now
-depend on include/config/DEBUG_INFO_BTF_GLOBAL?  No other makefile under
-scripts/ uses a per-option file as a prerequisite this way, so a sentence
-on why it is needed (for example, that cmd_link_vmlinux does not include
-PAHOLE_FLAGS, so cmd-check cannot see the change) would help readers.
-
+diff --git a/Makefile b/Makefile
+index f60562fdd64b..d6ff57f20189 100644
+--- a/Makefile
++++ b/Makefile
+@@ -650,6 +650,9 @@ export RUSTC_BOOTSTRAP := 1
+ # Allows finding `.clippy.toml` in out-of-srctree builds.
+ export CLIPPY_CONF_DIR := $(srctree)
+ 
++# Don't leave .pyc files in the source tree.
++export PYTHONDONTWRITEBYTECODE := 1
++
+ export ARCH SRCARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE LD CC HOSTPKG_CONFIG
+ export RUSTC RUSTDOC RUSTFMT RUSTC_OR_CLIPPY_QUIET RUSTC_OR_CLIPPY BINDGEN LLVM_LINK
+ export HOSTRUSTC KBUILD_HOSTRUSTFLAGS
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+change-id: 20261216-kbuild-python-bytecode-6c304409ed8f
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50014665348
---===============2767032311138307811==--
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
+
