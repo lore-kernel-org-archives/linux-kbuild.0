@@ -1,70 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585899;
-	b=DkMMGXEDEtgFivIr9y67XikScBKrHnBXrAFol1Uiaic8B9tfB8cEsqZs+gNjutrR/q7d
-	 e6Uhp/buAYkiYUnzMTlPKeoePI/mLx1Tnprvq0ndvO4nMPkkPAbHIczot3eoL/3xlPCFW
-	 ekJKPwu01HjUOFiYHhBD2KKxtAnT+qqXROafm6BRVD31Crys8xdTeMechJnA9eGQdkBLB
-	 Gvg1McBAQrcO62NA9jf+4ORmFSepXSKm5qvTrcX2y25x4+srqQlzDSbDR5BDbyvKtwTJL
-	 vLOsbXU9uVxgefICTgt60UR+k0PsmlN0oFv2AV/ObAZtPUamp8EClEss4My+8D/2LAg==
+	t=1797586255;
+	b=LPcuI8rkqjMaS7yPSWjjjwz9RiZvagzB69sh0w3B7QaLubnSuTuJ0yx46dNSWof8xVDj
+	 3TGTAoYZ+X/1YMns6yuBpAc8ZAKd1EoUD+FQH6wQ+BPNBteeoZbjaaZTm2W5qN0ru6hfS
+	 Eg/53/wxvanRxaxj84oeAIy2ztUaoI4IU+qhycKorZt4nSa4gUKXYXG8JIz9+F7d64l9K
+	 KC9yxxKA1s94DDe2zFsr17ga/StgxwEPvo4Ail9SSLmTVP5o5uM70RhgueDU2zx1YCM6M
+	 0KN17I7tQJT0iXqAY2bL6UHlIXC/MuReFU5cAYJB2gf8Ses/nFSRMseRxxhuWpF/0YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585899;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2amtAQYFCFZvU0VWAtsxSO66aGXPFPRI7JELtn3Ny9k=;
-	b=J03+5ESYJ8qwWGQu7HUzxuCO13ThQGF+w6VAj+Yxg1RYYTDh/Rz/WC7DXMKz/TX4yEPM
-	 g7RhJNwJ+2ejGh7jIzw4xIaNaeZuXLFSuD2CShFlRpZMtr+BPMaigj9GXCCIqPGqO6+cu
-	 sGW9ZjWhK9CXvK9nzd4EyRg0adlTg5wfYEZ4jOlZfBV2OaAR69XHrIVxtD5tIXEZ+2RjT
-	 TTefYnBr6kCTJX5sEvZ2oeaGEcwuGtKSDD/9lqWZsKEBXwpyvMkrKAKzQLruymNEKPF14
-	 hYJfWID8OrO8QK1FdNeoE948JWWaiS2yMxg4si+wqsFcphmPOqF4jAlajj+cgLiU4Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586255;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:X-purgate:
+	 X-purgate:X-pfmilter;
+	bh=ASw9xItM9ldQmdbNEJXC2jk34gjutEkyXgrTzhBtqRQ=;
+	b=zcK714N/Yw8O6jMBKGf1c4Riqy4HdUMvzevNSUgVviYfCis+F/i6nnOBdRwulUGbh64n
+	 CHO665EFiL3n1YN2FmATl//VuPutfkAPdjC+2uj/d32My88W4Ntve4Ze0sX87xOEWShWf
+	 Ypt2iCpAEfpOO20tA6o437wOH+P31oL+XjejNsRaiOtOmNxm2igYBgsBoMSm5mPj7POK/
+	 OpEfwWDK9E0iuuxVIE/iyGx+BCmH5yf+lWqnQrPOr/7EbQ6AVh1McB9eO17ruIhQ2g+2l
+	 3awSVAErOgxHLIrkzZNNFV836LQ8IjM1FBXicxiHt/4cfOKBrwNy9qW2rTqwPyvM1mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moTMsgkh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=G4QN+cxD;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4AB51606A334;
-	Fri, 18 Dec 2026 09:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98A5606A32D;
+	Fri, 18 Dec 2026 09:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C98A5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moTMsgkh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 666451F000DC;
-	Fri, 18 Dec 2026 09:24:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585898;
-	bh=2amtAQYFCFZvU0VWAtsxSO66aGXPFPRI7JELtn3Ny9k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=moTMsgkhd8bJVcxr9MAQp9aso8hBv8hhNlpw/MXpDTdxUbFwfh2809l8mxEq+M01j
-	 W5YfH/gV5zUDAOATLGddllqpKN9BIKwP3eVQcJIWZK0Kkeq08Chc11vphgl1Z4U9TQ
-	 HarXvyC+Vjyqj10+L83pz1Bbs8Ee9WQUUemyFKtKdmEdGrvWEszPHbx3S0r8Xba/aq
-	 Cy7uORrjjcqcuuYlOmaCTCGcMW9amNokCUa4uRfzbiPkczyi9GI07+gf1EGLME2/il
-	 DTiQ2N1hlgc8aQUR34DyzvylP9swfA1A/OqvFbVRj7myGBL9P6aEN9dDL3pAJf1+oN
-	 l4CTe8BnABu1A==
-Date: Fri, 18 Dec 2026 10:20:14 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
+	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=G4QN+cxD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1797586246; bh=vJ9ySeSETkK6kgLgFJb/tCmzSBObkwlqhyyv/ZEhnVw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=G4QN+cxDfyWyoa7xUKnQhxoL9AbemBnJwIiyl7zltLrggaiTDkNrDRjX/uU35n/Yq
+	 N8ZMU3FjEp6TDo56pE+h2997PMIWCfe8oa8RG1npb7lnCzyr9I9YJIjeuOd72KMrBf
+	 Qwgc468xt71PjAxuAJv3ZTbtK+xN8/msh5A30a7OyX8HFqufqcBrI/0THre/GeoPWt
+	 LtLuDrnpK9MwlNtA0l1JC2IkSvUzp4U2fDkcYPtNRDIDnMnfL0LyAXg8hYXEFKPqBD
+	 3E6xhG1KwmGXs9AGHeMXvI8aV1ZB27Bxk9ugeudJ6lWfxLzQM5WW418cmd5+hM3jRE
+	 ibS9MPCNoT5MQ==
+Received: from [212.42.244.78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b24fd46-8b7b-7f0000032729-7f000001ecf6-1
+	for <multiple-recipients>; Fri, 18 Dec 2026 10:30:46 +0100
+Received: from mail-auth.fritz.com (unknown [212.42.244.78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Fri, 18 Dec 2026 10:30:46 +0100 (CET)
+Date: Fri, 18 Dec 2026 10:30:45 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
-Message-ID: <ayT6zsWGOJGoVPhi@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Kees Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-References: <20261217071545.2135165-1-kees@kernel.org>
+	Justin Stitt <justinstitt@google.com>, linux-kbuild@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] kbuild: Move clang's -Wunsequenced-volatile to W=2
+Message-ID: <20261218-visionary-wealthy-narwhal-eabeb1@l-nschier-aarch64>
+References: <20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -74,60 +71,75 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217071545.2135165-1-kees@kernel.org>
+In-Reply-To: <20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1797586246-22FAB657-E907A214/0/0
+X-purgate-type: clean
+X-purgate-size: 2969
+X-Notice: Whitelisted
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: B380AA07BB  external: no
 
-On Wed, Dec 16, 2026 at 11:23:16PM -0800, Kees Cook wrote:
-> The flex allocators, such as kzalloc_flex(), set the __counted_by()
-> counter with __builtin_counted_by_ref(). That can crash Clang before
-> version 22.1.0[1], so commit d39a1d7486d98 ("compiler_types: Disable
-> __builtin_counted_by_ref for Clang") turned it off there, but
-> __counted_by() itself is enabled from Clang 20.1.0 on. With Clang 20 and
-> 21, the counter is still zero after the allocation, and a driver that
-> fills its array before it sets the counter hits CONFIG_UBSAN_BOUNDS, or
-> traps with CONFIG_UBSAN_TRAP=y. Ten clk drivers did that in v7.4-rc5[2].
-> GCC and newer Clang versions do not report them, as the allocation has
-> already set the counter there, so new instances are easy to miss.
+On Thu, Dec 17, 2026 at 04:35:46PM -0700, Nathan Chancellor wrote:
+> Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
+> -Wunsequenced, to warn when accessing a volatile object multiple times
+> unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
 > 
-> Require Clang 22.1.0 for __counted_by() too, so that it is only enabled
-> where the allocators can set the counter too. This means builds with
-> Clang 20 and 21 lose __counted_by() coverage of CONFIG_UBSAN_BOUNDS
-> and CONFIG_FORTIFY_SOURCE.
+> The side effects in an initializer list are indeterminately sequenced
+> relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
+> bogus warning in kernel/sched/topology.c.
 > 
-> With that, __flex_counter() can depend on CC_HAS_COUNTED_BY, so drop
-> CC_HAS_BROKEN_COUNTED_BY_REF. It cannot just use the builtin wherever
-> there is one, because with -fstrict-flex-arrays=3, Clang 20 and 21
-> reject it for zero-length arrays, such as the one that
-> sound/soc/qcom/qdsp6/topology.c allocates.
+>   In file included from kernel/sched/build_utility.c:86:
+>   kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+>    1998 |                 .last_balance           = jiffies,
+>         |                                           ~~~~~~~
+>    1999 |                 .balance_interval       = sd_weight,
+>    2000 |
+>    2001 |                 /* 50% success rate */
+>    2002 |                 .newidle_call           = 512,
+>    2003 |                 .newidle_success        = 256,
+>    2004 |                 .newidle_ratio          = 512,
+>    2005 |                 .newidle_stamp          = now,
+>    2006 |
+>    2007 |                 .max_newidle_lb_cost    = 0,
+>    2008 |                 .last_decay_max_lb_cost = jiffies,
+>         |                                           ^
 > 
-> Tested under QEMU: on ARCH=arm64 with Clang 20 and 21, 11 clk, PHY, and
-> DMA drivers hit CONFIG_UBSAN_BOUNDS without this change, and none of
-> them do with it. The overflow, fortify, memcpy, string, and fdtable
-> KUnit tests pass with Clang 20, 21, and 22 on ARCH=arm64 and
-> ARCH=x86_64, and with GCC 15 on ARCH=arm64.
+> There is a proposed fix on the LLVM side [3] but there is no guarantee
+> it is accepted or applied in a timely manner. This warning appears in
+> every clang build because build_utility.c always includes topology.c and
+> is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
+> (such as with x86_64_defconfig).
 > 
-> Written with an LLM's help.
+> Most of the other instances of -Wunsequenced-volatile found in tree
+> involve jiffies, which is marked volatile merely to avoid coalescing
+> loads, not because it has other side effects. Those instances were
+> generally in old code, so while they may be pointing out undefined
+> behavior on paper, they do not appear to be problems in practice.
 > 
-> Fixes: d39a1d7486d98 ("compiler_types: Disable __builtin_counted_by_ref for Clang")
-> Link: https://github.com/llvm/llvm-project/issues/182575 [1]
-> Link: https://lore.kernel.org/all/20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev/ [2]
-> Signed-off-by: Kees Cook <kees@kernel.org>
+> Move -Wunsequenced-volatile to W=2. While it does not happen all that
+> often, many developers and maintainers uses W=1, so they'd continue to
+> see this bogus warning. If this warning is fixed not to warn like above,
+> this could be re-enabled to see how frequently these warnings happen in
+> new development.
+> 
+> Cc: stable@vger.kernel.org
+> Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+> Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
+> Link: https://github.com/llvm/llvm-project/pull/248346 [3]
+> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 > ---
-> In linux-next, perf's copy of compiler_types.h names
-> CC_HAS_BROKEN_COUNTED_BY_REF as well. It's never set there, so that can
-> go with the next sync.
+> I plan to pick this up via kbuild-fixes.
+> ---
+>  scripts/Kconfig.toolchain | 3 +++
+>  scripts/Makefile.warn     | 1 +
+>  2 files changed, 4 insertions(+)
 > 
-> LKDTM's FAM_BOUNDS selftest now fails with Clang 20 and 21, as it already
-> does with earlier versions.
-> 
->  include/linux/compiler_types.h |  2 +-
->  scripts/Kconfig.toolchain      | 14 ++++----------
->  2 files changed, 5 insertions(+), 11 deletions(-)
-> 
+
+Thanks!
 
 Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-
-
--- 
-Nicolas
