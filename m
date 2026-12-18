@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625667;
-	b=T2uG+umi7ssXsrW3sJJKo10ErTWH/FpOoKj4ydFY8KiXf4ikS1dzszyAhjRd5+oxAe6M
-	 7HHNGLrTUaMA1TxKxOmu7fVHVcCGLYWCK/wN72U2n55Gbm0WIuThoLbiFx0EBTpAJn4EC
-	 DS9T9U/OzOWR1DTQOFTL6GvqkKCYBAz0yOfvz+2+zCyBLNSdHUMyY37htvfUnFPLmHdPe
-	 5Npf1d975Goa4Ho9ionceM1kEY02bY4+2sxgiC0/UIIsRnfmSMb2dwL9GHEF7hepsW1D4
-	 RLq/cgXMOa5xC1vfGy31rLc9UElYP6kpPXFoWS9L2mX3UePlkmNw9/zJKg/l4JSe1PQ==
+	t=1797626089;
+	b=CUPVHYhOkmOITUIiiHctnJZuaUI+wntPVB3KmJRuXGbQLC2jDL+R7b39isLsnct9ilIb
+	 TO9dv8XJ5I2xZdhwPjohEEUBzux9pkA8Libw7DRIj4VmFfbfgmH6anNCWdC9QLUDLb+mq
+	 9UWLtW6wa/O9PH9//Pe63I2U0pgMK4zMW8wiwPusFmCZUc+5VmnuCy6VDtYiBL6NT5OCu
+	 V9fBHbnCL0Nf0cFAlvgSdOnHpWPl+UjAxM5MeFJLFX4b65dEWf76sCOQic9iO67UecKiE
+	 5Br8CW9+MVv7/e6YoM0mo1vNFDNsIZVg4ts591rWRPSOdznZn9fhvkXRLlhQTvImM0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625667;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kt64wcJk3P7TXlMCSkQAyLwOBagHRmCWolpjf7ufhxQ=;
-	b=ukBywfId87h68LBizJxoYHFq/7GJ7e9ZXjviueEJ41EFBQaWK33/8dImX0vorNldmgev
-	 WByhT/nnNzJNGdNo0dL59dXCc/InA4meRh/Ju+PntnEGvT6F5RDo2oUmNEgfGXUn5BErr
-	 itzZxTVMXzqDmCYIx8OPnr6b+icrwvGRWBkmidUaLS65C8V7koT60cmQvv0lyKjTkcnIQ
-	 oj9LrhcsQ4kOufA0alKr8ysjRw+eK6545+j7u26kSzUmZzWn3Df/5zxT4iJaboQtVp0gl
-	 i9q5kBtNa25S7XE0QxBDNKW4FXGaMwlIv4oUAOCaXfcEytRNNMMUI7WukioSZCWz68g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626089;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3h/UTPfMQjxw7s+8gZf70gy1dxrHrX5csyqhX/jQEMw=;
+	b=rZWhVywe2ZGhjmH4XhP+1t6ug/kuzQLKglSwIDYAcKNNGdRuv0njagqIr9nkR3NF9Pxf
+	 0Jg/Ig3Xst1A0Y5x9gux2CqZ0b302vmsPvINjyOs2IZ9w37/J7W6JecL793zYa7dg+qnp
+	 OgZhXE8y+HfOG+4IsE1T3AfSlQSRbWo3aro7BncJglSVOarqPpzjyzyECy1oDl33w99I/
+	 r6TwadFxCprfzjzYouHCthQsKZADfsC1uKxJ199i8S0jwZtEBRX6e+2zWc2dy2nGveZP9
+	 fHFYLdmLBwIEqBTEKdhjEjgFLy0c3NIr1uu+fWu1ruZXwGiJrJi7mUoVrImNfe/w4yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX5Sv7UX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6S2KsU7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D01606A32D;
-	Fri, 18 Dec 2026 20:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5138606A32D;
+	Fri, 18 Dec 2026 20:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX5Sv7UX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE021F000D9;
-	Fri, 18 Dec 2026 20:27:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6S2KsU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85A71F000D9;
+	Fri, 18 Dec 2026 20:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625667;
-	bh=kt64wcJk3P7TXlMCSkQAyLwOBagHRmCWolpjf7ufhxQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CX5Sv7UX0D3RiuXg1QKS5P1lkdHHUDSsycpzKGFcYcPGTIIr+LJutGAoRIGfiHgWQ
-	 jH29cLhi8b7TTwDHJIGrPY0ii7HGdiJXeqBYBSU4UJAWAnBcv0Qr6KbIYV9FESIA4x
-	 j+2nnrzGZco3MKCl8oRWn/LW8ra5wXWfhIm/OVAHjHTw618yr/234UXG8S+Ai4mukh
-	 Ip7Qofac34iuVpgAdc7D4p0ZIDQhh2HfCBeOE5GvQMTskTvQlaavuFRRzdaU4sopRB
-	 R03qPpEK/SNPCAUkRJyKfhGIvGSyihlKEOlSahn+SHYl5kfQBzivYdYaaO2kaf8Qtr
-	 Dt7oZtVfnixhA==
+	s=k20260515; t=1797626089;
+	bh=3h/UTPfMQjxw7s+8gZf70gy1dxrHrX5csyqhX/jQEMw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=a6S2KsU71D3LO5FOFrQtvSTc+MeGfQ8QSOMN57Jp8Im/j0x6vcR9OZuKFrRb6C8cG
+	 p0V9o6DZxDTFRhEsPGuUnV6KlFV+59udJ3jWKnwMUo0n6aknD59dQrsq9MUov0q4W6
+	 pTNMqEcVHoFKM7WUEyPyvlWL78BO+9rognlyWPYhyenX5Oj6wgqpLauqQFKjVlLald
+	 4FMHoJJowsMEYFzmndk3IAFteU7W1Iis2ORcq8Tzhs2qTjEaAmSAaA9RQkTJXY/1cC
+	 e5931ot3e4vVPAk0HUo5A0otQlTV0qXs7DG+UjG0ab5L/ocJie9OoagUb+gZ7VhPor
+	 N/CUqOVmACqxw==
+From: Nathan Chancellor <nathan@kernel.org>
+To: Nicolas Schier <nsc@kernel.org>, Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ linux-kbuild@vger.kernel.org, llvm@lists.linux.dev, stable@vger.kernel.org
+In-Reply-To: <20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org>
+References: <20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org>
+Subject: Re: [PATCH] kbuild: Move clang's -Wunsequenced-volatile to W=2
+Message-Id: <179762595488.3633935.6032560761932041359.b4-ty@b4>
+Date: Fri, 18 Dec 2026 13:32:34 -0700
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -51,52 +61,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] kbuild: modinst: Strip .llvm_bb_addr_map on
- INSTALL_MOD_STRIP=1
-From: Nathan Chancellor <nathan@kernel.org>
-To: Yabin Cui <yabinc@google.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
- Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261218181038.2014416-1-yabinc@google.com>
-References: <20261218181038.2014416-1-yabinc@google.com>
-Date: Fri, 18 Dec 2026 13:27:27 -0700
-Message-Id: <179762564721.1098332.11013580792314042275.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1071; i=nathan@kernel.org;
- h=from:subject:message-id; bh=2cP88Ir4ppQ+/uRdUCw3Uq+t1dnPOQkDrGdLuNPOMF0=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNmq000sv9ntfnTN9knqHhcL7WTHns/97yc5PFuioR2ck
- FkTN+txRykLgxgXg6yYIkv1Y9XjhoZzzjLeODUJZg4rE8gQBi5OAZiIzQxGhqsJXHeU3s1lmPBh
- 4hVblwqBky3iQgdXvP32cdP8qY4zJ0Uy/GZXXcY1d59qn3+nYNu5yPfiZ3muPWLOaGON5hONPcl
- 6gxsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=722; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=zAHFlB2LpgglJDJ5qTPtH49xQZ2KWmfrvQ9JptyUOHA=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNmqM5446Kqw5LV8KxVXe7AnZO71x+Uf/kzZ3dBn+vWzo
+ EijcEBWRykLgxgXg6yYIkv1Y9XjhoZzzjLeODUJZg4rE8gQBi5OAZhI6H1Gho2Cfs9v3H/dUlR4
+ Jrj9mFFoSP/DXaxKFSLPIvK/XzxYFcbwPyX9REIXi6qHWlX5wnTG7ffE+C//jDD5WupRtmf2nPo
+ trAA=
 X-Developer-Key: i=nathan@kernel.org; a=openpgp;
  fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-> A special metadata section, .llvm_bb_addr_map, is emitted by the
-> toolchain when building a Propeller instrumented kernel (along with
-> corresponding relocation sections and, on arm64, mapping symbols in
-> .symtab). This section is needed by offline tools like llvm-propeller
-> to generate profiles from unstripped .ko files, but it is unused at
-> runtime. On a sample arm64 build across 405 modules, leaving it in
-> installed modules costs ~4.2 MB (~5.7%) of uncompressed space.
-> 
-> Strip .llvm_bb_addr_map unconditionally from modules by default when
-> INSTALL_MOD_STRIP=1 to reclaim this space.
-> 
-> Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yabin Cui <yabinc@google.com>
+On Thu, 17 Dec 2026 16:35:46 -0700, Nathan Chancellor wrote:
+> kbuild: Move clang's -Wunsequenced-volatile to W=2
 
-Thanks, this looks a lot better to me.
+Applied to
 
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+  https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git kbuild-fixes
 
-I plan to send my final 7.4 fixes pull request tomorrow but I don't want
-to take this without soaking in -next for at least one cycle, so this
-will have to wait until 7.5.
+Thanks!
 
+[1/1] kbuild: Move clang's -Wunsequenced-volatile to W=2
+      https://git.kernel.org/kbuild/c/78630b946bdd7
+
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped or
+reverted. Patches applied to an "unstable" branch are accepted pending
+wider testing in -next and any post-commit review; they will generally
+be moved to the main branch in a week if no issues are found.
+
+Best regards,
 -- 
 Cheers,
 Nathan
+
 
