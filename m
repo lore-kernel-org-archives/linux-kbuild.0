@@ -1,78 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584588;
-	b=eHCQJoakNqTfD39AjCAqCw6OkG0kSjUuRTFgxRaHauxpRNigqVplNMGwUVoChDDBmbB9
-	 MZIAKL1qFNP2SSMs46jU4ROO2LAel2Hzg7l0XHFbNQ6djZSOUCUmIogOhNpduuWvf6KDo
-	 m02r15+1aPn8wpuBWdf0DW5op8VUx2w+NkUHvJGwIu+zNZAo9vWBdqXbbTowTAFNWSE+G
-	 +8LXSDhBGfS/QtQ4l9JuJAX3RFQthHbb8JBjl+EaMvvAl4kSkUVPugkL0sZi256GlwLub
-	 hg6Bthfe+CIRM/yx39K9h0NFxDUUteVnLw6qL3VWgfDaOcGvYPGItL7097PJwkZak5w==
+	t=1797585899;
+	b=DkMMGXEDEtgFivIr9y67XikScBKrHnBXrAFol1Uiaic8B9tfB8cEsqZs+gNjutrR/q7d
+	 e6Uhp/buAYkiYUnzMTlPKeoePI/mLx1Tnprvq0ndvO4nMPkkPAbHIczot3eoL/3xlPCFW
+	 ekJKPwu01HjUOFiYHhBD2KKxtAnT+qqXROafm6BRVD31Crys8xdTeMechJnA9eGQdkBLB
+	 Gvg1McBAQrcO62NA9jf+4ORmFSepXSKm5qvTrcX2y25x4+srqQlzDSbDR5BDbyvKtwTJL
+	 vLOsbXU9uVxgefICTgt60UR+k0PsmlN0oFv2AV/ObAZtPUamp8EClEss4My+8D/2LAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584588;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
-	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
-	 X-pfmilter;
-	bh=HJyKag896zoOllEPTIg1tl9eaZ5LzGc8m/ENpfDl7q0=;
-	b=HKbR/igEMkXWNfLCNHBzOgkPwvkKFHB1h35N6V5j9CGNlCyhddiWPOph1lUzldyaCS2w
-	 kFoROATc6pyMrVvhAjSZrSpHLDhXnl04ekKMXC88M3XnITg30GxiMXewFQm0EJgxNlCWY
-	 T4tVzwnbVVTvShz6sKkocnm6npdl8Gaa5hZV/RDFd+B1MMYtM9K18qKtCOAuPIjek2dss
-	 GWFBEQaHOfa47wm91SIb852XAGKLlZl5xlsRYRkpAkZcX3EoF4tmsJvlnF0gWa0Avd669
-	 +rudP2YEXZ4Q/s2ffeFDEntuBtShlXDeawwPU4pGbMALMlugSgRQ9ZOvePmToG1jkqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585899;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2amtAQYFCFZvU0VWAtsxSO66aGXPFPRI7JELtn3Ny9k=;
+	b=J03+5ESYJ8qwWGQu7HUzxuCO13ThQGF+w6VAj+Yxg1RYYTDh/Rz/WC7DXMKz/TX4yEPM
+	 g7RhJNwJ+2ejGh7jIzw4xIaNaeZuXLFSuD2CShFlRpZMtr+BPMaigj9GXCCIqPGqO6+cu
+	 sGW9ZjWhK9CXvK9nzd4EyRg0adlTg5wfYEZ4jOlZfBV2OaAR69XHrIVxtD5tIXEZ+2RjT
+	 TTefYnBr6kCTJX5sEvZ2oeaGEcwuGtKSDD/9lqWZsKEBXwpyvMkrKAKzQLruymNEKPF14
+	 hYJfWID8OrO8QK1FdNeoE948JWWaiS2yMxg4si+wqsFcphmPOqF4jAlajj+cgLiU4Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=TL6IsAJJ;
-	arc=none smtp.remote-ip=212.42.244.120
-Received: from mail.avm.de (mail.avm.de [212.42.244.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moTMsgkh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3774D606A32D;
-	Fri, 18 Dec 2026 09:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3774D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4AB51606A334;
+	Fri, 18 Dec 2026 09:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=TL6IsAJJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1797584576; bh=BkdYHXUYhG+ka1oDMc3D+T0g53A6V4UHeVtlry3DFcQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=TL6IsAJJisVS8GruiR9az7eUXz0baPChTYGmVSmji4A3iKZ+U+jIzGHKTMHKSZKvV
-	 n8enKMN5cirefC//yV0lmWawKcXC7xYF6hrarbVmgByDEQe7Jss0LvtLx4rllDkyHb
-	 bdyEkX+3s11un5FDYwlQBJi3IeUWqRaCm0DNh589qODJ4Y4mn8QoPAuG3R3VxgrieT
-	 b95Ia73DDSnwTjZ8Fc2YmIp6Hh/BR2fGdmfZXz9MgZhGPHWK4xi+HOtcN7Ta5gne7S
-	 tSdOf5Zw6ifZr01svFkMxKiRp8/8QPbf0Omc0KthbKRjm5P9WK077S6rszeM4CrFPj
-	 39HCBAus80xfw==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b24f6c0-1f95-7f0000032729-7f000001beda-1
-	for <multiple-recipients>; Fri, 18 Dec 2026 10:02:56 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Fri, 18 Dec 2026 10:02:56 +0100 (CET)
-Date: Fri, 18 Dec 2026 10:02:56 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, linux-kbuild@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
- `CLIPPY`
-Message-ID: <20261218-towering-uncovered-sponge-bc46e1@l-nschier-aarch64>
-References: <20261217223219.51177-1-ojeda@kernel.org>
- <179757241785.2882854.4472647640818740763.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moTMsgkh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 666451F000DC;
+	Fri, 18 Dec 2026 09:24:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585898;
+	bh=2amtAQYFCFZvU0VWAtsxSO66aGXPFPRI7JELtn3Ny9k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=moTMsgkhd8bJVcxr9MAQp9aso8hBv8hhNlpw/MXpDTdxUbFwfh2809l8mxEq+M01j
+	 W5YfH/gV5zUDAOATLGddllqpKN9BIKwP3eVQcJIWZK0Kkeq08Chc11vphgl1Z4U9TQ
+	 HarXvyC+Vjyqj10+L83pz1Bbs8Ee9WQUUemyFKtKdmEdGrvWEszPHbx3S0r8Xba/aq
+	 Cy7uORrjjcqcuuYlOmaCTCGcMW9amNokCUa4uRfzbiPkczyi9GI07+gf1EGLME2/il
+	 DTiQ2N1hlgc8aQUR34DyzvylP9swfA1A/OqvFbVRj7myGBL9P6aEN9dDL3pAJf1+oN
+	 l4CTe8BnABu1A==
+Date: Fri, 18 Dec 2026 10:20:14 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
+Message-ID: <ayT6zsWGOJGoVPhi@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Kees Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+References: <20261217071545.2135165-1-kees@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -82,33 +74,60 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179757241785.2882854.4472647640818740763.b4-reply@b4>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1797584576-EBDDC25F-0CA3D851/0/0
-X-purgate-type: clean
-X-purgate-size: 773
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-01  mail-id: 64F9AA059B  external: no
+In-Reply-To: <20261217071545.2135165-1-kees@kernel.org>
 
-On Thu, Dec 17, 2026 at 10:40:17PM -0700, Nathan Chancellor wrote:
-> On 2026-12-17 23:32 +0100, Miguel Ojeda wrote:
-> > Add `rustdoc`, `rusttest` and `rust-analyzer` to the Bash completion
-> > script so that `make rust<TAB><TAB>` lists all six named Rust targets
-> > shown by `make help`.
-> > 
-> > Also complete `CLIPPY=` like `KBUILD_CLIPPY=`. The script already
-> > completes the value of both variables to `1`.
-> > 
-> > Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+On Wed, Dec 16, 2026 at 11:23:16PM -0800, Kees Cook wrote:
+> The flex allocators, such as kzalloc_flex(), set the __counted_by()
+> counter with __builtin_counted_by_ref(). That can crash Clang before
+> version 22.1.0[1], so commit d39a1d7486d98 ("compiler_types: Disable
+> __builtin_counted_by_ref for Clang") turned it off there, but
+> __counted_by() itself is enabled from Clang 20.1.0 on. With Clang 20 and
+> 21, the counter is still zero after the allocation, and a driver that
+> fills its array before it sets the counter hits CONFIG_UBSAN_BOUNDS, or
+> traps with CONFIG_UBSAN_TRAP=y. Ten clk drivers did that in v7.4-rc5[2].
+> GCC and newer Clang versions do not report them, as the allocation has
+> already set the counter there, so new instances are easy to miss.
 > 
-> Acked-by: Nathan Chancellor <nathan@kernel.org>
+> Require Clang 22.1.0 for __counted_by() too, so that it is only enabled
+> where the allocators can set the counter too. This means builds with
+> Clang 20 and 21 lose __counted_by() coverage of CONFIG_UBSAN_BOUNDS
+> and CONFIG_FORTIFY_SOURCE.
 > 
-> If you want to take it via Rust. If you want us to take it via Kbuild,
-> we can (if Nicolas is not picking up 7.5 material anymore, I'll grab it
-> for 7.6 when 7.5-rc1 is out).
+> With that, __flex_counter() can depend on CC_HAS_COUNTED_BY, so drop
+> CC_HAS_BROKEN_COUNTED_BY_REF. It cannot just use the builtin wherever
+> there is one, because with -fstrict-flex-arrays=3, Clang 20 and 21
+> reject it for zero-length arrays, such as the one that
+> sound/soc/qcom/qdsp6/topology.c allocates.
+> 
+> Tested under QEMU: on ARCH=arm64 with Clang 20 and 21, 11 clk, PHY, and
+> DMA drivers hit CONFIG_UBSAN_BOUNDS without this change, and none of
+> them do with it. The overflow, fortify, memcpy, string, and fdtable
+> KUnit tests pass with Clang 20, 21, and 22 on ARCH=arm64 and
+> ARCH=x86_64, and with GCC 15 on ARCH=arm64.
+> 
+> Written with an LLM's help.
+> 
+> Fixes: d39a1d7486d98 ("compiler_types: Disable __builtin_counted_by_ref for Clang")
+> Link: https://github.com/llvm/llvm-project/issues/182575 [1]
+> Link: https://lore.kernel.org/all/20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev/ [2]
+> Signed-off-by: Kees Cook <kees@kernel.org>
+> ---
+> In linux-next, perf's copy of compiler_types.h names
+> CC_HAS_BROKEN_COUNTED_BY_REF as well. It's never set there, so that can
+> go with the next sync.
+> 
+> LKDTM's FAM_BOUNDS selftest now fails with Clang 20 and 21, as it already
+> does with earlier versions.
+> 
+>  include/linux/compiler_types.h |  2 +-
+>  scripts/Kconfig.toolchain      | 14 ++++----------
+>  2 files changed, 5 insertions(+), 11 deletions(-)
+> 
 
 Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+
+
+-- 
+Nicolas
