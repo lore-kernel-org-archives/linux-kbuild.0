@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566842;
-	b=0sV4lL6lIAGOCyHfkJewlefxewJfLpsbT1hx0MP1FIburJ2GMyW/7sSXcgWPT11jfdss
-	 gylubGqEpi3pcG/dciS1qrsZj77xXPbzGMgsMjuueA4bjwxpbW6Gport0q5j+QXvRY+vj
-	 K/i18sF2FhQKgw7+ZcC7O8kj5As3/POEmVGY9Z4GEfj/IpDgdcrELydSoWTAPcrDTnIyS
-	 frFRYYQ1g7vt86KmcO7AI+6kwnJfKVw3L2w+uGd0ay5NFJu2WEqfHslIKXTHqH1C3GTMK
-	 11fWki940CTDlHKV16nEUw1HKyGZ6ea1+FQT1di8BhnC9Af6/C/VAzxLKWcspvMLu+g==
+	t=1797572083;
+	b=iA4I8ILdhPRTDqQ+jdyBXTQPXWPqOJzlFv/mUmhogri+8aUc8Qd5TEKFZaEOIOpCUgeV
+	 GHPwAPXPalBMGz1EfcyolSLONtkpFb1T+uMj40MibzLkwp4SE00X2T9QVqxV4rd64gRen
+	 hyYd+qMnd649/BQPIR+tA7HrEiHcQRZUwihzT3h3+8h8btUzIqfBVrrjbMcU2jnivW7W9
+	 J0nDgLOVR6YH0yqLIRrKjvFSSmECQedPsVTkKm426uCQ8LNgotSORkZ5XE90t4xpNgRhf
+	 XsVleRHxw6kPJT94DHKaCRUUD9Z4tvTv/VjF4K9ZSSneJC5F7FyFiUx1M3PxI+MQpnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566842;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
-	b=sMfGNtjPl33Pg4KUSXK2RhB2F/hzyrwjtnCbv5jB9xyVDNTsPYtcIx+rTXSG9aXVDAR0
-	 4vJD9VDGuYfoLKO1GsSwECXoNqMAV9RrjowrqLhIkOeL9EvdmHmpAarzUJu/gCIjn9v9z
-	 //T2IHUooqbhzHUDRXiLdfZ9SlQNcxXNfBCnzokRf5873qWLXhi/LqcXNKVQwjlLahc1z
-	 NFoYC1fkfve97oH7R1vop/He9vDADYJKrtmHkxkLrwSRs/W9cfquzshWtqyB6lk5sCi6N
-	 BsYQ9LGZhjmAGdDNNNMfqB3+9xTPO6x6faFSr7xgH64+4jqzeyjpxwRO4SWW3c6ccdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572083;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=S3KLARmeTzqDN7IrUvP7IQFQRsfwp77+GLABhuK0kmo=;
+	b=OPCIlk5F5PyA7PhJdk8dJFYqahW4o3qktd9KZXUg8fzj3hvfPjPTq1ETsZBVocOCVHC4
+	 /GNSqbFn05lKW/ku4CDrva5PgohWMWZvSIXgKJ6BP2c5RIX3T0Rwjmu7XOjiko8xN7N4j
+	 RqV8Kj4fP0LqY4Gwxo0/9b0xa0cWhK+RyemIy1//xOqhKOprpdoUMBkWzmBmhcJd9uxcn
+	 V7GHVRSXuhCDzi/hWYRhMheh8KwP+0+7wyrXwrWn+oJON01CD8/KHcqpvnetQkxEYt6Uj
+	 j8q9S8pokjtBO83nNBoiQWfMTyOgk1DTMr4ROK2Gy/OgH/dktepAENlLXJGqxRKb+jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Kj89U0c/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxqa4ikY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA048606A31D;
-	Fri, 18 Dec 2026 04:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA048606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E58606A31D;
+	Fri, 18 Dec 2026 05:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kj89U0c/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY
-Date: Fri, 18 Dec 2026 05:07:17 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797566839;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
-	b=Kj89U0c/Ohn5yDQULHiRFEfNsnxK4Zs8x8WyAL5m4SQG/jkPw/Run7JZewHZDH8Go4FnQW
-	aqnUY76NUxVKlL28sYLQ/FAcWU+tc9v5Eul8lAPKVKAhb2cTvnxJkdkt7wC96e3aPJ70m8
-	MwB9TUCt+4sz9r/NGOiZlnj+jyTLR/f1ZWevWzPv7xwUyw3ihksuzivOGeVmqS7sya670l
-	f3HETseDljAOGkGxa7/nx+dvl3Bhuej9cb2VsTSkEclfgksA5dYlG0qVdPIbifxEk8Yzxb
-	PsWey/SjoZKn2Pa3C3MfcDJllnCFrSJ1yVSQdecOT74noBbiA5q9srNwSE3fnA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797566839;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
-	b=ZyezaKyYlth9AiHSgLSS7B40TXPYZfIPYlIjbAco7/uNNGc5WEXXBSLDcees1ae1vpKq1P
-	x6I77PGCI5KvxbDA==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 08/11] Documentation: kconfig-audit: Describe policy
- overlays
-Message-ID: <aySxdQIKeBdqxg1m@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-9-darwi@linutronix.de>
- <sashiko-outbox-250780@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxqa4ikY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4421F000D9;
+	Fri, 18 Dec 2026 05:34:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797572082;
+	bh=S3KLARmeTzqDN7IrUvP7IQFQRsfwp77+GLABhuK0kmo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Qxqa4ikYFKBJCXkvyKD/A6B2wfLPlZAYzjrhj8LRXZA/Jb+iMl7fNIE5ZLw9c8MY6
+	 wSuwW4U53/sECxnLmx+6Z3GVjSJF9CvlfHflM3zLiS/9idZQx9dwixYwjTPRAarUpR
+	 u9KEOsMKfsisnEH7wteqC80LDKPIasAMZ3LGR5Nyh2MOnb8sEgElTmTD9/urEMfwJZ
+	 8bOsgNGMhGyx96s0xDw6s7aWMjzQuhV6Ui/uNHN2BCP5N47xD5Rbq81fyzvvXEKiDw
+	 bhbCY4NmxEtZELje9msiP5az87//tlqxFqmwDfpo7/CIzUagNaNUX+roiHPHzSHULM
+	 ir8tcYMmRixXw==
+From: Nathan Chancellor <nathan@kernel.org>
+To: Masahiro Yamada <masahiroy@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ linux-kbuild@vger.kernel.org, Gabriele Monaco <gmonaco@redhat.com>
+Cc: linux-kernel@vger.kernel.org
+In-Reply-To: <20261216133055.294981-1-gmonaco@redhat.com>
+References: <20261216133055.294981-1-gmonaco@redhat.com>
+Subject: Re: [PATCH] kbuild: fix bash-completion for make on newer versions
+Message-Id: <179757206809.2882854.6310196089542754890.b4-ty@b4>
+Date: Thu, 17 Dec 2026 22:34:28 -0700
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -87,26 +58,39 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250780@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=737; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=N2XRsBPjK3tk0SXrCc/9+4lICdYGjxMNiB91HyY53XM=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqR99mVQacTToqqaQ4t/L4Mjb/ch3D0hVV18/OTbO1X
+ 933osG8o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEykbD4jw+ypWjM0D9jMv2l9
+ 5vWaGvsvbknGWoe/PEk89Sri3D2/HXsYGY6++zS9Jf/StcCq3zs0v/bkVb3Tj3PReDv70N95PcU
+ JEWwA
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] kconfig-audit: pattern_prio documented for overlays but
->   ignored in audit.py
+On Wed, 16 Dec 2026 14:30:54 +0100, Gabriele Monaco wrote:
+> kbuild: fix bash-completion for make on newer versions
 
-auidt.py in v3 does not ignore overlays pattern_prio, so current docs are
-valid.
+Applied to
 
-> - [Low] Documentation: kconfig-audit: Rule fields intro contradicts
->   overlay rules
+  https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git kbuild-fixes-unstable
 
-Slightly reworded in v3.
+Thanks!
 
-> - [Low] Documentation: kconfig-audit: docs_url global overlay override
->   undocumented
+[1/1] kbuild: fix bash-completion for make on newer versions
+      https://git.kernel.org/kbuild/c/4288bc8b9372c
 
-Now mentioned in the docs.
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped or
+reverted. Patches applied to an "unstable" branch are accepted pending
+wider testing in -next and any post-commit review; they will generally
+be moved to the main branch in a week if no issues are found.
+
+Best regards,
+-- 
+Cheers,
+Nathan
+
+
