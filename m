@@ -1,45 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572426;
-	b=ynYE23aeVi3xQIkYTuoBH/s6ebV1DPQNVoaJT/vLq8Hi0z1iDJfxYLkL71/t00W/fThi
-	 qfn/f3NOqhKHZ7wXWG1KGTRHJpRJYdTSN/7tLc/Wf+8EGkDKQFTNPqlfjiPLq07E2Mmk5
-	 clxOFvV+ZlmipoHi7LZ/bKyTxFBXu8srT/31zD8+7FYtds+VHsSofVAKey2NiYn1AMa0g
-	 4/cetbnVW2X0X0adP5UrgLnjEm9QgzPHX0qu242nbB7r6rDjc4nDvDf1RUsU+AqAQPV0t
-	 hhdeP2NzU6bJrPemlgCL4KQqTzIZti5QziHU1C7c3aLkok+bcm9dRCHLTDRXCvlx5UA==
+	t=1797584588;
+	b=eHCQJoakNqTfD39AjCAqCw6OkG0kSjUuRTFgxRaHauxpRNigqVplNMGwUVoChDDBmbB9
+	 MZIAKL1qFNP2SSMs46jU4ROO2LAel2Hzg7l0XHFbNQ6djZSOUCUmIogOhNpduuWvf6KDo
+	 m02r15+1aPn8wpuBWdf0DW5op8VUx2w+NkUHvJGwIu+zNZAo9vWBdqXbbTowTAFNWSE+G
+	 +8LXSDhBGfS/QtQ4l9JuJAX3RFQthHbb8JBjl+EaMvvAl4kSkUVPugkL0sZi256GlwLub
+	 hg6Bthfe+CIRM/yx39K9h0NFxDUUteVnLw6qL3VWgfDaOcGvYPGItL7097PJwkZak5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572426;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6MbAzCA2RnC6mAgFbzG8XUmWIA6QzFR7rKP1enmG5lg=;
-	b=ag5DfBtModifXOWpBJwlBHXKti2m7NiGLQ4YcnjMF1jZAxEh/GybgQcxaTDM8jYBWt2s
-	 dcLHiu4r60ZX5+xamQROWHu4Wyd9DXv5iaBWZSSLVnweTRgPIJpAiq1XTHu55kPUr8Ssm
-	 NrvJIGLCdabfQFRb762tLzDB/gVNgVOa4KHQCOnH9Ay42iGEKjQ5g8acY7ViStYK4d9gp
-	 tNteFBhVCvol4YfoR99IIMTsoeefPir1k2O1gfLuhbfrjyBi7FdevmF9/RXdh8PgFT0iN
-	 JB24dQJ/VoY/CW+uuYFPDho5JP9XtvNlHSlJ9J9FPlme0ZMtxnN9KKn4mxoDy1J+rog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584588;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
+	 X-pfmilter;
+	bh=HJyKag896zoOllEPTIg1tl9eaZ5LzGc8m/ENpfDl7q0=;
+	b=HKbR/igEMkXWNfLCNHBzOgkPwvkKFHB1h35N6V5j9CGNlCyhddiWPOph1lUzldyaCS2w
+	 kFoROATc6pyMrVvhAjSZrSpHLDhXnl04ekKMXC88M3XnITg30GxiMXewFQm0EJgxNlCWY
+	 T4tVzwnbVVTvShz6sKkocnm6npdl8Gaa5hZV/RDFd+B1MMYtM9K18qKtCOAuPIjek2dss
+	 GWFBEQaHOfa47wm91SIb852XAGKLlZl5xlsRYRkpAkZcX3EoF4tmsJvlnF0gWa0Avd669
+	 +rudP2YEXZ4Q/s2ffeFDEntuBtShlXDeawwPU4pGbMALMlugSgRQ9ZOvePmToG1jkqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+99sW5L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=TL6IsAJJ;
+	arc=none smtp.remote-ip=212.42.244.120
+Received: from mail.avm.de (mail.avm.de [212.42.244.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB47606A31D;
-	Fri, 18 Dec 2026 05:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3774D606A32D;
+	Fri, 18 Dec 2026 09:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3774D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+99sW5L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4032B1F000D9;
-	Fri, 18 Dec 2026 05:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572425;
-	bh=6MbAzCA2RnC6mAgFbzG8XUmWIA6QzFR7rKP1enmG5lg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=L+99sW5LkwnvBIzOJlkUv7Tw88s9P4j21esPAk3IcXTL/q0BdMI71E/malkdZrgXk
-	 m4BHn6vAulBueW+iN4mWNgD6bFn6fOinsuo9WaneCxT4xPO+avi7FrOUKtxn+fiwaW
-	 BzijmdIlw0iM/2QFoHcdfF8bGI3z1ZjgtOIxVo63meIWdmhx+YhJmUprkBfJh+LOG/
-	 CzNYu3asIM3tIdVN4MM0cTKH/uGzw5bV52DyO3xFuYqpvA+xEDMVGAs0nRpzYutwvL
-	 6b3N+cSeojxvWrbyKOMSd7scHfooAEB0MSteCQOfQS5x1Vg3xxLIbCOf9pTlnS2ia+
-	 uwUh60oiQ9HqA==
+	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=TL6IsAJJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1797584576; bh=BkdYHXUYhG+ka1oDMc3D+T0g53A6V4UHeVtlry3DFcQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TL6IsAJJisVS8GruiR9az7eUXz0baPChTYGmVSmji4A3iKZ+U+jIzGHKTMHKSZKvV
+	 n8enKMN5cirefC//yV0lmWawKcXC7xYF6hrarbVmgByDEQe7Jss0LvtLx4rllDkyHb
+	 bdyEkX+3s11un5FDYwlQBJi3IeUWqRaCm0DNh589qODJ4Y4mn8QoPAuG3R3VxgrieT
+	 b95Ia73DDSnwTjZ8Fc2YmIp6Hh/BR2fGdmfZXz9MgZhGPHWK4xi+HOtcN7Ta5gne7S
+	 tSdOf5Zw6ifZr01svFkMxKiRp8/8QPbf0Omc0KthbKRjm5P9WK077S6rszeM4CrFPj
+	 39HCBAus80xfw==
+Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b24f6c0-1f95-7f0000032729-7f000001beda-1
+	for <multiple-recipients>; Fri, 18 Dec 2026 10:02:56 +0100
+Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Fri, 18 Dec 2026 10:02:56 +0100 (CET)
+Date: Fri, 18 Dec 2026 10:02:56 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, linux-kbuild@vger.kernel.org,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
+ `CLIPPY`
+Message-ID: <20261218-towering-uncovered-sponge-bc46e1@l-nschier-aarch64>
+References: <20261217223219.51177-1-ojeda@kernel.org>
+ <179757241785.2882854.4472647640818740763.b4-reply@b4>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -49,56 +82,33 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
- `CLIPPY`
-From: Nathan Chancellor <nathan@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@lists.linux.dev
-In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
-References: <20261217223219.51177-1-ojeda@kernel.org>
-Date: Thu, 17 Dec 2026 22:40:17 -0700
-Message-Id: <179757241785.2882854.4472647640818740763.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=647; i=nathan@kernel.org;
- h=from:subject:message-id; bh=AP2JECiqPdUun4dHq33xynxRsQbnfulmC2l5Gonk6Sw=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqx508j27lav5tHezMsIGRzeXyqsDElUpJ6mG3NdaXH
- As8cF+po5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEwk0p/hf6gKc9Mq1+SydSXB
- Hzb2yb/QE27iq+58r/TtYEn7j5WeXxkZzp+KK3x2dWMnp3o9T+pyl7vKV1VVhSrZNjgd1w2pitF
- nBgA=
-X-Developer-Key: i=nathan@kernel.org; a=openpgp;
- fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179757241785.2882854.4472647640818740763.b4-reply@b4>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1797584576-EBDDC25F-0CA3D851/0/0
+X-purgate-type: clean
+X-purgate-size: 773
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-01  mail-id: 64F9AA059B  external: no
 
-On 2026-12-17 23:32 +0100, Miguel Ojeda wrote:
-> Add `rustdoc`, `rusttest` and `rust-analyzer` to the Bash completion
-> script so that `make rust<TAB><TAB>` lists all six named Rust targets
-> shown by `make help`.
+On Thu, Dec 17, 2026 at 10:40:17PM -0700, Nathan Chancellor wrote:
+> On 2026-12-17 23:32 +0100, Miguel Ojeda wrote:
+> > Add `rustdoc`, `rusttest` and `rust-analyzer` to the Bash completion
+> > script so that `make rust<TAB><TAB>` lists all six named Rust targets
+> > shown by `make help`.
+> > 
+> > Also complete `CLIPPY=` like `KBUILD_CLIPPY=`. The script already
+> > completes the value of both variables to `1`.
+> > 
+> > Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 > 
-> Also complete `CLIPPY=` like `KBUILD_CLIPPY=`. The script already
-> completes the value of both variables to `1`.
+> Acked-by: Nathan Chancellor <nathan@kernel.org>
 > 
-> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> If you want to take it via Rust. If you want us to take it via Kbuild,
+> we can (if Nicolas is not picking up 7.5 material anymore, I'll grab it
+> for 7.6 when 7.5-rc1 is out).
 
-Acked-by: Nathan Chancellor <nathan@kernel.org>
-
-If you want to take it via Rust. If you want us to take it via Kbuild,
-we can (if Nicolas is not picking up 7.5 material anymore, I'll grab it
-for 7.6 when 7.5-rc1 is out).
-
--- 
-Cheers,
-Nathan
-
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
