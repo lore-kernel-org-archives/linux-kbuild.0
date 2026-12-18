@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572083;
-	b=iA4I8ILdhPRTDqQ+jdyBXTQPXWPqOJzlFv/mUmhogri+8aUc8Qd5TEKFZaEOIOpCUgeV
-	 GHPwAPXPalBMGz1EfcyolSLONtkpFb1T+uMj40MibzLkwp4SE00X2T9QVqxV4rd64gRen
-	 hyYd+qMnd649/BQPIR+tA7HrEiHcQRZUwihzT3h3+8h8btUzIqfBVrrjbMcU2jnivW7W9
-	 J0nDgLOVR6YH0yqLIRrKjvFSSmECQedPsVTkKm426uCQ8LNgotSORkZ5XE90t4xpNgRhf
-	 XsVleRHxw6kPJT94DHKaCRUUD9Z4tvTv/VjF4K9ZSSneJC5F7FyFiUx1M3PxI+MQpnA==
+	t=1797572093;
+	b=swueiN0f+m3PVbaGE8XyjNKfk13S0xgGSM2OLy5f2Sbd5Lxd4q2GnBfM4hb7bkpu7znT
+	 C26udmEYff99U9szJ5CfQ6t8c59HHFSF+jSyVr7+O9aTWn0Hq9SbByLzLtQT/bRkBLL/g
+	 zR/80TqAOTPuIwoMEx6txhcoKoJZVaGWk/VjOEByuv5XgjfXvg/7brGGmEcJj94F9JT5s
+	 g7m7e6y0+vyjsMsoWIg/MIKGK/LV6jJhQGRdKOrnUil5dpjBfU7d2Lr0HPP4aoSZoUlz/
+	 BwFDb3L/e5O0pobnvXPHnR3Cwtp2wCbNiHkxzOrd4z0nCkEgRvgwWEfO9l8vhyWH8uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572093;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=S3KLARmeTzqDN7IrUvP7IQFQRsfwp77+GLABhuK0kmo=;
-	b=OPCIlk5F5PyA7PhJdk8dJFYqahW4o3qktd9KZXUg8fzj3hvfPjPTq1ETsZBVocOCVHC4
-	 /GNSqbFn05lKW/ku4CDrva5PgohWMWZvSIXgKJ6BP2c5RIX3T0Rwjmu7XOjiko8xN7N4j
-	 RqV8Kj4fP0LqY4Gwxo0/9b0xa0cWhK+RyemIy1//xOqhKOprpdoUMBkWzmBmhcJd9uxcn
-	 V7GHVRSXuhCDzi/hWYRhMheh8KwP+0+7wyrXwrWn+oJON01CD8/KHcqpvnetQkxEYt6Uj
-	 j8q9S8pokjtBO83nNBoiQWfMTyOgk1DTMr4ROK2Gy/OgH/dktepAENlLXJGqxRKb+jQ==
+	bh=iWpH60ojwzOWqb4whQYDCUlVBkApiR839sY43979ahY=;
+	b=Jy6XpsuWqwx5zlQurLUhvBE1FXy7dfxaKc7St2AImNS+SYI8dCas1lUI35ym74ifCyCO
+	 fmBABwL4T7HZf8ZPYqIhplxPRfBkOCjenmcH6saZTC15Ve9EkmfVoTQfhxpcLAfKnv+xL
+	 9gU6AcFokJRwuYHDjzliYmUzQ0Hw9fUYQLNH6SNd5XT+aZoHaA3lVKw/5jDXZihyvsKg+
+	 6/eNGfOqJWPxQxBf5vFvOMRFeBXMW9LQsBYLKi4K0TjanZ9yH+yAArS+VRrttLpxy5C2w
+	 HHBuONlINxEm1qb+pMaHX/w4K/n4f3Ed2K6PUsOVZ+oWE/eagvioEm2goHBUtRPH3GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxqa4ikY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BM/3N+dI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E58606A31D;
-	Fri, 18 Dec 2026 05:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF80C606A31D
+	for <linux-kbuild@vger.kernel.org>; Fri, 18 Dec 2026 05:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxqa4ikY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4421F000D9;
-	Fri, 18 Dec 2026 05:34:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BM/3N+dI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC96E1F000DA;
+	Fri, 18 Dec 2026 05:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572082;
-	bh=S3KLARmeTzqDN7IrUvP7IQFQRsfwp77+GLABhuK0kmo=;
+	s=k20260515; t=1797572093;
+	bh=iWpH60ojwzOWqb4whQYDCUlVBkApiR839sY43979ahY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Qxqa4ikYFKBJCXkvyKD/A6B2wfLPlZAYzjrhj8LRXZA/Jb+iMl7fNIE5ZLw9c8MY6
-	 wSuwW4U53/sECxnLmx+6Z3GVjSJF9CvlfHflM3zLiS/9idZQx9dwixYwjTPRAarUpR
-	 u9KEOsMKfsisnEH7wteqC80LDKPIasAMZ3LGR5Nyh2MOnb8sEgElTmTD9/urEMfwJZ
-	 8bOsgNGMhGyx96s0xDw6s7aWMjzQuhV6Ui/uNHN2BCP5N47xD5Rbq81fyzvvXEKiDw
-	 bhbCY4NmxEtZELje9msiP5az87//tlqxFqmwDfpo7/CIzUagNaNUX+roiHPHzSHULM
-	 ir8tcYMmRixXw==
+	b=BM/3N+dIn4r16nuf2ZpihpLoSa3f71LR4XdpFsKjbKA75YJ4oKlMuvU2vVbhHzd6Q
+	 55tCbSqks5HgpzEXg76KdH0CbVXGNibhV9O9qLAkv8PBpxGS1NM60NJapTL6w5sbSP
+	 tcWjW2U8WgAUuqbmCJHb7vNVCbX0vRMAsrLgeFp6wyxzVuP5c6I/Meo3GYvkaUG909
+	 m8BaJIDFT5W77etY5lv59tK4tiA7nLzLHADXy6/N0462fDx/y7vuZBCn+CXOyi4pmO
+	 H7vjJEJFh5aDHGohvA4ZBYrQHfxWC1fYz/9cNpV7dS4v/2LZIqwaR87vw/x8rsPrYC
+	 sk+gr/MbnU+Vg==
 From: Nathan Chancellor <nathan@kernel.org>
-To: Masahiro Yamada <masahiroy@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- linux-kbuild@vger.kernel.org, Gabriele Monaco <gmonaco@redhat.com>
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261216133055.294981-1-gmonaco@redhat.com>
-References: <20261216133055.294981-1-gmonaco@redhat.com>
-Subject: Re: [PATCH] kbuild: fix bash-completion for make on newer versions
-Message-Id: <179757206809.2882854.6310196089542754890.b4-ty@b4>
-Date: Thu, 17 Dec 2026 22:34:28 -0700
+To: Nicolas Schier <nsc@kernel.org>, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Manuel Ebner <manuelebnerli@mailbox.org>, 
+ Sami Tolvanen <samitolvanen@google.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: linux-kbuild@vger.kernel.org, 
+ Aditya Merchant <adityamerchant08@gmail.com>, 
+ Miguel Ojeda <ojeda@kernel.org>
+In-Reply-To: <20261217-kbuild-python-bytecode-v1-1-0649c7388288@weissschuh.net>
+References: <20261217-kbuild-python-bytecode-v1-1-0649c7388288@weissschuh.net>
+Subject: Re: [PATCH] kbuild: inhibit all Python bytecode writing
+Message-Id: <179757208575.2882854.12395345940609356856.b4-ty@b4>
+Date: Thu, 17 Dec 2026 22:34:45 -0700
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -59,19 +64,19 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=737; i=nathan@kernel.org;
- h=from:subject:message-id; bh=N2XRsBPjK3tk0SXrCc/9+4lICdYGjxMNiB91HyY53XM=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqR99mVQacTToqqaQ4t/L4Mjb/ch3D0hVV18/OTbO1X
- 933osG8o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEykbD4jw+ypWjM0D9jMv2l9
- 5vWaGvsvbknGWoe/PEk89Sri3D2/HXsYGY6++zS9Jf/StcCq3zs0v/bkVb3Tj3PReDv70N95PcU
- JEWwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=717; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=//Cy5AwtOujQuYSxz7Kbm1Q4ZlBofanbLX5SipHdR7g=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqR38c6/gn5Ja9Tu+DsNhuKwFld4eyfKOalqNfIgw3p
+ 09bsOVpRykLgxgXg6yYIkv1Y9XjhoZzzjLeODUJZg4rE8gQBi5OAZjIqVkMf8Xc53kK5XsG7vl2
+ 6tvMO2dlDar2n2tcl9kXEn7OMkd34k5Ght17meN+fX7UucU7Q/u87oRvFslHTdRlp78OeqZv1CV
+ SyQAA
 X-Developer-Key: i=nathan@kernel.org; a=openpgp;
  fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-On Wed, 16 Dec 2026 14:30:54 +0100, Gabriele Monaco wrote:
-> kbuild: fix bash-completion for make on newer versions
+On Thu, 17 Dec 2026 11:57:25 +0100, Thomas Weißschuh wrote:
+> kbuild: inhibit all Python bytecode writing
 
 Applied to
 
@@ -79,8 +84,8 @@ Applied to
 
 Thanks!
 
-[1/1] kbuild: fix bash-completion for make on newer versions
-      https://git.kernel.org/kbuild/c/4288bc8b9372c
+[1/1] kbuild: inhibit all Python bytecode writing
+      https://git.kernel.org/kbuild/c/0af5ee5b900dd
 
 Please look out for regression or issue reports or other follow up
 comments, as they may result in the patch/series getting dropped or
