@@ -1,65 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605170;
-	b=eosKGYOgULxKicjsn0smE8UGyJ1ZW3dMhNiaBJju1QmINfzS3nsDNhOSh/3hdAqzBhpa
-	 5oDh09/elFcs39AcLYs2vDa0rvOsoHcENy4yMaiSIp0o2SHoMbwbq8W12TULnTtjxbv9j
-	 RpdesuoYxQOlBZgndrH/83AXt+D42N35HcTk6kYQyjd9n7CYz2wUPV05VF8y2HxhEfFKo
-	 eAgj1KUIvE8MIwx15h/q0nBdaTJ2ZiSHC7NYb54i0FLd4cKWd2QO7GjfmYZE+KW6kIbKC
-	 pqltonZRf68LD7minTG9Hva7ajKABxTLEMDG7cK/3SG2U2+THU3E/aI5J7bgul7ZJLA==
+	t=1797606776;
+	b=NJdcw1MGL7T2ZPRQ/+u2CIgz5BWo4QD2/T56b36gKqmIK0DGB1GpoZZ7nA7MYu0y2ojt
+	 VRev/YXVEKW153dH+MCnn7JqIHFF6Vv7ppwcEO1pQB4nHS0bAeobIw631xIqjyNU65nk0
+	 MONkIbfqKW+MP746ualuTlivRgxDIgNh3fctgarrDVnJUqmoi09pHe63k1ktKEhQUD3Lk
+	 xf98WODQJb/n80SkLMAhF19eDTtR5GnifkXg6Rblr14u1V4iiZP+svlcrdBKvq97+jJ1i
+	 5/2ayZpduXxolrdj8tXdTyDktdLyvWYV5yymnxDIaHEpYqs0U/za0Qfnzq5OS1sTYSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605170;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
-	b=dJUDXXyLLv7HBAe84jpvK56nKnFV5lcqFsvb5D8wf7THcyk1chHmoMUkDWzdX3xMXIKw
-	 jm9o//xQf/IDqC+2POLHZ6sZEQE5uXUIBQmjg5xS6JIXnxQgPrtEC657KP57YsuOPwDHE
-	 LF8RG0D7jK65fnCCLBWe58JMR4/3ffOUiHEKjWUaf2mPTOM+LI3UKobYtcjp0p4s3n8qJ
-	 AaoSWQv8H6uYvP5vfLJzMictQ1mSquLHTLvEt1xiMVZ97pETnrkwGWWbw+c7Ylw+UDskm
-	 MVaZ/6wskw0uboqySFIpD8t8B41vtdOdL16jWoJext/QzonkWfp5X4YiOKiMTic/HrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606776;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=hmzxvrrxxBtXCEe3lQ+xdfG0kPliZq2/j8+NEjUrp9w=;
+	b=cpWs/PIRMhjksGX45o/DJdTYFFYf0A+s8MasMYVOs1B5BxrTI7HFXW72N+v3ErFVI7Hc
+	 P8KbLBW9xyOqvswgVnk5kPTLhUJc7ivSj4PqTZc1uCMcEMksI7LaCcsagz5e5CUg6RD5X
+	 RbYiZf4D3+N0GTyogDeqyT43JJ3CSEjgPWTijEl4ZJKyF4zGA5Ymn6nSxSx3fcC8UElyz
+	 h9V9BmrUPcvI77N+1336D/9pEtSF4YJQMSw0z8WNLupeuX/i8EKFq8tpYMiBa0xXAMaqN
+	 Or00e8wJ/XOdtvYhHplxBMKpujtQ11Zarplk4sKP0O8dThctNbLywiy9yHyANw2idrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8331Jde;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E0A8606A331;
-	Fri, 18 Dec 2026 14:46:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0AA5960A2611;
+	Fri, 18 Dec 2026 15:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 627361F000DB;
-	Fri, 18 Dec 2026 14:46:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8331Jde
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F157F1F000DB;
+	Fri, 18 Dec 2026 15:12:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605169;
-	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=RsVoz4tLAj2W5D51hJOeKj/F7kfVhGZGwVc8gOLluoVF8vrw0lZPGLBLSIC1IdQzg
-	 s2swrobTUBstiDhjI6XbB0KSrw+Mto/Y87AveJB0QZQLBzllnPmycRPnfAU5OZ8TxW
-	 JMSslz9BONdTFQ8hIMd8jSkSUJ7CYn3UZF8sMHc0RI8V4cHaRUR/L/SpmMe0xdbANW
-	 icvsqp9k4o2P393vK6My6dak7T13hJsKv8cnBQ0uYTwRiD7zpL1AbeVwfRvgM4O6OY
-	 VDI/Lw3qGHS9U6XMZGyQccvQ43d9i/4EgLrIXTjjz7DgEgVdZzoYjoqfh1zIBt/uXW
-	 t3uRLBHmEzFNQ==
+	s=k20260515; t=1797606775;
+	bh=hmzxvrrxxBtXCEe3lQ+xdfG0kPliZq2/j8+NEjUrp9w=;
+	h=Date:From:To:Cc:Subject;
+	b=h8331JdedMLgDA6dyUKOiOS7hc0s1iow3TcB297CPfeA06JG2YPwnh7LQhUC2U8xj
+	 z2R3CIubLivrCFheLXCSHlBCbTii/vwNNKOAj0QzoegKS2FNPZHzZONEhWbM+B3UiD
+	 dajKimitWLmWQ8+zvLvjVNb5v3T6AJTD36ORvBqGXQul0d196BfhAOB6xvKIDFpr9j
+	 eQm+G+hrDbOJbwj5c3Kpfql4GZlDLNv116Owa2Q9zYFbVs9cdFCsWJQW4ZYBKGu5Oh
+	 7fYv4SJKBnseJTTZKjnxWf5wRRlCUMSqSIMiRuSmnhDyXOdjP/KGvgG/8k0aNfGODz
+	 znbP3p/346H7g==
+Date: Fri, 18 Dec 2026 16:12:49 +0100
 From: Nicolas Schier <nsc@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@lists.linux.dev
-In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
-References: <20261217223219.51177-1-ojeda@kernel.org>
-Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
- `CLIPPY`
-Message-Id: <179760515714.2554496.17005870167781341860.b4-ty@b4>
-Date: Fri, 18 Dec 2026 15:45:57 +0100
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>,
+	Arnd Bergmann <arnd@arndb.de>, Daniel Syauqi <syauqicode@gmail.com>,
+	Dmitry Kandybka <d.kandybka@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dmitry Voytik <voytikd@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
+	HONG Yifan <elsk@google.com>,
+	Hamdy Abou El Anein <hamdy.aea@protonmail.com>,
+	Hamdy Abou El Anein <info@daylightlinux.ch>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Kees Cook <kees@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Leizhen Zhang <lzsx618@gmail.com>, Liu Shuai <770722922@qq.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mathias Krause <minipli@grsecurity.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nicolas Schier <n.schier@fritz.com>,
+	Pavee Zheng <pavee.zheng@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>, Sasha Levin <sashal@kernel.org>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Zuo An <zuoan.penguin@gmail.com>
+Subject: [GIT PULL] Kbuild/Kconfig updates for 7.5
+Message-ID: <ayVNcc4lA-F1ZmQ0@levanger>
+Mail-Followup-To: Linus Torvalds <torvalds@linux-foundation.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>,
+	Arnd Bergmann <arnd@arndb.de>, Daniel Syauqi <syauqicode@gmail.com>,
+	Dmitry Kandybka <d.kandybka@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dmitry Voytik <voytikd@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
+	HONG Yifan <elsk@google.com>,
+	Hamdy Abou El Anein <hamdy.aea@protonmail.com>,
+	Hamdy Abou El Anein <info@daylightlinux.ch>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Kees Cook <kees@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Leizhen Zhang <lzsx618@gmail.com>, Liu Shuai <770722922@qq.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mathias Krause <minipli@grsecurity.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Pavee Zheng <pavee.zheng@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>, Sasha Levin <sashal@kernel.org>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Zuo An <zuoan.penguin@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -69,46 +107,304 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=EKX6OuDs4+yIrgCarqersu6+/oe4BBiOXxgUYIMBVFo=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrJUcmW4YCnLi9yu1yUKXJnxZ6wVhJrj8f15H2A
- YWlEDPsJmqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayVHJgAKCRAHUgpwFiYS
- aY3fEADMNpRuJ7pnRF0oeWWfo1EymyNiI69DgS3fOswzh5R1B+H0EUzrOraBv5X8TygxpwnUa8q
- xlnOXRjUsiK9ov1WCc0j4amEawrAW0NZQZvhSW4syI74SxsIa2SxUhfnhALl/QIFbVDVAVGMUvF
- RxslJVyiWl8KqF82oEthWPMoJXk/DOH04k9FPyEzROoop1zu7n3SXkUmffCPLhy58Qqg2Qlpewf
- ur3Gkei2XWvzbkJYb1+nu0ZeV6b2qXm8RPs8hYsigFRMlGQJvm4IJ5nQZlfnjksPzoPwEnl77It
- bTbzNDcgE0/LARM01m4AbAmRVJxROXVZ1hcv12oxLP7GmU69PzX1/d5wDTJ2gB/RC0VQNJohL91
- KvT8Kffb1NObvozHJZ3Iwsgu/fAH1MJIzm8dP5IFnQzDS+FHKlF3/i0F27mn5bqDcO7LnaoYuwv
- rnY7dTCGqbkn8+ZdnMW9HojJabhKC43Un6WA40SxclCVRn5yD7KYl5XUQDVCeMGdnvpmmTe9eav
- 8EDtINaZurjTOEGKU2YUon/SCcOxlvbo3z8lYfBKtXLoOziabP+jwSBdHs+nDtw64qqvZMJgKCD
- uJblxHUrE/sw8xp73lX6X719vShIF8Dn5ldeosLT6TxPuBtgOOO2Bns7U7ilpFbpnUMDZLWV3FM
- lF7/Ke2s0aUJmJQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="+AXKjHe1AqOsGoG4"
+Content-Disposition: inline
 
-On Thu, 17 Dec 2026 23:32:19 +0100, Miguel Ojeda wrote:
-> kbuild: add Bash completion for more Rust targets and `CLIPPY`
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+--+AXKjHe1AqOsGoG4
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-[1/1] kbuild: add Bash completion for more Rust targets and `CLIPPY`
-      https://git.kernel.org/kbuild/c/0efe9519
+Hi Linus,
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+please pull the following Kbuild and Kconfig updates for 7.5.
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+All reported conflicts in -next have been handled before finalising
+kbuild-7.5-1, thus I do not expect them to reappear.
 
-Best regards,
--- 
+There are two cross-subsystem changes:
+  - Input: apm-power - remove driver
+  - ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
+
+that do cleanup before hardening the module name conflict detection.
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git t=
+ags/kbuild-7.5-1
+
+for you to fetch changes up to d21580729e8ba701bf03ba9471c9b1ee42023df3:
+
+  kbuild: add Bash completion for more Rust targets and `CLIPPY` (2026-12-1=
+8 15:44:30 +0100)
+
+
+
+----------------------------------------------------------------
+Kbuild updates:
+
+ - Follow-up changes and cleanups for toolchain checks that were moved
+   to scripts/Kconfig.toolchain
+
+ - Continue deprecation of mod_devicetable.h:
+   - Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
+   - devicetable-offsets and file2alias: Include the needed device-id
+     headers instead of the catch-all
+
+ - kbuild: detect module name collisions between '-' and '_'
+   Related cross-subsystem changes:
+    - Input: apm-power - remove driver
+    - ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
+
+ - Continuation of kbuild speedup:
+    - kbuild: calculate list, composite object state per object
+    - modpost: cache section relocation mismatch state
+    - modpost: emit module descriptors as assembly
+    - kbuild: batch module finalisation
+
+ - kbuild target dependency fixes:
+    - kbuild: make rq-offsets-file an explicit preparation dependency
+    - kbuild: move preparation checks out of single-build
+    - kbuild: move scripts/mod target out of single-build
+    - kbuild: avoid recursive make headers when HEADER_ARCH is set
+    - kbuild: serialize scripts after scripts_unifdef
+
+ - Minor changes:
+    - kbuild: prevent building single targets twice
+    - kbuild: Makefile.lib: fix offsets generation with debug info
+    - kbuild: drop the tools/ target
+    - tools/build: Deduplication and reduction of 'DESCEND' messages
+    - Eliminate CONFIG_CC_HAS_ASM_GOTO_TIED_OUTPUT
+    - check-uapi: avoid truncating the failure count in the exit status
+    - scripts/config: honor $KBUILD_OUTPUT by default
+    - kbuild: builddeb: Use ${KERNELRELEASE} consistently
+    - kbuild: deb-pkg: allow to set package name version
+    - kbuild: dtbinst: Create destination directories before installing
+    - scripts: checkkconfigsymbols: detect references in visible if stateme=
+nts
+    - scripts: extract-vmlinux: return failure when extraction fails
+    - kbuild: sort the config fragments in kselftest-merge
+    - kconfig: diffconfig: preserve a final line without a newline
+    - scripts/config: preserve ampersands in string values
+    - scripts/config: print string values literally with --state
+    - scripts: diffconfig: return failure on input and argument errors
+    - scripts: checkversion: match complete version macro names
+    - kbuild: add Bash completion for more Rust targets and `CLIPPY`
+
+Kconfig updates:
+
+ - Minor changes:
+    - kconfig: show number of search results in search UI
+    - kconfig: fix use-after-free when a variable refers to itself
+    - kconfig: fix dangling check_top after an unexpected recursive depende=
+ncy
+    - kconfig: add prop_err function to simplify property error handling
+    - kconfig: error on reverse range
+    - MAINTAINERS: cleanup Kconfig entry
+    - kconfig: tests: avoid mutating extra_env dicts in Conf
+
+----------------------------------------------------------------
+Daniel Syauqi (2):
+      scripts/config: preserve ampersands in string values
+      scripts/config: print string values literally with --state
+
+Dmitry Kandybka (1):
+      kbuild: Makefile.lib: fix offsets generation with debug info
+
+Dmitry Torokhov (1):
+      Input: apm-power - remove driver
+
+Dmitry Voytik (1):
+      scripts/config: honor $KBUILD_OUTPUT by default
+
+Guido G=FCnther (2):
+      kbuild: builddeb: Use ${KERNELRELEASE} consistently
+      kbuild: deb-pkg: allow to set package name version
+
+HONG Yifan (2):
+      kbuild: avoid recursive make headers when HEADER_ARCH is set
+      kbuild: serialize scripts after scripts_unifdef
+
+Hamdy Abou El Anein (6):
+      check-uapi: avoid truncating the failure count in the exit status
+      kbuild: detect module name collisions between '-' and '_'
+      scripts: checkkconfigsymbols: detect references in visible if stateme=
+nts
+      scripts: extract-vmlinux: return failure when extraction fails
+      kconfig: diffconfig: preserve a final line without a newline
+      scripts: checkversion: match complete version macro names
+
+Julian Braha (3):
+      kconfig: add prop_err function to simplify property error handling
+      kconfig: error on reverse range
+      MAINTAINERS: cleanup Kconfig entry
+
+Konrad Dybcio (1):
+      kbuild: dtbinst: Create destination directories before installing
+
+Leizhen Zhang (2):
+      kconfig: fix use-after-free when a variable refers to itself
+      kconfig: fix dangling check_top after an unexpected recursive depende=
+ncy
+
+Liu Shuai (1):
+      scripts: diffconfig: return failure on input and argument errors
+
+Lorenzo Stoakes (ARM) (4):
+      kbuild: calculate list, composite object state per object
+      modpost: cache section relocation mismatch state
+      modpost: emit module descriptors as assembly
+      kbuild: batch module finalisation
+
+Mathias Krause (1):
+      kbuild: prevent building single targets twice
+
+Miguel Ojeda (1):
+      kbuild: add Bash completion for more Rust targets and `CLIPPY`
+
+Nathan Chancellor (7):
+      scripts/Kconfig.toolchain: Remove CONFIG_CC_HAS_NO_PROFILE_FN_ATTR
+      scripts/Kconfig.toolchain: Do not dynamically probe '-fno-addrsig'
+      scripts/Kconfig.toolchain: Clean up '-fno-allow-store-data-races' han=
+dling
+      riscv: checksum: Fix CC_HAS_ASM_GOTO_TIED_OUTPUT check
+      Eliminate CONFIG_CC_HAS_ASM_GOTO_TIED_OUTPUT
+      scripts/Kconfig.toolchain: Document minimum supported versions for dy=
+namic checks
+      ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
+
+Nicolas Schier (2):
+      Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
+      Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' into kbuild-n=
+ext
+
+Pavee Zheng (1):
+      kconfig: tests: avoid mutating extra_env dicts in Conf
+
+Sasha Levin (2):
+      s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
+      kbuild: sort the config fragments in kselftest-merge
+
+Thomas Wei=DFschuh (3):
+      kbuild: drop the tools/ target
+      tools/build: Deduplicate the descend commands
+      tools/build: Don't print DESCEND messages when executed through kbuild
+
+Uwe Kleine-K=F6nig (The Capable Hub) (2):
+      devicetable-offsets: Include the needed device-id headers instead of =
+the catch-all
+      file2alias: Include the needed device-id headers instead of the catch=
+-all
+
+Vincent Mailhol (3):
+      kbuild: make rq-offsets-file an explicit preparation dependency
+      kbuild: move preparation checks out of single-build
+      kbuild: move scripts/mod target out of single-build
+
+Zuo An (1):
+      kconfig: show number of search results in search UI
+
+ .gitignore                                         |   1 +
+ Kbuild                                             |   7 +-
+ MAINTAINERS                                        |   3 +-
+ Makefile                                           |  32 +-
+ arch/arm/configs/pxa_defconfig                     |   1 -
+ arch/arm/probes/kprobes/Makefile                   |   8 +-
+ arch/loongarch/kvm/main.c                          |   2 +-
+ arch/m68k/include/asm/module.h                     |   6 -
+ arch/riscv/lib/csum.c                              |   4 +-
+ arch/x86/include/asm/uaccess.h                     |  82 ++-
+ drivers/input/Kconfig                              |  12 -
+ drivers/input/Makefile                             |   2 -
+ drivers/input/apm-power.c                          | 122 ----
+ drivers/s390/crypto/pkey_cca.c                     |   1 +
+ drivers/s390/crypto/pkey_ep11.c                    |   1 +
+ include/linux/cpufeature.h                         |   3 +-
+ include/linux/device-id/cpu_feature.h              |  23 +
+ include/linux/kbuild.h                             |   2 +-
+ include/linux/mod_devicetable.h                    |  14 +-
+ include/linux/module.h                             |   3 -
+ include/linux/vermagic.h                           |   2 +-
+ kernel/gcov/Kconfig                                |   1 -
+ scripts/Kconfig.toolchain                          |  80 ++-
+ scripts/Makefile.build                             |  16 +-
+ scripts/Makefile.dtbinst                           |   4 +
+ scripts/Makefile.lib                               |  13 +-
+ scripts/Makefile.modfinal                          |  40 +-
+ scripts/Makefile.modpost                           |   2 +-
+ scripts/bash-completion/make                       |   3 +-
+ scripts/check-uapi.sh                              |   2 +-
+ scripts/checkkconfigsymbols.py                     |   3 +-
+ scripts/checkversion.pl                            |   4 +-
+ scripts/config                                     |  33 +-
+ scripts/diffconfig                                 |  19 +-
+ scripts/extract-vmlinux                            |   1 +
+ scripts/kconfig/lkc_proto.h                        |   2 +-
+ scripts/kconfig/mconf.c                            |  11 +-
+ scripts/kconfig/menu.c                             |  49 +-
+ scripts/kconfig/nconf.c                            |  11 +-
+ scripts/kconfig/nconf.gui.c                        |   2 +-
+ scripts/kconfig/preprocess.c                       |  21 +-
+ scripts/kconfig/qconf.cc                           |   2 +-
+ scripts/kconfig/symbol.c                           |   7 +-
+ scripts/kconfig/tests/conftest.py                  |  16 +-
+ .../kconfig/tests/err_num_reverse_range/Kconfig    | 111 ++++
+ .../tests/err_num_reverse_range/__init__.py        |   8 +
+ .../tests/err_num_reverse_range/expected_stderr    |  11 +
+ .../kconfig/tests/err_transitional/expected_stderr |   2 +-
+ scripts/kconfig/tests/preprocess/variable/Kconfig  |   5 +
+ .../tests/preprocess/variable/expected_stderr      |   1 +
+ scripts/mod/.gitignore                             |   1 +
+ scripts/mod/Makefile                               |   8 +
+ scripts/mod/devicetable-offsets.c                  |  60 +-
+ scripts/mod/file2alias.c                           |  57 +-
+ scripts/mod/modpost.c                              | 645 +++++++++++++++--=
+----
+ scripts/mod/modpost.h                              |   8 +
+ scripts/mod/module-offsets.c                       |  32 +
+ scripts/module-common.c                            |   3 +
+ scripts/modules-check.sh                           |  13 +-
+ scripts/package/builddeb                           |   4 +-
+ scripts/package/mkdebian                           |  12 +-
+ scripts/tags.sh                                    |   5 +-
+ tools/scripts/Makefile.include                     |  12 +-
+ 63 files changed, 1162 insertions(+), 509 deletions(-)
+ delete mode 100644 drivers/input/apm-power.c
+ create mode 100644 include/linux/device-id/cpu_feature.h
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/Kconfig
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/__init__.py
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/expected_st=
+derr
+ create mode 100644 scripts/mod/module-offsets.c
+
+--=20
 Nicolas
 
+--+AXKjHe1AqOsGoG4
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmslTW0ACgkQB1IKcBYm
+Eml5Ug/+OrAWxx9qWyAToo2efMfkr3R1cZrR0oY/gXsP3iyOqVLK3wlzVsN2Suop
+cmHeq2TAfFr2Eizuth+XCPEivwt/q57WSqGHPeHfwO4VXgUkgG6e3qIUYWTww6G+
+yBdgLk3LWUlpvM8Tbl70vNXblqBuP7QIBHLfeyY+zq/+xXOisc5gtmB8CJh+sTpZ
+6/vUM7zU0TB0pp2qzFj92cshf24wvtrt2GsQRFqZaMnD+QYu1dE6ecw/Q7KPJEPs
+FQStMTO2J0p9WKkDBP/9yf04n34eH6KVyh0mYXaMyKEWSNin0k4o3lK+TmzK2Qqs
+3Bdd2e6F1sOIhEAIa3Z6a7FQzTD7bKhmNA9mWbNVwBTz+mm5YF3xKixfjlQAiCsQ
+iU9AGVglv1vhn5ahlDpi6HGFm/xv2GsgXGz3/B0ZxmNZ9nlXp+mwxGCU4N5rgzA7
+mzjPk7jZPr2/o9zQrBsLuERY4pX5fUCK8x8f+eaG8+EiwVQPGRdkfugQqq+fJWpK
+90Ef9MO36XpC1K6yoPZxiSPh6I092IQQf7qnU6YVpcKmTDDtgsze7hOoYnBZLKPP
+Hmu8RVM1D+qVhF/wyhwS6HY7SvhOhOv3Ee+t2gFNbAuyf6urBKF2cIQthOwvy2hn
+yIYi6/vBYd3yQzdQyMbCi5gMRe7/mkRQbQSn/VI1kk/hGJ+tL60=
+=jbuD
+-----END PGP SIGNATURE-----
+
+--+AXKjHe1AqOsGoG4--
