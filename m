@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564724;
-	b=ahj2yh+2cCXHYKFBzcWj0Pw/ah0HS6UwifGkmV/BqHjvEVy6lTq2vLEbKAU42FirJdap
-	 WX4yjwULwS9T0yacdT48uuUQt0wAGiR4byJ2TacUs8mDr8wRgYqQZ073Wr+ur69/Acogu
-	 HbH0PmNbKF2GJvNl9C110fFZ0J+/H2h4pgXCl9myP4DW388kf1syT+YfWASekhA066vpj
-	 nAH4Vo5FNZ4hb+MzkAxfyBhZTosocpKq5sI18J2sO+lZZT2NUuYWbzeM+3AMoKIVq6GcG
-	 uS9JmRTyzJPHm3e7K7ampUL35WJtN4LI1onsABFaHPlFdSbKrgYxRum2cg0k816Yasg==
+	t=1797566842;
+	b=0sV4lL6lIAGOCyHfkJewlefxewJfLpsbT1hx0MP1FIburJ2GMyW/7sSXcgWPT11jfdss
+	 gylubGqEpi3pcG/dciS1qrsZj77xXPbzGMgsMjuueA4bjwxpbW6Gport0q5j+QXvRY+vj
+	 K/i18sF2FhQKgw7+ZcC7O8kj5As3/POEmVGY9Z4GEfj/IpDgdcrELydSoWTAPcrDTnIyS
+	 frFRYYQ1g7vt86KmcO7AI+6kwnJfKVw3L2w+uGd0ay5NFJu2WEqfHslIKXTHqH1C3GTMK
+	 11fWki940CTDlHKV16nEUw1HKyGZ6ea1+FQT1di8BhnC9Af6/C/VAzxLKWcspvMLu+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566842;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=QtXnCAXrHugM2y6VS0/nP6z3SbhrKQ3OS9P6Moeri1QXmuiSdMaLg2Dd/4idNgFc0Hzl
-	 5mkpMcaLoVQtAMakcZ1Rjs+3inyv1t3y5h3jwUM79z2W12FRuhAt2CskifsOVt1wZn7V3
-	 arAB/JWWF+BGn4zRFqnj3wGODgcNrxG/ogoR2lDWXEC85iBvsFqM/OIKsk8qD+IHZnLkb
-	 eRI+rp5YigE6Xwo6sSLP2gNQbrcCVKX/Eszmx3Oc/GOodiUD6ANPB9z3HKKhCvKn8u0fH
-	 M5YH6SB9ceSEEttlDMXB4JtVsnMEbySUeo6xrcu1D0Gz0aHAQlLvLCFuswWOfw6PoEQ==
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=sMfGNtjPl33Pg4KUSXK2RhB2F/hzyrwjtnCbv5jB9xyVDNTsPYtcIx+rTXSG9aXVDAR0
+	 4vJD9VDGuYfoLKO1GsSwECXoNqMAV9RrjowrqLhIkOeL9EvdmHmpAarzUJu/gCIjn9v9z
+	 //T2IHUooqbhzHUDRXiLdfZ9SlQNcxXNfBCnzokRf5873qWLXhi/LqcXNKVQwjlLahc1z
+	 NFoYC1fkfve97oH7R1vop/He9vDADYJKrtmHkxkLrwSRs/W9cfquzshWtqyB6lk5sCi6N
+	 BsYQ9LGZhjmAGdDNNNMfqB3+9xTPO6x6faFSr7xgH64+4jqzeyjpxwRO4SWW3c6ccdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Kj89U0c/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD337606A32D;
-	Fri, 18 Dec 2026 03:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD337606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA048606A31D;
+	Fri, 18 Dec 2026 04:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA048606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6
-Date: Fri, 18 Dec 2026 04:31:58 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kj89U0c/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY
+Date: Fri, 18 Dec 2026 05:07:17 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797564721;
+	s=2020; t=1797566839;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=oGKHLydOqatp/irGyPlvVMP9FCxs7N1PrkyPTUSbGO48hMi7NT8BLYkhlap2XkgpAJPIBl
-	yuTjl6v9Ew+1WwE0T7gI36cK9h0VHQdEadK+vAxzGBK1xG9DBD8esvevQ8IRk/pXH1mE6F
-	rGy+ZtkHFV6cLXNCP6wwady+SO52/q7ReBJX4wVczNVkQu69M3J9+jL9JpeRJNsq7TojrG
-	VzWT561uAzHIFpOsbJSj1GAlrwM+AWaknNyI8bXaMijRZH3sSsk3AUx9gSzFo+5B0KnMzI
-	uaagMylabc6OxCmEvj0GkWCDaNeYdf5Hx9BXZR3ValzVii42Cuy8aR3qbiLR7A==
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=Kj89U0c/Ohn5yDQULHiRFEfNsnxK4Zs8x8WyAL5m4SQG/jkPw/Run7JZewHZDH8Go4FnQW
+	aqnUY76NUxVKlL28sYLQ/FAcWU+tc9v5Eul8lAPKVKAhb2cTvnxJkdkt7wC96e3aPJ70m8
+	MwB9TUCt+4sz9r/NGOiZlnj+jyTLR/f1ZWevWzPv7xwUyw3ihksuzivOGeVmqS7sya670l
+	f3HETseDljAOGkGxa7/nx+dvl3Bhuej9cb2VsTSkEclfgksA5dYlG0qVdPIbifxEk8Yzxb
+	PsWey/SjoZKn2Pa3C3MfcDJllnCFrSJ1yVSQdecOT74noBbiA5q9srNwSE3fnA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797564721;
+	s=2020e; t=1797566839;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=xNu4U3i6kotJDod3ls5im/t4If3DeeQwUQwMXx7NrcxBpSuTwuoYBwlmkZ6025FIenHhBZ
-	VfG4uN2eOWxjkzAQ==
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=ZyezaKyYlth9AiHSgLSS7B40TXPYZfIPYlIjbAco7/uNNGc5WEXXBSLDcees1ae1vpKq1P
+	x6I77PGCI5KvxbDA==
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 To: sashiko-reviews@lists.linux.dev
 Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
@@ -72,11 +72,12 @@ Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
 	Luca Boccassi <luca.boccassi@gmail.com>,
 	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
 	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
-Message-ID: <aySpLhHm6ja_f9kS@lx-t490>
+Subject: Re: [PATCH v2 08/11] Documentation: kconfig-audit: Describe policy
+ overlays
+Message-ID: <aySxdQIKeBdqxg1m@lx-t490>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-8-darwi@linutronix.de>
- <sashiko-outbox-250779@kernel.org>
+ <20261203224916.118064-9-darwi@linutronix.de>
+ <sashiko-outbox-250780@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -88,17 +89,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250779@kernel.org>
+In-Reply-To: <sashiko-outbox-250780@kernel.org>
 
 On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
 >
-> - [Medium] kconfig-audit: PolicyOverlayFile and Overlayer silently drop
->   pattern_prio
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] kconfig-audit: pattern_prio documented for overlays but
+>   ignored in audit.py
 
-Now fixed in v3.
+auidt.py in v3 does not ignore overlays pattern_prio, so current docs are
+valid.
 
-> - [Low] kconfig-audit: Overlayer._update_rule() ignores empty rationale
->   overrides
+> - [Low] Documentation: kconfig-audit: Rule fields intro contradicts
+>   overlay rules
 
-Empty rationale strings, in general, are no longer allowed by the schema in
-v3.  This minimizes code complexity.
+Slightly reworded in v3.
+
+> - [Low] Documentation: kconfig-audit: docs_url global overlay override
+>   undocumented
+
+Now mentioned in the docs.
