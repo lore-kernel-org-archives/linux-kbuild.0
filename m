@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617440;
-	b=gVhdz9TdkIpqjc6q2iGDFqgQBIrTKMl9kt1MBTv1bLdFCXHhJPHTv/SJ8x8yzPXaPikc
-	 eRxs0vRf/zrpm+kLOBg0rhnsKSvk9yhNqvyJkNX5+PDiR4JDVoHakt1QqvOyBriJTVlYJ
-	 4K8OvLiR9yCmi4uyi0xypP0Z2nCbyoSqgFiUJrxeR4MxPurGmDdUO+Dl3ix4MoDadoWnF
-	 NmU49pW5LbtrahQyx3o2w3FYu55DA8wa5TOacmUuQESPMryy3JT0JpraNpCUjZQeVW+L+
-	 tzIGu4IYrD96yTN384GVzs+0xxLkYS9jLc2hyDjsvtVbRqlpC06Rlc03X1RqgUmixoA==
+	t=1797617582;
+	b=iVmX8QCHqu7RU/1xUaSJ8WfthLgdu/Si6bfzl2pLkSAUM/DcUi2jpLDJZrzPEChBQWgQ
+	 pqD9SjbUiLQkA9q58PuCjf4/mBIGKHJvwOtzk7SoAE140op+/eztB4HAyWf45+gd6EgCl
+	 99rmRSOcYj+AtiS43CYjWYICYLwWdMn+stg9UvVjOSILw98KemlSSIjnmsNTreDJ4UBC/
+	 w6KOR3Hr/1FtFYi/WVruTsFlrb49Lwuv4kSn0lAdwdpDa0eGOuZOAZdMdNNum/w306KDM
+	 18kNGgpknzr8YFqg5tzD6J+DOmLzOkuizBJ8BlSakjKyKhzNxAgcPgE/KiVmLrIM95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=eJqruEt7Yqm2//wdWWnA+dwSAZ+8n20WLR0oB5tHMz0=;
-	b=EhJVAe3ai+TkoNE3MtWabq0q5lbwMc05cUap0LxlH3m0NAIgaDXNjLQLctN3f8pVE8p4
-	 0ImiSW97lP84vu5b8HBT20cVRCgfX3kKrUM5N3lpHRlTA0RqS7gpwBT5JHTqYVRJlJ4DC
-	 zCp/sEzSYkri8hDB4zHtQVcvQ9iSpCVz0pul/mdpFZXldrTTmF67BPU4BF72q6YCVBOLr
-	 N+uuQfGzZAK3EgA6l8WWhnDJ6AIQd1Cqepgtl+Qu2KbcyGP7YBGqvd3kiGlvgztcd0NVN
-	 AF+0epYl84fLPNksph1GeMTUuzpds7s1XOKHXv6JpccuG7E1XBokkYIz+kcisaJNzeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617582;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=AhieM/dHjlM0P4KWK8uCY0Fvx5cavvjWbrgyJ5rdpSc=;
+	b=eOtWeTygUZL+9fQJVPa/5Y6reAVovg6HXc36oq6MlXnAx9eW+QoKPy22Ric3FmqQIdp+
+	 O5bNtvEGGRkQErtRy/BjfIPmV800EERt9F2MplAF18dDSQPvxZXSii8FDZD6tcTUFovr1
+	 9PF58nvP+JVsnYKWVUOADrRHd900WzMs8CM+/K6uCyQ8tqKfpVa2/9pgwyoFpD/n6qBHb
+	 h1D5UEKXQd9a+bS3WjuRCqE5C7SR4g4FYgf4vKf3bVWsr8IRryf5evgYurgeEONDuHgda
+	 N67EWQU5fdetwFZJZMznsBOR3Sd6izTgHdicvCvgh0UsbwU8h5g7+k0zT9XhXkglmcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ExvDb3+1;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F5OxRbc/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A01D606A32D
-	for <linux-kbuild@vger.kernel.org>; Fri, 18 Dec 2026 18:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A01D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AC2606A32D;
+	Fri, 18 Dec 2026 18:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ExvDb3+1
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a486ff73aso6832646eec.0
-        for <linux-kbuild@vger.kernel.org>; Fri, 18 Dec 2026 10:10:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797617439; x=1798222239; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eJqruEt7Yqm2//wdWWnA+dwSAZ+8n20WLR0oB5tHMz0=;
-        b=ExvDb3+1UjqlxR30Rhpm89EfxvNyHyk3+cpOv9kH47sIx1SKYUdOJA/lp7vr/Fohnd
-         q1efG5V7Ji7WAz2DtA41Uy3/AODT3wsRoqnEA8ck2SScnSVegwYUXnEWZCAt01BFEA0O
-         O1/QidNsySjzBUafOYSR0J7Z1iJQG5J8XNOt+sqvtxEwdzOrmNbkXQPhgTv00E6iaBde
-         5Y+Sr0pcXhhNR+2F1Fzkka2bJMjm3zeofV0WL0rij/aoVF893oTpFKGZTEnpETv0PJZX
-         5o7TfS32P/y+nYMQz+oXvCO3q/nuvDTmx5+D33DVe81JdnqIule/aCwZV9wwbU1Nfh6s
-         1f9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617439; x=1798222239;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eJqruEt7Yqm2//wdWWnA+dwSAZ+8n20WLR0oB5tHMz0=;
-        b=HAKU6GYNcfuMEPx82rSJ8XvAb/vrwDZhT0PIvzZtrquZ8VR5boQRDFUd/BBH2F7hUt
-         u0zi8yD9OAY6Az1S2Nt9cX3jZFMUOSXCaSmf0gSyQbk6rUNad5Nn2k7YM4i1YrVB9NG4
-         0IXhRDntagEJe5i4buLpRQWpvIdVB2EtwvXmLA/WG8Ik7VBTdngXT/9vqhQgl8OhrilK
-         zaAWYupZj4U8QzgLs0W2yX3gkPCSDTCA/e2GgmzwbsAa4/S3HyKWweRg08V/kVCgdJ6o
-         kgc6pnGLg51D1+Swi79RxpGkz2FbQYULgMMLa2R5Ne4dktn7k8QFwhstGM8rvRprMb3h
-         pjDw==
-X-Forwarded-Encrypted: i=1; AL+hErHHAIiin1hwQVU7bm/EoiMnF3YIAnZnR4xcWtCAoap6c3iQldUHQ6qPMvwkH3zeuXK1ZqIDdm/9nFiH9pA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe4H7tePFMhom+hd5+blUHFj7lJG58KS72iX3OxiEty4xozqZZ
-	TwD11DAVwYME7AfbDTabc7rTRHlFRKfKgFh5oToCvHeVEXAo+k37MHypXeV79Pvt2MHtQ2YfZwC
-	Db16h
-X-Received: from dybnz39.prod.google.com ([2002:a05:7300:e8a7:b0:386:b4f1:dab3])
- (user=yabinc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:72c6:b0:377:678:2309
- with SMTP id 5a478bee46e88-38a725c88b5mr8297148eec.15.1797617439102; Fri, 18
- Dec 2026 10:10:39 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:10:38 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5OxRbc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A941F000D9;
+	Fri, 18 Dec 2026 18:13:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617582;
+	bh=AhieM/dHjlM0P4KWK8uCY0Fvx5cavvjWbrgyJ5rdpSc=;
+	h=Date:From:To:Cc:Subject;
+	b=F5OxRbc/DoR2oNoPrg8o1C8rXh/A2dWPYTNqvLmoo4ikuegOUkKaOhXdZW+yyQGqP
+	 lQqBws58XjUvNAcd2c5RhwfxzKkrdYgwbefBvLmCrRBxghEW77MTxAjbWXzWKI0Pew
+	 HwnRk/OKPTU8P0dg+duMjFFns24M9ErxwXXtf9ZvF63i7/AdIO6YTahQgxHuidQaBs
+	 kG66vf7lGaOi2gpXu+aZ4Vg0zEKbrPm1M0DDNKS7SHQEyvDzckw3et81MDlwe1mbZ6
+	 QRYdPruBwm1kramX/2eY0c927nN4XCBSY/xXdjJVDaZCSraHp34FK1IJNinuR/JN/I
+	 ni6/Pt60xJLiA==
+Date: Fri, 18 Dec 2026 10:13:01 -0800
+From: Kees Cook <kees@kernel.org>
+To: Marco Elver <elver@google.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Mostafa Saleh <smostafa@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
+	linux-kbuild@vger.kernel.org
+Subject: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is enabled
+Message-ID: <20261217110524.2799846-1-kees@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -75,129 +75,288 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218181038.2014416-1-yabinc@google.com>
-Subject: [PATCH v2] kbuild: modinst: Strip .llvm_bb_addr_map on INSTALL_MOD_STRIP=1
-From: Yabin Cui <yabinc@google.com>
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
-	Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yabin Cui <yabinc@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-A special metadata section, .llvm_bb_addr_map, is emitted by the
-toolchain when building a Propeller instrumented kernel (along with
-corresponding relocation sections and, on arm64, mapping symbols in
-.symtab). This section is needed by offline tools like llvm-propeller
-to generate profiles from unstripped .ko files, but it is unused at
-runtime. On a sample arm64 build across 405 modules, leaving it in
-installed modules costs ~4.2 MB (~5.7%) of uncompressed space.
+UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
+out-of-bounds array accesses to trap therefore has to either trap on
+every other sanitizer too, or give up their warnings by disabling them.
+Bit-shift overflows, for example, are often harmless, but are still
+worth knowing about.
 
-Strip .llvm_bb_addr_map unconditionally from modules by default when
-INSTALL_MOD_STRIP=1 to reclaim this space.
+Add UBSAN_BOUNDS_WARN, UBSAN_SHIFT_WARN, UBSAN_DIV_ZERO_WARN,
+UBSAN_BOOL_WARN, and UBSAN_ENUM_WARN, which make these sanitizers warn
+instead of trap. They default to off, so UBSAN_TRAP keeps trapping on
+everything unless asked otherwise. hardening.config keeps array bounds
+trapping, and LKDTM expects its array bounds tests to survive with
+UBSAN_BOUNDS_WARN.
 
-Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yabin Cui <yabinc@google.com>
+Build the reporting functions whenever at least one sanitizer warns.
+KVM's hypervisor code at EL2 on arm64 can't call them, so have it trap
+on every enabled sanitizer. UBSAN_BOUNDS_WARN disables
+UBSAN_LOCAL_BOUNDS there as well.
+
+Tested on x86 with Clang 23 and GCC 13: in QEMU, lib/test_ubsan.c and
+LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS warn or trap as
+configured. On arm64, only built with Clang 23: the EL2 object traps and
+calls no reporting function.
+
+Written with an LLM's help.
+
+Signed-off-by: Kees Cook <kees@kernel.org>
 ---
-Changes in v2:
-- Pass --remove-section=.llvm_bb_addr_map unconditionally when
-  INSTALL_MOD_STRIP=1 instead of gating on CONFIG_PROPELLER_CLANG
-  (Nathan Chancellor).
-- Condense the commit message and move test verification and tool
-  disclosure below '---' (Nathan Chancellor).
-- Simplify INSTALL_MOD_STRIP documentation wording in kbuild.rst,
-  makefiles.rst, and scripts/Makefile.modinst (Nathan Chancellor).
-- Add Cc: stable@vger.kernel.org alongside Fixes: (Nathan Chancellor).
-- Drop Reviewed-by: Rong Xu <xur@google.com> from v1 since removing the
-  CONFIG_PROPELLER_CLANG guard changes behavior for non-Propeller builds.
-- Rebase onto v7.4-rc7 (kbuild-fixes).
+The other sanitizers get no such option: nothing can go on after
+UBSAN_UNREACHABLE, UBSAN_ALIGNMENT already excludes UBSAN_TRAP, and
+UBSAN_INTEGER_WRAP is still marked BROKEN.
 
-Testing (v2 on v7.4-rc7, LLVM=1, CONFIG_DEBUG_INFO=y, CONFIG_MODULE_SIG_ALL=y):
-- x86_64 (both llvm-strip and GNU strip 2.47) and arm64 (ThinLTO),
-  with both CONFIG_PROPELLER_CLANG=y and CONFIG_PROPELLER_CLANG=n:
-  - Unstripped build-tree .ko files retain .debug_*, .llvm_bb_addr_map,
-    and .rela.llvm_bb_addr_map.
-  - Installed .ko files with INSTALL_MOD_STRIP=1 strip all of those
-    sections (and associated arm64 $d symbols) cleanly with zero
-    warnings (including when CONFIG_PROPELLER_CLANG=n) while keeping
-    valid PKCS#7 appended signatures.
-  - Custom INSTALL_MOD_STRIP=--strip-unneeded continues to override the
-    default strip options.
+ arch/arm64/kvm/hyp/nvhe/Makefile |  1 +
+ drivers/misc/lkdtm/bugs.c        | 24 ++++++++------
+ include/linux/sched.h            |  2 +-
+ kernel/configs/hardening.config  |  1 +
+ lib/Kconfig.ubsan                | 56 +++++++++++++++++++++++++++++++-
+ lib/ubsan.c                      |  4 +--
+ scripts/Makefile.ubsan           |  7 ++++
+ 7 files changed, 81 insertions(+), 14 deletions(-)
 
-Note: Patch revisions, documentation updates, and build/strip
-verification were prepared with assistance from Gemini based on the
-review feedback.
-
-v1: https://lore.kernel.org/all/20261201230228.579036-1-yabinc@google.com/
-
- Documentation/kbuild/kbuild.rst    | 7 ++++---
- Documentation/kbuild/makefiles.rst | 8 ++++----
- scripts/Makefile.modinst           | 8 ++++----
- 3 files changed, 12 insertions(+), 11 deletions(-)
-
-diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
-index e71a692a559a..c4bcd7653a14 100644
---- a/Documentation/kbuild/kbuild.rst
-+++ b/Documentation/kbuild/kbuild.rst
-@@ -269,9 +269,10 @@ makefile but the argument can be passed to make if needed.
- INSTALL_MOD_STRIP
- -----------------
- INSTALL_MOD_STRIP, if defined, will cause modules to be
--stripped after they are installed.  If INSTALL_MOD_STRIP is '1', then
--the default option --strip-debug will be used.  Otherwise,
--INSTALL_MOD_STRIP value will be used as the options to the strip command.
-+stripped after they are installed.  If INSTALL_MOD_STRIP is '1', debug
-+sections and the Propeller metadata section (.llvm_bb_addr_map) are
-+stripped.  Otherwise, INSTALL_MOD_STRIP value will be used as the
-+options to the strip command.
- 
- INSTALL_HDR_PATH
- ----------------
-diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
-index 535d30eef59a..5f41f90e4239 100644
---- a/Documentation/kbuild/makefiles.rst
-+++ b/Documentation/kbuild/makefiles.rst
-@@ -1685,10 +1685,10 @@ INSTALL_MOD_PATH, MODLIB
- 
- INSTALL_MOD_STRIP
-   If this variable is specified, it will cause modules to be stripped
--  after they are installed.  If INSTALL_MOD_STRIP is "1", then the
--  default option --strip-debug will be used.  Otherwise, the
--  INSTALL_MOD_STRIP value will be used as the option(s) to the strip
--  command.
-+  after they are installed.  If INSTALL_MOD_STRIP is "1", debug sections
-+  and the Propeller metadata section (.llvm_bb_addr_map) are stripped.
-+  Otherwise, the INSTALL_MOD_STRIP value will be used as the option(s)
-+  to the strip command.
- 
- INSTALL_DTBS_PATH
-   This variable specifies a prefix for relocations required by build
-diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
-index 9ba45e5b32b1..9dc5e00b0bb7 100644
---- a/scripts/Makefile.modinst
-+++ b/scripts/Makefile.modinst
-@@ -74,13 +74,13 @@ quiet_cmd_install = INSTALL $@
- # Strip
- #
- # INSTALL_MOD_STRIP, if defined, will cause modules to be stripped after they
--# are installed. If INSTALL_MOD_STRIP is '1', then the default option
--# --strip-debug will be used. Otherwise, INSTALL_MOD_STRIP value will be used
--# as the options to the strip command.
-+# are installed. If INSTALL_MOD_STRIP is '1', debug sections and the Propeller
-+# metadata section (.llvm_bb_addr_map) are stripped. Otherwise,
-+# INSTALL_MOD_STRIP value will be used as the options to the strip command.
- ifdef INSTALL_MOD_STRIP
- 
- ifeq ($(INSTALL_MOD_STRIP),1)
--strip-option := --strip-debug
-+strip-option := --strip-debug --remove-section=.llvm_bb_addr_map
- else
- strip-option := $(INSTALL_MOD_STRIP)
+diff --git a/arch/arm64/kvm/hyp/nvhe/Makefile b/arch/arm64/kvm/hyp/nvhe/Makefile
+index 56a7e2c05f73a..b0258761602c6 100644
+--- a/arch/arm64/kvm/hyp/nvhe/Makefile
++++ b/arch/arm64/kvm/hyp/nvhe/Makefile
+@@ -110,4 +110,5 @@ ifeq ($(CONFIG_UBSAN_KVM_EL2),y)
+ UBSAN_SANITIZE := y
+ # Always use brk and not hooks
+ ccflags-y += $(CFLAGS_UBSAN_TRAP)
++CFLAGS_UBSAN := $(filter-out -fno-sanitize-trap=%, $(CFLAGS_UBSAN))
  endif
+diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
+index 2761685cf4f87..4eec17168cd41 100644
+--- a/drivers/misc/lkdtm/bugs.c
++++ b/drivers/misc/lkdtm/bugs.c
+@@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
+ 	ignored = value;
+ }
+ 
++static void pr_expected_bounds_config(void)
++{
++	if (IS_ENABLED(CONFIG_UBSAN_BOUNDS_WARN))
++		pr_warn("This is expected, since this %s was built with CONFIG_UBSAN_BOUNDS_WARN=y\n",
++			lkdtm_kernel_info);
++	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
++		pr_expected_config(CONFIG_UBSAN_TRAP);
++	else
++		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++}
++
+ /* Intentionally using unannotated flex array definition. */
+ struct array_bounds_flex_array {
+ 	int one;
+@@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
+ 	kfree(not_checked);
+ 	kfree(checked);
+ 	pr_err("FAIL: survived array bounds overflow!\n");
+-	if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
+-	else
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++	pr_expected_bounds_config();
+ }
+ 
+ struct lkdtm_cb_fam {
+@@ -500,10 +508,8 @@ static void lkdtm_FAM_BOUNDS(void)
+ 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
+ 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
+ 			lkdtm_kernel_info);
+-	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
+ 	else
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++		pr_expected_bounds_config();
+ }
+ 
+ struct lkdtm_extra {
+@@ -573,10 +579,8 @@ static void lkdtm_PTR_BOUNDS(void)
+ 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
+ 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
+ 			lkdtm_kernel_info);
+-	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
+ 	else
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++		pr_expected_bounds_config();
+ }
+ 
+ static void lkdtm_CORRUPT_LIST_ADD(void)
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index adde12445b41d..f51d24d2003c8 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1309,7 +1309,7 @@ struct task_struct {
+ 	struct held_lock		held_locks[MAX_LOCK_DEPTH];
+ #endif
+ 
+-#if defined(CONFIG_UBSAN) && !defined(CONFIG_UBSAN_TRAP)
++#ifdef CONFIG_UBSAN_WARN
+ 	unsigned int			in_ubsan;
+ #endif
+ 
+diff --git a/kernel/configs/hardening.config b/kernel/configs/hardening.config
+index 26831a2a57392..35ff657f6221c 100644
+--- a/kernel/configs/hardening.config
++++ b/kernel/configs/hardening.config
+@@ -43,6 +43,7 @@ CONFIG_FORTIFY_SOURCE=y
+ CONFIG_UBSAN=y
+ CONFIG_UBSAN_TRAP=y
+ CONFIG_UBSAN_BOUNDS=y
++# CONFIG_UBSAN_BOUNDS_WARN is not set
+ # CONFIG_UBSAN_SHIFT is not set
+ # CONFIG_UBSAN_DIV_ZERO is not set
+ # CONFIG_UBSAN_UNREACHABLE is not set
+diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
+index 1ecaae7064d2a..c36bd64d11687 100644
+--- a/lib/Kconfig.ubsan
++++ b/lib/Kconfig.ubsan
+@@ -35,6 +35,14 @@ config UBSAN_TRAP
+ 	  out the details of a UBSAN violation. It makes the kernel log
+ 	  output less useful for bug reports.
+ 
++	  Sanitizers that should only warn can be chosen one by one with
++	  their UBSAN_*_WARN options.
++
++config UBSAN_WARN
++	def_bool !UBSAN_TRAP
++	help
++	  At least one sanitizer warns instead of trapping.
++
+ config CC_HAS_UBSAN_BOUNDS_STRICT
+ 	def_bool $(cc-option,-fsanitize=bounds-strict)
+ 	help
+@@ -65,6 +73,16 @@ config UBSAN_BOUNDS
+ 	  to the {str,mem}*cpy() family of functions (that is addressed
+ 	  by CONFIG_FORTIFY_SOURCE).
+ 
++config UBSAN_BOUNDS_WARN
++	bool "Warn about array index overflows instead of trapping"
++	depends on UBSAN_BOUNDS && UBSAN_TRAP
++	depends on $(cc-option,-fno-sanitize-trap=bounds)
++	select UBSAN_WARN
++	help
++	  Log array index overflows and let the code continue, even though
++	  CONFIG_UBSAN_TRAP is enabled. This leaves out
++	  CONFIG_UBSAN_LOCAL_BOUNDS, which can only trap.
++
+ config UBSAN_BOUNDS_STRICT
+ 	def_bool UBSAN_BOUNDS && CC_HAS_UBSAN_BOUNDS_STRICT
+ 	help
+@@ -78,7 +96,7 @@ config UBSAN_ARRAY_BOUNDS
+ 	  the correct options in Makefile.ubsan.
+ 
+ config UBSAN_LOCAL_BOUNDS
+-	def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
++	def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP && !UBSAN_BOUNDS_WARN
+ 	help
+ 	  This option enables Clang's -fsanitize=local-bounds which traps
+ 	  when an access through a pointer that is derived from an object
+@@ -94,6 +112,15 @@ config UBSAN_SHIFT
+ 	  operations that overflow to the left or go switch to negative
+ 	  for signed types.
+ 
++config UBSAN_SHIFT_WARN
++	bool "Warn about bit-shift overflows instead of trapping"
++	depends on UBSAN_SHIFT && UBSAN_TRAP
++	depends on $(cc-option,-fno-sanitize-trap=shift)
++	select UBSAN_WARN
++	help
++	  Log bit-shift overflows and let the code continue, even though
++	  CONFIG_UBSAN_TRAP is enabled.
++
+ config UBSAN_DIV_ZERO
+ 	bool "Perform checking for integer divide-by-zero"
+ 	depends on $(cc-option,-fsanitize=integer-divide-by-zero)
+@@ -106,6 +133,15 @@ config UBSAN_DIV_ZERO
+ 	  kernel's existing exception handling, though it can provide greater
+ 	  debugging information.
+ 
++config UBSAN_DIV_ZERO_WARN
++	bool "Warn about integer divide-by-zero instead of trapping"
++	depends on UBSAN_DIV_ZERO && UBSAN_TRAP
++	depends on $(cc-option,-fno-sanitize-trap=integer-divide-by-zero)
++	select UBSAN_WARN
++	help
++	  Log integer divide-by-zero and let the code continue, even though
++	  CONFIG_UBSAN_TRAP is enabled.
++
+ config UBSAN_UNREACHABLE
+ 	bool "Perform checking for unreachable code"
+ 	# objtool already handles unreachable checking and gets angry about
+@@ -142,6 +178,15 @@ config UBSAN_BOOL
+ 	  This option enables -fsanitize=bool which checks for boolean values being
+ 	  loaded that are neither 0 nor 1.
+ 
++config UBSAN_BOOL_WARN
++	bool "Warn about non-boolean values instead of trapping"
++	depends on UBSAN_BOOL && UBSAN_TRAP
++	depends on $(cc-option,-fno-sanitize-trap=bool)
++	select UBSAN_WARN
++	help
++	  Log non-boolean values and let the code continue, even though
++	  CONFIG_UBSAN_TRAP is enabled.
++
+ config UBSAN_ENUM
+ 	bool "Perform checking for out of bounds enum values"
+ 	default UBSAN
+@@ -150,6 +195,15 @@ config UBSAN_ENUM
+ 	  This option enables -fsanitize=enum which checks for values being loaded
+ 	  into an enum that are outside the range of given values for the given enum.
+ 
++config UBSAN_ENUM_WARN
++	bool "Warn about out of bounds enum values instead of trapping"
++	depends on UBSAN_ENUM && UBSAN_TRAP
++	depends on $(cc-option,-fno-sanitize-trap=enum)
++	select UBSAN_WARN
++	help
++	  Log out of bounds enum values and let the code continue, even though
++	  CONFIG_UBSAN_TRAP is enabled.
++
+ config UBSAN_ALIGNMENT
+ 	bool "Perform checking for misaligned pointer usage"
+ 	default !HAVE_EFFICIENT_UNALIGNED_ACCESS
+diff --git a/lib/ubsan.c b/lib/ubsan.c
+index 456e3dd8f4ea8..9604809165384 100644
+--- a/lib/ubsan.c
++++ b/lib/ubsan.c
+@@ -99,7 +99,7 @@ const char *report_ubsan_failure(u32 check_type)
+ 
+ #endif
+ 
+-#ifndef CONFIG_UBSAN_TRAP
++#ifdef CONFIG_UBSAN_WARN
+ static const char * const type_check_kinds[] = {
+ 	"load of",
+ 	"store to",
+@@ -558,4 +558,4 @@ void __ubsan_handle_alignment_assumption(void *_data, unsigned long ptr,
+ }
+ EXPORT_SYMBOL(__ubsan_handle_alignment_assumption);
+ 
+-#endif /* !CONFIG_UBSAN_TRAP */
++#endif /* CONFIG_UBSAN_WARN */
+diff --git a/scripts/Makefile.ubsan b/scripts/Makefile.ubsan
+index 734a102e6b561..3d95cbb69ad44 100644
+--- a/scripts/Makefile.ubsan
++++ b/scripts/Makefile.ubsan
+@@ -15,6 +15,13 @@ ubsan-cflags-$(CONFIG_UBSAN_BOOL)		+= -fsanitize=bool
+ ubsan-cflags-$(CONFIG_UBSAN_ENUM)		+= -fsanitize=enum
+ ubsan-cflags-$(CONFIG_UBSAN_TRAP)		+= $(CFLAGS_UBSAN_TRAP)
+ 
++# Sanitizers that warn under UBSAN_TRAP. These must follow CFLAGS_UBSAN_TRAP.
++ubsan-cflags-$(CONFIG_UBSAN_BOUNDS_WARN)	+= -fno-sanitize-trap=bounds
++ubsan-cflags-$(CONFIG_UBSAN_SHIFT_WARN)		+= -fno-sanitize-trap=shift
++ubsan-cflags-$(CONFIG_UBSAN_DIV_ZERO_WARN)	+= -fno-sanitize-trap=integer-divide-by-zero
++ubsan-cflags-$(CONFIG_UBSAN_BOOL_WARN)		+= -fno-sanitize-trap=bool
++ubsan-cflags-$(CONFIG_UBSAN_ENUM_WARN)		+= -fno-sanitize-trap=enum
++
+ export CFLAGS_UBSAN := $(ubsan-cflags-y)
+ 
+ ubsan-integer-wrap-cflags-$(CONFIG_UBSAN_INTEGER_WRAP)     +=	\
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
