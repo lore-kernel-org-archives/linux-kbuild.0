@@ -1,96 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869409;
-	b=AqWTwWgwEG9m8iAGFpDty38NsGzoHC4Cjp+DasDg1u8/AZ6MgO52O6VTk+gJllHmV32n
-	 JO3OC6nHsUOBa+nI1RauO2A21+XUxiDET4BNy0P4Sad6qoCWRapvAyqBFyEiimoZDW51N
-	 AxdMyuYIjmwQaGSVcgq3gfoslIGIGBUqUwdjKJKHcCQW2zBmY7lPfxETbLHcJvySATyhM
-	 +8bQexTJhAmcViX+1EAA95idulSRP1Uzo8PgKOvtGEmzMkt6/nJLF9sSgQT6B9VCIExha
-	 ze+8vfp1CDslHtmhikvCltTaHvRrU+QLrP0CCtxbNASpsmXTNTUckRb6qhs1lvDCtYg==
+	t=1797873994;
+	b=WR52jJw4dQrzNFSJ0KkWLU+gBFL9nX3Z1OMFZyrCGlas4RetEb0eNNkUg6OKz+fK34Mk
+	 Q68aEe98JAG/P64W3KshqkCPg+tMJ6zuMB+KIkJUor/9BHCn+9QCYBYxAT8uMS/W5EDsh
+	 8UMK+9lQsGBisfVcFGJwMLe0Zu3G1kZ08jCiv6J4ALsE4ut9wmTS0yN75/bA6TRac0Z3Y
+	 tBmlC9y7Cx5sP5J1nL223fnMrzFiXUkngvM9Kw6Rlq40RbuTl67JE3/+VQSr3zHdG+mYN
+	 qJgVxgOL0e+7AnCSm0Twk29mO0NFBQdG/BGWO2xEdGWh5T1QODYWtMpOPeyDmPfV1eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869409;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
-	b=SL5Hc70hehcotPu1Bhc1HnOInn3OcRC9xwnopRAt+RP4r5vngrFYLjsJqcpPTwn/RqUF
-	 6Ojw5pOxMM8mMEtLh0N0aSvs3vSRNUl6ck4nI/JK5MEPJO7H9Y76d8cVxe96aNAEqt7m6
-	 IfPlgkE+7K1sBAFlcsi46q2qWkEqvZhJj0qOul1H385Y0PR0M1C/2HP58iQujbFUzcUax
-	 9GM2qyYrhC2v9DY6Ex7oodyalfEdxuQ5ZDCFdg9X+hAplptBAzkOBsrcWqBN7RlZT9S//
-	 x4yndazjxN3idsKCDtDi8DUeo7okph6MUMFD+Op8gqMxnuR4SYy457G8U79zuSX9SpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873994;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=RIsfwBTtFrmzEQLPnGMhJ1OSRJCYFs4h3OKtogFfxtE=;
+	b=0rJS8Z/qIS46DJn66DmbGTU8bBbj0q81OLVEVHNscyhPY4B7Gkq/3QYSHjinuiB+4pO6
+	 ytnTFnw6FXA4TEuvL18g32P3vuCjZ8FUllLxddsGrpZ7o8mLIWebhkHZWuWQicc+aEfe1
+	 GsuKuIo0NwwJUU+8kPXTDhQPyeO+nnXOHju1PK2IYqm6s8fFi4twVuCp7M6Vyw1V87K4L
+	 nzF50ZEvH/NvFdiX0SvFDvc/kj3LBPx2GrwaCGwqlXELC+pa/8lSw2eW2iqZN/Jky+3po
+	 vScytZIfqqeIwV9UyycNdtl7gGHnOfYb4/Dy3ITfgxTZeYO9SfDPspW/flCzp1ZN2Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntX6l7RU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792F8606A334;
-	Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB1460D51DB;
+	Mon, 21 Dec 2026 17:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797869407; x=1829405407;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
-  b=PZ0LaAuQrynjRY7g59jckeXb5wWEr/nftLCJVwSWsdQhiO3alK4rl+Vd
-   zkOPMnuNzjz07WFabH3Ez2QiF7GbJb6KaFNaoe+DRgVwNBQLeQUWRfuQr
-   8mJu8cIeyJksCLlBBrzIMF/VDwxP+PCYTjyvCzVHe2JnjK60hXJdDnRy8
-   vmXicPzkV7mwK+/6hxAlr1qdI/wqvlsEnOA8LfPszwryt0O1Gpg5a/2MF
-   DcEq9ZLGEG/LlAsm5yNaL3LPjq5JbTmpunzZCYk16ovOANWF/6l2Fggri
-   mwUbMDgUVVTXqywxyKjp2CBVbAglPF1GZ3q1QT0QHQzAOIQGQzcCfKoRK
-   w==;
-X-CSE-ConnectionGUID: powj/skLS6iI0yoHcjzG0A==
-X-CSE-MsgGUID: hJxMw2RfQJei5FuQ+0NWUg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6896875"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6896875"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:10:06 -0800
-X-CSE-ConnectionGUID: yGDpbq1YQuiqM4liYuugVA==
-X-CSE-MsgGUID: Gy1EJPuWRuSkTZvEYxZjwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18863578"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 21 Dec 2026 08:10:01 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xffxX-000000000RD-0QOC;
-	Mon, 21 Dec 2026 16:09:59 +0000
-Date: Mon, 21 Dec 2026 17:09:40 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
- as part of "make all"
-Message-ID: <20261221170532.V1QeQtzu-lkp@intel.com>
-References: <20261220024640.1480089-10-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntX6l7RU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6961F000DA;
+	Mon, 21 Dec 2026 17:26:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873994;
+	bh=RIsfwBTtFrmzEQLPnGMhJ1OSRJCYFs4h3OKtogFfxtE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=ntX6l7RUnoQz61PWOe5DT6Cwl/CzQjgkr7sFF5k2w5pBmTGkE0RNkjZj0KgkiyRml
+	 KgJEseZkXgcDs17Kc2o34emgN9RMEsTnPDlqGIr1EKhEg1GWxVPe84qxzpahMcs5Vt
+	 lBEK7Ko4DsJ8sz9JSZJiKKXWxvggdT7EqXpWXoiUjiIr6m8a39xcRuOztGV3dlDXax
+	 2WjI9PQMnK/0vOeCoDfO2BXyoxA8ndrXuHjyVi38v6d8a3qvFQGqGAhkY1g0kW35+u
+	 gyILhGQV4cRxkiGAL+Y1DTBCjFxXe5bwhUZxMU8WBTs2+hPC+L2x5SEBIpMGLfsO00
+	 YKAH3B2nNzO5g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EA1DE3AC841B;
+	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
+Subject: Re: [GIT PULL] Kbuild/Kconfig updates for 7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <ayVNcc4lA-F1ZmQ0@levanger>
+References: <ayVNcc4lA-F1ZmQ0@levanger>
+X-PR-Tracked-List-Id: <linux-kbuild.vger.kernel.org>
+X-PR-Tracked-Message-Id: <ayVNcc4lA-F1ZmQ0@levanger>
+X-PR-Tracked-Remote: ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-7.5-1
+X-PR-Tracked-Commit-Id: d21580729e8ba701bf03ba9471c9b1ee42023df3
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: a3e4404bbb721136a8b0ba045562e1288db9ecf3
+Message-Id: <179787399236.244640.1157314711551262316.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 17:26:32 +0000
+To: Nicolas Schier <nsc@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, Julian Braha <julianbraha@gmail.com>, linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>, Arnd Bergmann <arnd@arndb.de>, Daniel Syauqi <syauqicode@gmail.com>, Dmitry Kandybka <d.kandybka@gmail.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Dmitry Voytik <voytikd@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>, HONG Yifan <elsk@google.com>, Hamdy Abou El Anein <hamdy.aea@protonmail.com>, Hamdy Abou El Anein <info@daylightlinux.ch>, Harald Freudenberger <freude@linux.ibm.com>, Kees Cook <kees@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Leizhen Zhang <lzsx618@gmail.com>, Liu Shuai <770722922@qq.com>, Lorenzo Stoakes <ljs@kernel.org>, Mathias Krause <minipli@grsecurity.net>, Miguel Ojeda <ojeda@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Nicolas Schier <n.schier@fritz.com
+ >, Pavee Zheng <pavee.zheng@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>, Sasha Levin <sashal@kernel.org>, Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>, Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>, Vincent Mailhol <mailhol@kernel.org>, Zuo An <zuoan.penguin@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -99,47 +68,16 @@ List-Subscribe: <mailto:linux-kbuild+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
 
-Hi Sasha,
+The pull request you sent on Fri, 18 Dec 2026 16:12:49 +0100:
 
-kernel test robot noticed the following build warnings:
+> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-7.5-1
 
-[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/a3e4404bbb721136a8b0ba045562e1288db9ecf3
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
-base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
-patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
-config: x86_64-randconfig-r2109-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221170532.V1QeQtzu-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   coredump_worker_test.c: In function 'find_thread':
->> coredump_worker_test.c:241:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
-     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
-         |                                                             ^~
-   coredump_worker_test.c:241:17: note: 'snprintf' output between 19 and 284 bytes into a destination of size 64
-     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   coredump_worker_test.c: In function 'log_threads':
-   coredump_worker_test.c:317:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
-     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
-         |                                                             ^~
-   coredump_worker_test.c:317:17: note: 'snprintf' output between 21 and 286 bytes into a destination of size 64
-     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Thank you!
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
