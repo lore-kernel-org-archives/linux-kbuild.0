@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888963;
-	b=VFi7Qvast0gOjxM3f0TIAY6TMZJLrAvv/R9rrCGl+QK16f6EFLTp4A3KnHqwPcCVCoS2
-	 /xWU83dT1uTZAyTst7FeHUOT+zhOAZKzOHo4Foml8ww+420kYc8ZZb81rLtBj44592i3f
-	 YIOT/HYq4dYTyEfDLGHtVSyZp7sQrIPCbQyjK4hSlkDAeDRemTNXteAZ3W51dVH8Hv1Ni
-	 Qg/fA6qDTSjt3ID2nBYO/2jHz28alAJMi/2XKH3noYCBfIU6PQJoKOPUc53X7zLgzBW/M
-	 UPMfdybSw7tljHw2NpOK9hGEzGGLnqfTBBHCCHRTa6S378WQUCEf3+yGZeM7g5/uOHQ==
+	t=1797888966;
+	b=NN0y2+YjCDb9Jo/Rjzczx2z33Lpv/ooAUg3IbT9QuC/N4wLjvkqx7KnUkNy9kdA/z0fZ
+	 MmS3sV45Ku9JNrZRvGs5ilMUvzzHQ5XApo/zolVUmtv3eEBQIrpJlHZvlZpy4ubRHdBok
+	 Cuc1AlddriWvX4PFhylo4ZtDMbWWQBduigwpRD0cFTTHKd/1F/fk5TTFmpcMx0NTC8frc
+	 qQ1xgOtuoRwvf9w1lO85CUzo6g+zS3El5b8D/RJN4/clMnItnMn9/uDHbXvif42Ijj+t7
+	 cSYEvGKUMFeoiOJ7IWztd89PJsAgyfdY8zjBPmizP3Oh/oSQs7HDBUkdQSRMHqKu2TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XM1PbIAWKw0HKYqlh4HtLTGzA2Cut9Woxy39c0MD+z4=;
-	b=lw6dewoqzkCt1CfSPzQhGcE+jXBjajlHzdjgIEA1xtu4NSQLY9Khi2xrXmsWlgg8w0rc
-	 82CWwgqZMzI7tm2/bx/26A7sGLp10m1cMSHbemaV0QC8jVJ/vDtIa3+UZcRUUX63oj0Rd
-	 rlnq/rIP0Oo2mEEI/h7dpgv2tYRfUvu1e/5L8fkXtz0Bt//pEiD4tST95+amwnhXV37w1
-	 nsBZgDZ0+RIPjAV/RIzWkBzdrTb6W7janH6zb2TqKp/bB09jCYe8WGQ91V3Hish5iQdSO
-	 8jZ9Q5yjMqx7FQEIFnTbV3qfAR6eNh5Vy8xzrVu3tsiEd47WKU7o0a50nH14bjFCUIw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xkBx0wkZcYAmUy45mKKeeAjm4ZxOR/KwLhmYKi0VS9A=;
+	b=JhNqXuKDKTZ5mQcIkZcDo7ojH2u+P1iLohrttOwRyx5v94lfIVlm241m8Qo1rMoyE1EZ
+	 nIG4cGHejMmJOV5Gtsy+kjje+rsDzrRmq1OoWEIInE3NFHDTwSHLTpayZy00qxPAtqKMZ
+	 nIqQrzWEAeqC4rQBByd7oadlZ3qx29b1gYo7nwnuj3Pr2XHYapOVuKovCYN1mgdNUz+pD
+	 7EeKDmOntoGCb69UMy5GjJpbn38L9mK8Thv0i2j6VxXUJ8Dj6IgkkSgg9OxgAl7/iiSeA
+	 STYE66DwblGKcC+xjkibD1y4RJ6baVX2PMYU9EajpiK8l5+xU0xLb4s0BFXVk2TkdVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYrGrflI;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfQyyP1n;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE0D606A336
-	for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 21:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE0D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A22606A339
+	for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 21:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A22606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYrGrflI
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so1811245e9.1
-        for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 13:36:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfQyyP1n
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd81927addso1191515e9.2
+        for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 13:36:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797888961; x=1798493761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XM1PbIAWKw0HKYqlh4HtLTGzA2Cut9Woxy39c0MD+z4=;
-        b=MYrGrflIzv1Xyvc4+Xcb2oFc2nroRfgD6eFcjj7MuF6d6RlcIS7h06CWKR8+FrE4Cz
-         xj5t8S2A0ofX5afzBjVL9Tih8izNcsNqMa+swbqdxmvmdGA++8dIqC4lbol4skznxSDg
-         zHDgQXUVx/k20IkpSvuLXYPJWdV0cGrw9ao1sO7Ri3hLz9SXtqCALBr3rLs7MuXdyxAH
-         AUalbobpxAQF9uXgBHblZi6Yh5tuJC9MTcF14qBirRxMlAebJBje7tcXoNUb+EcaYSYg
-         3oCoKIyuu03ULr9Z9r97Y8rIoPc2+bN4nnPRCZ0e/9/yIy1AQgzzn8BX6LJkOJkV7IZX
-         DboQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797888961; x=1798493761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797888964; x=1798493764; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XM1PbIAWKw0HKYqlh4HtLTGzA2Cut9Woxy39c0MD+z4=;
-        b=b6Vyy25Diw1FUr4VQvKbVjze3BJt6A07p6Wghj4zkn1fdmjWq48A+QNBB5lT4q9eQ/
-         Ry+bSOo5svbyKgt/ShEzPeZuTno0MxG+jmIBilx90MXaz/COrAlnajqt2hxj6Nb0jYJ/
-         RbddXR1BSwKsio2yoHx7XHcGYqtBjvqc+MkXlG3Eza/nvOOAHwMOeP7gS6xM1HFcHyP6
-         iyzOWX63OV8Pkm8LkC/6p0p2FT0mUV34bFiQjPnPuxbzHUlJ1kDnqBRd0CRtIxx4ewtv
-         X8xK9kKoKLGnNzpkm97ZPxoIOtRly5/H9VMcfSiZSkkOLr7lVs7seBNDXIe2dH56PIdZ
-         3+2g==
-X-Gm-Message-State: AB4q+uFyjaT1u5qxpt1w9n5gzXUbMmW8ADEjLhCPRdpeeW/MorIyKBxH
-	LY4z+ve+9nZmGI0WCpTv7ipV0Zp8CEErsvxIk5WiY7SgaynDSJ6pLs5PGgQ0ckU+srcPuQ==
-X-Gm-Gg: AZFdTZfwrKhQukrfeYCQDiq1Y4SuX9mALhYC3jI44bgh31Rk3dt5viUSiOX7Vh1z/GV
-	W7m8cdquHYYemThj2LUZRySpdHAg+aIWzOp5i57R42YRqQXtxiD+tA9Comoc2SrPmKoDX8Jxh2u
-	eDZiQMjQbBuEe8T67p3iYbUtrlkg5ShttFJHoyl7tE0u3kmN/blEyrBru/C+WT/ulxt1Bdv5Q3X
-	u7/bYhld3wjDkTJNWfEe4Ha1xBc7LJ4f3cPvLrfiRv+6GdxVJ4U00V97n+9iFBE/vjeySV1XpMB
-	soWTr7W9bR17z6s/4+13qNwQJAESqq3BRKsVKb38eRS3EV1adsQfociMiaq+Vv41sv9yscna2GJ
-	KWt2/Qh6a5BIlDYVyTNLxSJ8/N2H8fudMW3/KzqVlY0Kk2fptVBb10L+H3YlB10DJ1SVGAYmcPF
-	sc3WosgnuK8Es+nkdN38dEcbJhOlJcC8M5E0ZR+5m83FxMJcIAU3fvcxpcOHCO0AC31mdjJeDKt
-	+Px4JSHnW4Qkk93AfyBvmUbjesMt91K4Bg2aPf0Du7vVR4+gCvSIz6ZWb2VB20Gb5YjMiSmDhUG
-	aLVffHInnjRpO3oOByf51Y55WK5TgsaFZr2Z3HdSWwe2KFoTJuHEogU+tySvWlnelqggsY1ukuF
-	RPd1XNFvigrsN5kvL
-X-Received: by 2002:a05:600d:1c:b0:4bd:c31d:ba4a with SMTP id 5b1f17b1804b1-4bdcf85c60dmr1427075e9.2.1797888960954;
-        Mon, 21 Dec 2026 13:36:00 -0800 (PST)
+        bh=xkBx0wkZcYAmUy45mKKeeAjm4ZxOR/KwLhmYKi0VS9A=;
+        b=AfQyyP1nMvzwczTIfC23Bg1T/x646SO328RRI1Y2b1FDMXhjYkh6VEZf9ctw8YXOp/
+         /tYpb7eMbD5k/MXp+qeHk9Hu3EmnuOlc3AbVNdxQ4dDuCJ4tAnvO9DHH9ZIlFnXDhtcF
+         jzc8OZ9T4sVS4fnXjlc8gw4qzMLaVrCDAHMOspzXoZ94Om+oNDDg5XqU1Frl57vuEgZ9
+         Cju6+2gsYu0fHCNQ26myKae0krRSg8j3X0rbNUznxow2LjSm95ODAGuD94CYEx6RuZ7l
+         R206CxUl7WxXYuIBnPTquggodewFc3nUc9BqJ0fLRDSsgFHpelaJybPDOPJBHBjPrBcP
+         7q9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797888964; x=1798493764;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xkBx0wkZcYAmUy45mKKeeAjm4ZxOR/KwLhmYKi0VS9A=;
+        b=gwR+muVm7vFln+/uBlBH8WIFUHOWzNfSklYUqEfbU9ILmdyRMGPZ2bPdB+RAd/xgrU
+         04sSLyjHNjMIBtmo2URL2OFbqSQaPzpLYJVPjr84WicqC/2na0csioi7tBBa6KtGx1Yt
+         j2SCaNBShC6zpUywva7rbNUqMR3wcpnUXFhV17b76tSX4itKzS4BArh/zShdU3fgJlQc
+         AuCXkuVPXHhTAnrvvejU4mRCrDFwPcLAKyHf3cDBRIhbluRxGUZ/SHk/lrKtslhORsRL
+         f6kcl6kqtKio10SywsBHyo5p6sC/hhfro7UvKMTl6Q/CYJ5tIhe+Ju1547FgNOCpUy2E
+         K++g==
+X-Gm-Message-State: AB4q+uHRKKncMvY3IvcW5vlEF9TJzjb9rmavGo9IGGdLXhQ30SbwZ2Q1
+	FxA6NfxFsM+sYl5fpwwaJAsiF3xouxWON4dA7GP8Osz48UYQK0gKr6U9z/vSKiiPSMCEsg==
+X-Gm-Gg: AZFdTZfhtAy/AH0fJv11YioW8x2KbZuTa+mSWAHgPYfbX/DE1dlUdT1pe/W/8Or8Y+D
+	cwHF3GDNsvb3ADEGNplsMQUwqOnp9V0/3na/J3IMUDgKysFLiEQixf55m6ZbDgrRAbJEnAOERWV
+	5gkm+70A5sB+kpwkdZ/dsOwpzFpgsGEMvwnxB3xU/EozN1anINB1eBMxTN3hxgvmlaGO6RqWbOr
+	rVffY5AtYu31a9H6uU6Annxc59bfY9cQP1G6LclMO765rJSpmhozchRuCxcJ1cJltUxr8jUaga6
+	c3drn23WhwzBqrrCUASdh4BTTmtZQZBYdSMCGSKx0XkGnhSUEcfFFXj9GNa31AnFSFCbMhbHclW
+	lMzLX583Q5Gi/9Nb1xeW5h9xT0Cy2FNeANaMsZQUHTT72lQ5E7CuPHrPo8TmBf66xgAPiXorS8P
+	cYH2rIhAoObtcaMjhyT1lM6NH7FnRYpvY90DLBSE9p72G46EXZGV49AyrRU+NENvIsIBmGP416A
+	wCds0DZUZrremJqqqKKLuLFyhMY5G9rsYw9kiD/ybNuvaj+oGhpkfusxmh9hgbgybssq3xd5paF
+	JVhB5p0Xu/Yir5B9N/wMnpO8UOk4trWIyiU/L4iEtHVRZhTGu+5ppqa9E5Lp8YS3OCl/+HkFmCO
+	ud/Kpq7slM1kBW2xN
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bdcf8e56famr1661475e9.34.1797888964270;
+        Mon, 21 Dec 2026 13:36:04 -0800 (PST)
 Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm28228565e9.0.2026.12.21.13.36.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm28228565e9.0.2026.12.21.13.36.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:36:00 -0800 (PST)
+        Mon, 21 Dec 2026 13:36:03 -0800 (PST)
 From: Hristos Nenkov <nenkov2004@gmail.com>
 To: nathan@kernel.org,
 	nsc@kernel.org
 Cc: linux-kbuild@vger.kernel.org
-Subject: [PATCH 0/2] kbuild: Reduce per-entry work in gen_initramfs.sh
-Date: Mon, 21 Dec 2026 22:35:42 +0100
-Message-ID: <20261221213544.783842-1-nenkov2004@gmail.com>
+Subject: [PATCH 1/2] kbuild: Avoid most per-entry sed calls in gen_initramfs.sh
+Date: Mon, 21 Dec 2026 22:35:43 +0100
+Message-ID: <20261221213544.783842-2-nenkov2004@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221213544.783842-1-nenkov2004@gmail.com>
+References: <20261221213544.783842-1-nenkov2004@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -95,33 +99,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When building an initramfs from a directory, gen_initramfs.sh starts
-several processes for each entry. Avoid sed on common paths and do
-the file type tests in the shell that processes the entry.
+With -l, processing a directory of 32 regular files starts sed 67
+times. There is one call for the input directory path, then two
+calls for each of the 33 entries returned by find.
 
-I timed sh scripts/gen_initramfs.sh on x86-64 Linux under WSL2 with
--l, -o and -d @1700000000. The script and gen_init_cpio match the
-versions in next-20261218. The table shows median milliseconds for
-six runs following a warm-up, using all six orders of the variants.
-The timer includes generating the uncompressed CPIO archive and its
-dependencies. Each regular file in the test trees held 1 KiB.
+dir_filelist() already normalizes the path passed to find. Stripping
+the source prefix can leave a leading slash, depending on whether
+the prefix ends in one. Remove that optional slash in the shell
+before prepending the slash required for the archive name. Keep
+the original pipeline for repeated slashes or backslashes.
 
-                                     base   patch 1      both
-160 files, 20 dirs, 40 symlinks   908.979   185.698    77.737
-1000 files in one directory      4181.067   519.327    84.607
+Use printf to append ordinary dependency lines. Keep the pipeline
+for colons that need escaping and for backslashes, which echo may
+interpret. Use the same redirection as the dependency header so
+that bash writes the header and the entries to the same file.
 
-The results measure the packaging step. The cost of starting a
-process varies by system.
+This leaves one sed call in the 32-file example.
 
-I compared archives and dependencies under dash and bash. Cases
-included colons, repeated slashes, backslashes, symlinks, a FIFO,
-a socket, UID/GID mapping and changes after directory enumeration.
-I also compared the files written when the argument to -l contains
-shell pattern characters. The backslash tests check for the same
-output as the original script in each shell.
+For 1000 regular files of 1 KiB each, the median time to generate
+the archive and dependencies fell from 4181.067 to 519.327 ms
+over six runs on x86-64 Linux under WSL2.
 
-I built minimal x86-64 kernels from next-20261218 (1c7085b7b1c1)
-before the series and after each patch. At each step I compared
-archives and dependencies across a clean build, unchanged rebuilds,
-an edit, an addition and a deletion. All three kernels booted in
-QEMU TCG with the built-in initramfs and passed checks in /init.
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+ scripts/gen_initramfs.sh | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/scripts/gen_initramfs.sh b/scripts/gen_initramfs.sh
+index 9c6168a9338d44ac16ed9c920f8bfa3536f60d64..4009f6b5be9d5f02a69cba167ecb369ecfae37d5 100755
+--- a/scripts/gen_initramfs.sh
++++ b/scripts/gen_initramfs.sh
+@@ -78,7 +78,15 @@ list_parse() {
+ 	if [ -z "$dep_list" -o -L "$1" ]; then
+ 		return
+ 	fi
+-	echo "$1" | sed 's/:/\\:/g; s/$/ \\/' >> $dep_list
++	# Keep echo's escape handling for paths containing backslashes.
++	case "$1" in
++	*:*|*\\*)
++		echo "$1" | sed 's/:/\\:/g; s/$/ \\/' >> $dep_list
++		;;
++	*)
++		printf '%s \\\n' "$1" >> $dep_list
++		;;
++	esac
+ }
+ 
+ # for each file print a line in following format
+@@ -86,9 +94,14 @@ list_parse() {
+ # for links, devices etc the format differs. See gen_init_cpio for details
+ parse() {
+ 	local location="$1"
+-	local name="/${location#${srcdir}}"
+-	# change '//' into '/'
+-	name=$(echo "$name" | sed -e 's://*:/:g')
++	local name="${location#${srcdir}}"
++
++	# find may leave a leading slash after the normalized prefix.
++	case "$name" in
++	*\\*|*//*) name=$(echo "/$name" | sed -e 's://*:/:g') ;;
++	*) name="/${name#/}" ;;
++	esac
++
+ 	local mode="$2"
+ 	local uid="$3"
+ 	local gid="$4"
