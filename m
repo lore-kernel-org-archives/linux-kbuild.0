@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877797;
-	b=n8ccbvd6J6lHhE5eu32MtFT+wvoqcevfFWReKzHk17OTR9pvyrfYyhpDVgbnfty0y7qy
-	 T3anXpcA4ptP+USGKUFRKTbPV1fECLfH83cHQspGi37/vbP3N1KK7UYmaHo5cv+08EVtL
-	 Ks/b3xoH26fshjsPLEjKLREdS9l7KIjHuKKq7pEWQZk4KJwkA+kStEHet1BJhm9ZfJf5r
-	 dUiJzFlyu11VK7ZZ/v2JBCcN+aGgHQt/Ed4dnI6dWqsDK0K4pFJJ2mNnyARo/I4BiE+iG
-	 yKDVAnJmUsvHJBKBEwxYI9u9+EFHoUslsVB2XGINy5VFlIRkeofouuF2UvCGeu/wY+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877797;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
-	b=MiovLAo2b0y8xIMqFYEjPVl9G8TuRPQ6miC6LspiY+rjCHWkgGw9koFEEvEswGybtEIQ
-	 I1SJznIo8petQhK2NoYi8etgolc7C85HEbA0x3kZnLgZw7rLjaQyXYIDKayKw+dAcGUdg
-	 Q4ZlVtALDlGqENWY1EChw9LMXBuoagIDDdq5AO1naP4rvkPHqO6ZBA+SHsSzgeZbhy0Rt
-	 QCqL1VQgs2wIT3BbXOgPTdYs+cNxumZHK/z6GdLSWhkOIEOeTJ9eKlsKcn30LPUwAJ3n3
-	 gJpxwmUDBlShKmqlZYnhEMp0R8QPdgDzL8/FNloUx16ONAlW9qb+51rj0VdzTzDP4ng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797881107;
+	b=IosN5E2PWv+M7AS9VkBGDLudM0rlgns30usJoS0occ+7Fqx0TUYqvQH2pEt+bZ1mDFjd
+	 hJ1mervhj/Wz8vxJPKHAaMGDnKtxAq+YUVhTeDCwxaLz9Z9iyBKzyb3ECKlCEvSkk7N2z
+	 dhO9RASM5SZYnufsi6HNP0HNYNp587eDC3UbFHQ2yMfK4X5Vzk2EbfLBqexQQGwY2YoSx
+	 sNy/Ake2e05C/0v5c1Xhlknts3edal9QrMrtj2D1CkS6Av5EjSZpJd+hboZj0Rv345pb2
+	 P3LCbNrj/a9qfi24wGZze9PWU5IYj9ogv+1htZsfCF8n24Zt67206aUuO0+vCGGA5cQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881107;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=POB64bn1ardzdOY2Isne96lvLwANJfRPTaaAJRuR3M8=;
+	b=K0rygRfz7S9v+4wj0RA7TH7yh/G2zM1aXd1vzPS32vkPcWIyKecsOSly0kJv7JHmVSW1
+	 YP/7Tb7NI/vGq6baxS6I6n3ubGOwHMfxR3xkbOR0e91oYJcHpR5MzG9JUQpWz7xILAHmk
+	 scfry0x2SB0oNFlH2aS1lL3qpd8KCR55An2+Yau87rWh2g/7Bjw2Cic6xitF7+rHMMme7
+	 vx+f5wsLx54mWSyvlRwHYn+mLG834z4iWRUbvKfy/2rENysltlQ3tK0LFJLTr0s38SUjQ
+	 kdu0XMb4kAUDpMNyW2J8VJzvCi54F8q7gx9uLPTs5Nj/A0TpfMBkOHzvGacF10bGCzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9SZ0m5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC60606B9B3;
-	Mon, 21 Dec 2026 18:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A5E606A31A
+	for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 19:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A5E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B431F000D9;
-	Mon, 21 Dec 2026 18:29:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877797;
-	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFoVCAwe8zXiK9vT26X1dprpoT7RMvjHwpSKkOfpMOFff4XRHVRu7GKd7dN83jE04
-	 /Vi4qG0kmHKLjhK9OboZiJhlVgvTi074L5f14F+5epc1FOUTdLTINnj+uo73GFmWW2
-	 yhvtBLteaaTJOZei2Mpmn4qkXaHxvCaSrW7BjYDyRjh97mqkYU2Sr0YyntC3Sjftb9
-	 lovpCbmn5mUwioxB5X7to1OWVVOATA5etxQvB2SRIItzdT6cN0CWA6VOfOOfHKDPG/
-	 veX3z9ShPg3+jiYGRiZBLfxyFxTnjQBGG8x3KcVt/7m7vLtpj7+U5aDV6Grs5QlGP4
-	 gjuuLEYcKFf+g==
-Date: Mon, 21 Dec 2026 11:29:49 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>, Marco Elver <elver@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-Message-ID: <20261221182949.GA2836682@ax162>
-References: <20261219013417.3965790-1-kees@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9SZ0m5F
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c59b602888cso17002666b.2
+        for <linux-kbuild@vger.kernel.org>; Mon, 21 Dec 2026 11:25:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797881106; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N9KFKi2LWnZvvF05yYBPL56FTaxKA4oS5tzAV1yXEmPQOA/F3bSrC11/0Mpmq2zvUs
+         Kw817k0szm2rKmJh76IDmrhnESU/uRXKbSOaMAjbFYLLwLvvUuiis0nRVOkacJVZAA9Q
+         AWo72kY5eoXsCT273SEO/ElQAg9FCNNZ6GtR4D41Ovj22vvS7Ab8NjCYqmnfIUJgI5Ll
+         //Yc96xUkQs3gEKUw4zU3JmrBPvgWpu7YHzlKafLsvHOgjjh/V2rPewydokRxVfNTuZg
+         bHwb9NXSbxPh1Nzs8p/GjS9UfvFD2EHKx0dfCBWAEfHhnX1GXUs4ctmutYrjmzMfr7BH
+         wEoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=POB64bn1ardzdOY2Isne96lvLwANJfRPTaaAJRuR3M8=;
+        fh=AZzufOV1V2vvupiMVvH9iqvmJV93QKizb7V82VAI5bc=;
+        b=TBltYtf3jvgsuRde35hPOCfH39J/sh0QW14wDzelBRov39YihcYHtWE6+k43vv0y33
+         nmmR4agQLZ7cuLIc8PV2ckroDtqX4Yn/smufjWOvzvE/+9zcl6vNsIHvMfta08oy3Ysm
+         tcwPmrc6runz4eR4U19GmBz36y4e1eMiwQ4d7y9mVzAVOQm2hbfl3XTFJhC9d1vfTNaQ
+         TPdwL8noCNNmEXGpia+I+u82hQ+0roqb9witVa0nW7Yy43n68fiRLUwkT2qXZLiPJf1p
+         LH36s8bMea/Z43n6d5CSHCOFYplxnGvetmB1cKKIUU42DVDb2Lgm3JApeMXJQ91Mk35V
+         7z0w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797881106; x=1798485906; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=POB64bn1ardzdOY2Isne96lvLwANJfRPTaaAJRuR3M8=;
+        b=W9SZ0m5F4fcym5dQZgpeHdbKcCR4NJXMaUKelIw4UxlmhJ3r5FsrI629wB7MY9svDj
+         kY6FwDqpqIjdS4YUu7kDDm4lz+kLpVHJIY2sSse2vXllVgnn+yqviB8yy642Dm+LFb22
+         on0L1KdJ86YzPdmiPt3hfWEwQzbcEkPUbJyimgPVBJ5xQ32Fgaa29tAcD01vlYbbhU7K
+         1CldI62cjvYmZChM8i514FXTGRy8fSmrmtn5zJWXK+bRVoJlHMT0spQt1f8BclZbxjq4
+         +gm8tr1qDxNmJ7yFna4aWfYeUFmG4GQ5RpOyFOb1gf3lXREhuyFqBDZD6tON58XvFMTQ
+         2npg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881106; x=1798485906;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=POB64bn1ardzdOY2Isne96lvLwANJfRPTaaAJRuR3M8=;
+        b=cFIpUp13VQsHZD9XWkYDv4yGkdfeFUA0sdtnBE8pd0qYS9gEC6ruS/q+XrQoLRnyNG
+         QHIuee+Xpe4kN4r1mqgy5jDF8P3Qs6RlAVuabpgHsH0aGGWKoIZ5krD/vayZjQ6bXtP/
+         Mu/Wx+Nt9VJ2CduFzuzxvx2vZT8Ej4wlpIYB0NtwHMzozJpPu8MK37Fu47AecklNO1qa
+         DiV7TOaMDM8BG2u+Rv+W8e/qBQUr4pG1UftBqRd7EVzlXOaM6EUQxfrKItDJBb6nXj3T
+         e2zDjwKmz4YOlj8JOpBq0b96TilQqSw4ecmX6Aga81wwWLynKy4R3gMDovumHqMogLrU
+         ZXSw==
+X-Forwarded-Encrypted: i=1; AL+hErFYMn6EzXoL7bLEAkjOpFBUUJByw4jykdFTOvtexBN7S7TjlkVMZMlhlezmWokChn6VyShjRP6ZaGzKVfk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMGynKQv0MwO+yGPI8NoBDojpkfawPjzTikkh+1y2nd9mjTRLv
+	XrNL1EI0pLLAeIQKg+GvMo6mtZFhBmmHGztIk5Ho3tWBpakrzvuYtzT0gM8R9UNfT+RHEMy64/L
+	EYeiLUqSKMjRwPGMG6ShjtVNgTNWBNWc=
+X-Gm-Gg: AZFdTZc5Owp6kTh/XPGtPGgyazhzlWu97UH6TwVe4J0iWQjsi+ar7zfaliwOJJ0LFsa
+	f0wHJmawb677Gwjj2CFd7aiObqlAKVsTfNvTMcxPDUcniM/UgJ9M0TdP3B1MBu/Mi0pHx/DUgEB
+	F40B5EL+lOK6UYQ7GnYtje6uGsmO783CLbSJ+oJbgmeNu5ePO7l1HVqVrOAUPKtlMUo0+jVQg2h
+	p8u9vYLiauEp3bdgrQrRThViJT0fk5bBLKc3vkTcIv9yQgOZryLPT3g229EYGCLk8Fe5YCR5Sr+
+	L5ZKBB8gbDlGzjSxDcKBEzu/QS68EwHk/yr1EnWVqTnKU/IuKVez7KWzQs4eyOFth4abeHWCFeU
+	U7HGHZQM43nxnlnih5QlfLHQzaznZMiKkmtySIvuCHPZtrF3UubyXZDxDJQ==
+X-Received: by 2002:a17:906:478e:b0:c55:930d:ff34 with SMTP id
+ a640c23a62f3a-c599c7749a8mr480593866b.44.1797881105527; Mon, 21 Dec 2026
+ 11:25:05 -0800 (PST)
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -70,67 +104,69 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
+References: <20261217121527.17096-1-talelzigni24@gmail.com> <sashiko-outbox-277570@kernel.org>
+In-Reply-To: <sashiko-outbox-277570@kernel.org>
+From: Talel Zigni <talelzigni24@gmail.com>
+Date: Mon, 21 Dec 2026 20:24:54 +0100
+X-Gm-Features: Aa3M54qZEpt9I5KC0HsQL6lOqpQ2HNNmN8cNRlX6VyXuF-FwssOI3pSPt96km3c
+Message-ID: <CA+J4bNNrrygx4Z_fpyXguyowOy0VBAkcZt-rBnWVxHLcuFHPJQ@mail.gmail.com>
+Subject: Re: [PATCH v2] kconfig: menuconfig: add search history
+To: sashiko-reviews@lists.linux.dev
+Cc: nathan@kernel.org, nsc@kernel.org, julianbraha@gmail.com, 
+	linux-kbuild@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 08:56:34PM -0800, Kees Cook wrote:
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
+Ok . I will update the code and I will move existing entries to the
+end of the list
+Thanks
 
-Thanks, this is a much more succinct summary of the problem.
 
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
-> 
-> 	# CONFIG_UBSAN_TRAP is not set
-> 	CONFIG_UBSAN_BOUNDS=y
-> 	CONFIG_UBSAN_BOUNDS_TRAP=y
-> 	CONFIG_UBSAN_SHIFT=y
-> 
-> UBSAN_TRAP=y still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
-> 
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
-> 
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
-
-This is definitely bike shedding but the ANY in the hidden symbol name
-reads a little weird to me. Maybe UBSAN_CAN_TRAP or UBSAN_MAY_TRAP would
-be a little clearer on first glance?
-
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
-> 
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
-> from LKDTM.
-> 
-> Written with an LLM's help.
-> 
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
-
-Thanks, this feels much more idiomatic to me. From a high level
-and Kbuild perspective:
-
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-
-I assume with timing that this will be 7.6 material?
-
--- 
-heers,
-Nathan
+On Fri, 18 Dec 2026 at 13:16, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] kconfig: search_history_add() allows non-consecutive duplicate
+>   entries
+> --
+>
+> commit e3f756f4c9499f1ff49d9bb2d7add5836982acd1
+> Author: Talel Zighni <talelzigni24@gmail.com>
+>
+> kconfig: menuconfig: add search history
+>
+> This commit adds a 32-entry search history to menuconfig so users can
+> cycle through previous search queries with the Up and Down arrow keys.
+>
+> > diff --git a/scripts/kconfig/mconf.c b/scripts/kconfig/mconf.c
+> > index ebfc5bd09c1c2..a33d30d95bc93 100644
+> > --- a/scripts/kconfig/mconf.c
+> > +++ b/scripts/kconfig/mconf.c
+>
+> [ ... ]
+>
+> > @@ -381,6 +382,23 @@ static void show_help(struct menu *menu)
+> >       str_free(&help);
+> >  }
+> >
+> > +static void search_history_add(struct input_history *h, const char *st=
+r)
+> > +{
+> > +     if (!str || !*str)
+> > +             return;
+> > +     if (h->len > 0 && strcmp(str, h->entries[(h->len)-1]) =3D=3D 0)
+> > +             return;
+>
+> [Severity: Low]
+> Should search_history_add() also check earlier entries in h->entries[]
+> for duplicates, or should the commit message state that only consecutive
+> duplicates are skipped?
+>
+> The commit message says "Empty and duplicate searched are not added",
+> but this check only compares str against the most recent entry.
+> Searching for foo, then bar, then foo again still appends a second copy
+> of foo to the 32-entry history buffer.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217121527.17=
+096-1-talelzigni24@gmail.com?part=3D1
