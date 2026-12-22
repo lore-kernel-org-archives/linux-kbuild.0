@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965533;
-	b=YZJ9ezvpI89okS9k3uMdvOrfY2ViBtVU0CBwqBKXnmM5wc8bBhzbN2I9BPoSOQ6i4RVk
-	 teef7n/FBlp9DwTZ2hsX0A2tkhbSfQqqBt5qqH1MJRa4sTlAegJMivCMFtVsJ2ivb89wx
-	 Yx7W9MMlId2XS/LhIV79icepUE1IUR9NXWhoWCM/WatEJnYo90dyuZkk0aap4pk2SFqeg
-	 gLdy4n7jf9Tdoj88FE48q0yYx/fOVFiHtCjrBStnqeTNXYDnJCIhXjJJnftBgq0iZJEdh
-	 JLqxIINcGbNXwRH9F+5XDsrlRQn3rcX+PK1mM7SQe5dAYSeLh9/8r0E89Xl+hjrxMAw==
+	t=1797966741;
+	b=eY2/nAQqaEBq7MQqfcwCD9W9A4M+9fS6N7EJsNPuOpClwe4Lbk6lNIOEbT6H9B39KJqo
+	 LvpEPOpYMnxbpwBlJP8bqYTulBQ3zBjimLE9u08uN1K8zKcl1kZT2mXJ25Sug6WXE8dd0
+	 JPbwNzi89PJ7WkdhaHmtQ2ryvoTDGFQvjRL6u2vVzPShddmHw3WvWnVCXIdZSOR5QBFkp
+	 O64wUOKgakdpbbH1JXU+9tkwOXMaO6SOEx6DUyioYzZ3R6ZsH1GLFAJc/gOJnrb7xAX2V
+	 IdeWDib+xe5OkNrnWyN/gLdGYquXW0SCQygUJcEXIPcJcbnV+wcGybHDYcrrXHfFCCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-	b=zu74dn2d0wqz7+OEEYZ76og0C0Ic9qALQ79Wd01m3TSrLo0qldikp8btg3d7jIneDvvO
-	 jnKSLaoWlZZa2TdHgQ7BVWDgicxCUqeXxVdop9NaYJa6LACPtUsLk8gUpN/d9t885v3XM
-	 gyECpbjkbMEfGg9ECL/64aNLCOwL7hRcHSNLPifFvrosVG5cMwDQZ/amWtbmwtInIHORn
-	 CNjkbbrI4HzY9mVBvGmYACYtBBKjxrZK0otLUn3u7jgm4StOA3Nv5MEcVlU+8R4ccSJ+D
-	 XY4g+6Z5yPTZ1cB+Gus0/x+KXWqcKFwBBEHR1mL/2VXrtLC53X+VsKt0qnE4qSi0NmQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type;
+	bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+	b=Fm+aVfYabUZl0f68PnfsDP0nH9rEvBFgSBUpD2XXAlIFTf1BgZQ2xPHnI9HVv0BQVZ+8
+	 Qgcj18mV9H7ZqV8wWFUQsfaGmKOS66GpAwllUBVfPJtdj0kKg42+cWX8x+P0V7HSeeewU
+	 PolkuJ0nlcXY7Kpz521HJeR5hKkfOC4cvKfQvGZN4QNdxznOcP2JzbZBxBbyK184RIsBs
+	 YT8ol2+dWwJWb8MbWtc6Dp/SQPD+3ABzmMbZSVim/A81vWJKB4W5eUzHDZcBo6H8GWwYQ
+	 qtGTh44tikjOuI2YpBakBV9+D8kzXGs6eNK6iAjHT12GkizVJP+ID2eBMqiHq2BDaXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMJkovLP;
+	arc=none smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAC7606A31A
-	for <linux-kbuild@vger.kernel.org>; Tue, 22 Dec 2026 18:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAAC7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F7B606A698
+	for <linux-kbuild@vger.kernel.org>; Tue, 22 Dec 2026 19:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F7B606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-86653f6990fso387652a34.0
-        for <linux-kbuild@vger.kernel.org>; Tue, 22 Dec 2026 10:52:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMJkovLP
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-980c4258105so498086241.2
+        for <linux-kbuild@vger.kernel.org>; Tue, 22 Dec 2026 11:12:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965532; x=1798570332; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-        b=VPwCeCbNyqrDXLipAnrK4lbd/87KQyHvnIOWRpkM8/Ki5xiWVbXvVtC3PeWdImHCBt
-         wfAnMlgejox7Q3H0ze2jN/Z+INu1eSRbXo8aeXzzz3CO35XgAMwqqy3gzeK042V/vGKL
-         XPzliUu65dYOCpzqUtuSrluqYxLHNQRSAIhid0Cc/dqZw3m0eqZVfqs6zYPOwLnzjYGN
-         cEgIOdsWeNUjkpRWSoeiWC2Py1TpTdiajVn0M2tUljSmLnhKUWPiC/X7vuVpU8L/DQ+R
-         E3Edemm0iZDHQwKwjyvm8vc3PVa9w9HsfUEFy/dwCuxjREV31AoyaBNdXn1AYQu1guv7
-         lulg==
+        d=gmail.com; s=20260707; t=1797966740; x=1798571540; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+        b=WMJkovLPFQEmLCD9ypUnHWDemijgUnw30MeQrgw6HcY8MyWWB3rPvEB8bkYcWFgh1W
+         yPKieCuCBQ6TGOyWRfcfZZrJXcNGfY/2NCmjqxU1z0fVOZksKqp3PD6m3PyoSJ7LRZbZ
+         QZ7SeJUNVmLqE1aqe9knbK24A1nNaWQB4bwI9sv3K8b1rTKmU8ymFTJcnKIa0UmMNVyF
+         D3djEYPNGNW8KQ7/euJ1K1sqqwv7Qh0GoocSN/rCTcM4wb2IqtZEU9Itsc/wEc6NxFAW
+         GV3EL7iNTunpTF7T2qH8sl5u8z37lXzJCj0t3P+IHB+tlOtl16kLCrkYUFQo2tMisTxr
+         ViEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965532; x=1798570332;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-        b=rsPTwwLB+ggTVpoRHhpae0NWriGSS0hf2E5ksRCX8gS8meJzXFns7BlvVJRKlXGZAv
-         lM+O7c3zJ35Ni0Lgkj8QrzUNCgkqbjkONkBi9thGAssvX7iGLkvwZVKDwyPCic+37M1e
-         24IueECKNnbnaXytj9/TsZ2+oRwIFmKVmg84PQkM4kxc6jOFBGq5anVOu/ED+nSnLeAi
-         VM7TvTfsedtXl0jtNZhUi5qtDGR275mwFye7SVx3/ahdQsyoc4nHcPaz35LScPz5rxBE
-         l9yqO4WYajo86DHIvb7iLLdsVh2H73PAR26ZzpcUoTQsy3UdP3w2VYnqaEvSkm0hPYIh
-         vW9A==
-X-Gm-Message-State: AB4q+uFu4KE8HVNghwIaD+lm3ug17wbDY5mfDiCYZD/Dr6vGgC8xROvD
-	MT7C6rhZb8TW8ElbfChkiuKfFSSbB70C3PitKRItiHOQKookdy/rdyrRQdC6WtZEpamUDg==
-X-Gm-Gg: AZFdTZfj+4s0+BFgr3wE8M4Bv65d3dcb8nm6OKOQat5HfSe9rtevbb3Dhf3majk3yAi
-	KWQCeWcdMGwltvHsuygs6db6caHs6pUydypobUXuVCfvMvGv8gmSe3t7jPO3/RC31d1iQGSsEQX
-	f7ogQuxLhvJyLti7bRzMLzs6x+bfzmYz9ujWyg8sSK3jFEY65eBKrU7FVjXlx6BI6TkUdPn+k8P
-	e2Mn57JZ63oUypXM7FfVuReFgEKB53nvz1FogAY2fggRhWIGmi9469J+PzA0aUwe2t6EfVDD2CP
-	ChIlxpEKuWEAwtdvfNMWhjLpSXUHEBaWVJXNic2hUv2EKDshGnM7V5wL+BxivBfvvovKSH4dhP9
-	0MHQcBMIRpaF/xGCIrA79xb6IcYk1CpV97POjHKoS3Hp6tBMF09PEoXgbz5DO5o+OSHgHwTY5ub
-	FWmQ81oRKwFTaAIB7opqZCcuBIOkjwFw+g00aygeRCqBJUvhRjubN/G0SSbWuwrLw5wfD8AgpsR
-	/bdO99FMX/GxjvX3nk6LaHtYTIlNU7U7qnczsLasz2aHc2pHiejJ0pDDDqlmb7TmPI38wT3DDiQ
-	AjQUWkt42+6S2rf0OIgnmw88/0M/lU+LJd0k2/LRAbOEnT3gOXZY2eqccuD94P+IY3/aewY+ogi
-	sp8oQQ4232ZVtsmVIZ+2NungIyF9diPbRj2SfIAPlWMciIzDGEFRLBWsWPWeUnW/h
-X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr2883471b6e.60.1797965531801;
-        Tue, 22 Dec 2026 10:52:11 -0800 (PST)
-Received: from [127.0.1.1] ([199.244.54.128])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669e8674sm7433658b6e.13.2026.12.22.10.52.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:52:10 -0800 (PST)
-From: Seth Langer <langerseth15@gmail.com>
-Date: Tue, 22 Dec 2026 12:51:59 -0600
-Subject: [PATCH] kbuild: add usage message to as-version.sh
+        d=1e100.net; s=20260707; t=1797966740; x=1798571540;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+        b=bPIzei6o52hQLX09ejef9+B7zqb/F091v0LY3opsqiyyB2mwZgxr2jnQ2/BWUNjqCS
+         fANnk1oKDG5HbFL0CMIuEMP3wRK7aN044yWJtAVM0C09M5vJ1n1568yPZQbH9PlTE0Nk
+         R6SdnwikqCKvKR1O2k9enMJXo1qlfiRmcHR3rcxnBbWyHBpONd0kDjAidCdDEDtfqNSv
+         XPzekwbApVQajMN7CUr1y6Dz3PvqPRgukiQ4ErauX1bHQwHzNESEsA2hjbZjTx5wZkOc
+         PSCZYWOkiy3/0VFovU2msH4tlWYHGBnJR4/rYbVvFRIFF29bw3Xaqkz7mPUytXunAIDU
+         PxEw==
+X-Gm-Message-State: AB4q+uHvjRMQGuktcNhqjmy9C6S1eICIRFurez5cNnZh06T01n/jzzJB
+	sHbpoRHR9DOrJVETt7Srr5dVEvMIiNFn0qk1e7UQjyAKXyqRqHs40Gvy
+X-Gm-Gg: AZFdTZelnVIezuCXqhvcXrW+3T5N/thVACa+waL8zYjkhCyAtUXtQ1pksKKsllVDTSW
+	wIaaTPLT22JxXDuQgDJWWGG/5Ins7idALj8PNIoC2nVm/hvFje5mWZWkUUVoDRzyPU/zR8Dot2i
+	e86penRnDUpu49MvZ+HIWBuFNedk8DSJki7ZAcv/ZRPx8uYAou/te9IMPGLeyTY61BCM55PdR0H
+	a+2jICdcxBIrkBiU6RZgn9wq0vk9CaaLeH9aVL0ISFkPSmVY7EJaR1DtkqBCVtHMcknuMPOQyun
+	0ZgnkvKq0yHbKAI/Abnp5rKTIDOFGAS/AJ3ia1WXnT/Rv6M0fAb4gJYf0WPux4jVR4fQsbjmil2
+	mpQ2rFcctgrEYC/YWStalpjefcuNJnd5vs2F12RUn9dXm7XfcVa6nyqo8m7tsVEBIwRWSYjIlD3
+	9NPdEIVsfvu3KU1TenDYM5uWoSfgwICBPkrsJ9BolPHBPJFYQscwKUx3MnICbfwP5TkG8Cn19ej
+	KrVqog+LbWnZ+8voku5I4rVvz1hrg2pv7ERQIT6uCE7KiUm35cpOptQNdgQzp1nZaikq5Eoq3A+
+	KoB5XB7QhU33CXkRloX5OFEmJZtuiyVyQnh02AniYnYDq/NtlMrocgIJJug3djzpBgPVivI6x2S
+	5mypbFwYOAB+kvA==
+X-Received: by 2002:a05:6102:8501:20b0:7dd:9943:5974 with SMTP id ada2fe7eead31-7ddc0010fb8mr1031554137.18.1797966740167;
+        Tue, 22 Dec 2026 11:12:20 -0800 (PST)
+Received: from [192.168.1.181] ([170.205.167.19])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm3866071137.1.2026.12.22.11.12.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:12:19 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <e06ba784-0987-4f62-aa53-76fb0368ae96@gmail.com>
+Date: Tue, 22 Dec 2026 19:12:17 +0000
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -90,53 +91,114 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-as_version-sh-usage-instruction-v1-1-891df97cb242@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQqDMBBFryKzbiCOotirlFLSZKrjIi0ziRTEu
- zexy/d5vL+DkjApXJsdhDZWfscC7aUBv7g4k+FQGNDi0CKicfrYSKpmdDFZXVWiJsk+1dF3XR8
- oDKO1E5TKR+jF3/Phdv+z5udKPtUsHMcPH2W1KoMAAAA=
-X-Change-ID: 20261222-as_version-sh-usage-instruction-c334ded67009
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Seth Langer <langerseth15@gmail.com>
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 0/3] kconfig: check fragments before expanding
+ defaults
+To: grubian2@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org,
+ "Ahmed S. Darwish" <darwi@linutronix.de>
+References: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------3aXkNW8CVUpi379TrarF4hbG"
 
-When manually invoking as-version.sh while investigating
-assembler detection, developers may not know which
-arguments the script expects.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------3aXkNW8CVUpi379TrarF4hbG
+Content-Type: multipart/mixed; boundary="------------ZkyaUQuRpa0ggg5VYUMh90E6";
+ protected-headers="v1"; hp="clear"
+Message-ID: <e06ba784-0987-4f62-aa53-76fb0368ae96@gmail.com>
+Date: Tue, 22 Dec 2026 19:12:17 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 0/3] kconfig: check fragments before expanding
+ defaults
+To: grubian2@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org,
+ "Ahmed S. Darwish" <darwi@linutronix.de>
+References: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 
-Print a usage message when no arguments are supplied,
-without changing normal Kbuild invocations.
+--------------ZkyaUQuRpa0ggg5VYUMh90E6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Seth Langer <langerseth15@gmail.com>
----
- scripts/as-version.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+Hi Aliaksandr,
 
-diff --git a/scripts/as-version.sh b/scripts/as-version.sh
-index af717476152d..d3deb901ab64 100755
---- a/scripts/as-version.sh
-+++ b/scripts/as-version.sh
-@@ -8,6 +8,12 @@
- 
- set -e
- 
-+# Runs if no arguments are given.
-+if [ "$#" -eq 0 ]; then
-+	echo "Usage: $0 <compiler> [flags...]" >&2
-+	exit 1
-+fi
-+
- # Convert the version string x.y.z to a canonical 5 or 6-digit form.
- get_canonical_version()
- {
+Thanks for reporting this!
 
----
-base-commit: 72b3a0e6557f818be7b3c23b27c6e65cb9b501c4
-change-id: 20261222-as_version-sh-usage-instruction-c334ded67009
+On 12/22/26 10:50, Aliaksandr Samatyia via B4 Relay wrote:
+> Hi,
+>=20
+> Nixpkgs builds kernels from an architecture defconfig and a shared set
+> of distribution settings. Expanding the defconfig before applying those=
 
-Best regards,
---  
-Seth Langer <langerseth15@gmail.com>
+> settings can freeze a default. For example, if B defaults to A and both=
 
+> are off in the expanded .config, enabling A later leaves B explicitly
+> disabled. A fragment applied to the original seed lets B follow A.
+
+Just noting that there's a caveat: B needs to be visible in the frontend
+(have an active prompt).
+
+Anyway, I've looked into how nix builds kernels, and in my opinion, the
+fix belongs in the nixpkg:
+
+Instead of converting the shared settings from nix format into a custom
+format for the perl script to use, convert them into another defconfig
+fragment, as the architecture settings already are. Then they can be
+merged. (This is closer to what other distros do, like Debian [1])
+
+So as an example, take these shared settings from common-config.nix:
+
+    {
+      NLS =3D yes;
+      NLS_DEFAULT =3D freeform "utf8";
+      NLS_UTF8 =3D module;
+    }
+
+and turn it into a Kconfig defconfig fragment (probably script this):
+
+    CONFIG_NLS=3Dy
+    CONFIG_NLS_DEFAULT=3D"utf8"
+    CONFIG_NLS_UTF8=3Dm
+
+Then, in the nixpkg, use '-m' with scripts/kconfig/merge_config.sh to
+merge the architecture defconfig with these shared distribution settings
+without evaluating defaults. *Then* you can use that perl script to
+answer the prompts.
+
+[1]
+https://salsa.debian.org/kernel-team/linux/-/blob/debian/latest/debian/bi=
+n/kconfig.py
+
+- Julian Braha
+
+--------------ZkyaUQuRpa0ggg5VYUMh90E6--
+
+--------------3aXkNW8CVUpi379TrarF4hbG
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCayrLkgUDAAAAAAAKCRDElYPCBXNxIIqY
+AQCYSmgxe/JtYNqDw9bJWgtqrV7FR3ZHuxbFBDoLUQmbsAD/ab40+Wbt1XW+sUR9+glKvB4PE/MO
+0kY+xJTpIbth/gU=
+=xyBx
+-----END PGP SIGNATURE-----
+
+--------------3aXkNW8CVUpi379TrarF4hbG--
