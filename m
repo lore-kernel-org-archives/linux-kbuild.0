@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797936617;
-	b=0GmohzoNICFIzKjH/aWMqjiOt+QkvQ5PDFZrrLwZETvv0lDbtwdAB6b7+qe2kEntN3gX
-	 SvTFObA3jhVAyu9Uv1/oiu6h/284ClF5mgYd4W5gofpHbWBsXss73RlCViMtxkBgGfjEc
-	 qiXpJP6Sa63zFCmrZM2zHeWbAnl2x1IsuP7gHkhhXmg45jiUt375HGXMISwbu//coCyey
-	 EA/oQKedHmat0cf2tR0A0IohAZHIFLxggjgDx3SBmVnkFp6z2IcS3J+nsATdhWMv7AsEe
-	 gpB86SDFv4XWYFBnJnn1iBDcN4AyOUxh+g6YP0+GvBEDSfwMESupkoBD9mlv1x0nfgw==
+	b=aLU+20RYVZ2CRfYQ1Y7FRPNBd6j6hG15+P8At6gs5EnoRKoBMt1/TCkT2ADhFUyjkmn+
+	 ee9zN3/ALThQPh6bOpbd7sDNZ4NGOcswK/NjzZf16ChrNxfhXX4q4r7EuAGrhuw+we8OR
+	 kzrIguwcNwLFaQee4rfAGS2Tbf9oF54WaGLZ0S8sL//oBgscilCaXLPyGQN6RfavLELSB
+	 8wt52uzSUBxuW5BLOO9mgkZ7Qdnyryjm7pyJZdLxhCVHB5GF+TfU9hqPY65+79aBmG1ZY
+	 qJ86pbG3bRg1cDPm5eg4gXSlXhsdkETRA5DrvMytgK+GoCvNxI9v/y3fizEborP4dZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797936617;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xzxc7coTlau7yxzTyZMMABC+gh3g4ShLu3LMqWnaVcE=;
-	b=R0AiuyGwDYu0SzIdv6cAiwkYr8YSx2nX/Ne31Qs/dBY/KHaQEIeh4FVbUzXpl4egs7Q8
-	 +9CqCtlhGLjLJ0d2XE/8yc/Be39NFjUybmt9Vskt37UJWK8V3LRMXXBR9SiDOt5lAzzae
-	 +lqAzUDgqWmUcActrQ3iNWsl8n3Ky1mGKkBDiCH2ZvFEa8b3o+7IByHLlkFKsGQOEBchJ
-	 ZXTSutPWMcga7gPEjwV6ONz83DqCehHCYbkAKbtiiQLUtqBj97+24GG21v28GHLgWKQRK
-	 AEF1oB0SlelD6g/komjneZSquSJtfUxbBr/8oA7g1ewU85mjQQ8bqgtM+vxscbZ02iw==
+	bh=XxVLGsZNlWviJ7E/JcqIvrneRSNl3IOgUKQzQfgiCYA=;
+	b=dQZYBLI8MoEBkXAUyHI2o9yqIQrqo4FM+8pVNwsyKUTeHFPs9gBwwAHirub6xmK7FAZA
+	 tS+ehEKJGi3EEz3pQg500y3qddGnbrH5VqQcgWco4TPii1OGW0cg7/sKU1aR0X9kqz1bu
+	 DU/ual2DOkDGqMUgxIeEFpv1OCVqnyRqOqv4lLq+V462ls8ZSXsqPCxAcgqrNwlAG0JvN
+	 lYQIQM4SRW+5XXyUAuvlTaUMagxshsR4ZSZbro8ntpEM+yGJgxhRVJYXiQKw88Vvh/kfB
+	 h/RdRhwrXf2Sn1Ybh8qcqufpIg/hTcj7iqf4FWUIEI22ZUb545PfEmjaa0M2fH/l/8w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3F9oc73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G6WiQ/UN";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D90606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C728D606A339;
 	Tue, 22 Dec 2026 10:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3F9oc73
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6WiQ/UN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797936617;
-	b=D8n9qB5EatB9SISAdwVXqOk5DN5GUOhWxRO2jpJKgX5JpqmQDHVULcFnsHlxrLaD90QW
-	 rezIysdCWYF2dhjyYA4dPyrnw7uCqofaXvezLI/Nf+cHeTiu4CkBWO+awOfi+QG+8W5xT
-	 E+Mo7upl4lwHdYMdHYYXqN643AU0nWLpmf0Cl+sADU65/0zhNavQDme/ji0jQb03uYBqx
-	 W4j9+YLpo6nLCAj9H2ESG57rClY5vVXL11u8Q9r4wc8f8jQnr7oDYrwIXEqbRHD1IpmSh
-	 wMwlaxvUKRP3SqbXWBOJLSGpl6HYD5CpI6dwzmEXIYUcYwjh2bnN3M0PrbKHrrkF6sA==
+	b=UWsm5HQ+u+3IpKuhBMn3whjApWoy6uJC0ZZ2lh2IRx/12J/nDwRJCs1BOzs2YA/Wg302
+	 gIskPYFBIYhXtGJ4FfOSC2smQCoAG38wytip0yfT+YHunrJRIW2BI6lFNw0f3dJUZF80b
+	 idvbZ/KwTQbp7kjCCUH3uhUSgVzsbhuVQ5KG9k5sr3EskvR9JZVU8zVSo5gwLAtrz4Nq5
+	 ssPbnXJ5NJI/F0K1EKARN/xqBc5+ACmYmAvZBDjbI73yWks33SbpEq1YM8TV/txZYS6Q5
+	 xAYMg2ttgFInwaz5xjMd3FSOHMllRvZye4cf5q2qqUd60WqPnG3K98YgvhczcvcUt/A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797936617;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xzxc7coTlau7yxzTyZMMABC+gh3g4ShLu3LMqWnaVcE=;
-	b=Q7dKjzxPEL+Ku75cLIvjPK5tKmboQqq9e1J+6R/7oGcKZGVdT9V+jIBzTYCTcQ5hQwam
-	 m884ag8LdIP64ovlWMRNKeupQWoZqzFPgmgoDgVQQRwWOFLX3XvVpzSnQ7jDNGbOt+cgY
-	 djffPsTPBQBRwWrsK5pW94eK49lL2BWWWJK20HoWEPINk7c3aa+IWffIaftCu5mskd3Mb
-	 ypGIZR6qR2ElzLtA8xCOW2yd8BR+EjF3ety36w65sYKhC5Wd+qiokk2jdogHcM9WREHlR
-	 sD2WX/GBFjRyFzM+S2idTPC4oyy0+qubwRx625TUqLkDKNK99Uz6YlVyD+YwupGboHw==
+	bh=XxVLGsZNlWviJ7E/JcqIvrneRSNl3IOgUKQzQfgiCYA=;
+	b=mJizcLe3BcCuP2lnIJUmFdSwFCKbr8dv9rcAgxOWM3jxsND+EsxrXPVpK54/4mH1hvb4
+	 uC0uVHnTcYykq1FqZY6q6G82z2qtGf/VUp+4RzZrDVY7Dymy/7D8xXdX9M+SjkQbksCvA
+	 iJOzb8sqHPkQ1H8gP6+O21oaFQhtEjVp85w3MjOtC9gzvEKoCazvlOn6FjfyAiQR/AvPT
+	 bk3ZkC9nwqvWFLr3/sT91OasTyeYrU6VwYa8pzrNCpehuSRnfFNyNFUKgkLn22zHA3+Z6
+	 tb9NuO/qywDNlri22IFo1chShie5HMV5G0TxWsDAPmacimZoFiIw/Lncr19FzxrQ0ig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A584B1F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6441B1F000DB;
 	Tue, 22 Dec 2026 10:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797936617;
-	bh=Xzxc7coTlau7yxzTyZMMABC+gh3g4ShLu3LMqWnaVcE=;
+	bh=XxVLGsZNlWviJ7E/JcqIvrneRSNl3IOgUKQzQfgiCYA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k3F9oc73B35OfRKo0Ra60YnW8SbxgesabfC1KQ0v83P5rLwILIQs9Jwf2Qs/ylLTL
-	 zoAcWeqSuOFRiHA3lRXGZQyc3lAnMd5dVa6zvzXRobnUng7v0lkZFvy1qwO1o61woN
-	 SqQN6B48KQHaahx33BHsrvLWyE3xFfCXTGEO7UwxC1QtSplIRfV1e2EYxC8mcEXW0v
-	 F1uxerPwf/D3jo2osceYx5dXgJqkArM9D6Z1YY/Z/3PrJAhwJyr6ELURcPKn2BOqZ0
-	 q+DUQNXbvt0AIMWWvRAp3UARNWTzSby7qwrkCHgcvNuEbYvD6BRasjBmJbXMH4DqZ9
-	 7SNmt5lOy6XLQ==
+	b=G6WiQ/UNpy+vLqhDuDFyd3Uajlo/ck6KiWvoAoYHADUEXvTWM2dcilaN3etgnkGVs
+	 TDuAYpwKf/2+YmXOKrhnIfvrMoEWz5uOuBeXn/q2NNzLYKYg6WORQPjjVOlqzS0T7S
+	 2aU+UMpcnEIsto4Ui91MxYR9zMqzA1kz0tOYVsmfqI8RLcsr4RRieoZ33uiMXCpaI1
+	 KArjIl0yKQoNiOljzrT5aVKvOveYqWuaaFNZxeaieEdUY3PmyPWZS6NO6hrlu5mbkN
+	 acbeXJOErVN5eFlrSH3OX6nWYARQAgCbxiMkmK/UtWvlJzBo31zKS/whaDTeuA4m17
+	 lrzKHYBcZjZdw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3605756747;
-	Tue, 22 Dec 2026 10:50:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E7AFC56743;
+	Tue, 22 Dec 2026 10:50:15 +0000 (UTC)
 From: Aliaksandr Samatyia via B4 Relay <devnull+grubian2.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 12:50:11 +0200
-Subject: [PATCH RFC 3/3] kconfig: allow module defaults when applying a
- fragment
+Date: Tue, 22 Dec 2026 12:50:10 +0200
+Subject: [PATCH RFC 2/3] kconfig: check fragment requests against the
+ resolved configuration
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -84,22 +84,23 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-kconfig-fragments-rfc-v5-v1-3-80e5089793c3@gmail.com>
+Message-Id: <20261222-kconfig-fragments-rfc-v5-v1-2-80e5089793c3@gmail.com>
 References: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 In-Reply-To: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
 Cc: Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org, 
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Aliaksandr Samatyia <grubian2@gmail.com>
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-doc@vger.kernel.org, 
+ linux-mips@vger.kernel.org, Aliaksandr Samatyia <grubian2@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5856; i=grubian2@gmail.com;
- h=from:subject:message-id;
- bh=UMelrET3R4EH4/Kv6K8Q5QhWih8VyVz2lZ5KuADZteQ=;
- b=owJ4nJvAy8zAJXbqtMauyecKFzGeVktiyNYKfaZp9S13qrFaTWnE3qaW280xUxRC+I4tTVzf8
- OFSfOFj34MdpSwMYlwMsmKKLL42kpNNeLnOfVsvyQwzh5UJZAgDF6cATKSzmpHhaNaeq++1Zme1
- 6oZkiJhemSMSbdIXw/DKirmlYIW+ltwBRoYrBzYqr1x7QuSIl4s596yDMhZSkk1uLs8DTVXuGsy
- +coINACOeRr8=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19657;
+ i=grubian2@gmail.com; h=from:subject:message-id;
+ bh=1Q3yYcaXoWmD21vXdXNI8sPMIxRRUMC+nLJ7MsovL10=;
+ b=owJ4nJvAy8zAJXbqtMauyecKFzGeVktiyNYKfZp6z3eTgU9fxWrxtm2lhXqHRJ/92h1fJBbb9
+ fV0YrDW0XUdpSwMYlwMsmKKLL42kpNNeLnOfVsvyQwzh5UJZAgDF6cATGTmBkaGdb94ZyYZ/o0/
+ nPvbpF5H5rPYkan9T9gmLK2f+jJpt92GCkaGZW92el5ncror8KC48FVgtnhr7Bc9t2WWNR9b5i4
+ 2TxPmAQAAF0u+
 X-Developer-Key: i=grubian2@gmail.com; a=openpgp;
  fpr=4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
 X-Endpoint-Received: by B4 Relay for grubian2@gmail.com/default with
@@ -110,153 +111,571 @@ Content-Transfer-Encoding: 7bit
 
 From: Aliaksandr Samatyia <grubian2@gmail.com>
 
-A distribution may want modular drivers while keeping boolean options
-at their normal defaults. allmodconfig also enables booleans. Setting
-every tristate to m in a fragment would override explicit selections
-and report unmet requests for unavailable drivers.
+Applying distribution settings to an already expanded defconfig pins
+values that originally followed other symbols. If B defaults to A and
+both start out disabled, enabling A later leaves B explicitly disabled.
 
-Let KCONFIG_DEFAULT_MODULES select a module for eligible tristates
-during value calculation, after processing transitional symbols. The
-keep-builtin mode retains built-in seed values and built-in defaults.
-Leave explicit fragment values, choices and kernels without module
-support alone.
+Read KCONFIG_FRAGMENT after the seed and before calculating defaults
+for defconfig and olddefconfig. Check the requested values after
+resolution. A leading question mark marks an optional request.
+
+Keep the seed choice if its requested replacement is invisible. Reject
+two selections in the fragment instead of relying on their order.
+
+Honor KCONFIG_CONFIG for any output path. Clear KCONFIG_FRAGMENT only
+in the MIPS submake that probes board requirements, so the final
+configuration still receives the fragment. Test dependent defaults,
+explicit seed values and alternate paths in the Kconfig test suite.
 
 OpenAI Codex helped design, implement and test this change.
 
 Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-doc@vger.kernel.org
+Cc: linux-mips@vger.kernel.org
 Signed-off-by: Aliaksandr Samatyia <grubian2@gmail.com>
 ---
- Documentation/kbuild/kconfig.rst           |  7 +++++++
- scripts/kconfig/confdata.c                 | 30 ++++++++++++++++++++++++++++++
- scripts/kconfig/expr.h                     |  2 ++
- scripts/kconfig/symbol.c                   |  7 +++++++
- scripts/kconfig/tests/fragment/__init__.py | 16 ++++++++++++++++
- 5 files changed, 62 insertions(+)
+ Documentation/kbuild/kconfig.rst           |  27 +++++
+ arch/mips/Makefile                         |   2 +-
+ scripts/kconfig/conf.c                     |  19 +++-
+ scripts/kconfig/confdata.c                 | 167 +++++++++++++++++++++++++++--
+ scripts/kconfig/expr.h                     |   3 +
+ scripts/kconfig/lkc_proto.h                |   1 +
+ scripts/kconfig/tests/conftest.py          |   4 +-
+ scripts/kconfig/tests/fragment/Kconfig     |  38 +++++++
+ scripts/kconfig/tests/fragment/__init__.py | 107 ++++++++++++++++++
+ scripts/kconfig/tests/fragment/config      |   2 +
+ 10 files changed, 357 insertions(+), 13 deletions(-)
 
 diff --git a/Documentation/kbuild/kconfig.rst b/Documentation/kbuild/kconfig.rst
-index 55f46e598..d0374fb09 100644
+index e35dd1d5f..55f46e598 100644
 --- a/Documentation/kbuild/kconfig.rst
 +++ b/Documentation/kbuild/kconfig.rst
-@@ -99,6 +99,13 @@ Environment variables for ``*config``:
+@@ -72,6 +72,33 @@ Environment variables for ``*config``:
+     with its value when saving the configuration, instead of using the
+     default, ``CONFIG_``.
  
-         make KCONFIG_FRAGMENT="$PWD/local.config" defconfig
- 
-+``KCONFIG_DEFAULT_MODULES``
-+    When applying a fragment, set this to ``1`` to prefer modules for
-+    selectable tristates, overriding seed values. Use ``keep-builtin``
-+    to retain built-in seed values and built-in defaults. Explicit
-+    fragment settings, migrated settings and choices take precedence.
-+    This has no effect when modules are disabled.
++``KCONFIG_FRAGMENT``
++    For ``defconfig`` and ``olddefconfig``, read this file after the seed
++    configuration, before calculating dependent defaults. The fragment
++    applies regardless of the path selected by ``KCONFIG_CONFIG``.
++    Clear ``KCONFIG_FRAGMENT`` for intermediate configurations that
++    should use the seed alone.
++
++    Use one assignment per line, such as ``CONFIG_DRIVER=m``. Kconfig reads
++    the value according to the symbol's declared type. Strings may be quoted
++    using normal .config escaping or supplied literally if they do not start
++    with a double quote. Hexadecimal values may omit the 0x prefix.
++    Prefix an optional assignment with a question mark, e.g.
++    ``?CONFIG_DRIVER=m``. A fragment can replace an existing choice selection.
++    Selecting two members of one choice in the fragment is an error.
++
++    Unknown symbols, invalid values and unmet requests fail the operation.
++    Optional requests produce warnings instead. Malformed input and
++    conflicting choice selections always fail. For example, a fragment
++    enabling a subsystem and requesting an optional driver could contain::
++
++        CONFIG_NET=y
++        ?CONFIG_DUMMY=m
++
++    Apply it before calculating defaults with::
++
++        make KCONFIG_FRAGMENT="$PWD/local.config" defconfig
 +
  Environment variables for ``{allyes/allmod/allno/alldef/rand}config``:
  
  ``KCONFIG_ALLCONFIG``
-diff --git a/scripts/kconfig/confdata.c b/scripts/kconfig/confdata.c
-index c9974eceb..bd5c080ba 100644
---- a/scripts/kconfig/confdata.c
-+++ b/scripts/kconfig/confdata.c
-@@ -617,6 +617,34 @@ static bool fragment_check(struct fragment_entry *e)
- 	return e->optional;
+diff --git a/arch/mips/Makefile b/arch/mips/Makefile
+index c84e5dbcb..6c86c2764 100644
+--- a/arch/mips/Makefile
++++ b/arch/mips/Makefile
+@@ -525,7 +525,7 @@ $(generic_defconfigs):
+ 		grep -Ev '^#'
+ 	$(Q)cp $(KCONFIG_CONFIG) $(objtree)/.config.$@
+ 	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig \
+-		KCONFIG_CONFIG=$(objtree)/.config.$@ >/dev/null
++		KCONFIG_CONFIG=$(objtree)/.config.$@ KCONFIG_FRAGMENT= >/dev/null
+ 	$(Q)$(CONFIG_SHELL) $(srctree)/arch/$(ARCH)/tools/generic-board-config.sh \
+ 		$(srctree) $(objtree) $(objtree)/.config.$@ $(KCONFIG_CONFIG) \
+ 		"$(origin BOARDS)" $(BOARDS)
+diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
+index 31c6fd25e..50f89439a 100644
+--- a/scripts/kconfig/conf.c
++++ b/scripts/kconfig/conf.c
+@@ -690,6 +690,19 @@ static void conf_usage(const char *progname)
+ 	printf("  kconfig_file            Top-level Kconfig file.\n");
  }
  
-+static int conf_default_modules(void)
++static int read_defconfig(const char *seed)
 +{
-+	const char *mode = getenv("KCONFIG_DEFAULT_MODULES");
-+	struct symbol *sym;
-+	bool keep;
++	const char *fragment = getenv("KCONFIG_FRAGMENT");
 +
-+	if (!mode || !*mode)
-+		return 0;
-+	keep = !strcmp(mode, "keep-builtin");
-+	if (!keep && strcmp(mode, "1")) {
-+		fprintf(stderr, "invalid KCONFIG_DEFAULT_MODULES: %s\n", mode);
++	if (!fragment || !*fragment)
++		return conf_read(seed);
++	if (conf_read_simple(seed, S_DEF_USER) && seed)
 +		return 1;
-+	}
-+	if (sym_get_tristate_value(modules_sym) != yes)
-+		return 0;
-+
-+	for_all_symbols(sym) {
-+		if (sym->type != S_TRISTATE || sym->flags & (SYMBOL_FRAGMENT | SYMBOL_TRANS) ||
-+		    sym_is_choice_value(sym) || sym_is_choice(sym) ||
-+		    (keep && sym->def[S_DEF_USER].tri == yes))
-+			continue;
-+		sym->flags &= ~SYMBOL_DEF_USER;
-+		sym->def[S_DEF_USER].tri = no;
-+		sym->flags |= keep ? SYMBOL_KEEP_BUILTIN : SYMBOL_DEFAULT_MOD;
-+	}
++	if (conf_errors() || conf_read_fragment(fragment))
++		exit(1);
 +	return 0;
 +}
 +
- int conf_read_fragment(const char *path)
+ int main(int ac, char **av)
  {
- 	size_t size = 0;
-@@ -695,6 +723,8 @@ int conf_read_fragment(const char *path)
- 	}
+ 	const char *progname = av[0];
+@@ -744,7 +757,7 @@ int main(int ac, char **av)
  
- 	sym_calc_value(modules_sym);
-+	if (conf_default_modules())
+ 	switch (input_mode) {
+ 	case defconfig:
+-		if (conf_read(defconfig_file)) {
++		if (read_defconfig(defconfig_file)) {
+ 			fprintf(stderr,
+ 				"***\n"
+ 				  "*** Can't find default configuration \"%s\"!\n"
+@@ -759,12 +772,14 @@ int main(int ac, char **av)
+ 	case oldconfig:
+ 	case listnewconfig:
+ 	case helpnewconfig:
+-	case olddefconfig:
+ 	case yes2modconfig:
+ 	case mod2yesconfig:
+ 	case mod2noconfig:
+ 		conf_read(NULL);
+ 		break;
++	case olddefconfig:
++		read_defconfig(NULL);
++		break;
+ 	case allnoconfig:
+ 	case allyesconfig:
+ 	case allmodconfig:
+diff --git a/scripts/kconfig/confdata.c b/scripts/kconfig/confdata.c
+index b4a339080..c9974eceb 100644
+--- a/scripts/kconfig/confdata.c
++++ b/scripts/kconfig/confdata.c
+@@ -330,10 +330,15 @@ static int conf_parse_line(char *line, char **name, char **value)
+ 	return 1;
+ }
+ 
+-static int conf_set_sym_val(struct symbol *sym, int def, char *p)
++static int conf_set_sym_val(struct symbol *sym, int def, char *p, bool fragment)
+ {
+ 	int def_flags = SYMBOL_DEF << def;
+-	bool from_config = def != S_DEF_AUTO;
++	bool from_config = def != S_DEF_AUTO && !fragment;
++
++	/* Historical .config input accepts just the first character. */
++	if (fragment && (sym->type == S_TRISTATE || sym->type == S_BOOLEAN) &&
++	    strlen(p) != 1)
++		return 1;
+ 
+ 	switch (sym->type) {
+ 	case S_TRISTATE:
+@@ -359,8 +364,8 @@ static int conf_set_sym_val(struct symbol *sym, int def, char *p)
+ 				     p, sym->name);
+ 		return 1;
+ 	case S_STRING:
+-		/* auto.conf is unescaped. */
+-		if (from_config && *p == '"') {
++		/* auto.conf is unescaped. Fragments also accept literal strings. */
++		if (def != S_DEF_AUTO && *p == '"') {
+ 			char *src, *dst = p;
+ 
+ 			for (src = p + 1; *src && *src != '"'; src++) {
+@@ -371,8 +376,9 @@ static int conf_set_sym_val(struct symbol *sym, int def, char *p)
+ 				}
+ 				*dst++ = *src;
+ 			}
+-			if (*src != '"') {
+-				conf_warning("invalid string found");
++			if (*src != '"' || (fragment && src[1])) {
++				if (from_config)
++					conf_warning("invalid string found");
+ 				return 1;
+ 			}
+ 			*dst = '\0';
+@@ -388,7 +394,16 @@ static int conf_set_sym_val(struct symbol *sym, int def, char *p)
+ 				conf_warning("value '%s' for %s is outside the 64-bit %s integer bounds",
+ 					     p, sym->name,
+ 					     sym->type == S_INT ? "signed" : "unsigned");
+-			sym->def[def].val = xstrdup(p);
++			if (fragment)
++				free(sym->def[def].val);
++			if (fragment && sym->type == S_HEX && strncasecmp(p, "0x", 2)) {
++				size_t size = strlen(p) + 3;
++
++				sym->def[def].val = xmalloc(size);
++				snprintf(sym->def[def].val, size, "0x%s", p);
++			} else {
++				sym->def[def].val = xstrdup(p);
++			}
+ 			sym->flags |= def_flags;
+ 		} else {
+ 			if (from_config)
+@@ -545,7 +560,7 @@ int conf_read_simple(const char *name, int def)
+ 		if (sym->flags & def_flags)
+ 			conf_warning("override: reassigning to symbol %s", sym->name);
+ 
+-		if (conf_set_sym_val(sym, def, val))
++		if (conf_set_sym_val(sym, def, val, false))
+ 			continue;
+ 
+ 		if (def != S_DEF_USER)
+@@ -566,6 +581,142 @@ int conf_read_simple(const char *name, int def)
+ 	return 0;
+ }
+ 
++struct fragment_entry {
++	struct list_head link;
++	char *line, *name, *value;
++	struct symbol *sym;
++	bool optional, invalid;
++};
++
++static bool fragment_check(struct fragment_entry *e)
++{
++	struct symbol *sym = e->sym;
++	const char *level = e->optional ? "warning" : "error";
++	const char *actual;
++
++	if (!sym) {
++		fprintf(stderr, "%s: unused option: %s (unknown symbol, wanted '%s')\n",
++			level, e->name, e->value);
++	} else if (e->invalid) {
++		fprintf(stderr, "%s: invalid %s for %s: '%s'\n", level,
++			sym_type_name(sym->type), e->name, e->value);
++	} else if (sym->flags & SYMBOL_TRANS) {
++		return true;
++	} else if (!(sym->flags & SYMBOL_WRITE)) {
++		if ((sym->type == S_TRISTATE || sym->type == S_BOOLEAN) && !strcmp(e->value, "n"))
++			return true;
++		fprintf(stderr, "%s: unused option: %s (unmet dependencies, wanted '%s')\n",
++			level, e->name, e->value);
++	} else {
++		if (!sym_user_value_changed(sym))
++			return true;
++		actual = sym_get_string_value(sym);
++		fprintf(stderr, "%s: option not set correctly: %s (wanted '%s', got '%s')\n",
++			level, e->name, e->value, actual);
++	}
++	return e->optional;
++}
++
++int conf_read_fragment(const char *path)
++{
++	size_t size = 0;
++	struct fragment_entry *e, *next;
++	struct symbol *sym;
++	LIST_HEAD(entries);
++	FILE *in = fopen(path, "r");
++	char *line = NULL;
++	int lineno = 0, failed = 0;
++
++	if (!in) {
++		perror(path);
++		return 1;
++	}
++
++	while (getline_stripped(&line, &size, in) >= 0) {
++		struct menu *choice;
++		bool optional = *line == '?';
++		char *name, *value;
++		int parsed;
++
++		lineno++;
++		if (optional && !line[1])
++			goto malformed;
++		parsed = conf_parse_line(line + optional, &name, &value);
++		if (!parsed)
++			continue;
++		if (parsed < 0 || !*name)
++			goto malformed;
++		for (char *p = name; *p; p++)
++			if (!isalnum((unsigned char)*p) && *p != '_')
++				goto malformed;
++
++		e = xcalloc(1, sizeof(*e));
++		e->line = line;
++		e->name = name;
++		e->value = value;
++		e->optional = optional;
++		list_add_tail(&e->link, &entries);
++		line = NULL;
++		size = 0;
++
++		sym = sym_find(name);
++		if (!sym || sym->type == S_UNKNOWN || (sym->flags & SYMBOL_CONST))
++			continue;
++		if (sym->flags & SYMBOL_FRAGMENT) {
++			fprintf(stderr, "%s:%d: duplicate setting: %s\n", path, lineno, name);
++			goto fail;
++		}
++		e->sym = sym;
++		e->invalid = conf_set_sym_val(sym, S_DEF_USER, value, true);
++		choice = sym_get_choice_menu(sym);
++		if (choice && e->invalid)
++			continue;
++
++		/*
++		 * Only positive requests move to the front. This preserves the
++		 * fallback order and puts any previous selection at the head.
++		 */
++		if (choice && sym->def[S_DEF_USER].tri == yes) {
++			struct symbol *first = list_first_entry(&choice->choice_members,
++								struct symbol, choice_link);
++
++			if ((first->flags & SYMBOL_FRAGMENT) && first->def[S_DEF_USER].tri == yes) {
++				fprintf(stderr, "conflicting choice: %s and %s\n",
++					first->name, name);
++				goto fail;
++			}
++			list_move(&sym->choice_link, &choice->choice_members);
++		}
++		sym->flags |= SYMBOL_FRAGMENT;
++	}
++	if (ferror(in)) {
++		perror(path);
 +		goto fail;
- 	sym_clear_all_valid();
- 	list_for_each_entry(e, &entries, link) {
- 		sym_calc_value(e->sym);
++	}
++
++	sym_calc_value(modules_sym);
++	sym_clear_all_valid();
++	list_for_each_entry(e, &entries, link) {
++		sym_calc_value(e->sym);
++		failed |= !fragment_check(e);
++	}
++	goto out;
++
++malformed:
++	fprintf(stderr, "%s:%d: invalid fragment line\n", path, lineno);
++fail:
++	failed = 1;
++out:
++	list_for_each_entry_safe(e, next, &entries, link) {
++		list_del(&e->link);
++		free(e->line);
++		free(e);
++	}
++	free(line);
++	fclose(in);
++	return failed;
++}
++
+ int conf_read(const char *name)
+ {
+ 	struct symbol *sym;
 diff --git a/scripts/kconfig/expr.h b/scripts/kconfig/expr.h
-index cdf6b353e..75515675d 100644
+index b580f9fa0..cdf6b353e 100644
 --- a/scripts/kconfig/expr.h
 +++ b/scripts/kconfig/expr.h
-@@ -153,6 +153,8 @@ struct symbol {
+@@ -151,6 +151,9 @@ struct symbol {
+ #define SYMBOL_CHECKED    0x2000  /* used during dependency checking */
+ #define SYMBOL_WARNED     0x8000  /* warning has been issued */
  
- /* Only set for the final configuration with a fragment. */
- #define SYMBOL_FRAGMENT     0x0002  /* explicitly requested */
-+#define SYMBOL_DEFAULT_MOD  0x0004  /* prefer a module when available */
-+#define SYMBOL_KEEP_BUILTIN 0x0010  /* prefer a module unless default y */
- 
++/* Only set for the final configuration with a fragment. */
++#define SYMBOL_FRAGMENT     0x0002  /* explicitly requested */
++
  /* Set when symbol.def[] is used */
  #define SYMBOL_DEF        0x10000  /* First bit of SYMBOL_DEF */
-diff --git a/scripts/kconfig/symbol.c b/scripts/kconfig/symbol.c
-index 27138252c..b6706309d 100644
---- a/scripts/kconfig/symbol.c
-+++ b/scripts/kconfig/symbol.c
-@@ -570,6 +570,13 @@ void sym_calc_value(struct symbol *sym)
- 		}
- 	}
+ #define SYMBOL_DEF_USER   0x10000  /* symbol.def[S_DEF_USER] is valid */
+diff --git a/scripts/kconfig/lkc_proto.h b/scripts/kconfig/lkc_proto.h
+index 2e736434b..41a2becac 100644
+--- a/scripts/kconfig/lkc_proto.h
++++ b/scripts/kconfig/lkc_proto.h
+@@ -7,6 +7,7 @@
+ /* confdata.c */
+ void conf_parse(const char *name);
+ int conf_read(const char *name);
++int conf_read_fragment(const char *path);
+ int conf_read_simple(const char *name, int);
+ int conf_write_defconfig(const char *name);
+ int conf_write(const char *name);
+diff --git a/scripts/kconfig/tests/conftest.py b/scripts/kconfig/tests/conftest.py
+index 38e6ab2c2..2c024c82e 100644
+--- a/scripts/kconfig/tests/conftest.py
++++ b/scripts/kconfig/tests/conftest.py
+@@ -170,14 +170,14 @@ class Conf:
+         """
+         return self._run_conf('--olddefconfig', dot_config=dot_config, **kw)
  
-+	/* Apply module defaults only after honoring migrated user values. */
-+	if (!sym_has_value(sym) &&
-+	    ((sym->flags & SYMBOL_DEFAULT_MOD) ||
-+	     ((sym->flags & SYMBOL_KEEP_BUILTIN) && newval.tri != yes)) &&
-+	    sym_tristate_within_range(sym, mod))
-+		newval.tri = mod;
+-    def defconfig(self, defconfig):
++    def defconfig(self, defconfig, **kw):
+         """Run defconfig.
+ 
+         defconfig: defconfig file for input
+         returncode: exit status of the Kconfig executable
+         """
+         defconfig_path = os.path.join(self._test_dir, defconfig)
+-        return self._run_conf('--defconfig={}'.format(defconfig_path))
++        return self._run_conf('--defconfig={}'.format(defconfig_path), **kw)
+ 
+     def _allconfig(self, mode, all_config, extra_env=None):
+         extra_env = dict(extra_env) if extra_env else {}
+diff --git a/scripts/kconfig/tests/fragment/Kconfig b/scripts/kconfig/tests/fragment/Kconfig
+new file mode 100644
+index 000000000..64736f6f9
+--- /dev/null
++++ b/scripts/kconfig/tests/fragment/Kconfig
+@@ -0,0 +1,38 @@
++config MODULES
++	bool "Modules"
++	modules
 +
- 	sym->curr = newval;
- 	sym_validate_range(sym);
- 
++config DRIVER
++	tristate "Driver"
++
++config BUILTIN
++	tristate "Normally built in"
++	default y
++
++config TEXT
++	string "Text"
++
++config ADDR
++	hex "Address"
++
++config ENABLE
++	bool "Enable"
++
++config FOLLOW
++	bool "Follow enable"
++	default ENABLE
++
++config HIDDEN
++	bool "Hidden"
++	depends on ENABLE
++
++choice
++	prompt "Pick one"
++
++config FIRST
++	bool "First"
++
++config SECOND
++	bool "Second"
++
++endchoice
 diff --git a/scripts/kconfig/tests/fragment/__init__.py b/scripts/kconfig/tests/fragment/__init__.py
-index 157f00c46..99955e275 100644
---- a/scripts/kconfig/tests/fragment/__init__.py
+new file mode 100644
+index 000000000..157f00c46
+--- /dev/null
 +++ b/scripts/kconfig/tests/fragment/__init__.py
-@@ -105,3 +105,19 @@ def test_fragment_errors(conf, tmp_path):
-     assert 'CONFIG_HIDDEN=y\n' in conf.config
-     assert apply(conf, tmp_path, 'CONFIG_HIDDEN=y\nCONFIG_ENABLE=y\n') == 0
-     assert 'CONFIG_HIDDEN=y\n' in conf.config
+@@ -0,0 +1,107 @@
++# SPDX-License-Identifier: GPL-2.0
++"""Check requests against the resolved configuration, independent of the seed."""
 +
 +
-+def test_modules(conf, tmp_path):
-+    assert apply(conf, tmp_path, '', KCONFIG_DEFAULT_MODULES='1') == 0
-+    assert 'CONFIG_DRIVER=m\n' in conf.config
-+    assert 'CONFIG_BUILTIN=m\n' in conf.config
-+    assert apply(conf, tmp_path, '', KCONFIG_DEFAULT_MODULES='keep-builtin') == 0
-+    assert 'CONFIG_DRIVER=m\n' in conf.config
-+    assert 'CONFIG_BUILTIN=y\n' in conf.config
-+    assert apply(conf, tmp_path, 'CONFIG_MODULES=n\n',
-+                 KCONFIG_DEFAULT_MODULES='1') == 0
-+    assert '# CONFIG_DRIVER is not set\n' in conf.config
-+    assert apply(conf, tmp_path, 'CONFIG_DRIVER=n\n',
-+                 KCONFIG_DEFAULT_MODULES='1') == 0
-+    assert '# CONFIG_DRIVER is not set\n' in conf.config
-+    assert apply(conf, tmp_path, '', KCONFIG_DEFAULT_MODULES='invalid') != 0
++def apply(conf, tmp_path, contents, **kwargs):
++    fragment = tmp_path / 'fragment'
++    fragment.write_text(contents)
++    env = {
++        'KCONFIG_FRAGMENT': str(fragment),
++        'KCONFIG_WERROR': '1',
++    }
++    env.update(kwargs)
++    return conf.olddefconfig('config', extra_env=env)
++
++
++def test_dependent_default(conf, tmp_path):
++    fragment = tmp_path / 'fragment'
++    fragment.write_text('CONFIG_ENABLE=y\n')
++    env = {'KCONFIG_FRAGMENT': str(fragment)}
++
++    assert conf.defconfig('config', extra_env=env) == 0
++    assert 'CONFIG_ENABLE=y\n' in conf.config
++    assert 'CONFIG_FOLLOW=y\n' in conf.config
++
++    # An explicit value in the seed takes precedence over the default.
++    seed = tmp_path / 'seed'
++    seed.write_text('CONFIG_FOLLOW=n\n')
++    assert conf.defconfig(str(seed), extra_env=env) == 0
++    assert 'CONFIG_ENABLE=y\n' in conf.config
++    assert '# CONFIG_FOLLOW is not set\n' in conf.config
++
++
++def test_output_path(conf, tmp_path):
++    fragment = tmp_path / 'fragment'
++    for path in ('./.config', str(tmp_path / 'custom.config')):
++        env = {'KCONFIG_CONFIG': path, 'KCONFIG_FRAGMENT': str(fragment)}
++        fragment.write_text('CONFIG_ENABLE=y\n')
++        assert conf.defconfig('config', out_file=path, extra_env=env) == 0
++        assert 'CONFIG_FOLLOW=y\n' in conf.config
++
++        fragment.write_text('CONFIG_TEXT=custom\n')
++        assert conf.olddefconfig('config', out_file=path, extra_env=env) == 0
++        assert 'CONFIG_TEXT="custom"\n' in conf.config
++
++
++def test_values(conf, tmp_path):
++    assert apply(conf, tmp_path, 'CONFIG_TEXT=0\nCONFIG_ADDR=ff\n') == 0
++    assert 'CONFIG_TEXT="0"\n' in conf.config
++    assert 'CONFIG_ADDR=0xff\n' in conf.config
++    assert apply(conf, tmp_path, 'CONFIG_TEXT="a # \\"b\\""\n') == 0
++    assert 'CONFIG_TEXT="a # \\"b\\""\n' in conf.config
++
++
++def test_optional(conf, tmp_path):
++    assert apply(conf, tmp_path, '?CONFIG_MISSING=y\n?CONFIG_HIDDEN=y\n') == 0
++    assert 'warning: unused option: MISSING' in conf.stderr
++    assert 'warning: unused option: HIDDEN' in conf.stderr
++
++
++def test_strict(conf, tmp_path):
++    assert apply(conf, tmp_path, 'CONFIG_MISSING=y\nCONFIG_HIDDEN=y\n') != 0
++    assert 'error: unused option: MISSING' in conf.stderr
++    assert 'error: unused option: HIDDEN' in conf.stderr
++    assert apply(conf, tmp_path, 'CONFIG_ENABLE=yes\n') != 0
++
++
++def test_choice(conf, tmp_path):
++    assert apply(conf, tmp_path, 'CONFIG_SECOND=y\n') == 0
++    assert 'CONFIG_SECOND=y\n' in conf.config
++    assert not conf.stderr
++    assert apply(conf, tmp_path, 'CONFIG_FIRST=y\nCONFIG_SECOND=y\n') != 0
++    assert 'conflicting choice' in conf.stderr
++
++
++def test_choice_fallback(conf, tmp_path):
++    assert apply(conf, tmp_path, '?CONFIG_FIRST=n\n?CONFIG_SECOND=n\n') == 0
++    assert 'CONFIG_SECOND=y\n' in conf.config
++
++
++def test_assignment_syntax(conf, tmp_path):
++    assert apply(conf, tmp_path, '# comment\r\n# CONFIG_MODULES is not set\r\n'
++                 '?CONFIG_MISSING=n\r\nCONFIG_TEXT=a=b') == 0
++    assert '# CONFIG_MODULES is not set\n' in conf.config
++    assert 'CONFIG_TEXT="a=b"\n' in conf.config
++    assert 'warning: unused option: MISSING' in conf.stderr
++    for line in ('?', 'CONFIG_TEXT', 'CONFIG_=y', 'CONFIG_BAD-NAME=y',
++                 'CONFIG_TEXT="truncated\\', 'CONFIG_TEXT="value"junk'):
++        assert apply(conf, tmp_path, line) != 0
++
++
++def test_seed_syntax(conf, tmp_path):
++    # Ordinary .config input allows a trailing suffix and ignores unquoted strings.
++    seed = tmp_path / 'seed'
++    seed.write_text('CONFIG_ENABLE=yes\nCONFIG_TEXT=0\nCONFIG_ADDR=ff\n')
++    assert conf.olddefconfig(str(seed)) == 0
++    assert 'CONFIG_ENABLE=y\n' in conf.config
++    assert 'CONFIG_TEXT=""\n' in conf.config
++    assert 'CONFIG_ADDR=ff\n' in conf.config
++
++
++def test_fragment_errors(conf, tmp_path):
++    assert apply(conf, tmp_path, 'CONFIG_FIRST=y\nCONFIG_FIRST=n\n') != 0
++    assert 'duplicate setting' in conf.stderr
++    assert apply(conf, tmp_path, 'CONFIG_ENABLE=y\nCONFIG_HIDDEN=y\n') == 0
++    assert 'CONFIG_HIDDEN=y\n' in conf.config
++    assert apply(conf, tmp_path, 'CONFIG_HIDDEN=y\nCONFIG_ENABLE=y\n') == 0
++    assert 'CONFIG_HIDDEN=y\n' in conf.config
+diff --git a/scripts/kconfig/tests/fragment/config b/scripts/kconfig/tests/fragment/config
+new file mode 100644
+index 000000000..f3ec4a61f
+--- /dev/null
++++ b/scripts/kconfig/tests/fragment/config
+@@ -0,0 +1,2 @@
++CONFIG_MODULES=y
++CONFIG_FIRST=y
 
 -- 
 2.56.1
