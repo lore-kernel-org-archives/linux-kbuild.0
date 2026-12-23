@@ -1,114 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032984;
-	b=1JCVPN+tql8HTeAL6Wno22iQsIl14pKEgAVStdu596SRqI1EAO4lSYc55qcEUd45x221
-	 1B6a+g7YV6atlWFOBDK+JUPIQqAPScxAUNeVVELMW1YU/8YscDpy/m/xcwhX/TnHIw7DN
-	 LW7bLLUvnN7MTOhpNV22Gr0WS8N9mphZhdn8bHA5tCkHLe7ZGXIgYgLWrcAm4QAYUA59V
-	 Ggd1zgQf54PJiHoSN9pGv+EF9s+WFqvUofvcwYy6/d3vwon2y04A4rEYtKoSKe3iPnqeR
-	 VTmpjFfV8wcTYgk9VVGOlU0LAMCDcgjF8dteFyq/Qb4LOdvTglXtNJUk3Ovb5XxdDZg==
+	t=1798036311;
+	b=uV0W7PG1/w8DKbvlecCyFNk2t7kMmG4T56GUZfYIoW6u1ny18TUHjW/pM2JXw4vSFTjW
+	 FWeRnBOvZhl01vGo2DsJKdxq2QH4CZAZ2L9s0jde170mqLZWfbQq/3c0CR1YSwJnwLOMs
+	 UbS4Npq0mTHhT0x5ERbyc7nAEGXEfUkSpgmPvO+RtPf7O8VWUjAPdx4iI3/jW7bGPzk5x
+	 dfPIbPQT6c8rB4ZjXHp3hD+ppoe84LkB2OdeRQpIc6H+J2wQAjDKSbXYg51msu67H1ahG
+	 LWRXiV7Y7eMIkHrlXdIezvqRDu4VtZnSbgYr6ON2LbaGcib4lEtVjXO9jP9rXjJrHtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032984;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
-	b=GZz03HrkF6ext2TrB0kaANamqMbtUJBC4f2kraYCjPVIV//YXKcYaDebdQ9UcAi/GOeI
-	 O+v/HhlolYNafnUjcKmIoGB2aUtcX9RUBAe6nVeJ4kcN3EYJ3+O21lwOg0aTiuLrbz3x9
-	 NY0s+w33NSsvQai5qj0tarCW9eNnoSrhCPoO7RIO9ouNgQXTlF5c9p3ETZJXcEujU3LGz
-	 3Xh97QTuJT7jD3wxvP9jvs/t7KsblagIWnAujt+J2vz40zmujakutD7eVyBqeFkdSRRRQ
-	 6i6LDKN55XdX1Qip34Fw4uE+7v9i6+ri6NdfIF7462zwLp2I0D+Xakt2JBBtitaREhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
+	b=EuGGGZSu8jOsd6NzCGtHYOzHHRRAt/1y9mXY+boGz6Y4YnAyOUZPP4lXeeRIpAg70eZ/
+	 Ngu1+1Ec/jxrSC+zeynwLAi6gdmhXxoPRMq8xlRwWaG2jM1kde6qqQAb3eaGRPBIOQ5T+
+	 7RIlTbbgsSAmfqDINwDDFN/ryIXBQEfaWt+99fu07HaS3brztI48sfcMe0bnFXQmClqhB
+	 RnuPlLhDBzfEkKrRef1yKSxtt6//0+7grNwKwtmH8xPqfKAoCgtWExLEMHKzJQkKTEhIi
+	 TgIUhyZDiOEPHcnnWQN/1A1a6t+fAh1EcI3bTqvyM+VwiHHTFv7hnr68F4XlvtsHMUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4USuLbS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X8gKohLT;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=illinois.edu;
+	spf=pass smtp.mailfrom=illinois.edu;
+	dkim=pass header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="OK/TJf+V";
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5EA606A31A
-	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 13:36:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF004606A333
+	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 14:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF004606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=illinois.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4USuLbS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X8gKohLT
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCb7a1084676
-	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 13:36:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8c
-	brqy79pA=; b=f4USuLbSclSqL27dDU+tR14KNWXF53ga3vRNJxOcJsCGSmuvV3r
-	AbYmdo/4xM6uzIML2lG5qXmgskXxx17O9JkROFevPUEdYiwdqKIEGb7cThQcJc/C
-	crnMU4Op/lOqB4uk0MQJo90DY1rpZLc3+6paUYJW+V+c10aLVrzln17vSO/J3nfM
-	exIlYA9EjZsW0G8F1HXHDWWCZaXSKpd5ED1n7yx1ojjFBbELzmnkkMJTPkq2iBmd
-	oL6cwIlZqLr4VD4MzMbkRgjPGd2F4GXlhEss/mvErM4Wq9DNaLSzYMOK7ZcRwqJp
-	VJaxF3JnoinYXcSo/j9VmSsw1jGuPVH5lXQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr3jp2h86-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 13:36:22 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f75b246980so18550605ad.1
-        for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 05:36:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OK/TJf+V
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso211878c88.0
+        for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 06:31:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798032981; x=1798637781; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
-        b=X8gKohLTqZCdE8PQ23hZeHGBi02HpcqhHfVECggiORupBmkQOQu0zmheOXB2G3y0qc
-         OeV3CmOoZusLXhfdzB1QS7S7Cr7gtdTfFCdnWZhzyAIt0pWqBbNjo1Q4IzTSKfnG+7rC
-         dUvoFc26JnVk8cNO+aSZ8yDi4FgGc26ndeCZ7tcjvQxol0bA35ICoJ1lQUdr4g9tyIbj
-         VV+whHZx7nr2YcjhErgYzRGrUg6gXEGWbjSyFvysBkiWyzsw61iY4ykpa6l2xHfet6R+
-         QvmBG39VKXxhINp7rak8F6MMoW4vYdTL/3sjMxcPXaLwVNc15tPaRfPEV0F9XwNAoGIN
-         wqGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032981; x=1798637781;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=illinois-edu.20260707.gappssmtp.com; s=20260707; t=1798036310; x=1798641110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
-        b=RRHD9mP716NV20CkOpXWHGLTLUSm4OufQOxul+6CypDpkJo49855pr6j2GdjgBW7gO
-         wwdIPkMmO1KpTtmwjXN4Dy8+Lsp6Bj3cxkKH0uI89R7Tmqtt2z0k2n5LuThloyUSfNJp
-         OriDi7k+/mi6euAXFeHLtwJI2oQ3H/GTbiaEv3fa2016M2K+jcem0KnXKVS2D1Qqn3iX
-         7BuSOL0M3MnYbV2T84hV80re4Fg58phfLHUUzeUtPOdvBOKNFRPpqXWYiMskNlE9xQEh
-         qjRhxMJ9NxCEw9XuXBvFIN/r4K+DDo52ZfCgmS5P3+CrphczFwnjgDPtGjA/wqqUlJnW
-         Laxg==
-X-Forwarded-Encrypted: i=1; AL+hErHHndTIL92DvHRvQx/Y7npAndkmzEA4bLpGwNFEHXWI7IV0jAAri4yNpwTcdUgzBGH+ZjN1QiKl5jwlTEg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRfD+mEe777Mdl4G0s8CLB2uJEnJlOHfIgz/7rxwxqKnxJmS3i
-	gqoz1RDcbZLh1w0kCw3C2xLu4gjDih3dADNSJ/gl5cdsLMovq30jAh2uyd0iP1JuYBS4IgcXShq
-	YDVFSD1EpjZeTQBzCvvdwGd1ahDM3rDvnJ8pr25PWnC0z0tNc3VF++jnDvZhlgnKMTiA=
-X-Gm-Gg: AZFdTZdRyQ/FNTRLEOiC2JQ514ugH29mzmjL0z8chaH81MT28SHufQsDMAiSGDe18px
-	H7wRIuMydKc9dXUeFacG9qS8K/JeMuQu7SC4szCxiQ+k0MtmHa5CLT1kvqlyeiR7F3J7FHw0yih
-	uoHjyTrK8psOc38Jo40Orpx1aRr1T0VxmsWdZ9sX8Hq6s3QbiI3KOkpqmowcKeaal9uTUJ0nuKc
-	ph8DQ1xD1pvxPuu2Su3aS3dpPQ589B38lHeH3yXeFZBjBpTjjy6oiCpYApBPA+mATyL66ddQUAi
-	+Uir1JTWvOqiZO1/K+lF91EDOQY0xtGX5ZX94iDzIxRpxPNloCTDgNIC4n/lVXqUnFGDH2Fy2V6
-	ck7zBFJfVx2CWGebEfZ4TmiodfznHfKnAQI6nA862NNmDQOgACKy+Kxyi8x3nvVokmfbZoQ0b/G
-	bNxFZpbncEPVIQXY4=
-X-Received: by 2002:a17:902:ec81:b0:2f7:5b57:b34e with SMTP id d9443c01a7336-2f77225aca7mr34080125ad.33.1798032981010;
-        Wed, 23 Dec 2026 05:36:21 -0800 (PST)
-X-Received: by 2002:a17:902:ec81:b0:2f7:5b57:b34e with SMTP id d9443c01a7336-2f77225aca7mr34079935ad.33.1798032980405;
-        Wed, 23 Dec 2026 05:36:20 -0800 (PST)
-Received: from hu-kshaikkh-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm73409325ad.12.2026.12.23.05.36.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:36:20 -0800 (PST)
-From: Khaja Hussain Shaik Khaji <khaja.khaji@oss.qualcomm.com>
-To: nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org
-Cc: john@jmoon.dev, arnd@arndb.de, linux@weissschuh.net, corbet@lwn.net,
-        linux-doc@vger.kernel.org, kernel@oss.qualcomm.com,
-        khaja.khaji@oss.qualcomm.com
-Subject: [PATCH] check-uapi: compile newly exported UAPI headers
-Date: Wed, 23 Dec 2026 19:05:54 +0530
-Message-ID: <20261223133554.2463276-1-khaja.khaji@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
+        b=OK/TJf+VEm1LPY24cTMhn5PDwF8EEKfWNRmWQ9FL2gtU2wi5X/PpxU6E1/rgQ7tfZE
+         DJ+FvZVI4b86z0CmUqHQfS8M1H4AJ8MKF/1iAS5ZrJgGJykdeWojL0CrW/Jo8q+TwPhP
+         QcBEnpkJUp4lzaB6XPrHST0J5Q/hxAIJJKNAyzCfCYJsZcNIeTQFpyUdro+aVUJ8drbo
+         T29H3O1qHBvxNI+//rvEngi6GJ1SrpCVT/2sjqopufSY9ZI9Tzo7xElNtegZGBpEZlk1
+         z6FPBzbgSBJ+c8bCHxtZpjQ9QMhBJISWlYdX0R6A+1eCljwDhPdLPOkn8RIiiZhk6qCp
+         x3cQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798036310; x=1798641110;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
+        b=l6PyFcc4GdKNyzC2ahloAtavNBg+HtYjN6qQgl0pmpIM1GFIxn1wbQigNlnb2H8T5I
+         3Yz1rZxllS2H6CGYngJNnzQO9cShkMtF39unX2jp6bLR4lV8uvsGyoqyghRrhzacy6DW
+         SCMRIjnDOzuA0f1+LrJV9qiVn/Rsd1ePzLKXgrEv3bQsWEOjKc7B9uwcDpnKLuTREq3r
+         Ci8vfG2I9dIkjDyZYTK4qTs2KkzGvu/lzTqFNtDyBc/BkO0fNLxloxK6p1mGs9PEcmW1
+         lzpOgkMmsQsQhEJRsJoEf21QDorq+i3UnLmFD4nqk1aCQxNRLwMGcx+VD3+aVECYdyVJ
+         AsIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUjNa3IAr3SUPHe1e7s7arEki6IXlv/JDp0OEey10t5ju9nFwRyrVU7sV450YRdzRyCIuUupTGq61Kcrg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDNnHks75cNqWT+lFtAOwCqWVBSL81U8JPsaCOrzDKXXh7cOMP
+	ACsZ2zXYOFKo8BHtUdAQSXaabmupwwCnXy1SNoseKcAifWLxr5a3O9A840vnQ0qnUg==
+X-Gm-Gg: AZFdTZeq0AaRoMZbc+4ZzBsF64+LcJbxji4KD567jonqe4B0fLrYgWgw7XlM5305iPK
+	+Hj/Gb09TfTPJj7BHV7Y9yZ8/M4cAQM7wsJwE6eUzBsoxfOq+MT3TVjAyS1aUO7UhXsvq80qO3J
+	guUHSQr4EAL8EfPkpkctKqY2XT6/mvizkmITXcJZ+V/tFrecXqPX3Sy/y89yYLpRNKTHeQDiC5T
+	Zz3g352Q6XsPPHvGAygaBbnztnWpa+0HAF5kov2iz4w80+k0nj6MQ9UXt4r3WmgT4SYjNm326J5
+	w+BAN3yp0pMPd2qN5IIUIjgOs79OyS47a0XNmUSg4PUoyTRqW4/wCNYaxVmbqpOub1ZHGAdRAX1
+	zCXmkSM8EK0F5rYT+w9e+iSWn7gigkjezcp4tA33LwS9urKS4uMM5Z7rdkyQSDHdMr16naDGjWC
+	c6GEKJpAG77IKyxIx54mBdj2hCUB6ja+l+gRcX5HUNG0GCkAlKJcCokcjIY0Y/x59AjrZWzwrX4
+	mIaybkrxkrJ7m1XWOJmpIrEdKV8NjKrGKjWrnuq2i7rJtcIawWEsVtkV08UINJhCIES5o9fcEnM
+	mYFmPTN+/aS1aSwmZa4M5OgSo68W078PVCmPVbr9GYzGAaGuyEyY+reBinCeN+u5u0ZhhA==
+X-Received: by 2002:a05:701a:cbdd:20b0:1c3:b66d:e161 with SMTP id a92af1059eb24-1c9b76f9b86mr5256823c88.11.1798036309677;
+        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
+Received: from localhost.localdomain ([2602:294:1:a858:e2b4:98dc:5b16:ab9b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm40736185c88.9.2026.12.23.06.31.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
+From: Wentao Zhang <wentaoz5@illinois.edu>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>,
+	Chuck Wolber <chuck@wolber.net>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Marco Elver <elver@google.com>,
+	Alexander Potapenko <glider@google.com>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Justin Stitt <justinstitt@google.com>,
+	kasan-dev@googlegroups.com,
+	linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Bill Wendling <morbo@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nicolas Schier <nsc@kernel.org>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Wentao Zhang <wentaoz5@illinois.edu>
+Subject: Re: [PATCH v3 15/19] coverage: add MC/DC measurement
+Date: Wed, 23 Dec 2026 22:31:40 +0800
+Message-ID: <20261223143140.43945-1-wentaoz5@illinois.edu>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261125020603.3934222-16-sashal@kernel.org>
+References: <20261125020603.3934222-16-sashal@kernel.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -119,233 +116,40 @@ List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=X5bHu2Te c=1 sm=1 tr=0 ts=6b2bce56 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=WZwtTzK400fLpoR3wQUA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: DLwN4FtrCmapn5NGoh9UYCwwPCrOjnoo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfX/pTOU0ygP8R8
- eWxmUs/FzoW6EqkcZCSGj+XIwdAqXiTdS4J4gZ2Sx+dIYbJQ3VrukUZaGjnqD4/jBiCBnv5+Jbx
- HSBWY0XGFh8dfcc87ONsv4TARb1lc5c=
-X-Proofpoint-ORIG-GUID: DLwN4FtrCmapn5NGoh9UYCwwPCrOjnoo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfX4ECUelV/JVdl
- jUgZiwKL849gPbMQ+R9jVuqjk87hzYkKQ0uKbEowEvQVJ62FCi6poZQRpoDN5ZWDfE9VtmLH6/o
- B0aN54Uc+fLCPgtJyZ+TgWfDPtNS3/RaZzuWp9vGDJIY4GzmUFQUnE1aXlzXsCUHY8p+DC3MOF3
- aDLiU5j9W5w7v/NCMag9r9r5+kkI+FB/o3oBM4E37G/dj6KS0K1dzbE0fZh9ajhvldsNWjiEyuk
- ftJ4x9+G25np44Ag80yOFMg7ODLbQTupePaVtMV/EG9sZAc9RjFeL60lCYkykKkXXM5HsR77/NQ
- bO/7n6K9jUbIVU4r4JotSIWVjr2Df19sAoMXyI6+xHPGAo+N9n41mrG04k4M/hFXwndH1psvPnp
- 2tT1B1iGBbJ538ezhdi4gsSWKaD+nZ92HpVbkyyttcRSSbrRKvOIFDmDzAhWArwoDGnnOzCqmY5
- hpCwlRW1QN1yrUdlrdQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 clxscore=1011 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 malwarescore=0 bulkscore=0 spamscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230052
 
-The UAPI checker takes its list of headers from the older revision.
-A newly exported header can pass without being compiled, then cause
-unrelated UAPI checks to fail once it is in the baseline.
+On 2026-11-25 10:05, Sasha Levin wrote:
+> Add CONFIG_COVERAGE_MCDC to measure Modified Condition/Decision
+> Coverage (MC/DC) [1], which is required by several automotive and
+> aviation standards for certifying safety critical software [2]. Start
+> with Clang's source-based code coverage, which supports it since Clang
+> 18 [3].
+>
+[snip]
 
-Check the union of the installed header lists. Compile new headers
-standalone and report compiler errors through the existing failure
-log. Keep ABI comparisons for headers present in both revisions and
-continue reporting removals.
+Hi Sasha,
 
-The reproducer adds an exported header that uses __u32 without
-including linux/types.h. Testing with GCC 13.3 and abidiff 2.4.0 on
-x86 and arm64 verified that the patched checker rejects the broken
-header and accepts it with the missing include added.
+I appreciate your and Chuck's effort in putting things together!
 
-Signed-off-by: Khaja Hussain Shaik Khaji <khaja.khaji@oss.qualcomm.com>
----
- Documentation/dev-tools/checkuapi.rst | 23 ++++++++++++-----------
- scripts/check-uapi.sh                 | 18 ++++++++++--------
- 2 files changed, 22 insertions(+), 19 deletions(-)
+I tested the Clang source-based code coverage part of the v3 series with
+LLVM 23.1.4 and had two assertion failures, both regarding MC/DC, one in
+the compiler [1], the other in llvm-cov [2].
 
-diff --git a/Documentation/dev-tools/checkuapi.rst b/Documentation/dev-tools/checkuapi.rst
-index 9072f21..d5e65c4 100644
---- a/Documentation/dev-tools/checkuapi.rst
-+++ b/Documentation/dev-tools/checkuapi.rst
-@@ -6,7 +6,8 @@ UAPI Checker
- 
- The UAPI checker (``scripts/check-uapi.sh``) is a shell script which
- checks UAPI header files for userspace backwards-compatibility across
--the git tree.
-+the git tree. It also checks that newly exported headers compile on
-+their own.
- 
- Options
- =======
-@@ -41,7 +42,7 @@ Environmental args::
- Exit codes::
- 
-     0) Success
--    1) ABI difference detected
-+    1) Header compatibility or compilation check failed
-     2) Prerequisite not met
- 
- Examples
-@@ -76,7 +77,7 @@ Now, let's use the script to validate::
-     Installing user-facing UAPI headers from dirty tree... OK
-     Installing user-facing UAPI headers from HEAD... OK
-     Checking changes to UAPI headers between HEAD and dirty tree...
--    All 912 UAPI headers compatible with x86 appear to be backwards compatible
-+    All 912 UAPI headers passed checks for x86
- 
- Let's add another change that *might* break userspace::
- 
-@@ -111,7 +112,7 @@ The script will catch this::
-                 type size hasn't changed
-     ==================================================================================
- 
--    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
-+    error - 1/912 UAPI headers failed checks for x86
- 
- In this case, the script is reporting the type change because it could
- break a userspace program that passes in a negative number. Now, let's
-@@ -124,7 +125,7 @@ in which the userspace backwards compatibility is ambiguous::
-     Installing user-facing UAPI headers from dirty tree... OK
-     Installing user-facing UAPI headers from HEAD... OK
-     Checking changes to UAPI headers between HEAD and dirty tree...
--    All 912 UAPI headers compatible with x86 appear to be backwards compatible
-+    All 912 UAPI headers passed checks for x86
- 
- Now, let's make a similar change that *will* break userspace::
- 
-@@ -158,7 +159,7 @@ and the script will report the breakage even if you pass ``-i``::
-             '__u8 src_reg' offset changed from 12 to 8 (in bits) (by -4 bits)
-     ==================================================================================
- 
--    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
-+    error - 1/912 UAPI headers failed checks for x86
- 
- Let's commit the breaking change, then commit the innocuous change::
- 
-@@ -175,7 +176,7 @@ Now, let's run the script again with no arguments::
-     Installing user-facing UAPI headers from HEAD... OK
-     Installing user-facing UAPI headers from HEAD^1... OK
-     Checking changes to UAPI headers between HEAD^1 and HEAD...
--    All 912 UAPI headers compatible with x86 appear to be backwards compatible
-+    All 912 UAPI headers passed checks for x86
- 
- It doesn't catch any breaking change because, by default, it only
- compares ``HEAD`` to ``HEAD^1``. The breaking change was committed on
-@@ -251,7 +252,7 @@ set ``ARCH`` accordingly::
-             '__u16 __reserved[3]' offset changed from 80 to 112 (in bits) (by +32 bits)
-     =======================================================================================
- 
--    error - 1/884 UAPI headers compatible with arm64 appear _not_ to be backwards compatible
-+    error - 1/884 UAPI headers failed checks for arm64
- 
- We can see with ``ARCH`` and ``CC`` set properly for the file, the ABI
- change is reported properly. Also notice that the total number of UAPI
-@@ -333,7 +334,7 @@ the script::
-     Checking changes to UAPI headers between HEAD and dirty tree...
-     ==== UAPI header include/asm/termios.h was removed between HEAD and dirty tree ====
- 
--    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
-+    error - 1/912 UAPI headers failed checks for x86
- 
- Removing a UAPI header is considered a breaking change, and the script
- will flag it as such.
-@@ -351,7 +352,7 @@ v6.0 and v6.1, you'd run::
-     Checking changes to UAPI headers between v6.0 and v6.1...
- 
-     --- snip ---
--    error - 37/907 UAPI headers compatible with x86 appear _not_ to be backwards compatible
-+    error - 37/907 UAPI headers failed checks for x86
- 
- Note: Before v5.3, a header file needed by the script is not present,
- so the script is unable to check changes before then.
-@@ -378,7 +379,7 @@ Sometimes drivers for very old hardware are removed, such as in this example::
-     Checking changes to UAPI headers between ba47652ba655^1 and ba47652ba655...
-     ==== UAPI header include/linux/meye.h was removed between ba47652ba655^1 and ba47652ba655 ====
- 
--    error - 1/910 UAPI headers compatible with x86 appear _not_ to be backwards compatible
-+    error - 1/910 UAPI headers failed checks for x86
- 
- The script will always flag removals (even if they're intentional).
- 
-diff --git a/scripts/check-uapi.sh b/scripts/check-uapi.sh
-index 93095a5..f229b0a 100755
---- a/scripts/check-uapi.sh
-+++ b/scripts/check-uapi.sh
-@@ -13,6 +13,7 @@ $name - check for UAPI header stability across Git commits
- By default, the script will check to make sure the latest commit (or current
- dirty changes) did not introduce ABI changes when compared to HEAD^1. You can
- check against additional commit ranges with the -b and -p options.
-+Newly exported headers are checked for standalone compilation.
- 
- The script will not check UAPI headers for architectures other than the one
- defined in ARCH.
-@@ -40,7 +41,7 @@ Environmental args:
- 
- Exit codes:
-     $SUCCESS) Success
--    $FAIL_ABI) ABI difference detected
-+    $FAIL_ABI) Header compatibility or compilation check failed
-     $FAIL_PREREQ) Prerequisite not met
- EOF
- }
-@@ -247,8 +248,6 @@ check_uapi_files() {
- 	set -o errexit
- 
- 	printf "Checking changes to UAPI headers between %s and %s...\n" "$past_ref" "${base_ref:-dirty tree}"
--	# Loop over all UAPI headers that were installed by $past_ref (if they only exist on $base_ref,
--	# there's no way they're broken and no way to compare anyway)
- 	while read -r file; do
- 		if [ "${#threads[@]}" -ge "$MAX_THREADS" ]; then
- 			if wait "${threads[0]}"; then
-@@ -261,7 +260,7 @@ check_uapi_files() {
- 
- 		check_individual_file "$base_ref" "$past_ref" "$file" &
- 		threads+=("$!")
--	done < <(get_file_list "$past_ref")
-+	done < <(LC_ALL=C sort -u <(get_file_list "$past_ref") <(get_file_list "$base_ref"))
- 
- 	for t in "${threads[@]}"; do
- 		if wait "$t"; then
-@@ -285,14 +284,13 @@ check_uapi_files() {
- 
- 	total="$((passed + failed))"
- 	if [ "$failed" -gt 0 ]; then
--		eprintf "error - %d/%d UAPI headers compatible with %s appear _not_ to be backwards compatible\n" \
-+		eprintf "error - %d/%d UAPI headers failed checks for %s\n" \
- 			"$failed" "$total" "$ARCH"
- 		if [ -n "$abi_error_log" ]; then
- 			eprintf "Failure summary saved to %s\n" "$abi_error_log"
- 		fi
- 	else
--		printf "All %d UAPI headers compatible with %s appear to be backwards compatible\n" \
--			"$total" "$ARCH"
-+		printf "All %d UAPI headers passed checks for %s\n" "$total" "$ARCH"
- 	fi
- 
- 	return "$((failed != 0))"
-@@ -333,7 +331,7 @@ compare_abi() {
- 	if ! do_compile "$(get_header_tree "$base_ref")/include" "$base_header" "${base_header}.bin" 2> "$log"; then
- 		{
- 			warn_str=$(printf "==== Could not compile version of UAPI header %s at %s ====\n" \
--				"$file" "$base_ref")
-+				"$file" "${base_ref:-dirty tree}")
- 			printf "%s\n" "$warn_str"
- 			cat "$log"
- 			printf -- "=%.0s" $(seq 0 ${#warn_str})
-@@ -341,6 +339,10 @@ compare_abi() {
- 		return 1
- 	fi
- 
-+	if [ ! -f "$past_header" ]; then
-+		return 0
-+	fi
-+
- 	if ! do_compile "$(get_header_tree "$past_ref")/include" "$past_header" "${past_header}.bin" 2> "$log"; then
- 		{
- 			warn_str=$(printf "==== Could not compile version of UAPI header %s at %s ====\n" \
+[1] https://github.com/llvm/llvm-project/issues/92216#issuecomment-7742882433
+[2] https://github.com/llvm/llvm-project/issues/255403
 
-base-commit: d21580729e8ba701bf03ba9471c9b1ee42023df3
+In those bug reports, you can find how to reproduce them either with the
+whole Linux + MC/DC workflow, or using just reduced C programs. I also
+attach there the bug-triggering expressions I can identify from Linux
+codebase.
+
+Even when assertions are off, I believe the toolchain just silently (if not
+segfault) drops coverage mapping regions or computes test vectors wrong.
+
+On the other hand, unofficially I have some LLM-generated LLVM fixes that
+let the Linux + MC/DC workflow run from end to end. I will work with LLVM
+developers on them. Source coverage without MC/DC is unaffected and I could
+generate llvm-cov reports using stock LLVM 23.1.4 for defconfig (plus
+coverage, virtio/9p guest and debugfs options).
+
+Thanks,
+Wentao
