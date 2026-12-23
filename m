@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051148;
-	b=CHoUXfXGO7dO31oQ9LuJde0zzxyUfR8HipBrdJJbOgyEq2A5M2MAnSPXDiwTs9Ks36E6
-	 F26Esht1o8MBLbzScfgzWfcaxY+Gb34+/2W/fO/NqBwrFBnks2q7Y3ZP8pMNqTSMirAm2
-	 Wzrk8R5sCXzSVirDlen2HcCJm/TnH5oL/WRH2RnqCLb2J1N7IF71GYNcmB8AEqGo/8hHq
-	 kDF+FgNxRWXGZPnKhktqA3HjgbMYVVkYE2Ntn02cBReuETOHm3q8NQOqC/SmEBbUsgYsI
-	 XPX0Rxxhv+7u1AR91HA1aTo7d78xZGeSMK7Hu45bzqthW080WXEH1HXdvJL9VHX965A==
+	t=1798054220;
+	b=sb5lUVLYLTxIhQ4WGsEbCmh7wzAAOWJFDm43psUcLS5twGv7e2tjHsKSHqUJ4Ak64Y4V
+	 OnBSJ9ZRqjF6A9lDdJEUjD8ToXJvawbGWdQFPFxGku//dn43B3IcdlNOzmv6G4sLLyhUC
+	 PAEkCFYOjXDncj++Ri0qG65r3uoRwBiR4wDtcRNOAQ4pbHRxKfZziw8PFQNzBjirXAG7D
+	 yrIg9ZsFhcHDHTHS44xAPPNtVnCYOfHlkLedkPXqe0KJycCbuXJGnWViXWrJPj36Chlmd
+	 Q+XCYKK0wnFWqJ9fnYjUnP41oxCmXZexeRsIdYein48viW6Oj+8K7rlb5vypTPwnfWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051148;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L4OuXywo8UrD4AySxkqN2eRhETxrUh3k+hUeL6sB4h4=;
-	b=vJBqevAqRTCAQz4Bu03kj0da9W0sU7uYGJbh7fJ0+vnlRULqKll57/TwBizIiaySJsXW
-	 wjCCszj+lDEF9jfTVkk0BiQ0sjGDpu5ay54hiLinmoFhVLKzpPDN5gh75rpGzA8lJRp8M
-	 SH2EkGCu4ELkUOPhH0ZaQo+jteUy5OUYYipjve1162rJQukAgvTp84QHCdTAkVX6LEgRK
-	 Z7lLU6xtByLd5UmAH3IvqulHeWyKpMwr+j4+t8ABJaTObNk/aKdkCiimjuEFaiTpNyavZ
-	 f30FNq/XVqsD+m8N4Tjjdb0X4lhrSlrN6+VVP8aXNiAV08lyVHcCCEjzkSvfobZip9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+	b=reAGTLJ5NKWuMmjMU3mWMxucTYJv17c3FKzFc0DtZ9VTPvPH1+T05KlrnxoXBIzV4GbL
+	 G6LSyLm9IC9BPaXybSIprMc38hIyLawOK6anaFJzTRgWOkQJ6QCfcmDzr6zU9KkH6oQk2
+	 FXI5p5DbIB6jsigu0PKuMSXyX5IGmjtYSUv0KkxX8Q5wzqXK8P56HeeMueVvCBUdLhmza
+	 jfQyfrXgETG0XqWot9n6+CizwFNCfoQza7p0k+biFNFE1H0EdnvgCa5FT4ZIqnEvDxJlH
+	 DNoDKZvUCqpcFz944wVp+/aC1tvvFXhfwfQoPlW8kX8Oa8ekqH0DRKTFMyTg9m1Z08A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0PS2FT8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973EC606A31A;
-	Wed, 23 Dec 2026 18:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A96D606A31F
+	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 19:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A96D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0PS2FT8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042921F000D9;
-	Wed, 23 Dec 2026 18:39:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051148;
-	bh=L4OuXywo8UrD4AySxkqN2eRhETxrUh3k+hUeL6sB4h4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H0PS2FT81TJXD9QK6PKKsBlTQa1ostuq3qeZfldvUuJExt0FmU/wmNFhkRiHIa5ac
-	 isEYkHSkkmiJqJPA4IGnOK+IMAxXb89DozyGmf3bkMfrJBqyK8jxjyfmOD7BpqEEmX
-	 h8KqQLNp3Hpqo3fYLcZ7f/Dq+q9lOZLWT2kkgLZcRIic/ASyWz8Sny1Oy/4uJzYbpF
-	 VyBg8iS5dIO3PYL9PNox6wpFUjoQx03o9g2eMH9+1tKsnjQsiiAAt0rA3ULL1F1B8A
-	 VQQFh5Mf7VOF6daZHlibPTzROk2gaTmr1hDvfn1GDVeR3yWafKPK2qeD+63N7dieWI
-	 wgr0ysHWbYvkQ==
-Date: Wed, 23 Dec 2026 11:39:04 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Seth <langerseth15@gmail.com>
-Cc: nsc@kernel.org, masahiroy@kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kbuild: quote variable expansions in
- scripts/build-version
-Message-ID: <20261223183904.GB3187487@ax162>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-5866c498471so197544b6e.1
+        for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 11:30:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798054219; x=1798659019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+        b=kxGmw1cRTpUkyhbTwn4vywpNuDuuvxQVtDfYokNqWxO8JoMOHfg0zAdcjbUj4KC6L8
+         3vw2uQzwpXOkB8PHfpXdP43udgpZXiFlCCqTd2rhSFqf/alKD5pcQlVTuqN4WBDwYFRF
+         z2jq3lmHqpZ5EKcEjPVriaLNjVNYYo2jsIsZc16r3VjdYcNkRDnep9bfTkWBxhJx09IU
+         IttAKXWiL8+tBFB6odUcWOpo+pfCihERVlRhPgqdsPstlquX7tIOSYPnzl/fGszS6NrB
+         DAphPCS/SJ2tcHR4FOOG4fCCFb2Ib3darFFMrGq3qJhiOBgZdpApnvAD7yUJZ/vj1+GH
+         WsDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798054219; x=1798659019;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+        b=OWARMrFiWWpbunTOkU4PokKucJ/nuX0Irxxregb4mskedmy8mQFmppKqJWxfJChoUB
+         QDX/26kWD94aMUt0vV8ZjGwVh6j23esV8GE2CCo5MSRsKKfMm0AA5XDp/t33WEpQwLev
+         3yCTffw3lZWbrKX0IwD3QLU/yOauExjlXSph6d/8HjGhS1XbDphZ4Xw0wMn+Fovolanb
+         zuVCfaFKupPWWGTYy8RSze36LRFlIFa9WYI8cEC9EmagSZxuMRukoPdHiiimSL65yV5C
+         BtR8ydrEwaPqt635xDjFJs74CE9lKKbZIkMKdgiAt0jQDTcPqm6wVRM2u8xfccyiSeDa
+         xWYQ==
+X-Gm-Message-State: AB4q+uEpi5juG0pi564G2y2UPnKNboGkMHIACvlORkSWNx/LzCmHIVXG
+	2Gw/VNYduhnxe7YHwWgzHsF85s9gGFGtVes2B6ho9NE8nKHbT9bMApiH
+X-Gm-Gg: AZFdTZfy8tK8uxp8G74520p81Vha+AUbVhtuHSQdBV+5M6TI1Quobn0llXlVxRSRjfV
+	EstCvMz34q67dvl7nrizFRmjg2QCyVqAEtaDUCB6zbs1e/Dfm6E2JvKjwjuo0quoBU1p3+rX7et
+	i1QPUMcKOKpGFt2HnfEN4rfuKW7H3BtSePUCGM0IscIBoacIqvaocUVT6GtWtOKsmGcPQGIRmf9
+	Vf+EQaucRXNu3T8ICDfm6Ey0sDB+5CZcBb/SicMz/JRMOq2x8SeAGJZCLZYSDpdOsYRqB4Yicnq
+	LvuElMXzOvUTpmeCSSd9NRzsl5JfRtCfVHqhGeoFHjWzOvT9SZg2fJBSiQxaagQMe3dRS0jZKme
+	lk2wmOudRVwdUxZh+qfCZjhkyIklpiWZhNOemM/58ctHGd6i4gbU/p3Xjvz+yv+2pJFjO8GJmOe
+	INW+uA5622HfxAtjtu8JZTPCX8k0Zs7rMJJEfATIQ9gXfhjo8SHFL9nYs6kzlvDyOTFm5maPsZd
+	Dq4JKcpdN1v3AGX4PiR84KmuH43JGJvV2Cw7O3+XmksJjFGANQr7sEgw47Hx4dG60p+OluWHVHh
+	IUOTnLcaqDZPyAN0H72hqvvcn3TJ3fi4BhyG34bZ4kGGkrP5v5wHqV4I+CbBhlwzb+x6qkNphug
+	jnVmJSoW7KL0hbdMAWyuH66WpjDH4ZGD6KapenzNqtKxjEKBjsvH6HrWU8LKJtRKEM/MaSZssFg
+	TC9PA=
+X-Received: by 2002:a05:6808:1246:b0:573:30a5:f24d with SMTP id 5614622812f47-5899d4b85a2mr5045392b6e.17.1798054219273;
+        Wed, 23 Dec 2026 11:30:19 -0800 (PST)
+Received: from seth-starch.home.local ([199.244.54.128])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm4405655b6e.7.2026.12.23.11.30.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 11:30:17 -0800 (PST)
+From: Seth Langer <langerseth15@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org,
+	masahiroy@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	langerseth15@gmail.com
+Subject: [PATCH v2] kbuild: quote variable expansions in scripts/build-version
+Date: Wed, 23 Dec 2026 13:29:47 -0600
+Message-ID: <20261223192947.11304-1-langerseth15@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261222023407.41401-1-langerseth15@gmail.com>
 References: <20261222023407.41401-1-langerseth15@gmail.com>
- <20261222170241.GA3243299@ax162>
- <CAAY2dPnmPEUNg1kh5b=jDiDe+hEhwC-kraNekMLwTK+B18Dyyw@mail.gmail.com>
- <20261222224612.GA210245@ax162>
- <CAAY2dP=6ZvmvgjdXrzbvQGMDbNuCwv3Pqt0nr8GE8v-WLOKY-A@mail.gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -61,26 +101,45 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAY2dP=6ZvmvgjdXrzbvQGMDbNuCwv3Pqt0nr8GE8v-WLOKY-A@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 07:20:45PM -0600, Seth wrote:
-> I'm a high school student who wants to contribute however
-> I can, and small changes like this are within my abilities
-> as a hobby scripter. I'm grateful that you picked up my
-> first patch and that it made it into 7.4.
+ShellCheck warns about unquoted variable expansions (SC2086),
+which can cause unintended word splitting and pathname expansion
+in the general case.
 
-Neat, I know a few kernel programmers who started in high school. Stick
-around and you might find some interesting opportunities :)
+While this is not a problem in practice for this script because
+.version is controlled by the script and only contains a number,
+quote the variable expansions to silence these warnings.
 
-> If you're still interested in the change, I'd be happy to
-> submit a v2 with the revised justification. I will apply
-> your feedback in the future.
+The warnings were identified using shellcheck-batch (scbatch).
+Codex assisted with regression testing, and ChatGPT assisted
+with the commit message.
 
-Sure, feel free to send a v2 with those updates. I will apply it once
-7.5-rc1 is released for 7.6.
+Signed-off-by: Seth Langer <langerseth15@gmail.com>
+---
+Changes in v2:
+- Revise commit message per Nathan's feedback. No code changes.
+ 
+scripts/build-version | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/scripts/build-version b/scripts/build-version
+index 537d45815083..69bb7104fa80 100755
+--- a/scripts/build-version
++++ b/scripts/build-version
+@@ -2,9 +2,9 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
+ prev_ver=$(cat .version 2>/dev/null) &&
+-ver=$(expr ${prev_ver} + 1 2>/dev/null) ||
++ver=$(expr "${prev_ver}" + 1 2>/dev/null) ||
+ ver=1
+ 
+-echo ${ver} > .version
++echo "${ver}" > .version
+ 
+-echo ${ver}
++echo "${ver}"
 -- 
-Cheers,
-Nathan
+2.98.0
+
