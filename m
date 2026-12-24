@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054220;
-	b=sb5lUVLYLTxIhQ4WGsEbCmh7wzAAOWJFDm43psUcLS5twGv7e2tjHsKSHqUJ4Ak64Y4V
-	 OnBSJ9ZRqjF6A9lDdJEUjD8ToXJvawbGWdQFPFxGku//dn43B3IcdlNOzmv6G4sLLyhUC
-	 PAEkCFYOjXDncj++Ri0qG65r3uoRwBiR4wDtcRNOAQ4pbHRxKfZziw8PFQNzBjirXAG7D
-	 yrIg9ZsFhcHDHTHS44xAPPNtVnCYOfHlkLedkPXqe0KJycCbuXJGnWViXWrJPj36Chlmd
-	 Q+XCYKK0wnFWqJ9fnYjUnP41oxCmXZexeRsIdYein48viW6Oj+8K7rlb5vypTPwnfWw==
+	t=1798119398;
+	b=cStqsMuMVVjw/f4OyIrW4XGiPKSm17FrqipDu8xAOLIYuS7Dfth+GoloRu/bnmdPFqhj
+	 qovz3kt8yl6tJ2FmKG2TB2fOEdJ+PMWTMqYrTXKQU3xh8yL+4EiBoo/ANHJO74aGzSr0y
+	 nBtXCBMwz1+X0cd/Pu5H67bpTanPgRJ0sosQY+o8HJuHpCyasBBjfDGEzdaVfR+4PFHSc
+	 EwuvMNK5PQkguU6pv4tE8pIqARoHcQjiUdxxJGdFhksmo1HCfUNvSRUezc03/p6M89goB
+	 vkC3i2MPLypdUUdE50Qrt7UEX61mD5hwy4mj0s4yLhNlgsyHxE2AiwpM6eFWcrYpjfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
-	b=reAGTLJ5NKWuMmjMU3mWMxucTYJv17c3FKzFc0DtZ9VTPvPH1+T05KlrnxoXBIzV4GbL
-	 G6LSyLm9IC9BPaXybSIprMc38hIyLawOK6anaFJzTRgWOkQJ6QCfcmDzr6zU9KkH6oQk2
-	 FXI5p5DbIB6jsigu0PKuMSXyX5IGmjtYSUv0KkxX8Q5wzqXK8P56HeeMueVvCBUdLhmza
-	 jfQyfrXgETG0XqWot9n6+CizwFNCfoQza7p0k+biFNFE1H0EdnvgCa5FT4ZIqnEvDxJlH
-	 DNoDKZvUCqpcFz944wVp+/aC1tvvFXhfwfQoPlW8kX8Oa8ekqH0DRKTFMyTg9m1Z08A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119398;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wDXUmG5oIs53dOXZVPVu3lIr4oFhpCMyGsAodgZhaHE=;
+	b=wW9LDdli3T4IyHDwaRXWm5quAKzAuH9ROzkpkkHPB5cCkTPlLPWZmc7rAfp1vxqvKYSD
+	 yxPi6vI+CGRwBtoj0kUBkoaIr1l5PZCZbkDS8EyEsnGSHTG/Qlc1Ypp0fLWdt+tR6T7ja
+	 9HMKeRt1dd2GXY6M7GVXGSy1v3hAupN5/JYU57MWViwB0btE83+BWa8x59UAkuMhA4HAv
+	 7XqxnIQlM01jGNEE/j7R9skiyTAD4qKJdhS5eJxmzIztWQlOoP4N/pEwzkaDtszU5PQLk
+	 FvFEezW2lIacVT6WrUJ0xzOFT+qVENBpQJwjuPeI1iB4wq28CtUmZu7RbOQvzSglJ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBME55x6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A96D606A31F
-	for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 19:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A96D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697EF606A31A
+	for <linux-kbuild@vger.kernel.org>; Thu, 24 Dec 2026 13:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-5866c498471so197544b6e.1
-        for <linux-kbuild@vger.kernel.org>; Wed, 23 Dec 2026 11:30:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798054219; x=1798659019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
-        b=kxGmw1cRTpUkyhbTwn4vywpNuDuuvxQVtDfYokNqWxO8JoMOHfg0zAdcjbUj4KC6L8
-         3vw2uQzwpXOkB8PHfpXdP43udgpZXiFlCCqTd2rhSFqf/alKD5pcQlVTuqN4WBDwYFRF
-         z2jq3lmHqpZ5EKcEjPVriaLNjVNYYo2jsIsZc16r3VjdYcNkRDnep9bfTkWBxhJx09IU
-         IttAKXWiL8+tBFB6odUcWOpo+pfCihERVlRhPgqdsPstlquX7tIOSYPnzl/fGszS6NrB
-         DAphPCS/SJ2tcHR4FOOG4fCCFb2Ib3darFFMrGq3qJhiOBgZdpApnvAD7yUJZ/vj1+GH
-         WsDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798054219; x=1798659019;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
-        b=OWARMrFiWWpbunTOkU4PokKucJ/nuX0Irxxregb4mskedmy8mQFmppKqJWxfJChoUB
-         QDX/26kWD94aMUt0vV8ZjGwVh6j23esV8GE2CCo5MSRsKKfMm0AA5XDp/t33WEpQwLev
-         3yCTffw3lZWbrKX0IwD3QLU/yOauExjlXSph6d/8HjGhS1XbDphZ4Xw0wMn+Fovolanb
-         zuVCfaFKupPWWGTYy8RSze36LRFlIFa9WYI8cEC9EmagSZxuMRukoPdHiiimSL65yV5C
-         BtR8ydrEwaPqt635xDjFJs74CE9lKKbZIkMKdgiAt0jQDTcPqm6wVRM2u8xfccyiSeDa
-         xWYQ==
-X-Gm-Message-State: AB4q+uEpi5juG0pi564G2y2UPnKNboGkMHIACvlORkSWNx/LzCmHIVXG
-	2Gw/VNYduhnxe7YHwWgzHsF85s9gGFGtVes2B6ho9NE8nKHbT9bMApiH
-X-Gm-Gg: AZFdTZfy8tK8uxp8G74520p81Vha+AUbVhtuHSQdBV+5M6TI1Quobn0llXlVxRSRjfV
-	EstCvMz34q67dvl7nrizFRmjg2QCyVqAEtaDUCB6zbs1e/Dfm6E2JvKjwjuo0quoBU1p3+rX7et
-	i1QPUMcKOKpGFt2HnfEN4rfuKW7H3BtSePUCGM0IscIBoacIqvaocUVT6GtWtOKsmGcPQGIRmf9
-	Vf+EQaucRXNu3T8ICDfm6Ey0sDB+5CZcBb/SicMz/JRMOq2x8SeAGJZCLZYSDpdOsYRqB4Yicnq
-	LvuElMXzOvUTpmeCSSd9NRzsl5JfRtCfVHqhGeoFHjWzOvT9SZg2fJBSiQxaagQMe3dRS0jZKme
-	lk2wmOudRVwdUxZh+qfCZjhkyIklpiWZhNOemM/58ctHGd6i4gbU/p3Xjvz+yv+2pJFjO8GJmOe
-	INW+uA5622HfxAtjtu8JZTPCX8k0Zs7rMJJEfATIQ9gXfhjo8SHFL9nYs6kzlvDyOTFm5maPsZd
-	Dq4JKcpdN1v3AGX4PiR84KmuH43JGJvV2Cw7O3+XmksJjFGANQr7sEgw47Hx4dG60p+OluWHVHh
-	IUOTnLcaqDZPyAN0H72hqvvcn3TJ3fi4BhyG34bZ4kGGkrP5v5wHqV4I+CbBhlwzb+x6qkNphug
-	jnVmJSoW7KL0hbdMAWyuH66WpjDH4ZGD6KapenzNqtKxjEKBjsvH6HrWU8LKJtRKEM/MaSZssFg
-	TC9PA=
-X-Received: by 2002:a05:6808:1246:b0:573:30a5:f24d with SMTP id 5614622812f47-5899d4b85a2mr5045392b6e.17.1798054219273;
-        Wed, 23 Dec 2026 11:30:19 -0800 (PST)
-Received: from seth-starch.home.local ([199.244.54.128])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm4405655b6e.7.2026.12.23.11.30.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 11:30:17 -0800 (PST)
-From: Seth Langer <langerseth15@gmail.com>
-To: nathan@kernel.org,
-	nsc@kernel.org,
-	masahiroy@kernel.org
-Cc: linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	langerseth15@gmail.com
-Subject: [PATCH v2] kbuild: quote variable expansions in scripts/build-version
-Date: Wed, 23 Dec 2026 13:29:47 -0600
-Message-ID: <20261223192947.11304-1-langerseth15@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222023407.41401-1-langerseth15@gmail.com>
-References: <20261222023407.41401-1-langerseth15@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBME55x6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEEA1F000D9;
+	Thu, 24 Dec 2026 13:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798119398;
+	bh=wDXUmG5oIs53dOXZVPVu3lIr4oFhpCMyGsAodgZhaHE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HBME55x6eG6kAhmlP6V6KJe0vdeRgPt77kZFa++GN/oCj1/MkT5elqWfWTPF5AvnH
+	 O7ZI9YLpoSY/tibgp1GyJiJneyrVHWDsFMPS9+yl5Ukgshj0Pmh+ATPkzMzxmw+dwp
+	 zt2s8PUDXyB6KKF+ON0oNCW8NJExOXuI5ObiLAr/erB4hv/pPJIFus/SBIn16e/pBV
+	 ipcAJucg3/2HBUxM4zcboSXfCz+ceWlxJP0hOvxLympU2V8+0Rqmg1wKs/oA3jPpod
+	 y72+Ts46raxDZrkoJgeYiARC87ppudqjEldKhWV1VwVV0lTdnQSdlXKOqaJLYngV8Q
+	 DhO2lYtP7hS7w==
+Message-ID: <sashiko-outbox-287379@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] check-uapi: compile newly exported UAPI headers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Khaja Hussain Shaik Khaji" <khaja.khaji@oss.qualcomm.com>, nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org
+Cc: john@jmoon.dev, arnd@arndb.de, linux@weissschuh.net, corbet@lwn.net, kernel@oss.qualcomm.com
+In-Reply-To: <20261223133554.2463276-1-khaja.khaji@oss.qualcomm.com>
+References: <20261223133554.2463276-1-khaja.khaji@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -101,45 +59,81 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 13:36:37 +0000
 
-ShellCheck warns about unquoted variable expansions (SC2086),
-which can cause unintended word splitting and pathname expansion
-in the general case.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scripts: tree_is_dirty() skips untracked and staged new UAPI
+  headers
+- [Low] docs: outdated check-uapi.sh failure summary at checkuapi.rst
+  line 200
+--
 
-While this is not a problem in practice for this script because
-.version is controlled by the script and only contains a number,
-quote the variable expansions to silence these warnings.
+commit 5458bc41e6d93d0e7c2856af343b18bb200669dc
+Author: Khaja Hussain Shaik Khaji <khaja.khaji@oss.qualcomm.com>
 
-The warnings were identified using shellcheck-batch (scbatch).
-Codex assisted with regression testing, and ChatGPT assisted
-with the commit message.
+check-uapi: compile newly exported UAPI headers
 
-Signed-off-by: Seth Langer <langerseth15@gmail.com>
----
-Changes in v2:
-- Revise commit message per Nathan's feedback. No code changes.
- 
-scripts/build-version | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This commit updates scripts/check-uapi.sh to iterate over the union of
+headers from both revisions so newly exported UAPI headers are compiled
+standalone, and updates the status messages and documentation accordingly.
 
-diff --git a/scripts/build-version b/scripts/build-version
-index 537d45815083..69bb7104fa80 100755
---- a/scripts/build-version
-+++ b/scripts/build-version
-@@ -2,9 +2,9 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
- prev_ver=$(cat .version 2>/dev/null) &&
--ver=$(expr ${prev_ver} + 1 2>/dev/null) ||
-+ver=$(expr "${prev_ver}" + 1 2>/dev/null) ||
- ver=1
- 
--echo ${ver} > .version
-+echo "${ver}" > .version
- 
--echo ${ver}
-+echo "${ver}"
--- 
-2.98.0
+> diff --git a/Documentation/dev-tools/checkuapi.rst b/Documentation/dev-to=
+ols/checkuapi.rst
+> index 9072f21b50b0c..d5e65c487b2d2 100644
+> --- a/Documentation/dev-tools/checkuapi.rst
+> +++ b/Documentation/dev-tools/checkuapi.rst
 
+[ ... ]
+
+> @@ -175,7 +176,7 @@ Now, let's run the script again with no arguments::
+>      Installing user-facing UAPI headers from HEAD... OK
+>      Installing user-facing UAPI headers from HEAD^1... OK
+>      Checking changes to UAPI headers between HEAD^1 and HEAD...
+> -    All 912 UAPI headers compatible with x86 appear to be backwards comp=
+atible
+> +    All 912 UAPI headers passed checks for x86
+> =20
+>  It doesn't catch any breaking change because, by default, it only
+>  compares ``HEAD`` to ``HEAD^1``. The breaking change was committed on
+
+[Severity: Low]
+The -p HEAD~2 example immediately below this hunk still shows the old
+failure summary string ("error - 1/912 UAPI headers compatible with x86
+appear _not_ to be backwards compatible") instead of "error - 1/912 UAPI
+headers failed checks for x86".
+
+[ ... ]
+
+> diff --git a/scripts/check-uapi.sh b/scripts/check-uapi.sh
+> index 93095a5b81f00..f229b0acbad68 100755
+> --- a/scripts/check-uapi.sh
+> +++ b/scripts/check-uapi.sh
+
+[ ... ]
+
+> @@ -261,7 +260,7 @@ check_uapi_files() {
+> =20
+>  		check_individual_file "$base_ref" "$past_ref" "$file" &
+>  		threads+=3D("$!")
+> -	done < <(get_file_list "$past_ref")
+> +	done < <(LC_ALL=3DC sort -u <(get_file_list "$past_ref") <(get_file_lis=
+t "$base_ref"))
+
+[Severity: Medium]
+Does tree_is_dirty() detect a newly added UAPI header before it is
+committed?
+
+scripts/Makefile.headersinst exports any new .h file under include/uapi/*/
+without modifying a tracked file.  When a new header is untracked or
+staged with git add, tree_is_dirty() only runs "! git diff --quiet", which
+reports the tree as clean.
+
+run() then forces base_ref=3DHEAD and checks HEAD^1..HEAD, silently skipping
+the dirty working tree and exiting 0 without compiling the new header.
+Checking git status --porcelain in tree_is_dirty() would catch untracked
+and staged headers as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223133554.2463=
+276-1-khaja.khaji@oss.qualcomm.com?part=3D1
