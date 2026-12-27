@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798333748;
-	b=eK2NCV8rqak5zzoQeH2MrgbzHYOflbcAGonvjLKTGeBg4IqSRCo1ZRGH5glyQmvIXWkQ
-	 jTjA1MwFAfNTIaKcsXuQ+sMakphtmvJa5a1I/gYkZ5QFw/QHXIG3U//DhJs2rtFhTk+mV
-	 SXF1R6WUoQ+bhyGgFu2G6T46w9tGs2FQcUZgqsN4SO82H4B5cMWH+ffhNzgXRsQQfcEi/
-	 NQSPRknMPYB49j0WnmcDA8UYotdOA3z9Z21pVsskq/bj2+50bQrrJM4CGIY3BxOvU0+fn
-	 Tal1Mitb7o7A3OR6rVDo8bM0QA2gikcOsmFMzvG3mQyRE9s8mRXfJak6rN/A7m0zheA==
+	t=1798334273;
+	b=kOa/3UkCGdOlIOrA0p+rRCZHa7SaH5QhqOC4e7/lkk5O6n0s+f0CiLw2FmeUwXjDfYMT
+	 WA/z63YgV3NTHLzqXCwZHDr87eHLrs3Li0vQdr8QOfz5QLI/MQ8RvkJjwmiaOEmZZcPin
+	 /rsw/isJnaCk/eVazK5br1WUe6Gsbo18JP4Ljn7GaolwgGo6gwNCPI0brlXCppigGrSsr
+	 pJKIRKUrpEujVE1XsjbP4N7z+OLPZeBvCJN8DAbohfMmBD97jPkqPopXtyHjyj7/bpMBh
+	 Op3kHoR3arP5kylCJkic95IwbE5c2I8MGFDQgGuzbnK01+6VkvQDk8vIJVlCaWHDo9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798333748;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
-	b=RRW0Wnbe/XauZc/E9GdUtoAjTVKutA3+rJuMOPeRK0HGs7NX4YSRDkS+DnEUd1Bf19XU
-	 g2ZPQpAtMK4c0Q4fZad3yXwQmYEUpr8CWtr1DXgXHjkg151J/LdQ4fTAigm4VmLQhPQIi
-	 rrtkYvTSyZUCZFMdoHZ25Wi857m7IkdpVeTPJrOOdJbpMNmbSx9sXtB7WUg2Udo5hDQBV
-	 TMXsGMQcrMa9T1P2RrWofw7FnLSNM9Bfp+A9vZnikoibCERAlit4EiHYATS7G3EHtXmi2
-	 QHuvl/b5oC26jEMnB3R10Dm002j7XLx07mA0DwdHz2gOeCeAs6AL7oWQoFYCskSbwxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798334273;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RYDkWRvgMF8AvB/m4kPMx0FAy1ibcY1o+mrgRCWwt8E=;
+	b=ShgTr0o8vdxkc9/c6+W3Thke8RcflMMqDQ5UUP3jCflV3nd8Z4KKOWYjYTTtwPrdrawP
+	 28EDhleDeoIQ+Wbl5fZoLxxPmrUr8/FJVahodLGkebqIQkf3kAU898FR0vwrP5OfG8B5H
+	 Ry0AdZW0BnRp9z4sAQzYQqIr0H9DvESKQFMCbWMHL/x556cHlo9RJKVufb5GixBNJf6fI
+	 9uimGPAXBgoeSOUJmw9tLZJMUdgm4cjW8WrzisNznfFlKPtx//wMmisdlSM3W4CxvTVen
+	 wXqzRg4ziOhZWuZQRGhtdW8ZoIk8rHzme0Mu7PUVBhD6b0+32JuSvnM0oGBVyxP8jzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H18TOSkM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8361606A31F;
-	Sun, 27 Dec 2026 01:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA3E606A31A;
+	Sun, 27 Dec 2026 01:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699791F000D9;
-	Sun, 27 Dec 2026 01:09:07 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H18TOSkM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EC41F000DA;
+	Sun, 27 Dec 2026 01:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798333748;
-	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
-	h=From:To:Cc:Subject:Date;
-	b=QllLYqa3hAhictDZ9gkeOMgzorIzLueTHzyrab+UtWI3Uly8YH++SXO/JeyGKfOQD
-	 mWMeK9Df0lwvwxqLJNvvau41zmfcMLH7zkUIoGcdAkjG5AWds3SwGBkX+x79qrvtWf
-	 Z1KIPcxbxLrmFghyXLbePkE55bRo8qBsOgenlmRwsssk3XAJdE48hTs0y1pZ9K5/zU
-	 BT9NRuJwGeS12GWV9k2YkdLlh6Rug5MhRuVBv0KFdhesG3Te8vSwRdSoFdJf2dsGV2
-	 txvhjTe23JCRqI3adXrAecUv6G5m37Mrvj9TEgO89sLY9F/ad0N8/kby13VpeTrwqL
-	 ZveXNJrwu55bw==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] kbuild: Regenerate module BTF when the link command changes
-Date: Sat, 26 Dec 2026 20:09:06 -0500
-Message-ID: <20261227010906.3143020-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798334273;
+	bh=RYDkWRvgMF8AvB/m4kPMx0FAy1ibcY1o+mrgRCWwt8E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H18TOSkMxYSDU+SWUpqV5aTdA3GystlOM920UsrUcCdHlud0DtENbnAv79glUvrRv
+	 4Jz7gDvLXwMIxOvCLjBFSml7cVXKiqk3vr2AZbqkEXCrztGmgsjUleVUddl5xZjUTu
+	 52UFP32nRx0XEqQ+fWaiDldlcM85u1q5Jq2Db7B3ECn11a/9V0Y3+aAM3jKFtInhD1
+	 ryWf1FaKm8XxKgfGvNuTstOp85YzjXsQ/9X44096iZOoo8bI2boxicbXu83y1iHV+p
+	 lkrazrqoF8X7iGoynehGDlETUmTJAUHUJ2MWBkAkwZXEMSzXBNcJBmgT3Ihc/i1Xkz
+	 orv2Wu6CQHg5A==
+Message-ID: <sashiko-outbox-289308@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] kbuild: Regenerate module BTF when the link command
+ changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>
+Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Alexei Starovoitov" <ast@kernel.org>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Petr Pavlu" <petr.pavlu@suse.com>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, linux-kbuild@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261227010906.3143020-1-sashal@kernel.org>
+References: <20261227010906.3143020-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -65,45 +63,53 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 01:17:52 +0000
 
-A module is relinked when one of its prerequisites is newer or when the
-link command has changed. BTF generation follows the link, but it only
-looks for newer prerequisites. A relink that happens just because the
-command changed leaves the module without its .BTF section:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kbuild: %.ko recipe calls private if-changed-cond instead of
+  if_changed_rule
+--
 
-  $ make V=2 modules
-  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
-    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+commit 78e11e8e7a138e15322237c7cd924604aee2c39f
+Author: Sasha Levin <sashal@kernel.org>
 
-An external module loses .BTF and .BTF.base in the same way, also when
-a configuration option changes nothing but the link command. The build
-does not report this, and the module then loads without its BTF.
+kbuild: Regenerate module BTF when the link command changes
 
-Use the condition of if_changed for the BTF step as well. An unchanged
-rebuild still runs neither step, and a newer vmlinux still regenerates
-the BTF of in-tree modules.
+This commit updates the %.ko recipe in scripts/Makefile.modfinal so that
+module BTF generation runs whenever the link command changes, not only
+when prerequisites are newer.
 
-Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- scripts/Makefile.modfinal | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+> index 458b56620ce70..e1692fe94c175 100644
+> --- a/scripts/Makefile.modfinal
+> +++ b/scripts/Makefile.modfinal
+> @@ -120,7 +120,7 @@ endif
+>  %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $=
+(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and=
+ $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srct=
+ree)/scripts/gen-mod-lineinfo.sh) FORCE
+>  	+$(call if_changed,ld_ko_o)
+>  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+> -	+$(if $(newer-prereqs),$(call cmd,btf_ko))
+> +	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
+>  endif
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce70..e1692fe94c175 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -120,7 +120,7 @@ endif
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
- 	+$(call if_changed,ld_ko_o)
- ifdef CONFIG_DEBUG_INFO_BTF_MODULES
--	+$(if $(newer-prereqs),$(call cmd,btf_ko))
-+	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
- endif
- 	+$(call cmd,check_tracepoint)
- 
--- 
-2.53.0
+[Severity: Low]
+Should this use if_changed_rule instead of calling if-changed-cond
+directly?
 
+if-changed-cond is an internal helper in scripts/Kbuild.include with no
+other callers outside if_changed, if_changed_dep, and if_changed_rule,
+and calling it here also re-evaluates newer-prereqs, cmd-check, and
+check-FORCE a second time for every module.
+
+Defining rule_ld_ko_o to run cmd_and_savecmd for ld_ko_o and
+conditionally run cmd for btf_ko, then invoking
++$(call if_changed_rule,ld_ko_o) (as rule_ld_multi_m does in
+scripts/Makefile.build), uses the public Kbuild API and evaluates the
+condition once.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227010906.3143=
+020-1-sashal@kernel.org?part=3D1
