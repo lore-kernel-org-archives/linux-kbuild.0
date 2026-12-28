@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798406949;
-	b=wCY5lO12lu0Cx2AKe77R3zcXw3GOw3hOgx9tnOZn0Xsd1x4za5PCQNHirC4sTd5Jgk+u
-	 M1UGZeOg/HtNf/G4iYs8Kh5JezyJrmXWxNInA1Fm4zNuCoTUZUE/UXgSuXd47+Aucwb+O
-	 8XnLV6PlDtejf4em8P1vj7279n7PjPM5csX9sHqdHYkJvwNK1wPx5djkuS4RWSEFw1EZL
-	 eLRuXZ0feCmcJNETuR0CdZi+4P/bkWIwEH5iDfEdIawiDXcjOgDRkhgXhM/0ljVmAt7aX
-	 hXrxaZuET4ViDdKFST/Ryea3/YkQBW0w7OmwalULjNSPRpLYu5++iJ/aaASLmowj/Jw==
+	t=1798440480;
+	b=tOixaBi9kK2d0SM42G7WeFD2S7vA1oJoMBS64vIuHNgfKZKiy1+KNxRN4Qpo/KwvDQQC
+	 cYf7pzBIpgDHv1d1vgo+0Wg0zMraX2+RvL8Wfl2bmovOx4tJoB21VOIr7mfHa+uwvqJTu
+	 5oTnd6bkaND9wfUx8LSBZDknoakxtLxsS24QMFZjQFAHaG+EQFogfPosoKGT+b/xbe8wG
+	 DNaEXe4lIUSDzJOHdLKYpuu5+JApBFJYcvipGZAkIPw0wgEnrV8YSJUfCbK4pnmi+AjGJ
+	 7uOcgiNaxPg2n4ve2kttVPKGrjuP+oWIdaBNVTtIVWotfK8cXk8oiMdBSdvD+Ix6CWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798406949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8f06wSK3nkEaKBwAV7es5NfFXIHcBKzUkQCZ3eqcGaw=;
-	b=WlxzvpIUXju5crQ6o4VskflpHvOjx8MUOmRcH8J2FkSmV00uPSzKKqMuimLnEP4Pfx2q
-	 qMML+TuRj0gA6QWaRmOXsPIH0YowzdRzLQUmJJWDw6ycffyslkFiY5L/aECrq7Sfo/q7W
-	 AGBmQbqZl/GcW3c2n40W3OeMmvZ1V7+NePCgjTv0AoJx0+lBbElTV4M2j2A93JNNmkN1j
-	 D/pZ96CWEqCVOh+RkGzXOqsmhTl0UmceXG14g6CM0k71etw8TFa+Rs3SvQo7zFgxC1+8g
-	 5BU8selE4+c2CmuoODRrBr9onT0JlAoc03z+5c7+ApY7+EQJE30XM8hKxNFfdGNHuKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440480;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OskRpkSkdD9iayGvOSLKknbbnqne3YtwrHcJll1uXfs=;
+	b=YdDReZ24TdBHly0ajjWDYzMdwQzI/TTW+JyRvDGpsDL9eRJx3brhzUzkRK2AcfvvGENk
+	 Crpar52mdOMFBXkCatzJbcEI5oTU0GP++vtEMaQinfgVily941P/O3HS80LJlkcZ3xSqO
+	 nN+THPMQ7O+S5iEIACF+XyLt6RbCBtv4eDOyvQqv2WHUAfnotguHSViKzvTjzfy7Fuh1J
+	 A/hE5AqEuwSO8i/o5VUbOsxCcyhFm5T0cBFJtDegu/Yl22UoeC3eSkkuh2qJ5l2rlmIvQ
+	 Qj9hgn4qoLFZyixjeAHvkHAV2lFQNxIDjcfQCzg4j4fsdQAGVosCfOx2ptHLaLasj7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+j5Hhcq;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/vJNopq";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3234606A31F
-	for <linux-kbuild@vger.kernel.org>; Sun, 27 Dec 2026 21:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3234606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF026606A682;
+	Mon, 28 Dec 2026 06:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+j5Hhcq
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2677857f8f.0
-        for <linux-kbuild@vger.kernel.org>; Sun, 27 Dec 2026 13:29:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798406947; x=1799011747; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8f06wSK3nkEaKBwAV7es5NfFXIHcBKzUkQCZ3eqcGaw=;
-        b=u+j5HhcqknlhL1NThfTxz2Gpy2sBaKyCkrUFIy7Pb5chDwdWW+oSJFy5FX1SzQJG15
-         9BedRkZvm84USIvN9ynUvLc1WBensrcCAcIq8F2pA1aUeePEZx6mOMLlUnhLz4g22ch8
-         KSsICtMFDyANzIfFpjPhGlhXA87noWNtZap9gm2GKsfS6KWEpxKmDejSs0vWA3fZ9Gt5
-         wSokczP3QEXPkyg3Um5YyeKtXUliTAghnEmIGVf48raabhSVtVDiRPqjUTKXYjmwiqKt
-         mY1huQ5Z993yQGcJRhfzmRmMsxwc8foNib4LNy3n/sDWus0D2w0vrB/MflRjl4KAa309
-         CWdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798406947; x=1799011747;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8f06wSK3nkEaKBwAV7es5NfFXIHcBKzUkQCZ3eqcGaw=;
-        b=knGgNZSytz+e4Ugdxdw34qJhbQIO8VvnO/WgRNG8YghbSqA5D/uH9AihGQ5vkT7Um0
-         wJn0OppIWgiRzNKUR/stQqcATtvhGrsf7wvzyYR/Ph41nbNC+GHU+O7M0unwVwKjAq61
-         eajMmex0826A4ZLx0dtlohZNaRv6WLBEtm/ZRVI8XBSR5RFeuq7b4Qwew5GvHN4xpfbv
-         drXdoAx9VLGYKxQsWsL/galrb5B/NMULGp9cY9Xb3/75kHz6oR9BvIh8oVyZ96zyvzoE
-         8l5IzQ9AqhaRwrFyCydNamwSfJP/pe+DS7C1qCFUk6ye9p1OMHpCZcXUUPrwymgxXr64
-         jp4w==
-X-Gm-Message-State: AB4q+uEFWVETxyJbFHeUNbFWBpC5cGmp37BIzcOjTOjGqiPyT4lSviFt
-	0MQgSsEq0XErvIXzBMeiY7NH7MF1zQUIyN9b4UznE1UdD+2t44IKFiAj0jFG2XqaK48nVQ==
-X-Gm-Gg: AZFdTZeoMP3scoGdzFwwvvQ54Jj8HLYpv6MADDCeUZLqkGc4T72UX93Px9FiE4B/7X3
-	cbXoKMRsh3tCyUACt3qmzlZkySily5YEJT0ps4PRk+Z2fOpnNTu705Js/z7GOHcU+7XaBaFg+Uv
-	WHUMnvAihEEhcvVl1U9sSmijwQ1CoaGqiG326C3ceKwurFZgTEeBGFLTJfyo/YFPt132SxgGbJa
-	dJO2LqrvFLRhHgA5iNePMB84KKUCwCF1S2CN6MDdR+s8NdZkyZow470HGeI6VhMjNAph+zaOLZm
-	IYQbEr4tcjVLD5GxlO/ZpB3N71rd8mpJ/55r27t8WEZC03oMEpxoBMolz3dylNPyqUEfUWH2wUn
-	pg3P4QueqBKf3VNSBBwGkjRkTe7iZAbq8WxWiBFb8koSLYb22gCFG/RSGEsCwFeJyOArZ+9PTDc
-	8Ea2uT9gcYkj1UcayYRMrN03BkxcQs/plXztlhMBm9FlSADaYpfhWOXOnvPRumskqNSrMI8mkP3
-	mLNpl+hCW69pkg6i0ITk40dqCe1imr2Ez2990k44otCANq7s9VtfA4FugciDZWkS+06BNJai3gC
-	HAXrma9slrdLU8Lyc/7Te+MES58jx2VUM+FoB1zEEo7fJLWOARtYOJqSRWzrbw==
-X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr290685855e9.22.1798406946986;
-        Sun, 27 Dec 2026 13:29:06 -0800 (PST)
-Received: from unicorn.lan.internal ([2a0d:3341:b894:4600:98b5:bca1:765b:36e2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm551779845e9.12.2026.12.27.13.29.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 13:29:06 -0800 (PST)
-From: Giuseppe Piscitelli <ooonea@gmail.com>
-To: linux-kbuild@vger.kernel.org
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Nicolas Schier <n.schier@fritz.com>,
-	Giuseppe Piscitelli <ooonea@gmail.com>
-Subject: [PATCH v2] kbuild: honor DEPMOD=true before checking System.map
-Date: Sun, 27 Dec 2026 22:27:29 +0100
-Message-ID: <20261227212729.837038-1-ooonea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CACmoRBa4ZR_nuHPEiRNhfziAY1dVx7kmP7rQBkjV54N4pz+Enw@mail.gmail.com>
-References: <CACmoRBa4ZR_nuHPEiRNhfziAY1dVx7kmP7rQBkjV54N4pz+Enw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/vJNopq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928C81F000DC;
+	Mon, 28 Dec 2026 06:47:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798440480;
+	bh=OskRpkSkdD9iayGvOSLKknbbnqne3YtwrHcJll1uXfs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j/vJNopqUIFArfANRbCvZxyFyr2qoTWDrnHdZ2lifbImop6Wk1NA/35xd4G8Sr2/i
+	 Ljb5d0m+9lVtABPdcdzVYAVAdMghQYbjWnKsctjepI6pCrYcuF1QNCU/og3VfHZPk/
+	 PHIrfX6F8Wi4yWrTtf7IcOVT01lgfZNpmffP5a9Jy8Rxq9cV0XZGD5WbfdGayc6Hd8
+	 56BgU89U7CV48jQgGnlGJFor8VOPmhS5fN3xo8IYl3nmD7tLL3+KZfaeE5dhgjov+h
+	 QGN2tWmfUzGU8g5tWsRbfi3j/XSD4pSu3YLmjxxbdr6Rwn6p35fIChZ/SmeOID76k/
+	 +8e5d84pw3NHA==
+Message-ID: <sashiko-outbox-290072@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 1/2] scripts/sorttable: Generate symbol hints for
+ module ftrace call sites
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Nathan
+ Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
+ Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
+In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
+References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
+ <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -98,39 +66,93 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 06:47:59 +0000
 
-The RPM packaging uses DEPMOD=true to skip module indexing. When the
-build tree has no System.map, the wrapper warns about the missing file
-before it reaches that no-op.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scripts/sorttable: cmp_mod_func() lacks tie-breaker for aliased
+  symbols
+--
 
-Return early for the explicit no-op, after checking the argument count.
-Leave the missing-map warning and the regular depmod invocation intact.
+commit 4cabdff766f989d1a36c023d9ae730e493284d70
+Author: Lawrence Lin <deduce@gmail.com>
 
-OpenAI Codex (GPT-6) assisted with the original change, regeneration of
-the diff and validation against the current tree.
+scripts/sorttable: Generate symbol hints for module ftrace call sites
 
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-Signed-off-by: Giuseppe Piscitelli <ooonea@gmail.com>
----
- scripts/depmod.sh | 4 ++++
- 1 file changed, 4 insertions(+)
+This commit adds an optional x86-64 mode to sorttable that generates
+per-call-site STT_FUNC ordinals for module __mcount_loc entries and
+embeds them in a .ftrace_sites section after module linking.
 
-diff --git a/scripts/depmod.sh b/scripts/depmod.sh
-index 3c34fecac..755011762 100755
---- a/scripts/depmod.sh
-+++ b/scripts/depmod.sh
-@@ -12,6 +12,10 @@ KERNELRELEASE=$1
- 
- : ${DEPMOD:=depmod}
- 
-+if test "$DEPMOD" = true; then
-+	exit 0
-+fi
-+
- if ! test -r "${objtree}/System.map" ; then
- 	echo "Warning: modules_install: missing 'System.map' file. Skipping depmod." >&2
- 	exit 0
--- 
-2.53.0
+Link: https://lore.kernel.org/all/20261215155952.40471032@gandalf.local.hom=
+e/
 
+> diff --git a/scripts/sorttable.c b/scripts/sorttable.c
+> index 88e49a5c42512..dbb86fdc5b366 100644
+> --- a/scripts/sorttable.c
+> +++ b/scripts/sorttable.c
+> @@ -979,6 +979,128 @@ static int do_file(char const *const fname, void *a=
+ddr)
+>  	return do_sort(ehdr, fname, custom_sort);
+>  }
+> =20
+> +#ifdef MCOUNT_SORT_ENABLED
+> +/*
+> + * For ET_REL, addresses are only comparable within one section. Record
+> + * the ordinal of a nearby function in the input symbol table for each
+> + * call site. Counting just STT_FUNC makes the hints survive strip -g,
+> + * which removes file and section symbols. Zero requests a full lookup.
+> + */
+> +struct mod_func {
+> +	uint64_t offset;
+> +	uint32_t section;
+> +	uint32_t ordinal;
+> +};
+> +
+> +static int cmp_mod_func(const void *a, const void *b)
+> +{
+> +	const struct mod_func *x =3D a, *y =3D b;
+> +
+> +	if (x->section !=3D y->section)
+> +		return x->section < y->section ? -1 : 1;
+> +	return (x->offset > y->offset) - (x->offset < y->offset);
+> +}
+> +
+> +static uint32_t mod_func_hint(struct mod_func *funcs, size_t nr,
+> +			      uint32_t section, uint64_t offset)
+> +{
+> +	struct mod_func key =3D { .section =3D section, .offset =3D offset };
+> +	size_t lo =3D 0, hi =3D nr;
+> +
+> +	while (lo < hi) {
+> +		size_t mid =3D lo + (hi - lo) / 2;
+> +
+> +		if (cmp_mod_func(&funcs[mid], &key) <=3D 0)
+> +			lo =3D mid + 1;
+> +		else
+> +			hi =3D mid;
+> +	}
+> +
+> +	/* x86-64 can put ENDBR64 between the symbol and the call. */
+> +	if (!lo || funcs[lo - 1].section !=3D section ||
+> +	    offset - funcs[lo - 1].offset > 4)
+> +		return 0;
+> +	return funcs[lo - 1].ordinal;
+> +}
+
+[Severity: Low]
+Can cmp_mod_func() produce non-deterministic .ftrace_sites output when two
+STT_FUNC symbols share the same section and offset?
+
+Modules routinely define aliased functions at the same address, such as
+init_module and cleanup_module via module_init() and module_exit().  Since
+cmp_mod_func() returns 0 for equal pairs, qsort() leaves their relative
+order implementation-defined.
+
+mod_func_hint() then writes whichever ordinal lands at funcs[lo - 1] into
+.ftrace_sites, breaking reproducible builds across host C libraries.
+Breaking ties on ordinal in cmp_mod_func() (with key.ordinal set to
+UINT32_MAX in mod_func_hint()) would make the output deterministic.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-ftrace-mod=
+-weak-rfc2-v2-0-07fc86074f69@gmail.com?part=3D1
