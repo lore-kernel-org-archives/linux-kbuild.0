@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544478;
-	b=aSVZNNUtHuFTJ2mAHzqEkkhSMAUqHn/GcsrtXBTzPBZEiqfHAlPbxftvcMqaQo/bkHaN
-	 fdAuLVFcS3kSNAYicqIV8Y1air5z9kDeyPV5w/RLqNhLI6oYZn4G7ytWXEqachreoXQGq
-	 nLAdrmVcpAyvwLasdY5CIFr5y02YvgrRDTWw54PJSDxkdqwtSpOPonSY7p+r4qhonW2A3
-	 1Q5Qkc+cA+hbMEBIjz1RpOvK1OxYFJpkQAO363O/BI1wYlQwIPj0tJZb1w7icWfYwu/i1
-	 62wXUunO/+q3+JvWH2PUhB/9L4FFbuXEJa6rJnrCyGHruKaFYnSGVQG2nvRS4pUHdug==
+	t=1798559225;
+	b=k9n2Mg24LdAgd0YmocR6cGOdqn2gXVDdHsq+ohYF9MNGt77/e3CgBpKa1E9sIiPIOQ3E
+	 EetiFND/rD3JCAl9EXpBkR0fHNAGqGxKyLjjoFGbpCMibsTvHU+BcU066uh7iXPjNJuVh
+	 ksKDsL9qOSOJfV4b39lDAzN666/d1cKJc0jiLvkBM+/Bne0iz9bGiv/ONA6xWHkssE40R
+	 lBpxF7Ht9fKSgjQ69HJk9h8e4QshLWNVtVTWIpPSY8Fij50d8BoJVu70TmNBqXLzS8UuL
+	 bH3EHGix3eb00gJxO+Q78aTfaGhDIB/17YCv6+UZBuf/GDIUYQ/nEKee2df16xsGiJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559225;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=22M34DoSehUsuwIY7QHXGZv1c8gtVMuvUdp3b34u9BM=;
-	b=ld1hq+Qnlg3YeiDQ12TMzvwjxDj45D+uez0qN0ZhjeDiIWMTN132jeeavsh72o8KAty0
-	 S1lpvw+xDu5wmTCvuUCy1MDwqu6iSCQdz1GAbIVfs1n+59xl9yTHzJ3ck7PXJA9xR5pqJ
-	 ZQy0OXVxbYx3xvwOOOBByR0NDdJ9pNG6fhr2bUh5qNduwuD+2FVFhiDjKQGRHBIh6PTJH
-	 mhtah5T3lAvqLNeXc0C2os580XfNK2N33SUwh4u9R7W2KjyNH0eml+OPUK/Sd8y+Yn9FS
-	 QfA9GFnxRDlX6JTxpRYuFIZ4H6BZTG3c65kYBzmwsKT5cKt5eXul0xrmkTPmXch3JoA==
+	bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+	b=FNV1U9yA4U55pr2BhAbgb7WCjpld07Gxwnbm+R5fnJTotPULZSV7gNZAhUE4vkQx5RXu
+	 4vnwDHfIcq7zvu0AKA4Hp2QOYyPJDRMXySpP6U3U31RbSOSxdykzoMBTrd9PUIJGYJ8NY
+	 /hYBIrsSKquJig0Y3+kHQBgFOJWzPrZQ7QF1UpnPojff70GMlo/W/CQGGDHjL23mablY8
+	 X5EVTT15BwXbS+AUNLcBWy8jNs+Jb753WbYZ/VnkW6TPhyIng9LV/+sv8YIx7rCQk1fAD
+	 Vz0ltN/EBeaEqY+yy5582BfyEfuoB8Pr82sry+4+YS/qH9MIb8tPuYPSYOLWd0fzcow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FNoTzhIS;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0623E606A31F
-	for <linux-kbuild@vger.kernel.org>; Tue, 29 Dec 2026 11:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0623E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16898606A31F
+	for <linux-kbuild@vger.kernel.org>; Tue, 29 Dec 2026 15:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16898606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FNoTzhIS
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c5c38122fbso3411885e87.0
-        for <linux-kbuild@vger.kernel.org>; Tue, 29 Dec 2026 03:41:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so51395035e9.3
+        for <linux-kbuild@vger.kernel.org>; Tue, 29 Dec 2026 07:47:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798544476; x=1799149276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=22M34DoSehUsuwIY7QHXGZv1c8gtVMuvUdp3b34u9BM=;
-        b=FNoTzhISqR73Ol7eUHU4cSrQgTUl9XT3BYHkEoDqbgqoVX4QoIwlQRj/Qr5yc/2I1H
-         UMFY6hxtA4JYabuDE54mLbaWxO/roL05eyhNJwvpGLxWQgSjcMYO9qc94TFNaUkYnP8d
-         KJrJDVk/aN3WvTxUDzAgN9rJIITZKRXXSv19NaHpcBdmw9BHirv9GmQV+0mSmpiFnwyX
-         EFB06x7FR0vecX9B0ZQcquUVAeOZJR3HSfmbB6Uf7+8ialOWu9/vw5MGzYgTFGtr+1Do
-         Hfs50i7RNJ8La8ttGs/y2kkQaqIC/jRvXcHDy4ATAzIuGDDen55QGvEPuVqya84DRFIb
-         CAOQ==
+        d=suse.com; s=google; t=1798559222; x=1799164022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+        b=Z9b7uDh5LqcgMkzdil12V1pA/e0KGtNadnNAVFDb2zJSICP7H+iUCS3w13HwRQjtlm
+         JHS9l8J/v/Dgz6wiQ/o9OkDUYYmKGj5yeVfxw0z8mNmu4Yi7olYM/RBILRr8uSuFwU8G
+         X28LV83ht/gmcDux9rYnnSnF491LMflpeFQgyWeNlvvpIRvggmgrKfWroolobJwkDL4D
+         r8zHBKThE95q1dCFTTeTuuxUITjPzcvKXBwnq096k2h0qasaSGJ4eOdk5zEXtSNr3Sht
+         9HVEF5hYeAlO9ywEfon+18F0yRi8P9Ik11nwLhDHAIf4r2Oo6sd48dg6nI8lkZo1YgUW
+         skug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544476; x=1799149276;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798559222; x=1799164022;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=22M34DoSehUsuwIY7QHXGZv1c8gtVMuvUdp3b34u9BM=;
-        b=rK9ZwNrv8tn3nhDLP7FK9z9PoUc2MWsMQ0eEOBG34umrvzlYQxJViQI1CLWEyywwgH
-         gbtFhkvvxydMUyOjJIyaenmUWb+1A2Tf+JD3N4KH/I6iHtny0a9cilrJzFzZHtRBhfj4
-         E1JoCe4eFcY8Z8hAjvpOfh/AgtHXRSOnUr0Roh6pjPmyggGxe3Ipx3cK+58RGGbPBtHl
-         iNr61ZXIFHfsCP/I2acbZRswPAahk59n1ffev4limbt4op1odED/JHq9hOPOp3YWeyVl
-         uLar0Zr9xRxhilbZGvfPxqxuKV0dboBNOgws7/BJqZtiW2aVbJhrZNVGWcLVkwLDN0M8
-         T1bQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjxlg08T9F5lo7rihHGanBkZ6nM/4z9SFMrpbzk76SCT+38ujle6+Yp4cwtR83UpL004b6gMg8IBrv3HQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwrYKhynYsQ3tvvSlUyaP0fmFrys+CfcvAWyWJU03H0csDLn9l
-	aLnK+LhQNC9Xfi2EvUe0bnjCqJRKsDJZ16BkvRIjVNQovjCA38h0PBGOIceSrZMy
-X-Gm-Gg: AZFdTZdhjD/jxbilgqn9ldAcSmb3/kn1aOeIkdDTHo8UUjpY/StnRnZ0LBgdZHEd6Eb
-	+hdb5BGT+txEQW/Bof2RFpphgYw+ziTCMjMhHvUBCG/cjHTNhWsbqnyrug9SUkcp/EWFt1bqFVy
-	QyAyNZx0H702gI+vt0HVkX6XOTmd1BmYtks2sR0AcxxYtQ0N/Z1IoO8giKSYdtIc3+BDlXIWlbf
-	RotgzUOnLNeiqX/ypB+2HTJFQYN7iy2nAp/8w3lkqBskcRa2oRBqoX1hIKM02t21vj5llp9k/aT
-	dufGvPYxxE5jRycwuJX+bapVLSDG1Z1s5rBLn65OYZdFWAaYeBHQAGVdE3JeuEak83ifTQG6wOt
-	ydzGk1VA3EPZS6ezRK+izEQSy2F4GIUwk/eMm2Nsw/LM5AGKNEIrFFmtO9Je/U9LxZCtDaML17P
-	pAxUUU7Pr5O/57qbNm8EnIfHyVrhulPIAxw4kdc3RfTorx/pkk0OMIqL7uzH7T3KwY2GBelGE3K
-	vUGmyv2zKQPV0S4SqXLpUKhXU8sqqrx/JOykXxZIkJGfpBTpnORsCDuvZItu6q3MJra5Cq/dpA0
-	8s+k7qUaDuwvpDwTtjqkaT1EOSZqUfTEjTPVjYgzZvCAmSgP8A3uoER2E5A0aNdQaLLomYsco4j
-	3CT/tyKd8zVLU4/FzjPXE/ZDhvV9Suq1kmR8=
-X-Received: by 2002:a05:6512:2527:b0:5c3:9ce8:2269 with SMTP id 2adb3069b0e04-5c5a3d2c5b5mr4834511e87.50.1798544475752;
-        Tue, 29 Dec 2026 03:41:15 -0800 (PST)
-Received: from medrics-pc ([2a00:5400:e050:98da:5904:451e:ce24:4028])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5c583d375sm3624631e87.84.2026.12.29.03.41.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:41:15 -0800 (PST)
-From: medric <medric.zu@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>,
-	linux-kbuild@vger.kernel.org
-Subject: [PATCH] kconfig: merge_config.sh: keep file names with spaces intact
-Date: Tue, 29 Dec 2026 14:37:44 +0300
-Message-ID: <20261229113744.2391358-1-medric.zu@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+        b=jtYYRVkLkHsJb5lKZD+DzB8fTKuBosI0iNFnZk6LLbhlplw90KFuT8349Sj1E8GqgM
+         fB8xHpBLcIzH5Hr2lUid5YOiWsdkd6kaVf4Vz5mqmnGJLpmb4cG3SyOvj9CR4tGXlm9E
+         lZ5UtQc3laOyon74Ji7+71oaMort5hxomeZc+BlVUQpQZWdU6QvITsGi0k5Ck8Fol4Ow
+         u/96r0yDRIwN7fyggl43GNSM5hLJQBgn77En4YdgZ2rEHVqNu8F1aUMfpR/R3Byzc9C2
+         oMr05HCwMIFJB1iXLnBiBqD23Om+hOx+tG4JZfqu+SkMRsXj+/Mtx6GZZ20m884LJzUh
+         6Eiw==
+X-Forwarded-Encrypted: i=1; AL+hErHdZ5PUOAfFvPN9zslZ3x5Ha0LGvK+KEhNPKyx2P/TUYpzNbBp+1Fc0sOFkcpRndploEnMtFGEgEbBuJ4U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE18AcrMwIAIUP3flzuetTtFhzsNrwIZNiEe64bPpOAlyG30kYs
+	1qZiw47ojKNZlAhiSS2SbX/xFMyXvxyQ2k/7cxbdaucayul2OD3eBj0a8tLmul5aoUA=
+X-Gm-Gg: AZFdTZed5Ej9soMzFyZE0ccZMKlrfP64RWex1ExOA3pWyZ+eI3i+U7AIe8r/WQOuu4C
+	qgnkGPlYu6MzhwG2r1x1MvJEsAXQUPU6zWVvInbdEq0EyMZcQxObqsAeGF3K1xXzT4QYmKyPPAo
+	Zx1jI/CRywozuYnHXAC8np1vZtVeAFt4Ap7rBNwWSg8DYasz6mTDvWpnVJrS0l3+XKsHpArfmeR
+	i8nd+g2f/DjkXvrC7wF2fq9twtujS5rPvJRdif8LUc1gbI7/kJhLJKBRCx9Zv+N34W627IalyMX
+	649fGphUW7icFmiWl6BtcGYlE3SGTUln5XdAiXY1jDm4pIhuFMTrphmsH/lirEDnKq+wI2q1Fpi
+	ZOVGAF8mDwAQ3zprnzXUonTGONZIlte4njDwFcXX+fQQLhWlI+g3FVcjrOhQKARO1Jyi61AaUuN
+	iI2F7iDzkhRfJO4ALefgmTxd1uKXvGeBHI/1rPVArRRLtHKSjH4zgT1b6MzAgkRJmJqHng+kNsg
+	bZyO7KNZfGo3Nr/VsO57XuzKS/yn5bOvXNmvGIwq0RejzUI9PHJSm2ZNH3j8wwl5EDumfw9RK9C
+	0uRt2faj3l/s8jh86GIb0t4vuecbC7ww1Bd5qWb1N5xfNzgw9PgE8Hx+YZ85vNyyrE/w37C5OXk
+	Ln+aBmr0opws=
+X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr351610685e9.24.1798559222489;
+        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm648015295e9.7.2026.12.29.07.47.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
+Message-ID: <0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com>
+Date: Tue, 29 Dec 2026 16:47:01 +0100
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -96,133 +93,85 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] kbuild: Regenerate module BTF when the link command
+ changes
+To: Sasha Levin <sashal@kernel.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ linux-kbuild@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261227010906.3143020-1-sashal@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261227010906.3143020-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Passing "debug options.config" as a single fragment makes the script
-look for "debug" and "options.config". If both exist, the merge
-succeeds with their settings and ignores the requested fragment.
+On 12/27/26 2:09 AM, Sasha Levin wrote:
+> A module is relinked when one of its prerequisites is newer or when the
+> link command has changed. BTF generation follows the link, but it only
+> looks for newer prerequisites. A relink that happens just because the
+> command changed leaves the module without its .BTF section:
+> 
+>   $ make V=2 modules
+>   $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
+>     LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+> 
+> An external module loses .BTF and .BTF.base in the same way, also when
+> a configuration option changes nothing but the link command. The build
+> does not report this, and the module then loads without its BTF.
+> 
+> Use the condition of if_changed for the BTF step as well. An unchanged
+> rebuild still runs neither step, and a newer vmlinux still regenerates
+> the BTF of in-tree modules.
+> 
+> Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  scripts/Makefile.modfinal | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+> index 458b56620ce70..e1692fe94c175 100644
+> --- a/scripts/Makefile.modfinal
+> +++ b/scripts/Makefile.modfinal
+> @@ -120,7 +120,7 @@ endif
+>  %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+>  	+$(call if_changed,ld_ko_o)
+>  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+> -	+$(if $(newer-prereqs),$(call cmd,btf_ko))
+> +	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
+>  endif
+>  	+$(call cmd,check_tracepoint)
+>  
 
-Iterate over the original arguments instead of joining them with $*
-and splitting them again. Use newlines between processed names so a
-word in a longer name does not trigger a duplicate warning.
+Two other issues are that the BTF step isn't rerun when btf_ko changes
+and that %.ko is missing a dependency on scripts/gen-btf.sh. The latter
+is trivial to fix but the former would require extending if_changed to
+handle multiple commands in some form, which I'm not sure is desirable.
 
-Quote the base file and output paths too, and pass the optional O=
-argument to make as a single argument when present.
+With the addition of kallsyms-lineinfo support, which overrides
+cmd_ld_ko_o in a unusual way, it may be worth reworking this
+%.ko rule.
 
-GPT-6.3 Astra identified the problem, wrote the change and ran the
-tests. Claude Opus 5.6 reviewed the change.
+One approach would be to also move the gen-btf.sh invocation into
+cmd_ld_ko_o. The disadvantage is that the build output would then show
+only a single "LD [M]" line, hiding all the steps needed to link and
+post-process a module. This might be acceptable, but it would be
+somewhat misleading and inconsistent with the output for linking
+vmlinux.
 
-Fixes: 4b5f72145e3b ("kconfig: add merge_config.sh script")
-Fixes: 09280615a0d9 ("merge_config.sh: Use the first file as the initial config")
-Fixes: 409f117e2d6b ("merge_config.sh: Add option to specify output dir")
-Signed-off-by: medric <medric.zu@gmail.com>
----
-In an empty directory with merge_config.sh on PATH, run
+A better approach might be to introduce scripts/link-mod.sh to link
+modules, mirroring scripts/link-vmlinux.sh. A shell script offers more
+control over how modules are built than trying to express the same logic
+in makefiles. It also makes it possible to keep separate info lines for
+the different steps. At the makefile level, it would then be recorded
+that modules should be relinked if scripts/link-mod.sh or any of its
+dependencies (gen_lineinfo, gen-btf.sh) change.
 
-    echo CONFIG_SMP=y > base
-    echo CONFIG_PRINTK=y > 'debug options.config'
-    echo CONFIG_HZ=100 > debug
-    echo CONFIG_USB=y > options.config
-    merge_config.sh -m base 'debug options.config'
-    cat .config
-
-On ec4bfec84a86 the result includes HZ and USB. With this change
-it includes PRINTK instead. Both retain SMP.
-
-Tested with -m and with real make on x86, with and without -O out.
-The spaced fragment now gives the same .config as the plain name,
-including with -n, -r and -s. Plain names, defconfig, kvm_guest.config
-and tinyconfig produced byte-identical configs before and after.
-Only configuration targets were run. With -m, the output directory
-can contain spaces. Kbuild still restricts build directory names.
-
-Quoted globs and lists are now literal names. An empty fragment
-argument or -O "" now fails. Wrappers that set KCONFIG_CONFIG could
-previously pass -O "" and can omit -O or pass -O "." instead.
-No in-tree caller was found to rely on the old behavior.
-
- scripts/kconfig/merge_config.sh | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/scripts/kconfig/merge_config.sh b/scripts/kconfig/merge_config.sh
-index 71c85cd5f..e04338008 100755
---- a/scripts/kconfig/merge_config.sh
-+++ b/scripts/kconfig/merge_config.sh
-@@ -74,8 +74,8 @@ while true; do
- 		continue
- 		;;
- 	"-O")
--		if [ -d $2 ];then
--			OUTPUT=$(echo $2 | sed 's/\/*$//')
-+		if [ -d "$2" ]; then
-+			OUTPUT=$(printf '%s\n' "$2" | sed 's/\/*$//')
- 		else
- 			echo "output directory $2 does not exist" 1>&2
- 			exit 1
-@@ -120,20 +120,21 @@ if [ ! -r "$INITFILE" ]; then
- 	touch "$INITFILE"
- fi
- 
--MERGE_LIST=$*
--
- TMP_FILE=$(mktemp --tmpdir="$OUTPUT" .tmp.config.XXXXXXXXXX)
- 
- echo "Using $INITFILE as base"
- 
- trap clean_up EXIT
- 
--cat $INITFILE > $TMP_FILE
-+cat "$INITFILE" > "$TMP_FILE"
- 
--PROCESSED_FILES=""
-+# Separate file names with newlines so spaces are part of the name.
-+NL='
-+'
-+PROCESSED_FILES="$NL"
- 
- # Merge files, printing warnings on overridden values
--for ORIG_MERGE_FILE in $MERGE_LIST ; do
-+for ORIG_MERGE_FILE in "$@"; do
- 	echo "Merging $ORIG_MERGE_FILE"
- 	if [ ! -r "$ORIG_MERGE_FILE" ]; then
- 		echo "The merge file '$ORIG_MERGE_FILE' does not exist.  Exit." >&2
-@@ -141,8 +142,8 @@ for ORIG_MERGE_FILE in $MERGE_LIST ; do
- 	fi
- 
- 	# Check for duplicate input files
--	case " $PROCESSED_FILES " in
--		*" $ORIG_MERGE_FILE "*)
-+	case "$PROCESSED_FILES" in
-+		*"$NL$ORIG_MERGE_FILE$NL"*)
- 			${WARNOVERRIDE} "WARNING: Input file provided multiple times: $ORIG_MERGE_FILE"
- 			;;
- 	esac
-@@ -265,7 +266,7 @@ for ORIG_MERGE_FILE in $MERGE_LIST ; do
- 		STRICT_MODE_VIOLATED=true
- 	fi
- 	mv "$TMP_FILE.new" "$TMP_FILE"
--	PROCESSED_FILES="$PROCESSED_FILES $ORIG_MERGE_FILE"
-+	PROCESSED_FILES="$PROCESSED_FILES$ORIG_MERGE_FILE$NL"
- done
- if [ "$STRICT_MODE_VIOLATED" = "true" ]; then
- 	echo "The fragment redefined a value and strict mode had been passed."
-@@ -282,16 +283,16 @@ fi
- 
- # If we have an output dir, setup the O= argument, otherwise leave
- # it blank, since O=. will create an unnecessary ./source softlink
--OUTPUT_ARG=""
-+set --
- if [ "$OUTPUT" != "." ] ; then
--	OUTPUT_ARG="O=$OUTPUT"
-+	set -- "O=$OUTPUT"
- fi
- 
- 
- # Use the merged file as the starting point for:
- # alldefconfig: Fills in any missing symbols with Kconfig default
- # allnoconfig: Fills in any missing symbols with # CONFIG_* is not set
--make KCONFIG_ALLCONFIG=$TMP_FILE $OUTPUT_ARG $ALLTARGET
-+make KCONFIG_ALLCONFIG="$TMP_FILE" "$@" "$ALLTARGET"
- 
- # Check all specified config values took effect (might have missed-dependency issues)
- if ! "$AWK" -v prefix="$CONFIG_PREFIX" \
+-- 
+Cheers,
+Petr
