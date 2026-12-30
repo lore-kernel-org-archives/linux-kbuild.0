@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.211.166.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655925;
-	b=vEcPpSg/+aDSvuNsoBXaFJps9Su6Rs3VvdaiN7zDZ1dJEO98LuAckFhW1g4ViUnYjint
-	 dOLwU0AzXpPVFHviYgCDuCKG9JW7WBtHQA1N4Kr60nO2oqTnEEBygDbtZ+wzZdyj4s1QK
-	 d9Boq15ADq5gC9qynEeU800NTst5RjZcQBMihyfLNU++2NfplUw9LL8qLJAciQRMC4IXj
-	 /EIe0QMdqFoC06dI8otlwKzMB3B5rY7cRYJ1Nsvg0gDfalHMHXio/Y2cvVQLr45Bkey7Y
-	 VJgcn+ha/zpSiULE6jk2UsoalLsS0RquvM8gg9HmCwuz3Wb2jFpyiBnnqQrma3ei5vg==
+	t=1798660107;
+	b=ffJSUBbYl5Y3P/1yTwybISJKvuRLkoq9MonJppOE25qovUyTLylo403p5I0K5KGmibyP
+	 kk36FBBonleQRNx6TN/6FfQWnSy7eK8ZyXPiTd1HNZp75M3wpjPYbSn/NGVCgGVbhWEbe
+	 xMrYHzcPaFgJRq2+OvjVrecyZVRlKqDm7NaRHcHFvoe+a8KaOkH2x2yelPYhUy7BURx19
+	 /YWfBsvSdeFV2I+JeTtfpRPpmaKK3JNIErR0LU1gurJJ1BiJ0d1B1Uh3+hUQXfuMHKCGk
+	 vYgOyUIbCkrKfbn/CSPErEfNld5JAknqg2A3Sc9nlvBXtArqTrT3lPQyml5orkx+x8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655925;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=D46P6mIg0l6PV2pfX8t3mT92M0L2nuoA7x0zjtRZM1k=;
-	b=N4zmgu3C7PfaOVYY+frTCK2MsPq57y+dxwULsDuoiWKL+PGeYYcmOGrURd73o4KUCuVn
-	 whVZfF6UEAwd8yOo3GveSM6VLnHIiOAauEDV7vrBm8OgYP16ilC9OedwPXm8m1Hk7LRc/
-	 Ea0BYkWPj/NqIYzKygGYsusWWV2AoIP38geSwcgIRqLMQl2XUSFebhLIh1pXeoEGD9teQ
-	 2kUb1yieaeJg/Nx6/O5Kz+N74th1u0xtdutlJt3ZqMAS3gUyJ361hxGagbspBujCiMI77
-	 DdmffOHEkXb2vCa91MfOwGXh2C3p82KE0PlmrAdqnSeijbVlN9ZmFRlB05VRQQFfyeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660107;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:Organization:
+	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=HYMqxVJRSTB234d/XJNlEuo1mEld2FbgWMeb3JBy3Ck=;
+	b=Qoqmryo95RfS32KHwSK9zdMYLkDReOvjMo4Bq4pK1HNoYnGvK20++D0bGGN3i4NB2S3N
+	 felUZMtGxe//naF0WnIpRXUEt9K4Pw3SZ6cy0u15aOzsRxvffz9fbX7QZi606dNG3ShnY
+	 h3ctGmRnul6WEdDMiNdtQnQr4AgHbdMc38EyFPlkXaeWJDwkBMLWW9cW5f4aSfzVYFjCo
+	 9LRPZlAnihigpDgcyiSL9mq7X/8YHZ8CCflYnjDYwt0iSlIzznSBdaKjjDj2ckuJTEEG0
+	 6KE0tXmPuwT+DC08YwN2n592joHVPR5/eNMpMTe0J8J1+J/DgZ/pWPorztV7cpOVnNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNpMMvU+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gentoo.org;
+	spf=pass smtp.mailfrom=gentoo.org;
+	arc=none smtp.remote-ip=140.211.166.183
+Received: from smtp.gentoo.org (woodpecker.gentoo.org [140.211.166.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD0A606A31F
-	for <linux-kbuild@vger.kernel.org>; Wed, 30 Dec 2026 18:38:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNpMMvU+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A8C1F000C2;
-	Wed, 30 Dec 2026 18:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655925;
-	bh=D46P6mIg0l6PV2pfX8t3mT92M0L2nuoA7x0zjtRZM1k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YNpMMvU+uFCd2GDO0nEcDfj2UIvsyxLDyeOlBoIttJgJaZd0vD0KTHmEW3qgE/7w9
-	 X5F83h65ruA5p7GjpGEsnkUAxFExYnNP/c6n8bwzvvQ9V+VNxBvJ+ZGVwWnYLIOOmr
-	 +wFTJLeE2wF6rwLvzr8SC/oIXm9tcAqAlQ6pOCXAc19stZZxeSE8dquPfohwR/pM5R
-	 gOrelNh6AGEdCx8CLmUWnZQV2KZeQxCBzlRqJNrzSZ0KTBWlYf0iMkAetq16JpklfD
-	 e1gGntoL5xhP/uMcIcl3uruo1hpd7Wa370U5XzlEfGrNPk7JxePyz3U252VYlEi0P6
-	 XdfqJd1BV6b7g==
-Date: Wed, 30 Dec 2026 11:38:42 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Jan-Benedict Glaw <jbglaw@lug-owl.de>
-Cc: Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] kbuild: Keep GCC from turning sprintf() into
- __gcc_ltoa()/__gcc_ultoa() calls
-Message-ID: <20261230183842.GA478759@ax162>
-References: <20261230151118.2760551-1-jbglaw@lug-owl.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309D9606A683
+	for <linux-kbuild@vger.kernel.org>; Wed, 30 Dec 2026 19:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309D9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gentoo.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gentoo.org
+Received: from mop.sam.mop (unknown [IPv6:2001:8b0:19dc:dc5a::a1c])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sam)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 806A4341F1F;
+	Wed, 30 Dec 2026 19:48:23 +0000 (UTC)
+From: Sam James <sam@gentoo.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>, Jakub Jelinek <jakub@redhat.com>, Filip
+ Kastl <fkastl@suse.cz>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] kbuild: use -fno-builtin-sprintf to avoid libcalls to
+ helpers
+In-Reply-To: <20261222222927.GA182344@ax162>
+Organization: Gentoo
+References: <d2d84c32a4897b4ac673a9012c0ca5fc4216b7e5.1797849682.git.sam@gentoo.org>
+	<sashiko-outbox-284159@kernel.org> <20261222222927.GA182344@ax162>
+User-Agent: mu4e 1.14.4; emacs 32.0.50
+Date: Wed, 30 Dec 2026 19:48:18 +0000
+Message-ID: <8733resg71.fsf@gentoo.org>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -56,47 +58,83 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230151118.2760551-1-jbglaw@lug-owl.de>
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
 
-Hi Jan-Benedict,
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 03:11:18PM +0000, Jan-Benedict Glaw wrote:
-> Recent GCC 17 snapshots fold sprintf() calls with simple format strings into
-> simpler statements. For %d, %i and %u directives with a value not known at
-> compile time, this emits calls to __gcc_ltoa() or __gcc_ultoa(). These are new
-> helper functions in libgcc.
-...
-> GCC has a parameter to disable just the libgcc calls, so use that if the
-> compiler knows about it. Other sprintf() optimizations are kept.
-> 
-> Signed-off-by: Jan-Benedict Glaw <jbglaw@lug-owl.de>
-> ---
->  Makefile | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/Makefile b/Makefile
-> index baad182c6ce1..5df861e543ba 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1182,6 +1182,12 @@ endif
->  # Ensure compilers do not transform certain loops into calls to wcslen()
->  KBUILD_CFLAGS += -fno-builtin-wcslen
->  
-> +# Ensure GCC does not transform sprintf() into calls to __gcc_ltoa() and
-> +# __gcc_ultoa(), which are in libgcc and thus not available to the kernel
-> +ifdef CONFIG_CC_IS_GCC
-> +KBUILD_CFLAGS += $(call cc-option,--param=sprintf-fold-ltoa=0)
-> +endif
+Nathan Chancellor <nathan@kernel.org> writes:
 
-This is an internal GCC option, which we should not rely on. This is
-currently being discussed on the GCC side:
+> On Tue, Dec 22, 2026 at 10:42:15AM +0000, sashiko-bot@kernel.org wrote:
+>> > diff --git a/Makefile b/Makefile
+>> > index e395e737b0a76..a23530f0e9a7d 100644
+>> > --- a/Makefile
+>> > +++ b/Makefile
+>> > @@ -1179,6 +1179,9 @@ endif
+>> >  # Ensure compilers do not transform certain loops into calls to wcsle=
+n()
+>> >  KBUILD_CFLAGS +=3D -fno-builtin-wcslen
+>> >=20=20
+>> > +# Avoid libcalls to helpers
+>> > +KBUILD_CFLAGS +=3D -fno-builtin-sprintf
+>>=20
+>> [Severity: Low]
+>> Should -fno-builtin-sprintf be gated to GCC 17 and newer?
+>>=20
+>> Adding it unconditionally disables -Wformat-overflow checking on sprintf=
+()
+>> calls for GCC < 17 and Clang.  That silently drops sprintf() overflow
+>> diagnostics in W=3D1 builds as well as in subsystems such as DRM and Cor=
+eSight
+>> that enable -Wformat-overflow unconditionally.
+>
+> This appears to be a legitimate concern, as I do see some sprintf()
+> overflow warnings disappear from W=3D1 when I apply this change.
 
-https://gcc.gnu.org/PR129703
-https://inbox.sourceware.org/gcc-patches/ay1EXRkB79851sdq@localhost.localdomain/
-https://lore.kernel.org/d2d84c32a4897b4ac673a9012c0ca5fc4216b7e5.1797849682.git.sam@gentoo.org/
+Yeah, some folks mentioned this when discussing it on the GCC side after
+submission.
 
--- 
-Cheers,
-Nathan
+>
+>> On Clang it also disables sprintf() libcall lowering, undoing the
+>> optimization that 1e1b6d63d634 ("lib/string.c: implement stpcpy") was ad=
+ded
+>> to preserve.  Gating the flag with ifeq ($(call gcc-min-version, 170000)=
+,y)
+>> would limit the workaround to GCC 17 and newer.
+>
+> Yeah, I think it should be wrapped in this version check to limit the
+> impact of this change. Presumably older GCC releases will be fine
+> without this but we can always adjust it in the future if needed.
+>
+> That said, if the GCC folks were amenable to providing a flag to
+> specifically disable the problematic optimization, that would obviously
+> be better since we could check for it in scripts/Kconfig.toolchain and
+> just use it unconditionally whenever it is supported.
+
+My inclination is to wait until we get a proper option for this on the
+GCC side, which is already being discussed [0]. I can send a patch for a
+workaround in the meantime but I don't see much point in that by the
+time it lands in a release, tbh.
+
+[0] https://inbox.sourceware.org/gcc-patches/ay1EXRkB79851sdq@localhost.loc=
+aldomain/
+
+cheers,
+sam
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEBBAEWCgCpFiEEJaa7iN2bdkxrVUHCc4QJ9SDfkZAFAms1YAIbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25z
+Lm9wZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXQyNUE2QkI4OEREOUI3NjRDNkI1NTQx
+QzI3Mzg0MDlGNTIwREY5MTkwDxxzYW1AZ2VudG9vLm9yZwAKCRBzhAn1IN+RkJDH
+AP9sghcoGHTgl/EjCv7Zs+gM09VdGlGPh50daJpE+lAwDQEA/4406YpNEvM/ozNm
+CPCy2i6mOdTJyoL6kRIYmS4FaAk=
+=SUzL
+-----END PGP SIGNATURE-----
+--=-=-=--
