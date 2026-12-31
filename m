@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798730131;
-	b=LEjm/0G/8dDWUqmaOd92kOE8zmuwpH2R7pWQc2PJ+4DK8JkPWWEQmSu9+sC1xu3sufOf
-	 hN/4txdpZxSuRzWuOvakwjVis6BpTRecFYoLbOPjVNoAG1Lb6NCNijKJU/vKGSaR0hp8I
-	 Qe9spWGhPnmQYA1C8ZdojVe9/BXHaOQjpohamrmOWTDXy6VnlzUXsOZ9mDWV3h3XLqdF1
-	 KoPGRLkOOsthrR+0QHqMS6jgXY2KeWyAGQFgh3dUCAqoc2Ck7sBQJq0IrnwLVo8paV6pW
-	 xlT2FH55Ngx4VUKmtN00cwohA2MZnK2kj78p+Go1tL9ne8E8zg4am0ShlBfDDm08xLw==
+	t=1798731986;
+	b=vMaP0w10UVS26QLQqGaHwBBFXdUgbwNQwZfKo1jFzhwaMMb4VtPsXnFOMYXgzZbHfYL5
+	 2uXQfHzuRxLwla5lQ7VskEZacDBtsQdN58vPCW6+PNDgfaBkwxB/6gTfZHsIjpvDforuA
+	 we4OskWywxMx9Idk6AzrI8+5MD35kDLUFGkpxoQgF2xNMGJ8oOicF6V+sptnJoRAI/Ozs
+	 nr0gN9uK6uXRaEaEHZdB1Qtb+zPEHoTt3emflLDitWjZGqC9aalE+qOW9GXmfV7WpafM3
+	 SjbRipvio/hG0qtBWNmc9Yqx7mQKQUKNeoW5LrvCTCpy8keHrj+R3ijKz92GmOvSX7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798730131;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XMsJYUAaz8n0u8ZItGv68pNUjRaVLDG9Nqprj0XJ94U=;
-	b=Kb2/jKYE4t/5FxH0o/1rBiFIlFlILzwhVoYp0hebdcKYgvbCU7VePFktEdYfPcSomXMO
-	 KMKVA0y297diX3taKlGkfs70nmKLusWxCBRMU65kUJgnHN/en/jWGwX5TfrRQO18g9urY
-	 VySroy859ZzURhgra4A9hODoZLsEuLEVSBwkbitrMFb1mcGbHw/eTMVk/VMNU93CG1XoO
-	 p+ymEGQ8XtXXfnGXk3+qd2411I4jjnBAz5DCy89RAAFPWlO4jYxbuQnxJHoxRTFEI+GKw
-	 gxo68aqDXwVL/bOmj6XqvRPrK4IkRCNb4ZZ38PdvUA/YOKHsXXeF/XXO2Of1YMpJoJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731986;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=u0voAHhc5grla8S61/70ytjM9s6/F9/oZ0x8Bjo1W1M=;
+	b=WWa7MHc+T3bXWtMD6wrzyBBndffh9EHHxksIYyHBNEAD08lCoWqMsOGKmweEV7cG5Hc6
+	 E3sm7agrXsZYO5Udqe5r/Yu2xW+RPTWq4ahnv4QwSatXWqj8Sv1ODPNeBwWHryrUJ8U2G
+	 +7wnFsq3sLL1m8FQykAw+oUYtUocu3NOkznsTaAL9r9+CuK2Rj7TjcVSTUUmOs4hTQIm0
+	 g3bFBLBcharQXI+ZTaYlz13rerjw4Mjq+yvsnM/XUHmdB6c+9fERbyou5gF1vwr3Dyb++
+	 WO1wvQ0oA0oNKkxkrCPxvTl76IxOAMMHAkWXA72Nd8xg3cMhf7aEO+g+X1R0L/kMmQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=bvDSKRD9;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7YcfcZs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B352606A31F;
-	Thu, 31 Dec 2026 15:15:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B352606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5CD606A31F;
+	Thu, 31 Dec 2026 15:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=bvDSKRD9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798730127;
-	bh=jarnybis8xzhwhJondwYWwkjRvCn6WMvRy7dbmSbC54=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bvDSKRD9sdVMTpcGQTDYxnL1Pzg3LrlPdp/1Ox5Tjso/VvfKepU8jsHvAcPVDEiKe
-	 /cmmt2Ma0Nb93LtXulIdOoZ3ItM73J6tULZ+Y7imN2ITMnBE7cQAxlbr42aft/r1Z4
-	 NSNKs0C64Ng+jGAhfU97qX1Dsm0bCUPodhqrduWg=
-Date: Thu, 31 Dec 2026 16:15:27 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, linux-kbuild@vger.kernel.org, bpf@vger.kernel.org, 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7YcfcZs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18CDA1F000C4;
+	Thu, 31 Dec 2026 15:46:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798731986;
+	bh=u0voAHhc5grla8S61/70ytjM9s6/F9/oZ0x8Bjo1W1M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l7YcfcZs5HjacpSrmVrpeN4mUWZOEtLcyjhQFjuGpRK59LOKWD/aRotDdq/Vcjqcz
+	 xZqKJ9rvZrLXkOLYuIJHnfcmV/TsZUHvLIe6D6Hl7DDiyq9WXSt3j5rFTSvDC1LDQS
+	 5+44emjaUE6VDBoeR8454jmrNKUwUUvp2VzRpbfB/X5yzfn6GW4Yg+djiHZGdzgwFJ
+	 G2l0q9jK8CM1efDGhrxc4U2kU6aTHpVJMTw7fobcGwdjwx3VnTNUfmky5i5RofbmbQ
+	 a3v16ErjR4TKHCBv7KGqic/v32g3XaSABe+WMCtxMO1dn3lArUPRMJwbR4SSlPLTh2
+	 mexSXVbYMqpYw==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] kbuild: Relink modules when scripts/gen-btf.sh
- changes
-Message-ID: <7154c905-0fe2-4c94-bc7c-a611930b9cc3@message-id.t-8ch.de>
-References: <20261231143605.2207987-1-sashal@kernel.org>
- <20261231143605.2207987-2-sashal@kernel.org>
+Subject: Re: [PATCH v2 2/2] kbuild: Relink modules when scripts/gen-btf.sh changes
+Date: Thu, 31 Dec 2026 10:46:23 -0500
+Message-ID: <20261231154623.101632-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <7154c905-0fe2-4c94-bc7c-a611930b9cc3@message-id.t-8ch.de>
+References: <20261231143605.2207987-1-sashal@kernel.org> <20261231143605.2207987-2-sashal@kernel.org> <7154c905-0fe2-4c94-bc7c-a611930b9cc3@message-id.t-8ch.de>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -61,59 +67,29 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231143605.2207987-2-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-31 09:36:05-0500, Sasha Levin wrote:
-> scripts/gen-btf.sh generates the BTF of a module, but it is not a
-> prerequisite of the module. A full build does not show this: vmlinux
-> depends on the script, and the modules depend on vmlinux. An external
-> module, or a module that is built as a single target, keeps the BTF that
-> an older version of the script generated:
+On Thu, Dec 31, 2026 at 04:15:27PM +0100, Thomas Weißschuh wrote:
+>Does it matter for external modules? The vmlinux dependency is missing
+>in that case, too.
 
-Does it matter for external modules? The vmlinux dependency is missing
-in that case, too.
+No, you're right. The kernel is read-only for an external module build
+anyway, so that only leaves a module built as a single target. I'll
+reword the changelog.
 
->   $ touch scripts/gen-btf.sh
->   $ make V=2 M=<dir>
->   $ make V=2 lib/tests/lineinfo_kunit_test.ko
-> 
-> Neither command links the module again.
-> 
-> Add the script to the prerequisites of a module if module BTF is enabled,
-> and only if the script is there. A tree for external modules that has no
-> vmlinux never runs it and may come without it. With a prerequisite that
-> does not exist, make fails to link a new module there, and leaves an
-> existing one as it is without an error.
+>Do you have an example where it is missing?
+>At least install-extmod-build installs it unconditionally.
+>IMO it would be nicer to drop the wildcard().
 
-Do you have an example where it is missing?
-At least install-extmod-build installs it unconditionally.
-IMO it would be nicer to drop the wildcard().
+I don't have one. I added it when I saw that make leaves an existing
+module as it is, and succeeds, if the script is missing. I'll drop it.
 
-> Reported-by: Petr Pavlu <petr.pavlu@suse.com>
-> Closes: https://lore.kernel.org/all/0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> 
->  scripts/Makefile.modfinal | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-> index e1692fe94c175..28aaee54b2bf4 100644
-> --- a/scripts/Makefile.modfinal
-> +++ b/scripts/Makefile.modfinal
-> @@ -117,7 +117,7 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
->  endif
->  
->  # Re-generate module BTFs if either module's .ko or vmlinux changed
-> -%.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
-> +%.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(wildcard $(srctree)/scripts/gen-btf.sh)) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+>This really should be split up...
 
-This really should be split up...
+Agreed, I'll move the prerequisites into a variable in a patch before
+this one.
 
->  	+$(call if_changed,ld_ko_o)
->  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
->  	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
-> -- 
-> 2.53.0
+-- 
+Thanks,
+Sasha
