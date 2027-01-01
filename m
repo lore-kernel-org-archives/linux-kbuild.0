@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798822629;
-	b=O6g4miDWNPnZyZIMsbetNV3TFxvtbNvRDqK1LquHhn3zzffW8+6wSQUDWtkiPb2FlGQf
-	 jvRlT0uY/RBf51setG3JqgN9LC85K3vsOuDEBZBavN803q+RqMbZAFjq39hV7qSLkNLXp
-	 njMKF+VcOTLOLiIl043SgtVgegWseHlsPmSt799a4AumShlhOOWFQYkJ8C/ciJC9LCfq5
-	 Y0kfeykthK5FL9hgYNChdlCxKO3paNSA+NZMJ/GMcm1Xv3n32Ai5t5p+R9dXUnq0hEse6
-	 mYS+H1sLwNbSehRGhOrtMaUkVkNYiRfMAA5UZ1He/ofy94SPhuBIYxzaN6uXjEVbqgQ==
+	t=1798832292;
+	b=mL/eCZdt6Oa4DiAwCQA/5VqZHMBE8JTTnzqwDXn4L0w8oZeC2GckmOU6tc0rOj9VEStD
+	 P/NC1VpnD6DMaH0+iWsBeb86xeWH6k2Ssqy7pRvRVxB25XejqULvChfBKgsIXxKhhQ6py
+	 Y0+wa7u5lCW5R/uO9cLi7kHgqy2sa77SuhV0pTeixNyYbKt6plKYqzPFMhMAJPMOOKuHd
+	 bCJSNJpX8Q/FWVS/0oAeoWuVRYN3txZcDQNmR+BrRVljXOck+cHsHUGZJ+4kn+AvzNeOV
+	 nJQCJu4/Yawr2dciEMmXMqzPAONHMlfTHHkktObyetHNF6SdzlyUa3rvohb2Rt2fLJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798822629;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=d4OZHAi6hTsHhx6oskzLic9ai9Lc7xzEUVRzbmH4yJU=;
-	b=wOOgZ+Gxod/JY0yEGuoo6CLRNtDwxgiGWdS1TLKOOkLNXgN6QQOcPGFyL5vVl1vXYKWb
-	 In0T0SEoCRecNOi6aOipxdn5DiwYsnnQh/+4psdSK2eXp4iXr82WJILAl9rPRscpWCiBJ
-	 PL9eHRhhHVbbLBDbQOhaG5GBKmmpXg91+tHia2t2DyMgyIecbCkC//dIMfgNzyOMbmNiU
-	 7O7+/65XAiwUQe9hqIUsWe4lO9fObORHxx/odMyBa42Xf/FLMKdGvVoAIJSTpiNF28AaW
-	 nV7NR4F3ncQb71mk+n+EdlxADVy8/SIxZI8y+kYcXSXdCk1XlitQgc67DPYbildmFqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eNVc3puWJt+MBSmxGAHjss8cENpTOuMkZ4EUqT8bReg=;
+	b=XQl37V0bUyYnu12KxWm9sVi7HPZJUhui8PyhU6tNHmscRNVumw/DgEMADUKATIv/f8qr
+	 +gmicTItyfZcNJLNL9SuGJxiP++DVnBXNuSmLf4snsLuvHwGDRIEucfOFMl14zynENuCy
+	 xcx0zyJRhxSc9kIuG7gUyePjieaxna84PZHoTAy5wfJDPzIb+OpqjorTbHOgnlvsjjZKy
+	 Li+p4wDwUyztfxejtdKu3nFEuh+mLWZB4DMT9dGKBpibB07zEN1uASyhGd+2x+oqnJYCh
+	 O3laje4G0NUACEQRfPbrq0F/zza3GdbQxB98UunB+4ePIHXGH/Qp+sPkUxdNi5rhDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1IpAc2t;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlpCBk2L;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3047606A31F;
-	Fri,  1 Jan 2027 16:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3047606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BE5606A684
+	for <linux-kbuild@vger.kernel.org>; Fri,  1 Jan 2027 19:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96BE5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1IpAc2t
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=d4OZHAi6hTsHhx6oskzLic9ai9Lc7xzEUVRzbmH4yJU=; b=U1IpAc2t3ijKfltl0b0bAZ+5r8
-	gL168tuw0n9i8oRwVFWbjW87kdG7O0Dfo8t22Ah0w0mhB0UWhArrj/Fjjw2qjv/Udo9EAXooXFTR6
-	JQiydyt4+x+nPEdk8RpatPyPuqhyfwWi6RocXgXCpLvrMGCeZbu91RqZiInkiojEqej01XpT6YBX0
-	8sQoCAvCXMofZ8revNFKjOrK+bkPsgwt0qsz39bHEdfeCL2pHRcuPI9AWyKGSghkhG99otKaxTdnf
-	K0UnfmyzHRaaalQ86+LWkhlxU9nEGSEwBlXH435Juzdo5jrRWUhORVjFCkX0POcrKllSku3+7A/cC
-	Q3a6sznw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjfw3-00000001hK3-44KV;
-	Fri, 01 Jan 2027 16:57:00 +0000
-Message-ID: <4f0dc891-3826-4b92-a58f-eaa3962d7f8c@infradead.org>
-Date: Fri, 1 Jan 2027 08:56:59 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlpCBk2L
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c598f0c533fso1237256066b.0
+        for <linux-kbuild@vger.kernel.org>; Fri, 01 Jan 2027 11:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798832290; x=1799437090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eNVc3puWJt+MBSmxGAHjss8cENpTOuMkZ4EUqT8bReg=;
+        b=GlpCBk2LYS/dhMd335wu/uyEgKF8/zeb55ddRhC7OWeq+JoypBVb36fO/4lTpfRZns
+         y7FqPGtKxDiP7gHCBO74NK9okG+nW8x3sIvbhqEJFNr5xktjZG/bKVqJM2BwFV7/DZ/r
+         HqBkLHyXE1Jc3/VG3kkWO1RnwAbJBi4v3V4CZMftRIWU+NeQYzCb+CS9cXC74fAxeJTf
+         w/EU8D0Z2aexROP0/xQFYtfe5ZRfrHSGfjKlNqYm1jIXWN5jFyg4nBEasSnm0r7s9vVH
+         hpAWPopfeaqU9lDzE0blH0rVwZ7p+U8ndqwGISgddblnDeoJiIoFGAV/WQYlEFDO/u0q
+         9EHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798832290; x=1799437090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eNVc3puWJt+MBSmxGAHjss8cENpTOuMkZ4EUqT8bReg=;
+        b=KtHVGrZit4pOHW5M5Km+jwQpPKo+KPiQcC7Zy8nllP/yFoWtSvSb1djLBcHM6a3I4i
+         2MoNh21LEjRxvkJSufYBqfO5nmb9cdO+T7lZ6B9dx5fVntMI7rB6eBzliDW+q4zWjtLv
+         Kwcbnn2kvor8Ul/4FXIOOIIEevkVXBWH2E9SW4lGhalShcHZ1z0zUtp90jIXkaBFN+ZN
+         e2iUyyZvESk2ed11HbDJZ1NHfCTxl8VWotzIUTnUAX4oJ2aEFN9C2LWWESYfR48r/VMs
+         xN+RxcVcIkTPpYV0W4LDXFJ31qLlu8eFrkpNZWPriKwqZHT56mDg9Lb2ElTTMsLmMEQa
+         +6ag==
+X-Gm-Message-State: AB4q+uFwChDULIGBKl8FVBM1MXUHDc79Dlr5toJoG3cNwtnAPCTzLzFI
+	UrQyF4yrMtjianLlUmBMve6e6sjNBYrtl6+r/obHeXKo62snFL8eCjPh
+X-Gm-Gg: AZFdTZdam+58qoZXTZaiDDddfhDtnX5eT7pKm/iUcDnGVYlnwj7jkGTKlB9RZd0n0en
+	S9RJKIdYYud2Xy+DTzYlVIkV+RZu1F0R74iUighZ8ehlLM1e/Jnkw/Cev4We6tw1BIb6ztPkqke
+	/U1uopU+bDjdn9SP9zkowQiaej2IK2n+ZfGlSrQRylG2lGI+fsXtHl0YTimNjDVcwTsxecI+fll
+	3d0dKdA16OOZBxlHFzdTNlHgChOu4sAshmbsnfwiQzELxOSJF9Z6W2byOqNz2h1Xxf8B5Lt5h5U
+	b4Ahc/ex7Bw1JmfZMC2qUsWT5628cBSSL0yYMeK+FpqNANIgLu7tIZTXaWME6n2t6nS9p29MYOe
+	6OusaIXC3xwsEg6eCpKjxhhlTbgWItl/Hw5FnHoeZubln7OIhi4FqiqhHKWbmkqgqzKBwMSOAQ1
+	wZSUHbPKElVn3BJDNHvxXdFrdN5qsIKIcWD4FYm0v5L2wqFrFPmu4t0znTOTKuOQuQmqr5abP2+
+	I032nmCm6mqfOiPKxWIsGnMH2K8qW1T13NmyxwK7dQf6zAzVptUrnTfElkQYcUuTedB+Ul0MpN8
+	ZQbrvSfmMnw8Oq+AE6QP5m7dQzRR5uEUev7N7ryIWhOeA8+v4BE/H02CcOFvEpMscxlqyNvsr+D
+	uFaXdKc6bCd9dmnm35odmkfg5l3w=
+X-Received: by 2002:a17:907:60d2:b0:c59:a638:7767 with SMTP id a640c23a62f3a-c59ea8114femr1761596966b.21.1798832289722;
+        Fri, 01 Jan 2027 11:38:09 -0800 (PST)
+Received: from morgenster.lucifera.local (84-83-157-156.fixed.kpn.net. [84.83.157.156])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f57c5sm1179481266b.47.2027.01.01.11.38.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 11:38:08 -0800 (PST)
+From: Koenraad Koster <luciferalinux@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Koenraad Koster <luciferalinux@gmail.com>
+Subject: [PATCH 0/2] kbuild: deb-pkg: metadata overrides and usrmerge modules layout
+Date: Fri,  1 Jan 2027 20:37:27 +0100
+Message-ID: <20270101193729.798622-1-luciferalinux@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -58,47 +95,40 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gen_compile_commands: Drop *.o from the help text
-To: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>,
- Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+This small 2-patch series improves Debian kernel packaging in kbuild
+(scripts/package/mkdebian and scripts/package/builddeb) for modern
+Debian 13 (Trixie) and derivative distributions:
 
-On 1/1/27 2:20 AM, Tasuku, ARAI wrote:
-> Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
-> placed at the head") removed support for passing individual object
-> files, but the help text still lists *.o. Such paths are rejected
-> with "unknown file type".
-> 
-> Update the help text to match the accepted inputs without changing
-> input processing or compilation database generation.
-> 
-> ChatGPT assisted with the source and history review, reproduction
-> tests, and preparation of this change. Claude assisted in reviewing
-> the proposed fix.
-> 
-> Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
-> placed at the head")
-> Reported-by: Omer Zalman <omerzalman42@gmail.com>
-> Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=ShsG3BwVqx56-3FTXRARvFXVoXEJmj6Lg@mail.gmail.com/
-> Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
-> ---
-> Omer proposed restoring *.o support in the original report. This
-> patch instead corrects the help text, since support was removed
-> intentionally in the 2022 change.
-> 
+  1. Allow overriding the generated debian/control Homepage field and
+     initial debian/changelog entry via KDEB_HOMEPAGE and
+     KDEB_CHANGELOG_MSG, falling back to the existing defaults when
+     unset.
+  2. Install non-UML kernel modules and the linux-headers build symlink
+     under /usr/lib/modules/${KERNELRELEASE}/ to align with Debian 13+
+     usrmerge (DEP17) packaging layout.
 
-Where is the patch? I dont' see it...
+Testing:
+  - Verified with scripts/checkpatch.pl --strict (0 errors, 0 warnings).
+  - Full x86_64 kernel build and packaging tested with 'make deb-pkg'
+    on Debian 13 (Trixie) / Lucifera Linux 1.0.0 (https://lucifera-linux.nl)
+    with GCC 14.2.0 and dpkg 1.22.22.
 
+Changelog (v1):
+  - scripts/package/mkdebian: add optional KDEB_HOMEPAGE and
+    KDEB_CHANGELOG_MSG environment variable overrides with backwards-
+    compatible defaults.
+  - scripts/package/builddeb: install non-UML modules and headers build
+    symlink under /usr/lib/modules/${KERNELRELEASE}/ for Debian 13+
+    usrmerge (DEP17) compatibility.
+
+Koenraad Koster (2):
+  kbuild: deb-pkg: allow overriding Homepage and changelog message
+  kbuild: deb-pkg: install modules under /usr/lib/modules for usrmerge
+
+ scripts/package/builddeb | 13 +++++++------
+ scripts/package/mkdebian |  7 +++++--
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 -- 
-~Randy
-
+2.47.3
