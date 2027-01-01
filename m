@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832710;
-	b=Bu37lGIfo1hioAYD0Jv7DVjatwlpnUN+BdRBUZEWFniRSEZWetqM2/rnupordAuU8TJm
-	 oS0uXqfXrehuvQJAKXBph0XrmtAIlliy0FfCpcC1n5e/iycLzq9QO3cvBrda3fiFc8YDn
-	 O0Bd8qThCODlQnL5NxSJLhWAg6Fgq/r7PbCIIRzl6hHB/yLJW/fXEs1KtqtQSaGNAYqcb
-	 MVanpoHQjb6ooMKpwRzXr2tAwi24Ot+7yGzDK7ix7ucrn4QDnhbusSxGEZwoeujCtbk5y
-	 NXNR2kk3RbDTGcJBiaQzSsL+IzoSQ/Bomm/RDMDMKvJgUZJiAGn7d6FTKVI+JcB8XlQ==
+	t=1798839026;
+	b=lb/DE2i8SJla+2ZUEJj7bBiYDSDTttuA2GsiecDiuaZVqiqWAeZTz49Eq048UNiM86jo
+	 Feb82lYo607JALWYX57SU6PPODmHDoZrCC9PK2i5KmU3nutdV5/TH9qDv2K3xlQd5g38z
+	 2TyDfoln1MiTaoFe095naTC8MZnOvJU40fPgepdSKgXn1xbxmCLPopvLWg6em66TyoR48
+	 hjX10lXZKV54rxbGE5i7kL/+x9V8Nmh3xyYuakLY6w0bvCYdqcg2bcXT1vr1doQYUI792
+	 wQ5VsOu7tCIY97RAhOfJ/1nDYbobH5sODfM9RZa62PwER7qeyW2FbHqxYDFmEQFfIBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+A4dm1pXpaTx47wBoVa5wyYQjIeZRl11aplAM+9DeFg=;
-	b=zsFdkJBUAokcVbXrlVhlt9gpjWrlFPzXgOwGyNFnSyqwuQ62syGvXohCYV7BQKSBEfcY
-	 E25fr5ewT51J37Us0n3WZBFIqW/k8YGtyrqTxKcCXtjTizSyYu2vJVfLMqyXOQmbzVobK
-	 cUy/Zxnt42fQ+EcCtVHPsRNSrpBq6h+OvQuBu/7m1ebW2nHMhT8Wz1XbctLg1WMlOXvD2
-	 CrZDU3+K+mIYrJJift+IDVzky4rb/WFXaN+Sj9Qe1zyO54FLGea2eSgUyhdEwhbGXSPZ+
-	 I5P+f6iQ4EEEgcgaeEqmcgjHYzPwKH8DDH7CCv4KyvamqubDwPD7BwbbO2BLGQclOKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798839026;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=4A+PRFXsr6mRJTe+VWRvi7sPkJtG4tagmbcd5iQL4VI=;
+	b=xXDT56RmH1vmcArECNg/EJNG5kAjuJ6amglBzdRXGpbadDKkH5hsStbwhcOstzkDQlUY
+	 7iDwWzPuGsc7//0JQf+GDpx/6so5ws05r0LmtHiRrJtSELbiWkg0R/MWIXrIA6b9X2kH/
+	 NRuMzml1J/sFKXjJXtN4I9wOPoUF+jFJP3mYiZ5YYZSANeNvTEfymfp4Uzl51JPN/hGbP
+	 BQxNOI6JliPOmJzZ4ovFG+VWlBHaDDdLSVGoQGzGCOMjAnASZEOO17Z9On3+cw/FxjdQV
+	 1GAzXOeTrQP0IzkPLTthK/2qqhghJno0NAiott/hBOtLI4I7L82Fxft1jK1gnojAT7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAJ6Bkxo;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSXUs2Jh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25295606A31F
-	for <linux-kbuild@vger.kernel.org>; Fri,  1 Jan 2027 19:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25295606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9390E606A31F;
+	Fri,  1 Jan 2027 21:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAJ6Bkxo
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so11931891a12.3
-        for <linux-kbuild@vger.kernel.org>; Fri, 01 Jan 2027 11:45:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832708; x=1799437508; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+A4dm1pXpaTx47wBoVa5wyYQjIeZRl11aplAM+9DeFg=;
-        b=bAJ6BkxoRYNYYzNhiXsDTetGILE0lWEvaiub9Tz+FLH5/kcWPY20JUfFM4UR36PmtG
-         xzBN4ha2RmlKuUPmQzOV8DW7EcJD0j0Jj05lW6+v/mQol++AYRXi1WbemGkcu9O/f14E
-         cMdjiOJwq3tCF5NP+ivfLgGKNpv3Zl6QjFw3McRIs7q5RN6jHTxRXA1A1utYcPo/TeI7
-         IA2afqz1OeijycGz2PPJw/VyjWmzyipG8ninG+B4usCznfGQhsjLapRGzKR6/K+kkppf
-         YgxvLzQlkwimNts84PGo3r8kuPRbt03Ly3+KHz0gXaMMw7w/xXT57axvXfsjcR889bKu
-         AEOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832708; x=1799437508;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+A4dm1pXpaTx47wBoVa5wyYQjIeZRl11aplAM+9DeFg=;
-        b=2WBHdtOZylIPXps6DFMYMIwB3+qqezTEYMJ6dx8ycURP5ioquXPxbrf3yUxwJD/u23
-         4vFTdyj37zTRPHDJJzV+2TbWEU+U6/ygTArGEidBVtNLTTYsgZxImePgnWBmU5DPAMoc
-         YgVcrYvKFuzzjS4522GH5by7S3MB5s6TmWViXPFhd6VQxrlbctxZ+6pABPEMjk9l4o3l
-         FEzKIEoR9b1ZEkODNNxEQ2AVzkV9Qzu7/Mc5BE2LNG8FJjlMReTRF3Jy9M7lMex5r7uO
-         QoKMzuaWJ+lOPwsnerBwIlhbJbJ/W+scbooc3biQwsWurJnCexjTn/Q2ZUb5HegCEvX/
-         k4GA==
-X-Gm-Message-State: AB4q+uGN/Fd8e+YEFRKVOBim0vYmn37kiRh/Gc9lnv7y8By/Xmp4ibxB
-	kqwhorPPgLS50E825IkmGDBCZyIYGk77wMZjLzSYRqOhffQU7jMdA/Ih
-X-Gm-Gg: AZFdTZeGuzQ3zkl/Qm/CXIfrrdOky3CGEtrRBfTEdrVQ0gk1OjHN0rKHPyovQJNcPL0
-	q0wPaUXiDm4GLUALNNPqYVJee/YfopWuezAXU8etKKKKI+dLDFu4XwGTI7/ayHHdoLB/0SpOElT
-	qZpMfHxpLIvKT/a23K9cLXW0c9cipsBS2IUXWY+0SWkqlGY0M6GXrEnl44QJpIeNMGUhKglDess
-	DWyy97OXff6l0EDBF+zHF6Eh68/Dbn6SvFaj21WlXW1qecbCuPkhFefCd9sRuY+gJXa/b1DPPZ+
-	kmJZewJEexVXUWsQHO2Z+TYXRlGjD32YIJv1mLerl57b2miT/TtXfgLBOV0TuqsHiOkYibjJZKx
-	QoBHmpLp/4dsRz9rVBeVildhO08t0dnTC+sDVmye0xMH+OqN7NGczk97OVwhlq4nRj245J/AVim
-	pyQeuJezaTaA5khdrW9HyTZFq3KP5L7Y86TCEQ51dece76L3Uit0Yn9xuLIu0xV11WI3Vg+s4L0
-	0WG896+LKxkx0uHn89VOleDNo0+Pyvv5extKfgT5l1sA/tC34im0Ezcd1OMEsok9Vsxx7rt2rzC
-	u2li3z7uiVRs63QWatE27VQmwHXjC9+mjabsHZM79z+leTuOdrCDhSaE4sFnZk3l9jQrNd5XIUr
-	ZpP4MVHiQAYOsmL2i7QUZD+H3PA4=
-X-Received: by 2002:a05:6402:c50d:20b0:6d6:bc7:179d with SMTP id 4fb4d7f45d1cf-6d60bc7197bmr7862665a12.34.1798832708247;
-        Fri, 01 Jan 2027 11:45:08 -0800 (PST)
-Received: from morgenster.lucifera.local (84-83-157-156.fixed.kpn.net. [84.83.157.156])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm9883885a12.12.2027.01.01.11.45.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:45:07 -0800 (PST)
-From: Koenraad Koster <luciferalinux@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Koenraad Koster <luciferalinux@gmail.com>
-Subject: [PATCH 2/2] kbuild: deb-pkg: install modules under /usr/lib/modules for usrmerge
-Date: Fri,  1 Jan 2027 20:44:29 +0100
-Message-ID: <20270101194429.798828-3-luciferalinux@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270101194429.798828-1-luciferalinux@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSXUs2Jh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A43DF1F000CA;
+	Fri,  1 Jan 2027 21:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798839026;
+	bh=4A+PRFXsr6mRJTe+VWRvi7sPkJtG4tagmbcd5iQL4VI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZSXUs2JhQoxzB0A/lWEEh1OzrsrXPRJbpUdRjZiB0hXV9vI8Na1e6ze+6Ab62EqzP
+	 OJMRSuG/uoUzKJHgxbz2IxobiYu60Q5wrRPZr1hu+IuTRWrDGpoVlmjHM5p2wg+xHz
+	 4utGX+5v2kCQbsbrSHe7UN+osoG9tMwtiR2y3PV6kzFnAuZ8rk781NEMUrRPbTFk1Z
+	 RKLaVOaCIPrkUerHSktrJwAATE/m7DBZNUhdohA/VZ6A/KEFx4b+8PeYgIlYawbDEz
+	 9uxSfydtgEwXWnHerzNOkQFxoL6WXba+bmTgNkNidtGx96zqzPdQ8zuAh61O4Oz5D8
+	 YLOPM6l44Y8OQ==
+Date: Fri, 1 Jan 2027 22:29:54 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Koenraad Koster <luciferalinux@gmail.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] kbuild: deb-pkg: metadata overrides and usrmerge
+ modules layout
+Message-ID: <azga0g15mUkNVwbu@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Koenraad Koster <luciferalinux@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 References: <20270101194429.798828-1-luciferalinux@gmail.com>
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
@@ -99,54 +62,60 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sTHsP7lNU/WqkYG9"
+Content-Disposition: inline
+In-Reply-To: <20270101194429.798828-1-luciferalinux@gmail.com>
 
-Modern Debian releases (Debian 13 Trixie and later, DEP17) enforce a
-usrmerged filesystem layout where official linux-image and linux-headers
-packages install kernel modules and build symlinks under /usr/lib/modules/
-rather than the aliased /lib/modules/ path.
 
-Update scripts/package/builddeb to install non-UML kernel modules and the
-headers build symlink under /usr/lib/modules/${KERNELRELEASE}/.
+--sTHsP7lNU/WqkYG9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Koenraad Koster <luciferalinux@gmail.com>
----
-diff --git a/scripts/package/builddeb b/scripts/package/builddeb
-index 5fdc9ea0d..b407da2f3 100755
---- a/scripts/package/builddeb
-+++ b/scripts/package/builddeb
-@@ -35,11 +35,10 @@ install_linux_image () {
- 		${MAKE} -f ${srctree}/Makefile INSTALL_DTBS_PATH="${pdir}/usr/lib/linux-image-${KERNELRELEASE}" dtbs_install
- 	fi
- 
--	${MAKE} -f ${srctree}/Makefile INSTALL_MOD_PATH="${pdir}" INSTALL_MOD_STRIP=1 modules_install
--	rm -f "${pdir}/lib/modules/${KERNELRELEASE}/build"
--
--	# Install the kernel
-+	# Install the kernel and modules (Debian 13 / Lucifera usrmerge /usr/lib/modules layout)
- 	if [ "${ARCH}" = um ] ; then
-+		${MAKE} -f ${srctree}/Makefile INSTALL_MOD_PATH="${pdir}" INSTALL_MOD_STRIP=1 modules_install
-+		rm -f "${pdir}/lib/modules/${KERNELRELEASE}/build"
- 		mkdir -p "${pdir}/usr/lib/uml/modules"
- 		mv "${pdir}/lib/modules/${KERNELRELEASE}" "${pdir}/usr/lib/uml/modules/${KERNELRELEASE}"
- 		mkdir -p "${pdir}/usr/bin" "${pdir}/usr/share/doc/${pname}"
-@@ -47,6 +46,8 @@ install_linux_image () {
- 		cp ${KCONFIG_CONFIG} "${pdir}/usr/share/doc/${pname}/config"
- 		gzip "${pdir}/usr/share/doc/${pname}/config"
- 	else
-+		${MAKE} -f ${srctree}/Makefile INSTALL_MOD_PATH="${pdir}/usr" INSTALL_MOD_STRIP=1 modules_install
-+		rm -f "${pdir}/usr/lib/modules/${KERNELRELEASE}/build"
- 		mkdir -p "${pdir}/boot"
- 		cp System.map "${pdir}/boot/System.map-${KERNELRELEASE}"
- 		cp ${KCONFIG_CONFIG} "${pdir}/boot/config-${KERNELRELEASE}"
-@@ -147,8 +148,8 @@ install_kernel_headers () {
- 		"${srctree}/scripts/package/install-extmod-build" "${pdir}/usr/src/linux-headers-${version}"
- 	fi
- 
--	mkdir -p $pdir/lib/modules/${KERNELRELEASE}/
--	ln -s /usr/src/linux-headers-$version $pdir/lib/modules/${KERNELRELEASE}/build
-+	mkdir -p $pdir/usr/lib/modules/${KERNELRELEASE}/
-+	ln -s /usr/src/linux-headers-$version $pdir/usr/lib/modules/${KERNELRELEASE}/build
- }
- 
- install_libc_headers () {
+On Fri, Jan 01, 2027 at 08:44:27PM +0100, Koenraad Koster wrote:
+> This small 2-patch series improves Debian kernel packaging in kbuild
+> (scripts/package/mkdebian and scripts/package/builddeb) for modern
+> Debian 13 (Trixie) and derivative distributions:
+>=20
+>   1. Allow overriding the generated debian/control Homepage field and
+>      initial debian/changelog entry via KDEB_HOMEPAGE and
+>      KDEB_CHANGELOG_MSG, falling back to the existing defaults when
+>      unset.
+
+The Debian packaging here is not meant to be state-of-the-art with
+regards to Debian packaging, but targets on usability for individual
+testers.  I strongly recommend to do downstream packaging downstream.
+Thus, I think patch 1 takes a wrong direction.
+
+>   2. Install non-UML kernel modules and the linux-headers build symlink
+>      under /usr/lib/modules/${KERNELRELEASE}/ to align with Debian 13+
+>      usrmerge (DEP17) packaging layout.
+
+Thanks!  It's really time to integrate usrmerge.  I'll try to review
+within the next week(s).
+
+--=20
+Nicolas
+
+--sTHsP7lNU/WqkYG9
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAms4GsQACgkQB1IKcBYm
+EmlxJRAAnvp/+q95tW2cIaRT7Q27iEdLCYIimhGSD8+lGfemgVZlKOqkJO2BG4GL
+aOZ/DWO2M9Otv+mDai8P3AWDhY9w0+H8zWrYYmr+yMyxTOqt4Y64F7MfcwEgYfbR
+8iq901HpVXWJwwIxyYytXpJ12jwaagG+Pehe6Zj+K7SJBMzc3JrzZDXoZkWHAiPX
+5XAsqCDEJWFD7ThUDG8A+HiHHJI4ZuQ1gcKZf8WdTAMHNbU6ObzH2MZSm8/bWSQZ
+pII0I/rIXuCU9BbPLYXgHI1Ff65Vg0PKoo/Hxys+UbhqrF++r7cfsWroyU8oFEAr
+ybJQc3StGCM754AcNhdybZnALcIKaOV4OLfMvLs99tRLsLEHL41lHh6mAtdjNk45
+fxY2Fu+wKKpepqsuK2/MfuSpisT4OC9/baOhMdZclVPHCDA3FrQBZIqmt6dR0Utp
+Rq1m/VNDNNuSoGS6DP4jWF7fDeLYPzdBSniZ7BY+hnc1+aL/yrzvvKWqHLUc7lXi
+Kqj5sU/6Fl1XkuO6NCLVKrOHB+mo8ci+vxGE72JyZ9dCabbDavNwP+Vk8kJCuwM8
+oLQMzGKHWhdejUyJRQ/auRGG2+vb1sJxm6BqwAWADI76goqADA75JjzLH3OFCAYC
+XVUrdbWGDbD0CV2sk31yfu3nYHL5sdfCtOsvbPS4NcC72EdNJuI=
+=PTEw
+-----END PGP SIGNATURE-----
+
+--sTHsP7lNU/WqkYG9--
