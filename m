@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843633;
-	b=1oLYF1QwmK2V5xs/olEkAJmX5PieYYX+5XmAD9XrK/2+Xf3yxifirMF3Zcbwfh4+Zn4b
-	 JCw1oVI+g8v5hYh5gGJ/BuwaE75u69J5fgq5QiSWEdXJYaPrcnilyHE76bV7dRNRGlkmd
-	 Qytw1pADqn8oKaECELHGJm34iPWCmOAU3PcaZ0AFH9rJO2IjH5vKIy/dFUrsQnZQanewm
-	 wpyLmVNfg6rDJj3/UrzofYhKScY+AV8BAIWLhXILH1ObC3I9uvHXwFsA4nMJySDvu6wv8
-	 4/FrLhYzLkvFK/+9QZ/irS5inlgtYcmz4vTbOYvUAU+YlDmEds5ZeijI107kUMbJxxQ==
+	t=1798851233;
+	b=dCQ1uge2jjDS0TtANxyeHs/bNwhKxNozKnZC4Rgm/HEK6eIp14f0wtu736rAJ6fGBIVr
+	 Mt3xIcID3k4ZnkXWdGUPQx/OU5O+LaiaeMS3Fi6JWwpML33cumd4YzNgu+PTzwTdgvXrw
+	 JJmXqaqSyfIVBE11bvhg7XFe8OiOXceMCOmIKSb1pkRj15Dy9Tve1LPLCMXH9SRc5RftC
+	 PL4WOyvjQl9fZ4kmyHgk7XQQslVDmwgULCSpZ1MvdBP/fnvWEzMYwmX+ku6yYx/R3dSzR
+	 aFA6hUPRo6LDNh0cLvJtLeGCIqSdiRxxpefxQCgFSOZKJQHT2XpOgk1QPzaHtuncX8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843633;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qUvqVstLG1Oo6DDTnT4FhEoL421MLFLyDb9Z1z6ex60=;
-	b=xem3yjVNKRelLf01c5ZAJSLLv2+ghgKJHiixuIm07vFB4KVWoV4u0BkbBn32gy6uc+ah
-	 qHYhioz4TE9iQ4dP2O+K18VG2MZIZSF6ew0kS6E//gJ9p1t6aNxgRWNdKac7ywGSfzxod
-	 kfWw7mWk8VoeeYiOQMA1bdGsvs5oxpbN8xIIg7LYPLCAt5JgvjwcY26HpRssqKg5Ye5Tk
-	 jZfzERkjFWGrZ6O8nN7VvzUQUWLEehbQO3s7EZuauSdvh2u7BCXfC9h+ndoOujyoWac2q
-	 5JqZaWQVnYcTYiIyDTNlUnXrwlQ6n1L7DJMuPokMwGoYZS5hoGjvfSVcUsjJpWnWL3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851233;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=utPogxq8vJe1RYM1Oibm9l5PSFcCSE3eFcs0SygMdpU=;
+	b=Q2HPEDDdQKXdjkXmueX51826ZXMoe2l6DzuCrKZXNOZOUY68awStyAhptctiSm/jMtrU
+	 3SpmF/FGHQXu5gAscd2pppi8SFh4qZTd7og7fOQlU0vgaiW3ZGvO/CwrgiKIkQbJM5fz5
+	 CyybzmNZ+uoYr4daA/Axfu9I+MvTrxMvIFBgKqCmuAM8UTT4wmxtyVOTm9CkheT3MM2WT
+	 o+FiZS+pqjo9UEITr5Jp7UcRHhnH7+qzqa1fuEjS23Pc5l+bAAwKAOK1MQqoHBDWPe1od
+	 7jqAVFuvUIB2IATGLGJ/XVrWI1bNT1CV0NKUvPT+e/3THdMx9kfac1z+DETYgDP84Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NP/TwMkn";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TBiAezGW;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B536606A31F;
-	Fri,  1 Jan 2027 22:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99044606A31F;
+	Sat,  2 Jan 2027 00:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99044606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/TwMkn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B561F000C4;
-	Fri,  1 Jan 2027 22:47:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843633;
-	bh=qUvqVstLG1Oo6DDTnT4FhEoL421MLFLyDb9Z1z6ex60=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NP/TwMknHoiyTlFambQzRIwrDOeoeN/3BYNPPWUxSymHpjzfmt7lJOP/5qs9VVN1z
-	 BKj5twl5sWMls+MzFqm9dxgtwguibGIzvGOcGpMYlZ7Jl6b6HdKX/fe8Ls9/YZZYs1
-	 C3RUE8tfmIR8qFa232RpnEQPLhSAOEBUXr/0Eo/uQT8vuHA1M2JWEnnYaM9pMhLC+p
-	 AyuLxrESreqCj3U8BFgPtCnr+NqOiA/nz6eFdkQzOw2Ys2QPH/g67cO9HFSr9cLf5N
-	 M4pg2eokSpw6hUiNXkRvy7DDoKG4ajqzY4d4q5HFqZVXKqQhb62f8crzaDrvil4DIG
-	 CHbsaCal4O0/A==
-Message-ID: <sashiko-outbox-295070@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] kbuild: Relink modules when scripts/gen-btf.sh
- changes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>
-Cc: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <linux@weissschuh.net>, "Petr Pavlu" <petr.pavlu@suse.com>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Alexei Starovoitov" <ast@kernel.org>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, linux-kbuild@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20270101224022.804008-3-sashal@kernel.org>
-References: <20270101224022.804008-1-sashal@kernel.org>
- <20270101224022.804008-3-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TBiAezGW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798851228; x=1799110428;
+	bh=utPogxq8vJe1RYM1Oibm9l5PSFcCSE3eFcs0SygMdpU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=TBiAezGWVWvY4/G/Wq6ThSRhgRTbypdTtGSgrnPKvGrV6g7ixoyR7WlPJ6PcpyRt0
+	 VGn7p81zQt2O+DtWG31yQVXiHhfgRsJgBEmCDQVjiw6jvrDwnum1a7IgaG9QD2XtqZ
+	 vbetgRU01ivxm11w+Df5mtMWrJI6W/0aAKyaXUzA7/CMvFSvwD7jda9fU7ArOGBBng
+	 vrdCe/uA2Lmv9yvCD4A/7bD0VpZYIoAdJ3qxHTRByG2DAXRtbacCQn9v48FhAZKeei
+	 9XV2xK0HFLQ00q8BqKRSjee7DECT6R3h7is9L+UfbA61hvmWQ/oRuHQUlDN18/BIZh
+	 sfwwHJDJj2ZRg==
+Date: Sat, 02 Jan 2027 00:53:45 +0000
+To: "nathan@kernel.org" <nathan@kernel.org>, "nsc@kernel.org" <nsc@kernel.org>
+From: Severin Ludwig <severinludwig@proton.me>
+Cc: "rdunlap@infradead.org" <rdunlap@infradead.org>, "masahiroy@kernel.org" <masahiroy@kernel.org>, "julianbraha@gmail.com" <julianbraha@gmail.com>, "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] kconfig: qconf: fix duplicate submenu entries in split view
+Message-ID: <HNWmiDvGeRYoBC77JieQp-8pg3EHTFGbe7YhpgL4Y3aObs-1KCCh7NBEZHYcJdP-UN9j0f_dxRxvwQY99cIjta35yIzswLvsdoPZskofGy0=@proton.me>
+Feedback-ID: 237399685:user:proton
+X-Pm-Message-ID: 732af47bd2985313dfcfaffbdbe876b5ef4950ac
 X-Mailing-List: linux-kbuild@vger.kernel.org
 List-Id: <linux-kbuild.vger.kernel.org>
 List-Post: <mailto:linux-kbuild@vger.kernel.org>
@@ -64,43 +61,49 @@ List-Unsubscribe: <mailto:linux-kbuild+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kbuild+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 22:47:10 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kbuild: missing Fixes trailer for commit 522397d05e7d
---
+In split view, each change to a joystick setting adds another copy
+of the submenu to the right pane. The older copies still show the
+previous values.
 
-commit 7dfc20e7799f30929bffcfa4fe74a62840ae1eb7
-Author: Sasha Levin <sashal@kernel.org>
+To reproduce this, open Joysticks/Gamepads and change Classic PC
+analog joysticks and gamepads.
 
-> kbuild: Relink modules when scripts/gen-btf.sh changes
->
-> scripts/gen-btf.sh generates the BTF of a module, but it is not a
-> prerequisite of the module. A full build does not show this: vmlinux
-> depends on the script, and the modules depend on vmlinux. A module that
-> is built as a single target keeps the BTF that an older version of the
-> script generated:
->
->   $ touch scripts/gen-btf.sh
->   $ make V=3D2 lib/tests/lineinfo_kunit_test.ko
->
-> The module is not linked again.
->
-> Add the script to the prerequisites of a module if module BTF is enabled.
->
-> Reported-by: Petr Pavlu <petr.pavlu@suse.com>
-> Closes: https://lore.kernel.org/all/0eaf9ad0-4add-4bd5-a652-acc454029f6a@=
-suse.com/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+ConfigList::updateList() looks for the submenu root immediately
+after the goParent item. Since split view no longer has a goParent
+item, last is null and the lookup always returns nullptr. This
+causes qconf to create a new root on every refresh.
 
-[Severity: Low]
-This fixes a missing build dependency introduced when cmd_btf_ko was
-switched to scripts/gen-btf.sh.  Should this include:
+When there is no goParent item, look for the root at the start of
+the list so that subsequent updates reuse it.
 
-  Fixes: 522397d05e7d ("resolve_btfids: Change in-place update with raw bin=
-ary output")
+Fixes: 76567f93b345 ("kconfig: qconf: do not show goParent button in split =
+view")
+Reported-by: Randy Dunlap <rdunlap@infradead.org>
+Closes: https://lore.kernel.org/r/fabfda76-612f-4572-8871-931619a56ea1@infr=
+adead.org
+Assisted-by: Codex:gpt-6.3-astra
+Signed-off-by: Severin Ludwig <severinludwig@proton.me>
+---
+I reproduced this with Qt 6.12.1 using the offscreen platform.
+After four changes, the right pane showed five copies of the
+submenu before the fix and one afterwards. Single and full view
+showed one copy throughout the same test.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101224022.8040=
-08-1-sashal@kernel.org?part=3D3
+diff --git a/scripts/kconfig/qconf.cc b/scripts/kconfig/qconf.cc
+index 8f51dc55226d..2fa5e86f85c0 100644
+--- a/scripts/kconfig/qconf.cc
++++ b/scripts/kconfig/qconf.cc
+@@ -455,7 +455,7 @@ void ConfigList::updateList()
+ =09}
+ =09if ((mode =3D=3D singleMode || (mode =3D=3D symbolMode && !(rootEntry->=
+flags & MENU_ROOT))) &&
+ =09    rootEntry->sym && rootEntry->prompt) {
+-=09=09item =3D last ? last->nextSibling() : nullptr;
++=09=09item =3D last ? last->nextSibling() : (ConfigItem *)topLevelItem(0);
+ =09=09if (!item)
+ =09=09=09item =3D new ConfigItem(this, last, rootEntry);
+ =09=09else
+
